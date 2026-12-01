@@ -162,6 +162,45 @@ gratuita para a comunidade"*. Decidido com quem pediu:
 | 74 | o tema WordPress e o arquivo de importação (páginas e os 8 posts em pt e en, figuras, PDFs do DPA, mesmos endereços) e a lista de redirecionamentos |
 | 75 | textos legais em pt e en para a hospedagem nova (HostGator no lugar da Vercel, sem a contagem de visitas), revisão jurídica e o roteiro da virada |
 
+### Builds 74 e 75 — o site no WordPress, pronto para a virada *(01/12)*
+
+Pedido: *"me entrega tudo pronto para colocar no hostgator, eu vou colocar na
+madrugada no domínio correto"*. Os dois builds saíram juntos.
+
+**O plano mudou num ponto, para menos:** sem o plugin Polylang. O próprio
+tema cuida dos dois idiomas. Inglês é o que mora embaixo da página `en` (a home
+inglesa, em `/en`) e o post da categoria `en`. Os endereços continuam os de
+hoje: `/ajuda`, `/en/help`, `/blog/slug`, `/en/blog/slug`, `/blog/tag/x`,
+`/blog/rss.xml`.
+
+- **`wordpress/gerar.py`** lê as páginas que o Next monta (as mesmas do ar),
+  tira o que é do Next e da Vercel, e escreve o `conteudo.json` do tema:
+  cabeçalho e rodapé de cada idioma, as 28 páginas, os 16 posts, as palavras
+  do blog e 115 endereços antigos. Ele para se achar um link para `/es`, `/de`
+  ou `/fr`, um arquivo pedido que não está na raiz, ou dois posts com o mesmo
+  slug.
+- **O tema (`wordpress/tema/`):** um `index.php` e um `functions.php`. Ao ser
+  ativado, cria páginas e posts (só o que falta; reativar não sobrescreve
+  edição) e acerta links permanentes, página inicial, comentários e fuso.
+  Escreve o `<head>` (título, descrição, canônico, hreflang pt/en, imagem de
+  compartilhamento), tira emoji, oEmbed, gerador e XML-RPC, e esconde o nome de
+  login do mapa do site e da API pública.
+- **A home** em português mandava quem lê espanhol, alemão ou francês para
+  `/es`, `/de` ou `/fr`; no WordPress manda direto para `/en`.
+- **`walkstamp-raiz.zip`:** logo, ícones, imagens de compartilhamento (pt e
+  en), figuras do blog, vídeos de exemplo, o DPA em pt e en, `site.css`,
+  `support.js`, o `sw.js` que desliga o service worker antigo e um
+  `robots.txt` apontando para o `wp-sitemap.xml`.
+- **O roteiro da madrugada** está no `PUBLICAR-HOSTGATOR.md`.
+
+**O que não foi provado:** o tema não rodou num WordPress de verdade. Montar
+um WordPress local nesta máquina foi recusado pelo modo automático, e eu não
+contornei. O PHP passou no `php -l`, e a lógica foi revisada contra o
+comportamento do WordPress (o `wp_insert_post` tira barras; o canônico do
+WordPress e os endereços `/en/blog/...`; o mapa do site expondo o usuário). O
+primeiro teste real é o da madrugada, com a Vercel de rede de segurança até o
+DNS virar.
+
 ### Build 73 — a ferramenta independente *(01/12)*
 
 - **O `build.py` gera `dist/hostgator/`**, fora do git: a pasta `app/`, o zip
