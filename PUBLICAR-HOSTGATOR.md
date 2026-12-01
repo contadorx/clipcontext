@@ -23,14 +23,17 @@ dias com tudo funcionando.
    `www.walkstamp.com` estão na lista. O certificado gratuito só é emitido
    depois que o DNS aponta para a HostGator (passo 5); se ainda não estiver,
    tudo bem, volte aqui depois.
-2. **Instale o WordPress no domínio `walkstamp.com`**, na raiz (sem pasta):
+2. **Confira em cPanel → Domínios se `walkstamp.com` está na conta.** Se o
+   domínio principal da conta for o `.com.br`, crie o `walkstamp.com` ali
+   ("Criar um novo domínio"). A pasta dele é onde vai tudo daqui para a frente.
+3. **Instale o WordPress no domínio `walkstamp.com`**, na raiz dele (sem pasta):
    cPanel → *WordPress* / *Softaculous* / *QuickInstall*.
    - Idioma: **Português do Brasil**.
    - Nome do site: `Walkstamp`.
    - Usuário: **não use `admin`**. Use uma senha longa e guarde no seu
      gerenciador de senhas.
    - Se o instalador oferecer plugins extras ou tema "recomendado", desmarque.
-3. **Plugins:** depois de instalar, em *Plugins*, desative e apague o que a
+4. **Plugins:** depois de instalar, em *Plugins*, desative e apague o que a
    HostGator tiver posto por conta própria (cache, "marketplace" etc.). O site
    não precisa de plugin nenhum.
 
@@ -72,24 +75,36 @@ Se a HostGator der um **link temporário** ou "visualizar site", abra as
 páginas por ele. Se não der, pule para o 5: a Vercel continua de rede de
 segurança.
 
-## 5. O DNS
+## 5. O DNS (no Zone Editor da HostGator)
 
-Onde está o DNS do `walkstamp.com` hoje:
+O DNS do `walkstamp.com` já está na HostGator, com registros apontando para a
+Vercel. A troca é feita ali mesmo: **cPanel → Zone Editor → walkstamp.com →
+Gerenciar.**
 
-- **Se os nameservers são da HostGator** (`ns*.hostgator.com.br` ou parecido):
-  cPanel → *Zone Editor* → troque o registro **A** de `walkstamp.com` (e o de
-  `www`, ou o CNAME de `www`) para o IP da sua hospedagem, que aparece no
-  canto do cPanel ("IP compartilhado").
-- **Se os nameservers são da Vercel:** no painel da Vercel → *Domains* →
-  `walkstamp.com` → *DNS Records*: troque o **A** (e o `www`) para o IP da
-  HostGator. Não mexa nos registros **MX** (são os e-mails, que já estão na
-  HostGator).
-- **Se for outro lugar** (Registro.br, Cloudflare…): o mesmo, lá.
+**Horas antes (hoje, de dia):** baixe o **TTL** dos registros `A`/`CNAME` de
+`walkstamp.com` e `www` para **300** (5 minutos). Assim a troca da madrugada
+vale em minutos, e voltar para a Vercel, se precisar, também.
 
-Em qualquer caso: **não apague os registros MX nem os de e-mail.**
+**Na madrugada:**
 
-A propagação leva de minutos a algumas horas. Assim que o DNS apontar, volte ao
-**cPanel → SSL/TLS Status → Run AutoSSL** para emitir o certificado.
+1. Anote os valores atuais (é a sua volta, se precisar).
+2. `walkstamp.com`: o registro que aponta para a Vercel (um `A` com
+   `76.76.21.21`, ou parecido) passa a ser um **A com o IP da hospedagem**
+   (aparece no cPanel como "IP compartilhado").
+3. `www.walkstamp.com`: o **CNAME** que aponta para a Vercel
+   (`cname.vercel-dns.com`) passa a apontar para **`walkstamp.com`**.
+4. **Não mexa nos registros MX nem nos de e-mail** (`mail`, SPF, DKIM).
+5. Logo em seguida: **cPanel → SSL/TLS Status → Run AutoSSL.**
+
+**Atenção ao certificado:** o `walkstamp.com` manda aos navegadores a regra
+HSTS ("só aceite HTTPS válido"). Entre a troca do DNS e o AutoSSL emitir o
+certificado, quem já visitou o site verá erro de segurança e não conseguirá
+entrar. Por isso a troca é de madrugada, e o AutoSSL roda logo depois. Se ele
+demorar mais de uma hora, abra um chamado na HostGator.
+
+**O `walkstamp.com.br`:** aponte o DNS dele também para a HostGator e crie em
+**cPanel → Redirecionamentos** um redirecionamento **permanente (301)** de
+`walkstamp.com.br` (com ou sem www) para `https://walkstamp.com`.
 
 ## 6. Conferir no ar
 
