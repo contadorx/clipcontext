@@ -7908,7 +7908,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     };
     video.onerror = () => {
       let extra = '';
-      if (CONTATO) {
+      /* Formato que não abriu é assunto de SUPORTE, não de privacidade: até o
+         Build 72 este link escrevia para o canal do encarregado. */
+      if (SUPORTE) {
         const ext = (fileName.match(/\.([^.]+)$/) || ['', '?'])[1].toLowerCase();
         const assunto = encodeURIComponent('Formato nao suportado: .' + ext);
         const corpo = encodeURIComponent(
@@ -7916,7 +7918,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           '\nNavegador: ' + navigator.userAgent +
           '\n\n(Nada foi enviado automaticamente — este texto foi montado no seu navegador ' +
           'e so sai daqui se voce enviar o e-mail.)');
-        extra = ` <a href="mailto:${CONTATO}?subject=${assunto}&body=${corpo}" ` +
+        extra = ` <a href="mailto:${SUPORTE}?subject=${assunto}&body=${corpo}" ` +
                 `style="color:var(--accent)">${t('reportar')}</a>${t('reportarDica')}`;
       }
       $('status').innerHTML = `<span class="err">${t('videoErr')}</span>${extra}`;
@@ -9766,7 +9768,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.11.06-2';
+  const VERSAO = '2026.12.01-4';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

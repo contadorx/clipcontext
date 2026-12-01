@@ -141,6 +141,52 @@ campo de emissor, a contagem de erros na identificação. Marcar uma tela é
 
 ---
 
+## DEC-25 — Do Vercel para o WordPress na HostGator *(decidida 01/12, Builds 72 a 75)*
+
+**O pedido:** *"preciso realmente levar para o wordpress e manter a ferramenta
+gratuita para a comunidade"*. Decidido com quem pediu:
+
+- **o site e o blog vão para um WordPress** na HostGator, com um **tema gerado
+  aqui** que mantém o visual de hoje;
+- **só português e inglês** (o alemão, o espanhol e o francês saem do site);
+- **a ferramenta continua grátis, um arquivo só**, numa pasta `app/` ao lado do
+  WordPress, enviada pelo **gerenciador de arquivos** do cPanel;
+- a Vercel sai quando o DNS virar.
+
+**A sequência:**
+
+| build | o quê |
+|---|---|
+| 72 | limpeza do Supabase (feito — abaixo) |
+| 73 | a ferramenta independente: pacote `app/` com `.htaccess` próprio (cabeçalhos de segurança e de isolamento da transcrição), links para as páginas do WordPress, service worker só em `/app/` |
+| 74 | o tema WordPress e o arquivo de importação (páginas e os 8 posts em pt e en, figuras, PDFs do DPA, mesmos endereços) e a lista de redirecionamentos |
+| 75 | textos legais em pt e en para a hospedagem nova (HostGator no lugar da Vercel, sem a contagem de visitas), revisão jurídica e o roteiro da virada |
+
+### Build 72 — a limpeza *(01/12)*
+
+O projeto `kjlnyyblhanficgpends` foi apagado por quem pediu, **sem cópia**; a
+única conta que existia era a do próprio dono. Conferido pelo conector: o
+projeto não aparece mais na organização.
+
+- **Saíram:** a pasta `supabase/` (migrações, funções, testes de SQL e o
+  `conferir.sh`), o `conteudo/blog/baixar-figuras.py` (as figuras já estão em
+  `public/img/blog/`), a ligação `supabase/migrations/ => conferir-migracoes` e
+  o passo correspondente do `liberar.sh`, e a sobra `stripe:conferir` do
+  `package.json`, que apontava para um arquivo apagado no Build 71.
+- **Textos legais, nos cinco idiomas:** a política dizia que os dados das
+  contas "ficam no banco até a exclusão" e que se fazia uma cópia de segurança
+  antes. Agora diz que **foram eliminados com a exclusão do banco** e que não
+  foi guardada cópia; saíram as duas linhas de tabela e as três frases "até
+  serem eliminados". O item 10 do DPA passou para o passado.
+- **O link "Me avise qual formato falhou"** escrevia para privacidade@; agora
+  escreve para **suporte@**, como o resto da ferramenta, e a política diz isso.
+- **A caixa do relatório técnico continua marcada.** Eu a tinha apontado como
+  desencontro, mas a política e a ajuda dizem que ela "vem marcada", e a
+  pessoa vê o e-mail inteiro antes de mandar. Mudar seria tornar os textos
+  falsos.
+
+---
+
 ## DEC-24 — O site sem cobrança e sem conta *(decidida 04/11, Build 71)*
 
 **O pedido:** o terceiro dos quatro builds que tiram o Supabase. Ele foi

@@ -53,15 +53,10 @@ própria pessoa. Se houver plano pago no Brevo, ele pode ser cancelado.
 
 ## 4. O Supabase
 
-- **Até o Build 72** o projeto continua existindo, com os poucos registros da
-  conta antiga.
-- **No Build 72:**
-  1. faz-se a cópia dos dados;
-  2. o projeto é pausado por alguns dias;
-  3. ele é apagado, só com a sua confirmação na hora, porque não tem volta.
-- **As 9 figuras do blog já estão no projeto,** em `public/img/blog/`
-  (chegaram em 06/11; ver `BLOG.md` e o FILA, DEC-23). O blog não lê mais
-  nada do Supabase.
+**Saiu.** O projeto foi apagado por você, e a pasta `supabase/` (migrações e
+funções) saiu do repositório no Build 72. As 9 figuras do blog tinham sido
+copiadas antes, para `public/img/blog/`. Nada no Walkstamp fala mais com o
+Supabase, e o `build.py` reprova se `supabase.co` voltar à ferramenta.
 
 ## 5. O Google Drive (opcional)
 

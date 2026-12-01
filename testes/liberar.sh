@@ -113,11 +113,6 @@ read -r -d '' MAPA <<'MAPA_FIM'
 ^public/sw[.]js$ => site:seo.mjs
 ^public/site[.]css$ => folha.mjs site:paginas.mjs site:dobrafig.mjs
 ^offline/ => site:medicao.mjs offlineb.mjs egressao.mjs
-# A migração do vocabulário trouxe dado NOVO para o servidor, e dado novo é
-# assunto de duas telas que já existiam: a sessão dentro da ferramenta e a
-# página que diz o que guardamos de alguém. Esquecer a segunda é o jeito
-# silencioso de a política de privacidade virar mentira.
-^supabase/migrations/ => conferir-migracoes
 # AS OITO QUE SOBRARAM — 29/08.
 # Depois de o grupo do produto virar pergunta ao disco, restaram oito réguas que
 # nenhum padrão alcançava. Elas não leem `app.html`: falam com o SITE e com o
@@ -254,14 +249,6 @@ for t in $CONTRATOS; do
     else echo ok; rodados="$rodados $t"; fi
   else echo FALHOU; echo "$saida" | grep -E 'FALHA|Error' | head -4 | sed 's/^/     /'; falhou="$falhou $t"; fi
 done
-
-# a régua das migrações não é um .mjs
-case " $DERIVADAS " in *" conferir-migracoes "*)
-  printf '  %-24s ' 'migrações × MANIFESTO'
-  if saida=$(sh supabase/conferir.sh 2>&1); then echo ok
-  else echo FALHOU; echo "$saida" | tail -5 | sed 's/^/     /'; falhou="$falhou conferir.sh"; fi
-  DERIVADAS="$(printf '%s' "$DERIVADAS" | sed 's/ conferir-migracoes//')"
-;; esac
 
 # tira do derivado o que os contratos já rodaram
 RESTO=""

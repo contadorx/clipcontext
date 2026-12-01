@@ -586,7 +586,7 @@ def escrever_blog(root: pathlib.Path, conferir_figuras: bool = True) -> None:
                 caminho = figuras_dir / chave / f["arquivo"]
                 if not caminho.exists():
                     erros.append(f"falta {caminho.relative_to(root)} "
-                                 "(rode: python3 conteudo/blog/baixar-figuras.py)")
+                                 "(a figura tem de estar em public/img/blog/)")
                     continue
                 if f.get("md5") and hashlib.md5(caminho.read_bytes()).hexdigest() != f["md5"]:
                     erros.append(f"{caminho.relative_to(root)}: o MD5 não é o registrado no post.json")

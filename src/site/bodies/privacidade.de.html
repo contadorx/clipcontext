@@ -40,11 +40,6 @@
       <tr><td>Technische Zugriffsdaten und Zählung der Besuche beim Hosting der Website</td>
           <td><b>Verantwortliche</b> (Art. 5, VI); Vercel verarbeitet diese Daten in unserem Auftrag</td>
           <td>{{empresa}}</td></tr>
-      <tr data-antigo><td>Datensätze des früheren Kontosystems, bis sie gelöscht sind</td>
-          <td><b>Verantwortliche</b> für Konto und Abrechnung; <b>Auftragsverarbeiterin</b>
-          (<i>operadora</i>, Art. 5, VII) für die Inhalte, die das Kundenunternehmen im Konto
-          speicherte</td>
-          <td>{{empresa}}; und das Kundenunternehmen, für diese Inhalte</td></tr>
     </table>
     <p><b>Datenschutzbeauftragter</b> (<i>encarregado</i>, Art. 41 LGPD): <b>{{encarregado}}</b>.<br>
     Anfragen betroffener Personen, Fragen und Beschwerden zum Datenschutz, und der direkte Kanal des
@@ -60,8 +55,7 @@
     <p>Was es gibt, ist Folgendes, unten im Einzelnen: die technischen Daten, die jedes Hosting bei jeder
     Anfrage erhält; eine aggregierte Zählung der Seitenaufrufe, ohne Cookie; die Downloads von Bibliotheken
     und Modellen, die Ihr Browser vornimmt, wenn Sie die Transkription, das PDF oder das Lesen von Text
-    nutzen; Google, nur wenn Sie es per Klick nutzen; und die E-Mails, die Sie uns schicken wollen. Und, bis
-    sie gelöscht sind, die Datensätze des früheren Kontosystems.</p>
+    nutzen; Google, nur wenn Sie es per Klick nutzen; und die E-Mails, die Sie uns schicken wollen.</p>
 
     <h2 id="funcionamento">Wie der Dienst funktioniert</h2>
     <p>Wenn Sie ein Video auswählen oder den Bildschirm aufnehmen, liest der Browser die Inhalte direkt, und
@@ -239,10 +233,6 @@
           <td>Hostet unsere Postfächer, darunter {{contato}} und suporte@walkstamp.com</td>
           <td>Die E-Mails, die Sie uns schicken: Ihre Adresse und was Sie geschrieben haben</td></tr>
     </table>
-    <p class="small muted" data-antigo>Bis die Datenbank des früheren Kontosystems gelöscht ist, speichert
-    auch Supabase in unserem Auftrag die Datensätze, die unter
-    <a href="#contaAntiga" style="color:var(--accent)">Wer vor dem 4. November 2026 ein Konto hatte</a>
-    beschrieben sind.</p>
 
     <h2 id="email">Wenn Sie uns schreiben</h2>
     <p>Die Schaltfläche <b>&bdquo;Kontakt aufnehmen&ldquo;</b> im Werkzeug sendet nichts von selbst: Sie
@@ -256,7 +246,7 @@
     damit Sie ihn einfügen können, wenn Sie möchten. Um den Bericht zu erstellen, prüft das Werkzeug, ob die
     Adressen des Transkriptionsmodells antworten — dieselben wie in der Tabelle oben.</p>
     <p>Wenn ein Video nicht öffnet, tut der Link <b>&bdquo;Melden Sie uns, welches Format fehlgeschlagen
-    ist&ldquo;</b> dasselbe: Er öffnet Ihr E-Mail-Programm, adressiert an {{contato}}, mit Endung und Größe
+    ist&ldquo;</b> dasselbe: Er öffnet Ihr E-Mail-Programm, adressiert an suporte@walkstamp.com, mit Endung und Größe
     der Datei und dem Browser — der Dateiname geht nicht mit.</p>
     <p>Die Schaltfläche <b>&bdquo;Per E-Mail senden&ldquo;</b>, um das Werkzeug einer Kollegin oder einem
     Kollegen zu empfehlen, öffnet ebenfalls Ihr E-Mail-Programm, mit der Adresse der Website im Text. Wer
@@ -291,21 +281,16 @@
     <p>Was mit den Daten derer geschieht, die dieses System genutzt haben:</p>
     <ul>
       <li><b>Kontodaten</b> — Anmelde-E-Mail, Konfiguration, Vorlagen, Marke, Testfalllisten, Fälle,
-      Quittungen, Anhänge, Plätze und Support-Tickets — bleiben in der Datenbank, ungenutzt und mit auf uns
-      beschränktem Zugriff, bis sie gelöscht wird, und werden <b>mit der Löschung der Datenbank
-      gelöscht</b>. Die übrigen Datensätze der Datenbank, etwa die Adressen der früheren
-      Benachrichtigungsliste und die anonymen Nutzungszählungen, werden mit ihr gelöscht.</li>
-      <li>Vor der Löschung erstellen wir eine <b>Sicherungskopie</b> der Datenbank. Sie wird mit
-      beschränktem Zugriff aufbewahrt und nur genutzt, um die unten genannten gesetzlichen Pflichten zu
-      erfüllen und Anfragen betroffener Personen zu diesen Datensätzen zu beantworten.</li>
+      Quittungen, Anhänge, Plätze und Support-Tickets — wurden <b>mit der Löschung der Datenbank
+      gelöscht</b>, zusammen mit den übrigen Datensätzen, etwa den Adressen der früheren
+      Benachrichtigungsliste und den anonymen Nutzungszählungen. Eine Kopie wurde nicht aufbewahrt.</li>
       <li><b>Rechnungen und steuerliche Unterlagen</b> werden so lange aufbewahrt, wie das brasilianische
       Steuer- und Buchhaltungsrecht es verlangt. Das ist eine gesetzliche Pflicht (Art. 7, II LGPD), keine
       Wahl von uns oder von Ihnen.</li>
       <li>Die <b>Zahlungen</b> hat Stripe verarbeitet, das seine eigenen Zahlungsunterlagen nach seiner
       eigenen Datenschutzrichtlinie aufbewahrt. Die Kartennummer ist nie über uns gelaufen.</li>
     </ul>
-    <p>Wenn Sie ein Konto hatten und eine Kopie Ihrer Daten möchten, oder möchten, dass sie vor der Löschung
-    der Datenbank gelöscht werden — außer den steuerlichen Unterlagen —, schreiben Sie an
+    <p>Wenn Sie ein Konto hatten und Fragen zu diesen Datensätzen haben, schreiben Sie an
     <a href="mailto:{{contato}}" style="color:var(--accent)">{{contato}}</a>.</p>
     </div>
 
@@ -335,11 +320,6 @@
           <td>Wissen, wie viele Personen ankommen und auf welchen Seiten</td>
           <td>Berechtigtes Interesse (Art. 7, IX)</td>
           <td>Gemäß der Richtlinie von Vercel</td></tr>
-      <tr data-antigo><td>Daten des früheren Kontosystems</td>
-          <td>Kein neuer Zweck: Sie werden nur bis zur Löschung der Datenbank aufbewahrt</td>
-          <td>Erfüllung des bereits beendeten Vertrags (Art. 7, V) und berechtigtes Interesse (Art. 7, IX),
-          um die Abschaltung abzuschließen</td>
-          <td>Bis zur Löschung der Datenbank des früheren Systems</td></tr>
       <tr data-antigo><td>Rechnungen und der mit ihnen verbundene Kundendatensatz</td>
           <td>Steuerliche und buchhalterische Pflicht</td>
           <td>Erfüllung einer gesetzlichen Pflicht (Art. 7, II)</td>
@@ -361,8 +341,7 @@
     beschreibt, wie Sie prüfen, was das Werkzeug tut.</p>
 
     <h2 id="incidentes">Sicherheitsvorfälle</h2>
-    <p>Auf unserer Seite gibt es nur die E-Mails, die wir erhalten, und, bis sie gelöscht sind, die
-    Datensätze des früheren Kontosystems. Tritt ein Sicherheitsvorfall ein, der ein relevantes Risiko oder
+    <p>Auf unserer Seite gibt es nur die E-Mails, die wir erhalten. Tritt ein Sicherheitsvorfall ein, der ein relevantes Risiko oder
     einen relevanten Schaden für betroffene Personen mit sich bringen kann, melden wir ihn der <b>ANPD</b>
     (der brasilianischen Datenschutzbehörde) und den betroffenen Personen nach Art. 48 LGPD — und, soweit
     anwendbar, der europäischen Aufsichtsbehörde nach der DSGVO — und sagen, was bekannt ist: welche Daten
@@ -381,8 +360,8 @@
     dessen Netz global ist: Sie können außerhalb Brasiliens verarbeitet werden, was eine internationale
     Übermittlung im Sinne von Art. 33 LGPD darstellt, gestützt auf die vertraglichen Garantien des
     Anbieters.</p>
-    <p data-antigo>Die Datensätze des früheren Kontosystems liegen bis zu ihrer Löschung in der Datenbank
-    bei Supabase, in der Region São Paulo; die Zahlungsunterlagen von Stripe liegen bei Stripe.</p>
+    <p data-antigo>Die Datenbank des früheren Kontosystems wurde gelöscht; die Zahlungsunterlagen von
+    Stripe liegen bei Stripe.</p>
 
     <h2 id="direitos">Ihre Rechte</h2>
     <p>Die LGPD (Art. 18) sichert Ihnen jederzeit und unentgeltlich zu:</p>
@@ -402,8 +381,7 @@
     Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch
     (Art. 15 bis 21).</p>
     <p>In der Praxis sind die einzigen personenbezogenen Daten von Ihnen, die wir haben, höchstens <b>die
-    E-Mail, die Sie uns geschickt haben</b> — und, wenn Sie vor dem 4. November 2026 ein Konto hatten, dessen
-    Datensätze, bis sie gelöscht sind. Was in Ihrem Browser liegt, löschen Sie selbst, indem Sie die
+    E-Mail, die Sie uns geschickt haben</b>. Was in Ihrem Browser liegt, löschen Sie selbst, indem Sie die
     Website-Daten löschen. Und die Inhalte Ihrer Aufnahmen liegen nicht bei uns: Für sie werden die Rechte
     gegenüber der Person ausgeübt, die aufgenommen hat.</p>
     <p>Um ein Recht auszuüben, schreiben Sie an

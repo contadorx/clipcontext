@@ -32,37 +32,19 @@ ficou genérico e conservador — e está aqui.
 - [ ] **"Não haverá nova cobrança"** (política e termos §14). Só publicar depois
   de confirmar que **todas as assinaturas na Stripe foram canceladas** e não
   renovam sozinhas.
-- [ ] **Quem pagou um plano anual ainda em vigor.** Os termos antigos diziam "sem
-  devolução proporcional", mas o produto ficou grátis. O texto novo não promete
-  reembolso: manda dúvidas sobre cobrança para suporte@ e preserva os direitos
-  do consumidor. Decidir se haverá reembolso.
-- [ ] **Aviso aos ex-clientes.** A política antiga prometia aos clientes pagos
-  aviso **por e-mail, com 30 dias de antecedência**, para mudança material e
-  troca de suboperador (o DPA antigo também, com direito de exportar os dados).
-  Desligar a conta sem esse aviso pode descumprir o que foi prometido. Decidir
-  se manda e-mail aos titulares das contas antes de excluir o banco.
-- [ ] **Exclusão do banco (Build 72).** O texto diz "até a exclusão do banco",
-  sem data. Decidir se publica a data. Depois da exclusão, atualizar a seção
-  ("foi excluído em …").
-- [ ] **A cópia de segurança.** O texto diz que ela é feita, fica com acesso
-  restrito e serve só às obrigações legais e a pedidos de titulares. Decidir
-  onde fica, quem acessa, **por quanto tempo**, e se os dados não fiscais saem
-  dela. Uma cópia integral guardada por anos contradiz "os dados da conta são
-  eliminados".
-- [ ] **O que há no banco.** O texto cita: dados da conta (e-mail, configuração,
-  modelos, marca, roteiros, casos, recibos, anexos, assentos, chamados), os
-  endereços da antiga lista de aviso e as contagens anônimas de uso. Conferir
-  com o banco real (há também os avisos de CSP, os hashes de convite e os
-  arquivos do *bucket* de anexos) e garantir que tudo sai junto, inclusive
-  backups e PITR do lado da Supabase.
+- [x] **O banco foi excluído (Build 72), sem cópia.** Quem o apagou informou
+  que a única conta que existia era a do próprio dono, e que nenhuma cópia foi
+  feita. Os textos, nos cinco idiomas, agora dizem que os dados das contas
+  "foram eliminados com a exclusão do banco" e que "não foi guardada cópia",
+  sem data. Com isso deixam de valer as perguntas sobre a cópia de segurança, o
+  conteúdo do banco, a base legal "até a exclusão", o aviso de 30 dias aos
+  ex-clientes e o reembolso de plano anual: não havia cliente pagante.
+  **Confirmar** que nenhuma assinatura de terceiro existiu na Stripe; se
+  existiu, essas perguntas voltam.
 - [ ] **Brevo e Stripe.** O texto cita os dois como passado e diz que a Stripe
   guarda os próprios registros. Decidir o que fazer com as duas contas
   (encerrar a Brevo?) e se é preciso dizer algo sobre os registros de envio da
   Brevo.
-- [ ] **Base legal até a exclusão:** "execução do contrato já encerrado (art.
-  7º, V) e legítimo interesse (art. 7º, IX) para concluir o desligamento".
-  Confirmar.
-
 ## 3. Redação com peso jurídico
 
 - [ ] **Termos §9:** "sem garantia e sem acordo de nível de serviço, além do que a
@@ -116,9 +98,9 @@ ficou genérico e conservador — e está aqui.
 - [ ] **A indicação a um colega** ("Mandar por e-mail") abre o e-mail **sem
   destinatário** — a pessoa escolhe para quem. Não vai para suporte@. Os textos
   seguem o código.
-- [ ] **O link "Me avise qual formato falhou"** monta o e-mail para
-  **privacidade@** (`CONTATO`), e não para suporte@. Os textos dizem isso.
-  Talvez prefira apontá-lo para suporte@ (mudança de código).
+- [x] **O link "Me avise qual formato falhou"** escrevia para privacidade@.
+  Desde o Build 72 escreve para **suporte@**. Conferir se algum texto legal
+  ainda o cita como canal de privacidade.
 - [ ] **O relatório técnico do recado vem marcado** por padrão (dá para
   desmarcar). E montá-lo faz pedidos à Hugging Face e ao jsDelivr (testa se
   respondem). Os textos dizem as duas coisas.

@@ -39,10 +39,6 @@
       <tr><td>Technical access data and visit counting, at the site's hosting</td>
           <td><b>Controller</b> (LGPD art. 5, VI); Vercel processes this data on our behalf</td>
           <td>{{empresa}}</td></tr>
-      <tr data-antigo><td>Records of the former account system, until they are deleted</td>
-          <td><b>Controller</b> for the account and billing; <b>processor</b> (LGPD art. 5, VII) for the
-          content the customer company kept in the account</td>
-          <td>{{empresa}}; and the customer company, for that content</td></tr>
     </table>
     <p><b>Data protection officer</b> (<i>encarregado</i>, LGPD art. 41):
     <b>{{encarregado}}</b>.<br>
@@ -57,8 +53,7 @@
     <p>What does exist is this, detailed below: the technical data any host receives with each request; an
     aggregate count of page views, without cookies; the downloads of libraries and models your browser
     makes when you use transcription, the PDF or text reading; Google, only if you click to use it; and
-    the e-mails you decide to send us. And, until they are deleted, the records of the former account
-    system.</p>
+    the e-mails you decide to send us.</p>
 
     <h2 id="funcionamento">How the service works</h2>
     <p>When you choose a video or record your screen, the content is read directly by the browser and stays
@@ -229,9 +224,6 @@
           <td>Hosts our mailboxes, including {{contato}} and suporte@walkstamp.com</td>
           <td>The e-mails you send us: your address and what you wrote</td></tr>
     </table>
-    <p class="small muted" data-antigo>Until the database of the former account system is deleted,
-    Supabase also keeps, on our behalf, the records described in
-    <a href="#contaAntiga" style="color:var(--accent)">Who had an account before 4 November 2026</a>.</p>
 
     <h2 id="email">When you write to us</h2>
     <p>The tool's <b>&ldquo;Talk to us&rdquo;</b> button sends nothing by itself: it <b>opens your own
@@ -245,7 +237,7 @@
     the report, the tool tests whether the addresses of the transcription model respond — the same ones as
     in the table above.</p>
     <p>When a video does not open, the <b>&ldquo;Tell me which format failed&rdquo;</b> link does the same:
-    it opens your e-mail program, addressed to {{contato}}, with the file's extension and size and the
+    it opens your e-mail program, addressed to suporte@walkstamp.com, with the file's extension and size and the
     browser — the file name does not go.</p>
     <p>The <b>&ldquo;Send by e-mail&rdquo;</b> button, for recommending the tool to a colleague, also opens
     your e-mail program, with the site's address in the text. The recipient is whoever you choose, and the
@@ -278,20 +270,15 @@
     <p>What happens to the data of those who used that system:</p>
     <ul>
       <li><b>Account data</b> — sign-in e-mail, settings, templates, brand, scripts, cases, receipts,
-      attachments, seats and support tickets — stays in the database, unused and with access restricted to
-      us, until the database is deleted, and is <b>erased when the database is deleted</b>. The other records
-      the database holds, such as the addresses of the former notification list and the anonymous usage
-      counts, are erased with it.</li>
-      <li>Before the deletion, we make a <b>backup copy</b> of the database. It is kept with restricted
-      access and used only to meet the legal obligations below and to answer data subject requests about
-      those records.</li>
+      attachments, seats and support tickets — was <b>erased when the database was deleted</b>, together
+      with the other records it held, such as the addresses of the former notification list and the
+      anonymous usage counts. No copy was kept.</li>
       <li><b>Invoices and tax records</b> are kept for the period Brazilian tax and accounting law
       requires. This is a legal obligation (LGPD art. 7, II), not a choice of ours or yours.</li>
       <li><b>Payments</b> were processed by Stripe, which keeps its own payment records under its own
       privacy policy. The card number never passed through us.</li>
     </ul>
-    <p>If you had an account and want a copy of your data, or want it erased before the database is deleted
-    — except the tax records —, write to
+    <p>If you had an account and have questions about those records, write to
     <a href="mailto:{{contato}}" style="color:var(--accent)">{{contato}}</a>.</p>
     </div>
 
@@ -320,11 +307,6 @@
           <td>Know how many people arrive and at which pages</td>
           <td>Legitimate interest (art. 7, IX)</td>
           <td>According to Vercel's policy</td></tr>
-      <tr data-antigo><td>Data of the former account system</td>
-          <td>No new purpose: it is only kept until the database is deleted</td>
-          <td>Performance of the contract already ended (art. 7, V) and legitimate interest (art. 7, IX) to
-          complete the shutdown</td>
-          <td>Until the database of the former system is deleted</td></tr>
       <tr data-antigo><td>Invoices and the customer record linked to them</td>
           <td>Tax and accounting obligation</td>
           <td>Compliance with a legal obligation (art. 7, II)</td>
@@ -345,8 +327,7 @@
     tool does.</p>
 
     <h2 id="incidentes">Security incidents</h2>
-    <p>On our side there are only the e-mails we receive and, until they are deleted, the records of the
-    former account system. If a security incident occurs that may cause relevant risk or harm to data
+    <p>On our side there are only the e-mails we receive. If a security incident occurs that may cause relevant risk or harm to data
     subjects, we notify the <b>ANPD</b> (Brazil's National Data Protection Authority) and the affected data
     subjects, under LGPD art. 48 — and, where applicable, the European supervisory authority, under the
     GDPR —, saying what is known: which data was affected, what has already been done and what we
@@ -363,8 +344,8 @@
     The technical access data and the visit count stay at Vercel, whose network is global: they may be
     processed outside Brazil, which constitutes an international transfer under LGPD art. 33, made on the
     basis of the contractual safeguards offered by the provider.</p>
-    <p data-antigo>The records of the former account system stay in the Supabase database, in the São
-    Paulo region, until it is deleted; Stripe's payment records stay with Stripe.</p>
+    <p data-antigo>The database of the former account system has been deleted; Stripe's payment records
+    stay with Stripe.</p>
 
     <h2 id="direitos">Your rights</h2>
     <p>The LGPD (art. 18) guarantees you, at any time and free of charge:</p>
@@ -381,8 +362,7 @@
     </ul>
     <p>If you are in the European Economic Area, the GDPR guarantees equivalent rights: access,
     rectification, erasure, restriction of processing, portability and objection (arts. 15 to 21).</p>
-    <p>In practice, the only personal data of yours we hold is, at most, <b>the e-mail you sent us</b> —
-    and, if you had an account before 4 November 2026, its records, until they are deleted. What is in your
+    <p>In practice, the only personal data of yours we hold is, at most, <b>the e-mail you sent us</b>. What is in your
     browser you erase yourself, by clearing the site data. And the content of your recordings is not with
     us: for that content, the rights are exercised with whoever recorded it.</p>
     <p>To exercise any right, write to

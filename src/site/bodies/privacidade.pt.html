@@ -43,10 +43,6 @@
       <tr><td>Dados técnicos de acesso e contagem de visitas, na hospedagem do site</td>
           <td><b>Controladora</b> (art. 5º, VI); a Vercel trata esses dados por nossa conta</td>
           <td>{{empresa}}</td></tr>
-      <tr data-antigo><td>Registros do antigo sistema de contas, até serem eliminados</td>
-          <td><b>Controladora</b> quanto à conta e ao faturamento; <b>operadora</b> (art. 5º, VII) quanto
-          ao conteúdo que a empresa cliente guardava na conta</td>
-          <td>{{empresa}}; e a empresa cliente, quanto a esse conteúdo</td></tr>
     </table>
     <!-- O art. 41, §1º pede a IDENTIDADE e as INFORMAÇÕES DE CONTATO do
          encarregado, divulgadas de forma clara e objetiva. Nome e canal — e
@@ -64,8 +60,7 @@
     <p>O que existe é isto, e está detalhado abaixo: os dados técnicos que qualquer hospedagem recebe a cada
     pedido; uma contagem agregada de visitas de página, sem cookie; os downloads de bibliotecas e modelos
     que o seu navegador faz quando você usa a transcrição, o PDF ou a leitura de texto; o Google, só se
-    você clicar para usá-lo; e os e-mails que você decidir nos mandar. E, até serem eliminados, os
-    registros do antigo sistema de contas.</p>
+    você clicar para usá-lo; e os e-mails que você decidir nos mandar.</p>
 
     <h2 id="funcionamento">Como o serviço funciona</h2>
     <p>Quando você escolhe um vídeo ou grava a tela, o conteúdo é lido diretamente pelo navegador e
@@ -233,9 +228,6 @@
           <td>Hospeda as nossas caixas de e-mail, inclusive {{contato}} e suporte@walkstamp.com</td>
           <td>Os e-mails que você nos manda: o seu endereço e o que você escreveu</td></tr>
     </table>
-    <p class="small muted" data-antigo>Até a exclusão do banco do antigo sistema de contas, a Supabase
-    também guarda, por nossa conta, os registros descritos em
-    <a href="#contaAntiga" style="color:var(--accent)">Quem teve conta antes de 4 de novembro de 2026</a>.</p>
 
     <h2 id="email">Quando você nos escreve</h2>
     <p>O botão <b>&ldquo;Falar com a gente&rdquo;</b> da ferramenta não envia nada sozinho: ele <b>abre o
@@ -248,7 +240,7 @@
     a área de transferência, para você colar se quiser. Para montar o relatório, a ferramenta testa se os
     endereços do modelo de transcrição respondem — os mesmos da tabela acima.</p>
     <p>Quando um vídeo não abre, o link <b>&ldquo;Me avise qual formato falhou&rdquo;</b> faz o mesmo: abre
-    o seu programa de e-mail, endereçado a {{contato}}, com a extensão e o tamanho do arquivo e o
+    o seu programa de e-mail, endereçado a suporte@walkstamp.com, com a extensão e o tamanho do arquivo e o
     navegador — o nome do arquivo não vai.</p>
     <p>O botão <b>&ldquo;Mandar por e-mail&rdquo;</b>, para indicar a ferramenta a um colega, também abre o
     seu programa de e-mail, com o endereço do site no texto. Quem recebe é quem você escolher, e a mensagem
@@ -281,19 +273,15 @@
     <p>O que acontece com os dados de quem usou esse sistema:</p>
     <ul>
       <li><b>Dados da conta</b> — e-mail de acesso, configuração, modelos, marca, roteiros, casos, recibos,
-      anexos, assentos e chamados de suporte — ficam no banco, sem uso e com acesso restrito a nós, até ele
-      ser excluído, e são <b>eliminados com a exclusão do banco</b>. Os demais registros que o banco guarda,
-      como os endereços da antiga lista de aviso e as contagens anônimas de uso, são eliminados junto.</li>
-      <li>Antes da exclusão, fazemos uma <b>cópia de segurança</b> do banco. Ela é guardada com acesso
-      restrito e usada só para cumprir as obrigações legais abaixo e para atender pedidos de titulares
-      sobre esses registros.</li>
+      anexos, assentos e chamados de suporte — foram <b>eliminados com a exclusão do banco</b>, junto com os
+      demais registros que ele guardava, como os endereços da antiga lista de aviso e as contagens anônimas
+      de uso. Não foi guardada cópia.</li>
       <li><b>Faturas e registros fiscais</b> são guardados pelo prazo que a legislação tributária e contábil
       brasileira exige. Isso é obrigação legal (art. 7º, II da LGPD), e não escolha nossa nem sua.</li>
       <li>Os <b>pagamentos</b> foram processados pela Stripe, que guarda os próprios registros de pagamento
       conforme a política de privacidade dela. O número do cartão nunca passou por nós.</li>
     </ul>
-    <p>Se você teve conta e quer uma cópia dos seus dados, ou quer que eles sejam eliminados antes da
-    exclusão do banco — fora os registros fiscais —, escreva para
+    <p>Se você teve conta e tem dúvidas sobre esses registros, escreva para
     <a href="mailto:{{contato}}" style="color:var(--accent)">{{contato}}</a>.</p>
     </div>
 
@@ -321,11 +309,6 @@
           <td>Saber quantas pessoas chegam e a quais páginas</td>
           <td>Legítimo interesse (art. 7º, IX)</td>
           <td>Conforme a política da Vercel</td></tr>
-      <tr data-antigo><td>Dados do antigo sistema de contas</td>
-          <td>Nenhuma finalidade nova: só ficam guardados até a exclusão do banco</td>
-          <td>Execução do contrato já encerrado (art. 7º, V) e legítimo interesse (art. 7º, IX) para
-          concluir o desligamento</td>
-          <td>Até a exclusão do banco do sistema antigo</td></tr>
       <tr data-antigo><td>Faturas e o registro de cliente ligado a elas</td>
           <td>Obrigação fiscal e contábil</td>
           <td>Cumprimento de obrigação legal (art. 7º, II)</td>
@@ -346,8 +329,7 @@
     ferramenta faz.</p>
 
     <h2 id="incidentes">Incidentes de segurança</h2>
-    <p>Do nosso lado existem só os e-mails que recebemos e, até serem eliminados, os registros do antigo
-    sistema de contas. Se ocorrer incidente de segurança que possa acarretar risco ou dano relevante a
+    <p>Do nosso lado existem só os e-mails que recebemos. Se ocorrer incidente de segurança que possa acarretar risco ou dano relevante a
     titulares, comunicamos a <b>ANPD</b> e os titulares afetados, nos termos do art. 48 da LGPD — e, quando
     aplicável, a autoridade de controle europeia, nos termos do RGPD —, dizendo o que se sabe: quais dados
     foram afetados, o que já foi feito e o que recomendamos.</p>
@@ -363,8 +345,8 @@
     e-mail, na HostGator. Os dados técnicos de acesso e a contagem de visitas ficam na Vercel, cuja rede é
     global: eles podem ser processados fora do Brasil, o que caracteriza transferência internacional nos
     termos do art. 33 da LGPD, feita com base nas garantias contratuais oferecidas pelo fornecedor.</p>
-    <p data-antigo>Os registros do antigo sistema de contas ficam no banco da Supabase, na região de São
-    Paulo, até a exclusão dele; os registros de pagamento da Stripe ficam com a Stripe.</p>
+    <p data-antigo>O banco do antigo sistema de contas foi excluído; os registros de pagamento da Stripe
+    ficam com a Stripe.</p>
 
     <h2 id="direitos">Seus direitos</h2>
     <p>A LGPD (art. 18) garante a você, a qualquer momento e gratuitamente:</p>
@@ -381,8 +363,7 @@
     </ul>
     <p>Se você está no Espaço Econômico Europeu, o RGPD garante direitos equivalentes: acesso, retificação,
     apagamento, limitação do tratamento, portabilidade e oposição (arts. 15 a 21).</p>
-    <p>Na prática, o único dado pessoal seu que temos é, no máximo, <b>o e-mail que você nos mandou</b> — e,
-    se você teve conta antes de 4 de novembro de 2026, os registros dela, até a exclusão. O que está no seu
+    <p>Na prática, o único dado pessoal seu que temos é, no máximo, <b>o e-mail que você nos mandou</b>. O que está no seu
     navegador, você mesmo apaga, limpando os dados do site. E o conteúdo das suas gravações não está
     conosco: para ele, os direitos se exercem junto de quem gravou.</p>
     <p>Para exercer qualquer direito, escreva para

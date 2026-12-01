@@ -5,8 +5,7 @@
     "ferramenta": "python3 build.py",
     "dev": "next dev",
     "build": "python3 build.py && next build",
-    "start": "next start",
-    "stripe:conferir": "node conferir-stripe.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "next": "^16.3.1",
