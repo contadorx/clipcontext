@@ -51,8 +51,8 @@ const DECLARADOS = MATRIZ.filter((d) => d.onde.includes('web'));
 
 console.log('[1] nada escondido: todo endereço do app está na matriz');
 {
-  /* Só endereços ABSOLUTOS. Os relativos (`/api/menu`, `/_vercel/insights`)
-     vão para a nossa própria origem, e é a linha da hospedagem que responde
+  /* Só endereços ABSOLUTOS. Os relativos (como foram `/api/menu` e
+     `/_vercel/insights`, que saíram nos Builds 69 e 75) vão para a nossa própria origem, e é a linha da hospedagem que responde
      por ela — eles são conferidos por presença no bloco [2]. */
   const urls = [...new Set([...soNosso.matchAll(/https?:\/\/[^\s'"`)<>]+/g)].map((m) => m[0]))]
     .filter((u) => !NAMESPACE.test(u));

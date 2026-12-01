@@ -12,8 +12,9 @@
     "dez segundos na frente de quem avalia fornecedor.",
     "",
     "O QUE É 'sozinho' E O QUE É 'gesto'. Medido, não declarado: o app servido e",
-    "deixado parado nove segundos faz QUATRO pedidos, e nenhum deles leva",
-    "conteúdo. Todo o resto espera um gesto — um clique, uma escolha, um envio.",
+    "deixado parado nove segundos não faz NENHUM pedido além da própria página e",
+    "do ícone (medido no Build 75, sem a contagem de visitas). Todo o resto",
+    "espera um gesto — um clique, uma escolha, um envio.",
     "É essa separação que faz a frase ser verdade, e é ela que a régua",
     "'testes/egressao.mjs' confere contra o arquivo construído e contra o",
     "navegador de verdade.",
@@ -29,7 +30,7 @@
     "traz a página — e a régua confere isso à parte, senão ela exigiria que o",
     "carregamento aparecesse na lista de pedidos que o carregamento produziu.",
     "'nossoDominio' diz se o ENDEREÇO é o nosso — e não se a empresa é terceira.",
-    "A Vercel é suboperadora, mas o endereço da hospedagem é `walkstamp.com`, e o",
+    "A HostGator é suboperadora, mas o endereço da hospedagem é `walkstamp.com`, e o",
     "do menu é relativo. A primeira versão chamou esse campo de 'terceiro' e ele",
     "fazia dois trabalhos ao mesmo tempo: quem é outra empresa, e qual endereço",
     "não pode sobrar no pacote offline. São perguntas diferentes, e o campo",
@@ -37,7 +38,11 @@
     "",
     "BUILD 69: saíram 'menu' (o /api/menu da barra da conta) e 'conta' (o",
     "Supabase, para entrar e salvar). O Walkstamp ficou inteiramente grátis e a",
-    "ferramenta deixou de falar com servidor nosso — a matriz encolheu junto."
+    "ferramenta deixou de falar com servidor nosso — a matriz encolheu junto.",
+    "",
+    "BUILD 75: saiu 'medicao' (o Vercel Web Analytics, em `/_vercel/insights`). O",
+    "site, o blog e a ferramenta passaram para a HostGator, e não há mais contagem",
+    "de visitas de espécie nenhuma — a linha saiu junto com o script."
   ],
   "destinos": [
     {
@@ -51,79 +56,37 @@
       ],
       "conteudo": false,
       "pt": {
-        "quem": "Vercel (hospedagem)",
+        "quem": "HostGator (hospedagem)",
         "gesto": "Sempre, ao abrir a página",
         "leva": "O pedido do arquivo da página, com IP e navegador — como em qualquer site.",
         "nunca": "Seu conteúdo"
       },
       "en": {
-        "quem": "Vercel (hosting)",
+        "quem": "HostGator (hosting)",
         "gesto": "Always, on opening the page",
         "leva": "The request for the page file, with IP and browser — as on any website.",
         "nunca": "Your content"
       },
       "es": {
-        "quem": "Vercel (alojamiento)",
+        "quem": "HostGator (alojamiento)",
         "gesto": "Siempre, al abrir la página",
         "leva": "La petición del archivo de la página, con IP y navegador — como en cualquier sitio.",
         "nunca": "Tu contenido"
       },
       "de": {
-        "quem": "Vercel (Hosting)",
+        "quem": "HostGator (Hosting)",
         "gesto": "Immer, beim Öffnen der Seite",
         "leva": "Die Anfrage der Seitendatei, mit IP und Browser — wie auf jeder Website.",
         "nunca": "Ihre Inhalte"
       },
       "fr": {
-        "quem": "Vercel (hébergement)",
+        "quem": "HostGator (hébergement)",
         "gesto": "Toujours, à l’ouverture de la page",
         "leva": "La requête du fichier de la page, avec IP et navigateur — comme sur tout site.",
         "nunca": "Votre contenu"
       },
       "ehAPagina": true,
       "nossoDominio": true
-    },
-    {
-      "id": "medicao",
-      "hosts": [
-        "_vercel/insights"
-      ],
-      "quando": "sozinho",
-      "onde": [
-        "web"
-      ],
-      "conteudo": false,
-      "pt": {
-        "quem": "Contagem de visitas",
-        "leva": "A cada página aberta, para o Vercel Web Analytics: o endereço da página, de onde a pessoa veio, o país e o tipo de navegador e de aparelho. Sem cookie e sem identificador que dure de um dia para o outro — é contagem agregada, e não acompanha ninguém.",
-        "gesto": "Abrir a página",
-        "nunca": "Identificador de pessoa; nada do que você grava ou gera — vídeo, áudio, transcrição, nome de arquivo, conteúdo"
-      },
-      "en": {
-        "quem": "Visit counting",
-        "leva": "On each page opened, to Vercel Web Analytics: the page address, where the visitor came from, the country, and the type of browser and device. No cookie and no identifier that lasts from one day to the next — it is an aggregate count and follows no one.",
-        "gesto": "Opening the page",
-        "nunca": "Any person identifier; nothing you record or produce — video, audio, transcript, file name, content"
-      },
-      "es": {
-        "quem": "Recuento de visitas",
-        "leva": "En cada página abierta, para Vercel Web Analytics: la dirección de la página, de dónde vino la persona, el país y el tipo de navegador y de dispositivo. Sin cookie y sin identificador que dure de un día para otro — es un recuento agregado y no sigue a nadie.",
-        "gesto": "Abrir la página",
-        "nunca": "Identificador de persona; nada de lo que grabas o generas — vídeo, audio, transcripción, nombre de archivo, contenido"
-      },
-      "de": {
-        "quem": "Besuchszählung",
-        "leva": "Bei jeder geöffneten Seite, an Vercel Web Analytics: die Adresse der Seite, woher die Person kam, das Land sowie die Art von Browser und Gerät. Kein Cookie und keine Kennung, die über den Tag hinaus besteht — eine zusammengefasste Zählung, die niemandem folgt.",
-        "gesto": "Seite öffnen",
-        "nunca": "Kennung einer Person; nichts von dem, was Sie aufnehmen oder erzeugen — Video, Audio, Transkript, Dateiname, Inhalt"
-      },
-      "fr": {
-        "quem": "Comptage des visites",
-        "leva": "À chaque page ouverte, vers Vercel Web Analytics : l’adresse de la page, la provenance du visiteur, le pays et le type de navigateur et d’appareil. Sans cookie et sans identifiant qui dure d’un jour à l’autre — c’est un comptage agrégé, qui ne suit personne.",
-        "gesto": "Ouvrir la page",
-        "nunca": "Identifiant de personne ; rien de ce que vous enregistrez ou produisez — vidéo, audio, transcription, nom de fichier, contenu"
-      },
-      "nossoDominio": false
     },
     {
       "id": "pdf",

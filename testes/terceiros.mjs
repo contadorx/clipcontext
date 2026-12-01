@@ -52,16 +52,15 @@ const DESTINOS = MATRIZ.destinos.filter((d) => (d.onde || []).includes('web'));
 /* A EMPRESA POR TRÁS DE CADA ENDEREÇO, derivada dos `hosts`.
  *
  * O rótulo é o penúltimo pedaço do domínio: `cdn.jsdelivr.net` → jsdelivr,
- * `www.googleapis.com` → googleapis, `huggingface.co` → huggingface. Duas
- * exceções, as duas escritas na própria matriz:
- *   - `_vercel/...` é um caminho no NOSSO domínio que a Vercel responde;
- *   - o destino com `nossoDominio` é servido por uma empresa cujo nome está no
- *     `quem` da linha ("Vercel (hospedagem)") — o endereço é nosso, a empresa
- *     não. É exatamente a distinção que o `_leia` da matriz explica. */
+ * `www.googleapis.com` → googleapis, `huggingface.co` → huggingface. Uma
+ * exceção, escrita na própria matriz: o destino com `nossoDominio` é servido
+ * por uma empresa cujo nome está no `quem` da linha ("HostGator (hospedagem)")
+ * — o endereço é nosso, a empresa não. É exatamente a distinção que o `_leia`
+ * da matriz explica. (Até o Build 74 havia uma segunda, `_vercel/...`, o
+ * caminho da contagem de visitas no nosso domínio; ela saiu com a contagem.) */
 function empresas(d) {
   const out = new Set();
   for (const h of d.hosts) {
-    if (h.startsWith('_vercel')) { out.add('vercel'); continue; }
     if (d.nossoDominio) { out.add(d.pt.quem.split(/[\s(]/)[0].toLowerCase()); continue; }
     const partes = h.split('/')[0].split('.');
     out.add(partes[partes.length - 2]);

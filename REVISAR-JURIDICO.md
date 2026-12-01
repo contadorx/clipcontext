@@ -118,3 +118,42 @@ ficou genérico e conservador — e está aqui.
   país, tipo de navegador e aparelho; sem cookie; sem identificador que dure
   além do dia) vêm de `src/egressao.json`. Conferir com a documentação da
   Vercel.
+
+## 6. A mudança para a HostGator (Build 75)
+
+Site e blog passaram a ser um WordPress na HostGator, e a ferramenta um arquivo
+estático em `/app/`, na mesma conta. A Vercel deixou de ser operadora e a
+contagem de visitas (Vercel Web Analytics) saiu do código e dos textos, nos
+cinco idiomas. As datas de "última atualização" e a versão do DPA **não**
+foram mexidas.
+
+- [ ] **Prazo de retenção dos registros de acesso da HostGator** (IP,
+  navegador, endereço pedido). Os textos dizem "o prazo de retenção dos
+  registros de acesso da HostGator, respeitado o que a lei exigir" — confirmar
+  o prazo real com a HostGator e se ele cobre os 6 meses do art. 15 do Marco
+  Civil.
+- [ ] **A HostGator trata dados fora do Brasil?** Os textos não afirmam região:
+  dizem "nos servidores definidos pela política da própria HostGator" e que,
+  "conforme a infraestrutura do fornecedor", os dados **podem** ser processados
+  fora do Brasil. Confirmar com a HostGator e, se for no Brasil, simplificar a
+  seção "Onde os dados ficam".
+- [ ] **Base da transferência internacional.** O texto antigo dizia "feita com
+  base nas garantias contratuais oferecidas pelo fornecedor" (Vercel). Para a
+  HostGator isso foi **retirado**, porque eu não sei se existe — se houver
+  transferência, falta indicar a base do art. 33.
+- [ ] **DPA / termos de tratamento com a HostGator** (LGPD art. 39): confirmar
+  que existem e cobrem hospedagem de site **e** e-mail. O item da seção 5 sobre
+  a Vercel deixa de valer.
+- [ ] **Data da mudança a publicar.** Decidir se a política, os termos e o DPA
+  ganham data nova de "última atualização"/versão (hoje continuam 04/11/2026)
+  e se vale um aviso no topo da política sobre a troca de hospedagem.
+- [ ] **WordPress — fatos que me foram passados e não conferi no tema:** os
+  textos dizem que os comentários estão fechados, que não há formulário nem
+  cadastro, que o site não grava cookie em quem visita (só o painel, para quem
+  administra), que o banco do WordPress guarda só páginas, artigos e o acesso de
+  administradores, e que os botões de compartilhar do blog são links comuns.
+  Conferir no WordPress publicado (inclusive plugins: nenhum de estatística,
+  formulário, cache com CDN externo ou "Jetpack").
+- [ ] **HTTPS na HostGator:** os textos continuam dizendo que site e ferramenta
+  são servidos por HTTPS. Confirmar certificado e redirecionamento no novo
+  servidor.

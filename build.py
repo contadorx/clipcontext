@@ -231,12 +231,8 @@ G_CLIENT = "184815388097-6aki8j9sfgat025onau4alnsu6vqje0b.apps.googleusercontent
 G_KEY    = "AIzaSyBsXkxGvHeiSlj4U42wMNDAd-GdlrO18QM"
 G_APP    = "184815388097"
 
-# Snippet oficial do Vercel para site em HTML puro. O `window.va` enfileira
-# chamadas feitas antes do script chegar; o script cuida do resto.
-ANALYTICS = (
-    '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>'
-    '<script defer src="/_vercel/insights/script.js"></script>'
-)
+# Sem medição desde o Build 75
+ANALYTICS = ""
 
 META = f"""<title>{MARCA} — transforme vídeo em contexto para IA</title>
 <meta name="description" content="Transforme qualquer vídeo em um PDF com os frames que importam e a transcrição sincronizada, pronto para colar em uma IA. Roda no seu navegador: o vídeo não sai do seu computador.">
@@ -1488,7 +1484,7 @@ def escrever_pacote_hostgator(root: pathlib.Path, web: str, rotas_app: dict,
 
     # 2. o que vem do próprio domínio passa a vir de /app/
     trocas = [
-        (ANALYTICS, ""),
+        *([(ANALYTICS, "")] if ANALYTICS else []),
         ('href="/favicon.ico?', 'href="/app/favicon.ico?'),
         ('href="/apple-touch-icon.png?', 'href="/app/apple-touch-icon.png?'),
         ('href="/manifest.webmanifest"', 'href="/app/manifest.webmanifest"'),

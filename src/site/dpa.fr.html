@@ -80,7 +80,7 @@ usage. Elle est proposée par <b>{{empresa}}</b>, CNPJ {{cnpj}} (le &laquo;&nbsp
   son propre navigateur.</li>
   <li>Le Fournisseur agit comme <b>responsable de traitement</b>, en son nom propre, uniquement pour les
   données décrites dans sa Politique de confidentialité — les données techniques d’accès que reçoit
-  l’hébergeur du site, le comptage agrégé des visites et les e-mails qu’il reçoit. Ces données sont hors du
+  l’hébergeur du site et les e-mails qu’il reçoit. Le Fournisseur ne compte pas les visites. Ces données sont hors du
   champ de cette Annexe.</li>
   <li>Aucun contenu du Client n’est utilisé pour entraîner des modèles d’intelligence artificielle, ceux du
   Fournisseur ou ceux de tiers : il ne parvient pas au Fournisseur.</li>
@@ -107,17 +107,11 @@ du Client. Le navigateur de l’utilisateur se connecte directement aux tiers ci
 que celle publiée dans la Politique de confidentialité, et la version publiée prévaut :</p>
 <table id="terceiros">
   <tr><th>Tiers</th><th>Quand</th><th>Ce qu’il reçoit</th><th>Ce qu’il ne reçoit jamais</th></tr>
-  <tr data-destino="hospedagem"><td>Vercel — hébergement du site et de l’outil</td>
+  <tr data-destino="hospedagem"><td>HostGator — hébergement du site, du blog et de l’outil</td>
       <td>Toujours, à l’ouverture de n’importe quelle page</td>
       <td>La requête de chaque fichier de la page, avec l’adresse IP, le navigateur et l’adresse demandée,
-      dans les journaux d’accès de Vercel</td>
+      dans les journaux d’accès du serveur de HostGator</td>
       <td>Contenu du Client</td></tr>
-  <tr data-destino="medicao"><td>Vercel Web Analytics — comptage des visites</td>
-      <td>À l’ouverture d’une page du site ou de l’outil</td>
-      <td>À chaque page ouverte : l’adresse de la page, la provenance de la visite, le pays et le type de
-      navigateur et d’appareil, pour un comptage agrégé, sans cookie et sans identifiant qui dure au-delà de
-      la journée</td>
-      <td>Identifiant de personne, cookie, usage de l’outil, contenu du Client</td></tr>
   <tr data-destino="pdf"><td>jsDelivr — bibliothèque du PDF</td>
       <td>À la production du PDF, et seulement si le fichier servi par la page elle-même manque</td>
       <td>La requête de téléchargement de la bibliothèque</td>

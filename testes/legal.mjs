@@ -83,11 +83,18 @@ const VENDA = {
 };
 /* O que saiu do produto no Build 69 e não pode voltar a ser prometido: os
    marcos de uso (o `medir()` que gravava no banco) e as duas sinalizações que
-   só eles respeitavam. A contagem de visitas do Vercel não as lê. */
+   só eles respeitavam. Desde o Build 75 não há contagem de visitas nenhuma. */
 const MARCOS = {
   pt: /marcos de uso|quinze marcos/i, en: /usage milestones|fifteen milestones/i,
   es: /hitos de uso|quince hitos/i, de: /Nutzungsmeilenstein|fünfzehn Meilensteine/i,
   fr: /jalons d[’']usage|quinze jalons/i,
+};
+/* Desde o Build 75 o site está na HostGator (WordPress + a ferramenta como
+   arquivo estático) e não conta visitas. A política tem de dizer isso com
+   todas as letras — e não pode sobrar a Vercel em lugar nenhum dela. */
+const NAO_CONTA = {
+  pt: /Não contamos visitas/, en: /We do not count visits/, es: /No contamos visitas/,
+  de: /Wir zählen keine Besuche/, fr: /Nous ne comptons pas les visites/,
 };
 const NENHUM = { pt: /\bNenhum\b/, en: /\bNone\b/, es: /\bNinguno\b/, de: /\bKeine\b/, fr: /\bAucun\b/ };
 const SEM_COOKIE = {
@@ -199,7 +206,9 @@ for (const L of IDIOMAS) {
   ok(`${L}: e o do suporte`, s.includes(`href="mailto:${SUPORTE}"`));
   ok(`${L}: o aviso do topo leva à seção de quem teve conta`, s.includes('href="#contaAntiga"'));
   ok(`${L}: não promete mais marco de uso`, !MARCOS[L].test(t), (t.match(MARCOS[L]) || [''])[0]);
-  ok(`${L}: nem Do Not Track / GPC, que a contagem de visitas não lê`, !/Do Not Track|Global Privacy Control/i.test(t));
+  ok(`${L}: nem Do Not Track / GPC, que não há medição que os leia`, !/Do Not Track|Global Privacy Control/i.test(t));
+  ok(`${L}: diz que não contamos visitas`, NAO_CONTA[L].test(t));
+  ok(`${L}: não cita mais a Vercel`, !/Vercel/i.test(t), (t.match(/.{0,40}Vercel.{0,40}/i) || [''])[0]);
   ok(`${L}: diz que o site não grava cookie`, SEM_COOKIE[L].test(t));
   ok(`${L}: nomeia o encarregado`, s.includes('{{encarregado}}'));
   ok(`${L}: fala da ANPD e do RGPD/GDPR`, /ANPD/.test(t) && /RGPD|GDPR|DSGVO/.test(t));
@@ -207,10 +216,10 @@ for (const L of IDIOMAS) {
   ok(`${L}: a tabela de papéis diz que o conteúdo gravado não tem papel nosso`,
      pap.length >= 4 && NENHUM[L].test(pap[1] || ''), (pap[1] || '(falta table#papeis)').slice(0, 80));
   const op = texto(linhasDe(s, 'operadoras').join(' ')).toLowerCase();
-  ok(`${L}: quem trata por nossa conta: Vercel e HostGator`, op.includes('vercel') && op.includes('hostgator'));
+  ok(`${L}: quem trata por nossa conta: só a HostGator`, op.includes('hostgator') && !op.includes('vercel'));
   const bases = linhasDe(s, 'basesLegais').slice(1);
   const tortas = bases.filter((r) => { const tds = [...r.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => texto(m[1]).trim()); return tds.length !== 4 || tds.some((x) => !x); });
-  ok(`${L}: bases legais — cada linha diz dado, finalidade, base e prazo`, bases.length >= 4 && tortas.length === 0,
+  ok(`${L}: bases legais — cada linha diz dado, finalidade, base e prazo`, bases.length >= 3 && tortas.length === 0,
      `${bases.length} linhas, ${tortas.length} tortas`);
   const terc = linhasDe(s, 'terceiros').length - 1;
   ok(`${L}: a tabela de terceiros tem um destino por linha da matriz`, terc === DESTINOS.length,
@@ -283,7 +292,7 @@ for (const L of IDIOMAS) {
         trs.slice(1).filter((tr) => [...tr.querySelectorAll('td')].length !== 4
           || [...tr.querySelectorAll('td')].some((td) => !td.textContent.trim())).length);
       const n = await p.locator('table#basesLegais tr').count();
-      ok(`${rota}: bases legais renderizam, com dado, finalidade, base e prazo`, n >= 5 && vazias === 0, `${n} linhas, ${vazias} tortas`);
+      ok(`${rota}: bases legais renderizam, com dado, finalidade, base e prazo`, n >= 4 && vazias === 0, `${n} linhas, ${vazias} tortas`);
       const t = await p.locator('table#terceiros tr').count();
       ok(`${rota}: a tabela de terceiros renderiza inteira`, t === DESTINOS.length + 1, String(t));
     }

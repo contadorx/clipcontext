@@ -93,8 +93,9 @@ const SITE = JSON.parse(fs.readFileSync(`${RAIZ_WS}/src/i18n-site.json`, 'utf8')
 /* A CONTA SAIU DA LISTA NO BUILD 71: o produto ficou sem conta, e "não há
    conta" voltou a ser verdade — proibir a frase seria proibir o fato. Banco de
    dados e rastreamento continuam sem forma legítima solta: o banco antigo
-   existe até o Build 72, e há medição de visitas da Vercel (agregada, sem
-   cookie) — "não há rastreamento" sem dizer sobre o quê seria o absoluto de
+   existe até o Build 72, e, mesmo sem contagem de visitas desde o Build 75, a
+   hospedagem guarda registros de acesso e o WordPress tem banco — "não há
+   rastreamento" ou "não há banco" sem dizer sobre o quê seria o absoluto de
    novo. */
 const ABSOLUTOS = [
   { lang: 'pt', re: /não há banco de dados|não há rastreamento/i },

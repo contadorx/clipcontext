@@ -34,10 +34,6 @@ export default async function Layout({ children, params }: LayoutProps<'/[lang]'
   return (
     <html lang={t.htmlLang}>
       <body>
-        {/* O snippet do Vercel, igual ao que estava no <head>: o `window.va`
-            enfileira chamadas feitas antes do script chegar. */}
-        <script dangerouslySetInnerHTML={{ __html: 'window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};' }} />
-        <script defer src="/_vercel/insights/script.js" />
         <link rel="stylesheet" href="/site.css" />
         {children}
         <script src="/support.js" />

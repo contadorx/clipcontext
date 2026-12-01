@@ -1,9 +1,11 @@
 /* Medição, lista de aviso e a manchete nova.
    O que este teste protege, em ordem de gravidade se quebrar:
      1. o build offline continuar mudo;
-     2. Do Not Track ser respeitado;
-     3. nenhum dado do vídeo escapar junto com os marcos;
-     4. a lista de aviso continuar FORA — ela saiu por decisão, e uma régua
+     2. a medição continuar FORA — os marcos de uso saíram no Build 69 e a
+        contagem de visitas da Vercel no Build 75, com a mudança para a
+        HostGator. Desde então nenhuma página do site e nem a ferramenta
+        carregam script de medição de audiência, e a política diz isso;
+     3. a lista de aviso continuar FORA — ela saiu por decisão, e uma régua
         apagada junto com o recurso deixa o caminho livre para ele voltar. */
 import { chromium } from './_navegador.mjs';
 import http from 'http'; import fs from 'fs'; import path from 'path';
@@ -22,13 +24,18 @@ await new Promise(r => srv.listen(8877, r));
 
 const br = await chromium.launch({ executablePath: CHROME_WS });
 let falhas = 0;
+/* Endereços de medição de audiência conhecidos. O da Vercel está aqui de
+   propósito: ele existiu até o Build 74, e é o primeiro que voltaria. */
+const MEDICAO = /_vercel\/insights|vitals\.vercel|googletagmanager|google-analytics|gtag\/js|plausible\.io|static\.hotjar|clarity\.ms|matomo|stats\.wp\.com|pixel\.wp\.com/;
 const ok = (n, c, e) => { console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (e ? '  → ' + e : '')); if (!c) falhas++; };
 
-/** Página com o Supabase e o Vercel interceptados; devolve o que foi enviado. */
+/** Página com o Supabase e qualquer medição interceptados; devolve o que foi
+    enviado. `medicao` junta todo pedido a endereço de medição de audiência
+    conhecido — inclusive o da Vercel, que saiu no Build 75 e não pode voltar. */
 async function pagina(url, opts = {}) {
   const ctx = await br.newContext();
   const pg = await ctx.newPage();
-  const eventos = [], listas = [], vercel = [];
+  const eventos = [], listas = [], medicao = [], scripts = [];
   const erros = []; pg.on('pageerror', e => erros.push(e.message));
 
   /* A PORTA DE SERVIÇO DA MEDIÇÃO. O produto passou a calar a medição quando a
@@ -56,7 +63,8 @@ async function pagina(url, opts = {}) {
     r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*',
       'content-type': 'application/json' }, body: JSON.stringify(opts.resposta ?? 'ok') });
   });
-  await pg.route('**/_vercel/insights/**', r => { vercel.push(r.request().url()); r.fulfill({ status: 200, body: '' }); });
+  pg.on('request', r => { if (MEDICAO.test(r.url())) medicao.push(r.url()); });
+  await pg.route('**/_vercel/insights/**', r => r.fulfill({ status: 200, body: '' }));
   // o modelo de transcrição nunca é baixado nestes testes
   await pg.route('**/@huggingface/transformers**', r => r.fulfill({ status: 200,
     headers: { 'content-type': 'text/javascript', 'access-control-allow-origin': '*' },
@@ -64,9 +72,10 @@ async function pagina(url, opts = {}) {
 
   await pg.goto(url);
   // o cenário de uso passou a ser obrigatório: sem ele o Gravar cobra a escolha
-  await pg.selectOption('#modelo', 'ia').catch(() => {});
+  if (!opts.site) await pg.selectOption('#modelo', 'ia').catch(() => {});
   await pg.waitForTimeout(500);
-  return { pg, ctx, eventos, listas, vercel, erros };
+  scripts.push(...await pg.locator('script').evaluateAll(ss => ss.map(s => (s.src || '') + ' ' + s.textContent.slice(0, 200))));
+  return { pg, ctx, eventos, listas, medicao, scripts, erros };
 }
 
 console.log('\n[M1] a ferramenta não manda marco nenhum — nem com a porta aberta');
@@ -76,10 +85,15 @@ console.log('\n[M1] a ferramenta não manda marco nenhum — nem com a porta abe
      ferramenta saiu inteira, junto com o servidor. O que se cobra agora é o
      silêncio — e com a porta de serviço ABERTA, que é o caso em que a versão
      antiga mandava: uma volta da medição apareceria aqui primeiro. */
-  const { pg, ctx, eventos, vercel, erros } = await pagina('http://localhost:8877/app.html?lang=pt');
+  const { pg, ctx, eventos, medicao, scripts, erros } = await pagina('http://localhost:8877/app.html?lang=pt');
   const pedidos = [];
   pg.on('request', r => pedidos.push(r.url()));
-  ok('o snippet do Vercel continua carregando', vercel.length > 0, vercel[0]);
+  /* Até o Build 74 esta linha cobrava o contrário: que o snippet do Vercel
+     carregasse. Ele saiu no Build 75, e a régua passou a cobrar a ausência. */
+  ok('nenhum script de medição de audiência na ferramenta',
+     !scripts.some(t => MEDICAO.test(t) || /window\.va\b/.test(t)),
+     scripts.filter(t => MEDICAO.test(t) || /window\.va\b/.test(t))[0]);
+  ok('e nenhum pedido de medição ao abrir', medicao.length === 0, medicao[0]);
   await pg.setInputFiles('#file', '/tmp/amostra.webm');
   await pg.waitForFunction(() => !document.getElementById('auto').disabled, null, { timeout: 20000 });
   await pg.selectOption('#mode', 'count'); await pg.fill('#count', '2');
@@ -92,8 +106,33 @@ console.log('\n[M1] a ferramenta não manda marco nenhum — nem com a porta abe
      eventos.length + ' enviados: ' + JSON.stringify(eventos).slice(0, 120));
   const nossos = pedidos.filter(u => /supabase|\/api\/|rpc\//.test(u));
   ok('e nenhum pedido a servidor nosso', nossos.length === 0, nossos.join(' | ').slice(0, 160));
+  ok('nem de medição, depois de usar', medicao.length === 0, medicao[0]);
   ok('sem erro de JS', erros.length === 0, erros.join(' | ').slice(0, 160));
   await ctx.close();
+}
+
+console.log('\n[M2] o site não conta visitas: nenhuma página carrega script de medição');
+{
+  /* A CONTAGEM DE VISITAS SAIU NO BUILD 75. O site foi para um WordPress na
+     HostGator e o Vercel Web Analytics deixou de existir — a política passou a
+     dizer "não contamos visitas". Esta régua é o que impede a frase de virar
+     mentira: se um script de medição voltar a alguma página, aparece aqui.
+     O arquivo construído da ferramenta é conferido também, sem navegador. */
+  for (const arq of [`${RAIZ_WS}/public/app.html`, `${RAIZ_WS}/dist/hostgator/app/index.html`]) {
+    if (!fs.existsSync(arq)) { ok(`${path.relative(RAIZ_WS, arq)} existe`, false, 'rode python3 build.py'); continue; }
+    const h = fs.readFileSync(arq, 'utf8');
+    ok(`${path.relative(RAIZ_WS, arq)}: sem snippet de medição`,
+       !/_vercel\/insights|window\.va=/.test(h) && !MEDICAO.test(h),
+       (h.match(/_vercel\/insights|window\.va=/) || h.match(MEDICAO) || [''])[0]);
+  }
+  for (const rota of ['/?lang=pt', '/en?lang=en', '/es?lang=es', '/privacidade.html', '/ajuda']) {
+    const { ctx, medicao, scripts, erros } = await pagina('http://localhost:8877' + rota, { mudo: true, site: true });
+    const achado = scripts.filter(t => MEDICAO.test(t) || /window\.va\b/.test(t));
+    ok(`${rota}: nenhum script de medição`, achado.length === 0, achado[0]);
+    ok(`${rota}: e nenhum pedido de medição`, medicao.length === 0, medicao[0]);
+    ok(`${rota}: sem erro de JS`, erros.length === 0, erros.join(' | ').slice(0, 160));
+    await ctx.close();
+  }
 }
 
 console.log('\n[M3] o arquivo offline é mudo');
@@ -183,7 +222,6 @@ console.log('\n[M6] a manchete nova, nos três idiomas');
   };
   for (const [rota, termos] of Object.entries(esperado)) {
     const ctx = await br.newContext(); const pg = await ctx.newPage();
-    await pg.route('**/_vercel/insights/**', r => r.fulfill({ status: 200, body: '' }));
     await pg.goto('http://localhost:8877' + rota + '?lang=' + (rota === '/' ? 'pt' : rota.slice(1)));
     const txt = await pg.locator('body').innerText();
     /* innerText devolve as etiquetas já em caixa alta (text-transform no CSS),
@@ -200,20 +238,23 @@ console.log('\n[M7] a política de privacidade conta o que existe');
 {
   /* Até o Build 70 ela contava os marcos de uso gravados no Supabase, a lista
      de aviso e o Do Not Track que eles respeitavam. Os marcos saíram no Build
-     69 e o banco no 71; o que sobra é a contagem de visitas da Vercel, e é
-     ela que a política tem de nomear. */
+     69 e o banco no 71. Até o Build 74 sobrava a contagem de visitas da
+     Vercel, e esta régua cobrava que a política a nomeasse. No Build 75 ela
+     saiu, com a mudança para a HostGator: a política tem de dizer que não
+     contamos visitas, nomear a HostGator como hospedagem e não citar mais a
+     Vercel nem a contagem que existia. */
   for (const [rota, termos] of Object.entries({
-    '/privacidade.html':    ['Vercel Web Analytics', 'Contagem de visitas', 'sem cookie'],
-    '/en/privacidade.html': ['Vercel Web Analytics', 'Visit counting', 'no cookies'],
-    '/es/privacidade.html': ['Vercel Web Analytics', 'Recuento de visitas', 'sin cookie'],
+    '/privacidade.html':    ['Não contamos visitas', 'HostGator', 'WordPress'],
+    '/en/privacidade.html': ['We do not count visits', 'HostGator', 'WordPress'],
+    '/es/privacidade.html': ['No contamos visitas', 'HostGator', 'WordPress'],
   })) {
     const ctx = await br.newContext(); const pg = await ctx.newPage();
-    await pg.route('**/_vercel/insights/**', r => r.fulfill({ status: 200, body: '' }));
     await pg.goto('http://localhost:8877' + rota);
     const txt = await pg.locator('body').innerText();
     for (const t of termos) ok(`${rota}: "${t}"`, txt.includes(t));
-    ok(`${rota}: não afirma mais que não há análise de audiência`,
-       !/análise de audiência|audience analytics|analítica de audiencia/.test(txt));
+    ok(`${rota}: não cita mais a Vercel`, !/Vercel/.test(txt), (txt.match(/.{0,40}Vercel.{0,40}/) || [''])[0]);
+    ok(`${rota}: nem uma contagem de visitas como atual`,
+       !/contagem agregada|aggregate count|recuento agregado|Web Analytics/i.test(txt));
     await ctx.close();
   }
 }

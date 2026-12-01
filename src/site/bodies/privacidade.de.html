@@ -37,8 +37,8 @@
       <tr><td>E-Mails, die Sie uns schicken</td>
           <td><b>Verantwortliche</b> (<i>controladora</i>, Art. 5, VI LGPD)</td>
           <td>{{empresa}}</td></tr>
-      <tr><td>Technische Zugriffsdaten und Zählung der Besuche beim Hosting der Website</td>
-          <td><b>Verantwortliche</b> (Art. 5, VI); Vercel verarbeitet diese Daten in unserem Auftrag</td>
+      <tr><td>Technische Zugriffsdaten beim Hosting der Website</td>
+          <td><b>Verantwortliche</b> (Art. 5, VI); HostGator verarbeitet diese Daten in unserem Auftrag</td>
           <td>{{empresa}}</td></tr>
     </table>
     <p><b>Datenschutzbeauftragter</b> (<i>encarregado</i>, Art. 41 LGPD): <b>{{encarregado}}</b>.<br>
@@ -48,14 +48,15 @@
     <h2 id="resumo">Zusammenfassung</h2>
     <p><b>Wir erhalten weder Ihre Videos noch Ihr Audio, Ihre Bildschirme, Ihre Transkriptionen oder die
     Dokumente, die Sie erzeugen.</b> All das wird in Ihrem eigenen Browser verarbeitet, und kein Server von
-    uns empfängt diese Inhalte — die Website hat keinen Anwendungsserver: Sie besteht aus statischen Seiten
-    und dem Werkzeug, gehostet bei Vercel.</p>
+    uns empfängt diese Inhalte — Website und Blog sind eine WordPress-Installation und das Werkzeug ist
+    eine statische Datei, alle gehostet bei HostGator, und keines davon empfängt, was Sie aufnehmen.</p>
     <p>Es gibt kein Konto, keine Anmeldung, keine Registrierung und keine Zahlung. Die Website setzt keine
     Cookies.</p>
     <p>Was es gibt, ist Folgendes, unten im Einzelnen: die technischen Daten, die jedes Hosting bei jeder
-    Anfrage erhält; eine aggregierte Zählung der Seitenaufrufe, ohne Cookie; die Downloads von Bibliotheken
-    und Modellen, die Ihr Browser vornimmt, wenn Sie die Transkription, das PDF oder das Lesen von Text
-    nutzen; Google, nur wenn Sie es per Klick nutzen; und die E-Mails, die Sie uns schicken wollen.</p>
+    Anfrage erhält; die Downloads von Bibliotheken und Modellen, die Ihr Browser vornimmt, wenn Sie die
+    Transkription, das PDF oder das Lesen von Text nutzen; Google, nur wenn Sie es per Klick nutzen; und die
+    E-Mails, die Sie uns schicken wollen. <b>Wir zählen keine Besuche</b>: Die Website nutzt kein Werkzeug
+    zur Reichweitenmessung.</p>
 
     <h2 id="funcionamento">Wie der Dienst funktioniert</h2>
     <p>Wenn Sie ein Video auswählen oder den Bildschirm aufnehmen, liest der Browser die Inhalte direkt, und
@@ -150,26 +151,20 @@
     Dokument.</p>
 
     <h2 id="terceiros">Mit wem Ihr Browser spricht</h2>
-    <p>Die Website hat keinen Anwendungsserver, daher werden alle Verbindungen unten <b>von Ihrem Browser
-    direkt</b> mit dem jeweiligen Unternehmen aufgebaut. Dies ist die vollständige Liste der externen
+    <p>Kein Server von uns empfängt, was Sie aufnehmen, daher werden alle Verbindungen unten <b>von Ihrem
+    Browser direkt</b> mit dem jeweiligen Unternehmen aufgebaut. Dies ist die vollständige Liste der externen
     Adressen, die Seite und Werkzeug nutzen. Nur eine davon kann Inhalte von Ihnen übertragen — Google, und
     nur, wenn Sie sie senden —, und sie ist markiert:</p>
     <!-- Eine Zeile je Ziel aus `src/egressao.json`, mit dessen `id` in
          `data-destino`. `testes/terceiros.mjs` vergleicht beide Listen. -->
     <table class="legal" id="terceiros">
       <tr><th>Dritter</th><th>Wann</th><th>Was er erhält</th><th>Was er nie erhält</th></tr>
-      <tr data-destino="hospedagem"><td><b>Vercel</b> — Hosting der Website und des Werkzeugs</td>
+      <tr data-destino="hospedagem"><td><b>HostGator</b> — Hosting der Website, des Blogs und des Werkzeugs</td>
           <td>Immer, beim Öffnen jeder Seite</td>
           <td>Die Anfrage jeder Datei der Seite, mit den Daten, die jede Anfrage im Internet mitführt:
           IP-Adresse, Browser (<i>User Agent</i>) und die angefragte Adresse. Sie liegen in den
-          Zugriffsprotokollen von Vercel</td>
+          Zugriffsprotokollen des Servers von HostGator, für die Aufbewahrungsfrist von HostGator</td>
           <td>Ihre Inhalte</td></tr>
-      <tr data-destino="medicao"><td><b>Vercel Web Analytics</b> — Zählung der Besuche</td>
-          <td>Beim Öffnen einer Seite der Website oder des Werkzeugs</td>
-          <td>Bei jeder geöffneten Seite: die Adresse der Seite, woher Sie kamen, das Land sowie die Art von
-          Browser und Gerät, für eine aggregierte Zählung der Besuche. Kein Cookie und keine Kennung, die über
-          den Tag hinaus besteht</td>
-          <td>Kennung einer Person, Cookie, was Sie im Werkzeug tun, Ihre Inhalte</td></tr>
       <tr data-destino="pdf"><td><b>jsDelivr</b> — die Bibliothek, die das PDF erzeugt</td>
           <td>Nur wenn Sie das PDF anfordern, und nur, wenn unsere eigene Datei fehlt: Normalerweise kommt
           die Bibliothek von derselben Adresse, die die Seite ausgeliefert hat</td>
@@ -221,14 +216,14 @@
     </div>
 
     <h2 id="operadoras">Wer in unserem Auftrag Daten verarbeitet</h2>
-    <p>Im aktuellen Betrieb verarbeiten zwei Unternehmen personenbezogene Daten <b>in unserem Auftrag</b>,
-    und keines davon erhält die Inhalte, die Sie aufnehmen:</p>
+    <p>Im aktuellen Betrieb verarbeitet ein einziges Unternehmen personenbezogene Daten <b>in unserem
+    Auftrag</b> — HostGator, mit zwei Diensten —, und es erhält nicht die Inhalte, die Sie aufnehmen:</p>
     <table class="legal" id="operadoras">
       <tr><th>Unternehmen</th><th>Was es für uns tut</th><th>Daten, die es erhält</th></tr>
-      <tr><td><b>Vercel</b></td>
-          <td>Hostet die Website und das Werkzeug und zählt die Besuche</td>
-          <td>Die technischen Daten jeder Anfrage (IP-Adresse, Browser, angefragte Adresse) und die
-          aggregierte Zählung der Besuche</td></tr>
+      <tr><td><b>HostGator</b></td>
+          <td>Hostet die Website, den Blog und das Werkzeug</td>
+          <td>Die technischen Daten jeder Anfrage (IP-Adresse, Browser, angefragte Adresse), in den
+          Zugriffsprotokollen des Servers</td></tr>
       <tr><td><b>HostGator</b></td>
           <td>Hostet unsere Postfächer, darunter {{contato}} und suporte@walkstamp.com</td>
           <td>Die E-Mails, die Sie uns schicken: Ihre Adresse und was Sie geschrieben haben</td></tr>
@@ -259,16 +254,17 @@
     <a href="mailto:{{contato}}" style="color:var(--accent)">{{contato}}</a>.</p>
 
     <h2 id="blog">Der Blog</h2>
-    <p>Der Blog besteht aus statischen Seiten: keine Kommentare, kein Formular, keine Registrierung und kein
-    Tracking über die oben beschriebene Zählung der Besuche hinaus. Die Teilen-Schaltflächen jedes Artikels
+    <p>Der Blog wird mit WordPress veröffentlicht, beim selben Hosting wie die Website: Die Kommentare sind
+    geschlossen, es gibt kein Formular, keine Registrierung, kein Tracking und keine Zählung der Besuche. Die Teilen-Schaltflächen jedes Artikels
     sind gewöhnliche Links, die LinkedIn, WhatsApp, X oder Ihr E-Mail-Programm erst öffnen, wenn Sie
     klicken.</p>
 
     <h2 id="cookies">Cookies</h2>
-    <p>Die Website <b>setzt keine Cookies</b> — kein Sitzungs-Cookie, weil es kein Konto gibt, und keine
-    Tracking-, Werbe- oder Mess-Cookies. Die Zählung der Besuche funktioniert ohne Cookie, und deshalb gibt
-    es auf dieser Seite keinen Cookie-Hinweis: Es gäbe nichts, worin einzuwilligen wäre. Die Fenster von
-    Google, wenn Sie Drive nutzen, gehören Google und folgen dessen Richtlinie.</p>
+    <p>Die Website <b>setzt keine Cookies</b> bei denen, die sie besuchen — kein Sitzungs-Cookie, weil es
+    kein Konto gibt, und keine Tracking-, Werbe- oder Mess-Cookies. Wir zählen keine Besuche, und deshalb
+    gibt es auf dieser Seite keinen Cookie-Hinweis: Es gäbe nichts, worin einzuwilligen wäre. Nur wer die
+    Website verwaltet, erhält die Anmelde-Cookies des WordPress-Dashboards. Die Fenster von Google, wenn
+    Sie Drive nutzen, gehören Google und folgen dessen Richtlinie.</p>
 
     <h2 id="contaAntiga">Wer vor dem 4. November 2026 ein Konto hatte</h2>
     <div data-antigo>
@@ -310,16 +306,13 @@
           <td>Berechtigtes Interesse (Art. 7, IX LGPD); bei Anfragen betroffener Personen Erfüllung einer
           gesetzlichen Pflicht (Art. 7, II)</td>
           <td>So lange, wie zum Antworten und Weiterverfolgen nötig; früher auf Anfrage</td></tr>
-      <tr><td>Technische Zugriffsdaten (IP-Adresse, Browser, angefragte Adresse) bei Vercel</td>
+      <tr><td>Technische Zugriffsdaten (IP-Adresse, Browser, angefragte Adresse) bei HostGator</td>
           <td>Die Seiten ausliefern und die Website schützen</td>
           <td>Berechtigtes Interesse (Art. 7, IX); und Erfüllung einer gesetzlichen Pflicht (Art. 7, II),
           soweit Art. 15 des brasilianischen Marco Civil da Internet (Gesetz Nr. 12.965/2014) anwendbar
           ist</td>
-          <td>Die Aufbewahrungsfrist von Vercel, unter Beachtung dessen, was das Gesetz verlangt</td></tr>
-      <tr><td>Zählung der Seitenaufrufe</td>
-          <td>Wissen, wie viele Personen ankommen und auf welchen Seiten</td>
-          <td>Berechtigtes Interesse (Art. 7, IX)</td>
-          <td>Gemäß der Richtlinie von Vercel</td></tr>
+          <td>Die Aufbewahrungsfrist der Zugriffsprotokolle von HostGator, unter Beachtung dessen, was das
+          Gesetz verlangt</td></tr>
       <tr data-antigo><td>Rechnungen und der mit ihnen verbundene Kundendatensatz</td>
           <td>Steuerliche und buchhalterische Pflicht</td>
           <td>Erfüllung einer gesetzlichen Pflicht (Art. 7, II)</td>
@@ -334,8 +327,9 @@
     <p>Die wichtigste Sicherheitsmaßnahme ist die Architektur: <b>Die Inhalte, die Sie aufnehmen, verlassen
     Ihren Rechner nicht</b>, also gibt es auf unserer Seite keine Kopie davon, die zu schützen, die zu
     verlieren oder herauszugeben wäre. Website und Werkzeug werden über eine verschlüsselte Verbindung
-    (HTTPS) ausgeliefert, und die Website hat keinen Anwendungsserver und keine eigene Datenbank in
-    Betrieb.</p>
+    (HTTPS) ausgeliefert. Die WordPress-Datenbank enthält die Seiten, die Blogartikel und den Zugang
+    derjenigen, die die Website verwalten — sie enthält keine Daten über Besucher, weil es kein Konto,
+    keine Kommentare und kein Formular gibt.</p>
     <p>Wir haben keine Zertifizierung nach SOC 2 oder ISO 27001 und werden nicht schreiben, dass wir eine
     haben. Die Seite <a href="{{seguranca}}" style="color:var(--accent)">Informationssicherheit</a>
     beschreibt, wie Sie prüfen, was das Werkzeug tut.</p>
@@ -356,10 +350,10 @@
 
     <h2 id="onde">Wo die Daten liegen</h2>
     <p><b>Ihre Inhalte bleiben auf Ihrem Gerät.</b> Die E-Mails, die Sie uns schicken, liegen in unserem
-    Postfach bei HostGator. Die technischen Zugriffsdaten und die Zählung der Besuche liegen bei Vercel,
-    dessen Netz global ist: Sie können außerhalb Brasiliens verarbeitet werden, was eine internationale
-    Übermittlung im Sinne von Art. 33 LGPD darstellt, gestützt auf die vertraglichen Garantien des
-    Anbieters.</p>
+    Postfach bei HostGator. Die technischen Zugriffsdaten liegen in den Serverprotokollen, ebenfalls bei
+    HostGator, auf den Servern, die die Richtlinie von HostGator selbst festlegt. Je nach Infrastruktur
+    des Anbieters können diese Daten außerhalb Brasiliens verarbeitet werden; geschieht das, ist es eine
+    internationale Übermittlung im Sinne von Art. 33 LGPD.</p>
     <p data-antigo>Die Datenbank des früheren Kontosystems wurde gelöscht; die Zahlungsunterlagen von
     Stripe liegen bei Stripe.</p>
 

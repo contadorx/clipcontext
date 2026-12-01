@@ -126,7 +126,6 @@ const resumir = (v) => {
  *
  * São quatro trechos, e a diferença entre eles decide a saída:
  *
- *   window.va=…            a medição da Vercel. Conteúdo fixo → HASH resolve.
  *   /* Os dois compor…     nosso, na página. Conteúdo fixo → HASH resolve.
  *   /* Só registra a esc…  nosso, o idioma lembrado (só na home). Fixo → HASH.
  *   (function(){ const $…  nosso, na ferramenta. Fixo → HASH resolve.
@@ -141,7 +140,8 @@ const resumir = (v) => {
  * aqui, medida, e o próximo build começa sabendo.
  */
 const CONHECIDOS = [
-  { marca: 'window.va=', quem: 'medição da Vercel', saida: 'hash' },
+  /* 'window.va=' (a medição da Vercel) saiu daqui no Build 75, com a
+     contagem de visitas: se ele voltar, é violação NOVA. */
   /* 'Os dois comportamentos' saiu daqui no Build 71: era o script da página de
      preços, e saiu com ela. */
   { marca: 'const $ = id => document', quem: 'nosso, na ferramenta', saida: 'hash' },

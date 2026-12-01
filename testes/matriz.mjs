@@ -134,9 +134,6 @@ console.log('[A] no código: uma fonte só, e todo renderizador bebe dela');
 // ---------------------------------------------------------------------------
 console.log('\n[B] no navegador: com os campos vazios, nenhum formato inventa marca de cliente');
 const srv = http.createServer((q, r) => {
-  if (q.url.startsWith('/_vercel/')) {
-    r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end('');
-  }
   r.writeHead(200, { 'Content-Type': 'text/html' }); r.end(html);
 });
 await new Promise(r => srv.listen(8850, r));

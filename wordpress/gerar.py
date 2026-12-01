@@ -241,6 +241,12 @@ def main() -> int:
         if re.search(r'href="/(?:es|de|fr)(?:/|")', mo["cabecalho"] + mo["rodape"]):
             problemas.append(f"moldura {L}: link para idioma que saiu")
 
+    # um servidor do Next de uma rodada anterior responde com o texto velho, sem erro
+    # nenhum: o conteúdo não pode citar a hospedagem que saiu
+    texto = json.dumps(dados, ensure_ascii=False)
+    if re.search(r"vercel", texto, re.I):
+        problemas.append("o conteúdo ainda cita a Vercel: o Next que respondeu é de um build anterior?")
+
     if problemas:
         print("PROBLEMAS:\n  " + "\n  ".join(problemas), file=sys.stderr)
         return 1
