@@ -185,6 +185,16 @@ projeto não aparece mais na organização.
   pessoa vê o e-mail inteiro antes de mandar. Mudar seria tornar os textos
   falsos.
 
+**A esteira:** 129 de 145 réguas rodaram. Quatro pularam por falta de amostra
+longa (`audio`, `espera`, `faixa`, `varredura`), que não são deste diff.
+**Uma falhou, e não é deste build: `janelinha.mjs`.** O texto da janela
+flutuante sai 20 a 30 px mais largo que a medida que a ferramenta faz
+(pt 294 contra 273). O `app.html` do commit anterior (`0c659d9`) falha
+**igual, com os mesmos números**, neste contêiner novo; no Build 71 passou.
+A diferença é a máquina (as fontes instaladas). Pode ser defeito de verdade
+para quem tem fontes parecidas: **fica para o Build 73**, que mexe na
+ferramenta.
+
 ---
 
 ## DEC-24 — O site sem cobrança e sem conta *(decidida 04/11, Build 71)*
