@@ -65,6 +65,11 @@ read -r -d '' MAPA <<'MAPA_FIM'
 # Quem quiser o corredor curto tem `bash testes/liberar.sh --tudo` para o
 # oposto, e o `rapido.sh app` para um pedaço.
 ^src/template[.]html$ => grupo:produto
+# O PACOTE DA HOSTGATOR (Build 73): ele sai do mesmo `web` do app, com os
+# endereços trocados e o .htaccess de `src/cabecalhos.json`. Quem mexe em
+# qualquer um dos três roda a régua dele.
+^src/template[.]html$|^build[.]py$|^src/cabecalhos[.]json$ => pacote.mjs
+^src/cabecalhos[.]json$ => site:csp.mjs site:paginas.mjs
 ^src/features[.]json$ => promessa.mjs
 ^src/i18n-site[.]json$ => chaves.mjs site:cinco.mjs site:contradicao.mjs site:buscaajuda.mjs
 # A PÁGINA TOCADA CHAMA A RÉGUA DELA — 27/08.
@@ -216,7 +221,7 @@ while read -r linha; do
       PRECISA_SITE=1
       antes_do_grupo=$(printf '%s' "$DERIVADAS" | wc -w)
       for g in $(grep -l -E "app\.html|walkstamp-offline\.html" "$AQUI"/*.mjs \
-                 | xargs -n1 basename | grep -vE '^(_|shot|proxy|regua|gerar-dpa|capturar)'); do
+                 | xargs -n1 basename | grep -vE '^(_|shot|proxy|regua|gerar-dpa|capturar|conferir-no-ar)'); do
         case " $DERIVADAS " in *" $g "*) ;; *) DERIVADAS="$DERIVADAS $g" ;; esac
       done
       # UM GRUPO VAZIO É MAPA QUEBRADO, E NÃO DIFF PEQUENO. Se o `grep` acima
@@ -297,7 +302,7 @@ fi
 # lugares do projeto respondem números diferentes para a mesma pergunta, que é
 # o defeito que o `inventario.mjs` existe para impedir.
 total=$(ls "$AQUI"/*.mjs | grep -vE '/(_|shot|dbg)' \
-        | grep -vE '/(proxy|regua|gerar-dpa|capturar)[.]mjs$' | wc -l)
+        | grep -vE '/(proxy|regua|gerar-dpa|capturar|conferir-no-ar)[.]mjs$' | wc -l)
 n_rodados=$(printf '%s\n' $rodados | sort -u | grep -c .)
 n_pul=$(printf '%s\n' $pulados | grep -c .)
 echo

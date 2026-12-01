@@ -6850,7 +6850,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     if (jaConvidou) return;
     const cx = $('compCx'); if (!cx) return;
     jaConvidou = true;
-    const url = '__SITE__' + (ROTAS_SITE.ajuda[LANG] ? (LANG === 'pt' ? '' : '/' + LANG) : '');
+    /* A home do idioma sai da MESMA tabela do rodapé. Antes ela era montada
+       aqui à mão ('/' + LANG), e no pacote da HostGator, onde o site só existe
+       em pt e en, o convite em alemão apontaria para um /de que não existe. */
+    const casa = (ROTAS_SITE.home && (ROTAS_SITE.home[LANG] || ROTAS_SITE.home.pt)) || '/';
+    const url = '__SITE__' + (casa === '/' ? '' : casa);
     $('compTit').textContent = t('compTit');
     $('compCopiar').textContent = t('compCopiar');
     /* O logo do LinkedIn, em SVG e à mão.

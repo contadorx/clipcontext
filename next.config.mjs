@@ -54,40 +54,21 @@ const PREFIXO = Object.fromEntries(idiomas.map((L) => [L, L === 'pt' ? '' : '/' 
  * alguma coisa. É a linha que a régua `testes/csp.mjs` mede, e é o que a
  * segunda metade da DEC-12 vai ter de resolver com hash ou nonce.
  */
-const CSP = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "form-action 'self'",
-  /* `report-sample` faz o navegador mandar os primeiros caracteres do trecho
-     barrado junto com o aviso. Sem ele, "um script inline violou" não diz QUAL
-     — e a diferença entre um `<script>` que a gente escreveu e um que o
-     framework injeta decide se a saída é hash ou nonce. */
-  "script-src 'self' 'wasm-unsafe-eval' 'report-sample' blob: https://cdn.jsdelivr.net " +
-    'https://apis.google.com https://accounts.google.com',
-  "worker-src 'self' blob:",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "media-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co " +
-    'https://*.huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs-us-1.huggingface.co ' +
-    'https://*.hf.co https://www.googleapis.com https://accounts.google.com',
-  "frame-src 'self' https://accounts.google.com https://docs.google.com",
-  /* SEM ENDEREÇO DE RELATÓRIO desde o Build 71. Os avisos iam para `/api/csp`
-     e ficavam no banco; o site deixou de ter servidor, e a rota saiu com ele.
-     Os 887 avisos guardados (02/09 a 04/11) foram lidos antes:
+/* A lista mora em `src/cabecalhos.json` desde o Build 73, porque o .htaccess da
+   ferramenta na HostGator precisa dela também. Os comentários desta seção
+   continuam valendo para cada origem de lá.
 
-       838  script inline — a detecção de idioma da home e o trecho do Vercel
-            Analytics. São eles que precisam de hash antes de a política travar;
-        28  pesos do modelo redirecionados para `*.hf.co` — entrou acima;
-        20  capas do blog vindas do Supabase — o Build 70 as trouxe para cá;
-         1  a barra de prévia da Vercel, que não é do produto.
+   SEM ENDEREÇO DE RELATÓRIO desde o Build 71. Os avisos iam para `/api/csp`
+   e ficavam no banco; o site deixou de ter servidor, e a rota saiu com ele.
+   Os 887 avisos guardados (02/09 a 04/11) foram lidos antes:
 
-     A política continua em `Report-Only`: o navegador ainda confere e avisa no
-     console de quem estiver olhando, e a régua `csp.mjs` continua medindo. */
-].join('; ');
+     838  script inline — a detecção de idioma da home e o trecho do Vercel
+          Analytics. São eles que precisam de hash antes de a política travar;
+      28  pesos do modelo redirecionados para `*.hf.co` — entrou na lista;
+      20  capas do blog vindas do Supabase — o Build 70 as trouxe para cá;
+       1  a barra de prévia da Vercel, que não é do produto. */
+const CABECALHOS = JSON.parse(fs.readFileSync('./src/cabecalhos.json', 'utf8'));
+const CSP = CABECALHOS.csp.join('; ');
 const paginas = Object.keys(slugs);
 
 /* A ÁREA DO CLIENTE SAIU NO BUILD 71 — o produto ficou grátis e sem conta.
@@ -114,44 +95,18 @@ const config = {
   async headers() {
     return [{
       source: '/:caminho*',
-      headers: [
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-        // `credentialless` é o que deixa a ferramenta usar SharedArrayBuffer
-        // (a transcrição em WebAssembly) sem barrar imagem de outra origem.
-        { key: 'Cross-Origin-Embedder-Policy', value: 'credentialless' },
-        { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
-        /* OS TRÊS BARATOS, E A CSP DE PROPÓSITO FORA DAQUI.
-           `X-Frame-Options` e `frame-ancestors` fecham o enquadramento em
-           página de terceiro — a conta e a ferramenta não têm por que existir
-           dentro do site de mais ninguém. `HSTS` tranca o protocolo. E o
-           `Permissions-Policy` desliga o que o produto não usa: geolocalização,
-           pagamento e sensores. Câmera, microfone e captura de tela ficam em
-           `self`, porque são o produto.
-
-           A CSP ENTROU, E EM `Report-Only` — 24/08. Ela não barra nada: o
-           navegador confere e AVISA. É a primeira metade da DEC-12 caminho A,
-           e a segunda metade (travar) é outro build, com a lista do que
-           realmente falta na mão.
-
-           A semana de ler relatórios virou uma RÉGUA: `testes/csp.mjs` abre as
-           páginas e a ferramenta num navegador de verdade, escuta os eventos de
-           violação e conta. O que uma semana de produção daria em relatórios
-           esparsos, ela dá agora e de forma repetível — e reprova quando alguém
-           acrescentar um `<script>` solto.
-
-           O QUE ELA AINDA NÃO PODE MEDIR, e está dito no `csp.mjs`: o caminho
-           da transcrição. O modelo vem de CDN, e a CDN não é alcançável da
-           máquina onde a régua roda. É exatamente por isso que ela entra em
-           `Report-Only` e não travando. */
-        { key: 'X-Frame-Options', value: 'DENY' },
-        { key: 'Content-Security-Policy-Report-Only', value: CSP },
-        { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
-        { key: 'Permissions-Policy',
-          value: 'geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), ' +
-                 'accelerometer=(), camera=(self), microphone=(self), display-capture=(self)' },
-      ],
+      /* A lista e a ordem saem de `src/cabecalhos.json`. Os porquês:
+         - `credentialless` é o que deixa a ferramenta usar SharedArrayBuffer
+           (a transcrição em WebAssembly) sem barrar imagem de outra origem;
+         - `X-Frame-Options` e `frame-ancestors` fecham o enquadramento em
+           página de terceiro; `HSTS` tranca o protocolo;
+         - o `Permissions-Policy` desliga o que o produto não usa (localização,
+           pagamento, sensores). Câmera, microfone e captura de tela ficam em
+           `self`, porque são o produto;
+         - a CSP vai em `Report-Only` desde 24/08: o navegador confere e AVISA,
+           e a régua `testes/csp.mjs` mede o que ela barraria. */
+      headers: CABECALHOS.cabecalhos.map((h) => ({
+        key: h.key, value: h.value === '__CSP__' ? CSP : h.value })),
     }];
   },
 

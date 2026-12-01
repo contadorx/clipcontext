@@ -162,6 +162,38 @@ gratuita para a comunidade"*. Decidido com quem pediu:
 | 74 | o tema WordPress e o arquivo de importação (páginas e os 8 posts em pt e en, figuras, PDFs do DPA, mesmos endereços) e a lista de redirecionamentos |
 | 75 | textos legais em pt e en para a hospedagem nova (HostGator no lugar da Vercel, sem a contagem de visitas), revisão jurídica e o roteiro da virada |
 
+### Build 73 — a ferramenta independente *(01/12)*
+
+- **O `build.py` gera `dist/hostgator/`**, fora do git: a pasta `app/`, o zip
+  dela para o gerenciador de arquivos, um `sw.js` para a raiz e a
+  `CONFERENCIA.txt`. O passo a passo está no `HOSTGATOR.md`.
+- **O pacote sai do mesmo `web` que vira o `public/app.html`.** Muda só o
+  endereço das coisas: jsPDF, ícones, manifesto, service worker e vídeos de
+  exemplo passam a vir de `/app/`; a contagem de visitas da Vercel sai; os
+  links para o site usam pt e en (es, de e fr levam ao inglês). Cada troca é
+  conferida pelo build: se o template mudar e uma delas não for achada, o
+  build para.
+- **Os cabeçalhos de segurança moram em `src/cabecalhos.json`.** O
+  `next.config.mjs` e o `.htaccess` leem o mesmo arquivo: uma regra só, em dois
+  servidores.
+- **O service worker antigo.** Quem usou a ferramenta na Vercel tem um service
+  worker registrado para o domínio inteiro. O `raiz/sw.js` faz ele se desligar
+  sozinho quando o WordPress estiver no ar.
+- **O convite para compartilhar** montava a home do idioma à mão (`'/' +
+  LANG`); agora lê a mesma tabela do rodapé, e no pacote não aponta para um
+  `/de` que não existe.
+- **Régua nova, `pacote.mjs` (146):** serve o pacote com os cabeçalhos lidos
+  do `.htaccess` e abre a ferramenta num navegador. Confere o isolamento (o que
+  liga os núcleos da transcrição), que nada do domínio é pedido fora de
+  `/app/`, o escopo do service worker, os links em alemão e a conferência.
+  **Não prova que a HostGator aplica o `.htaccess`:** isso é o
+  `testes/conferir-no-ar.mjs`, que roda contra o site no ar.
+- **A `janelinha.mjs` do Build 72 não é defeito.** Esta máquina entrega a
+  fonte **Inter** para `system-ui`, e as larguras escritas na régua foram
+  medidas com **DejaVu Sans** (o `preparar.sh` avisa). A medida do produto
+  acompanha a fonte, e a mesma régua confirma que nada fica para fora da
+  janela em nenhum idioma.
+
 ### Build 72 — a limpeza *(01/12)*
 
 O projeto `kjlnyyblhanficgpends` foi apagado por quem pediu, **sem cópia**; a

@@ -34,6 +34,7 @@ const INSTRUMENTOS = new Set([
   'regua.mjs',      // instrumento de medição de desempenho, roda sob demanda
   'gerar-dpa.mjs',  // gerador dos PDFs do DPA, não afirma nada
   'capturar.mjs',   // captura e compara o antes/depois de um build visual
+  'conferir-no-ar.mjs', // confere o pacote da HostGator depois do envio; depende do site no ar
 ]);
 
 const ehTeste = (f) =>

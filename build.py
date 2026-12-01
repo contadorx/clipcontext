@@ -1443,6 +1443,185 @@ def sobras_que_tapam_o_site(root: pathlib.Path) -> list[str]:
     return achados
 
 
+# ---------------------------------------------------------------------------
+# O PACOTE DA HOSTGATOR (Build 73, DEC-25)
+# ---------------------------------------------------------------------------
+# O site vai para um WordPress na HostGator, e a ferramenta continua sendo o
+# que sempre foi: um arquivo só, que roda no navegador de quem usa. Ela mora
+# numa pasta própria, `/app/`, ao lado do WordPress, e é enviada pelo
+# gerenciador de arquivos do cPanel.
+#
+# O pacote é DERIVADO do mesmo `web` que vira o `public/app.html` — não é uma
+# segunda ferramenta. O que muda é só o endereço das coisas:
+#
+#   - tudo o que ela busca no próprio domínio passa a vir de `/app/` (o jsPDF,
+#     os ícones, o manifesto, o service worker e os vídeos de exemplo);
+#   - a contagem de visitas da Vercel sai: o script dela só existe na Vercel;
+#   - os links para o site apontam para o WordPress, que só tem pt e en. Em
+#     es, de e fr a ferramenta continua falando o idioma da pessoa, mas o link
+#     leva à página em inglês — melhor que um 404 em alemão;
+#   - o `.htaccess` da pasta põe os cabeçalhos de `src/cabecalhos.json`. Os
+#     dois de isolamento (COOP e COEP) são os que deixam a transcrição usar
+#     mais de um núcleo; sem eles ela funciona, mais devagar.
+#
+# Ele fica em `dist/hostgator/` (fora do git) e sai também como zip, que o
+# gerenciador de arquivos do cPanel sabe extrair.
+PACOTE_IDIOMAS_SITE = ("pt", "en")
+
+
+def escrever_pacote_hostgator(root: pathlib.Path, web: str, rotas_app: dict,
+                              jspdf: bytes, versao: str) -> None:
+    import hashlib, shutil, zipfile
+    base = root / "dist" / "hostgator"
+    if base.exists():
+        shutil.rmtree(base)
+    app = base / "app"
+    (app / "demo").mkdir(parents=True)
+
+    # 1. os endereços do site: pt e en; os outros idiomas caem no inglês
+    rotas_wp = {pg: {L: (r.get(L) if L in PACOTE_IDIOMAS_SITE else r.get("en")) for L in r}
+                for pg, r in rotas_app.items()}
+    velho = json.dumps(rotas_app, ensure_ascii=False)
+    if web.count(velho) != 1:
+        raise SystemExit("pacote: a tabela de rotas não foi achada no app")
+    h = web.replace(velho, json.dumps(rotas_wp, ensure_ascii=False))
+
+    # 2. o que vem do próprio domínio passa a vir de /app/
+    trocas = [
+        (ANALYTICS, ""),
+        ('href="/favicon.ico?', 'href="/app/favicon.ico?'),
+        ('href="/apple-touch-icon.png?', 'href="/app/apple-touch-icon.png?'),
+        ('href="/manifest.webmanifest"', 'href="/app/manifest.webmanifest"'),
+        (f"'{JSPDF_LOCAL}'", "'/app/jspdf.umd.min.js'"),
+        ("register('/sw.js')", "register('/app/sw.js', { scope: '/app/' })"),
+        (f"const DEMO_BASES = ['/demo/', 'demo/', '{SITE}/demo/']",
+         f"const DEMO_BASES = ['/app/demo/', 'demo/', '{SITE}/app/demo/']"),
+    ]
+    for de, para in trocas:
+        if h.count(de) != 1:
+            raise SystemExit(f"pacote: esperava achar uma vez {de[:60]!r} no app, "
+                             f"achei {h.count(de)} — o template mudou e o pacote precisa acompanhar")
+        h = h.replace(de, para)
+    for proibido in ("_vercel/insights", "supabase.co"):
+        if proibido in h:
+            raise SystemExit(f"pacote: {proibido!r} ficou no app da HostGator")
+    (app / "index.html").write_text(h, encoding="utf-8")
+    (app / "jspdf.umd.min.js").write_bytes(jspdf)
+
+    pub = root / "public"
+    for nome in ("favicon.ico", "favicon.svg", "logo.svg", "apple-touch-icon.png"):
+        shutil.copy2(pub / nome, app / nome)
+    for f in sorted((pub / "demo").iterdir()):
+        shutil.copy2(f, app / "demo" / f.name)
+
+    manifest = json.loads((pub / "manifest.webmanifest").read_text(encoding="utf-8"))
+    manifest["start_url"] = "/app/?lang=pt"
+    manifest["scope"] = "/app/"
+    manifest["icons"] = [dict(i, src="/app" + i["src"]) for i in manifest["icons"]]
+    (app / "manifest.webmanifest").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    (app / "sw.js").write_text("""/* Service worker da ferramenta, só dentro de /app/.
+   Rede primeiro: uma ferramenta que abre a versão de ontem depois de um envio
+   é pior do que uma que não instala. O cache existe para o caso de a rede cair
+   no meio do trabalho. Ele NÃO guarda vídeo, áudio, transcrição nem documento
+   gerado: nada disso é uma requisição de rede. */
+const CACHE = 'walkstamp-app-v%s.%s';
+const ESSENCIAIS = ['/app/', '/app/jspdf.umd.min.js', '/app/favicon.svg', '/app/logo.svg'];
+
+self.addEventListener('install', e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ESSENCIAIS)).catch(() => {}));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ns =>
+    Promise.all(ns.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;   // CDN e modelo não passam por aqui
+  if (!url.pathname.startsWith('/app/')) return;     // o WordPress não é assunto daqui
+  e.respondWith(
+    fetch(req).then(r => {
+      const copia = r.clone();
+      caches.open(CACHE).then(c => c.put(req, copia)).catch(() => {});
+      return r;
+    }).catch(() => caches.match(req).then(r => r || caches.match('/app/')))
+  );
+});
+""" % (ICON_V, SW_V), encoding="utf-8")
+
+    # 3. o service worker ANTIGO, na raiz. Quem já usou a ferramenta na Vercel
+    # tem um service worker registrado para o domínio inteiro. Se a raiz do
+    # WordPress responder 404 para /sw.js, o navegador mantém o antigo — e ele
+    # passa a guardar em cache as páginas do WordPress. Este arquivo vai na
+    # raiz do site e faz o antigo se desligar sozinho na próxima visita.
+    raiz = base / "raiz"
+    raiz.mkdir()
+    (raiz / "sw.js").write_text("""/* Desliga o service worker antigo do site (o da Vercel, que cobria o domínio
+   inteiro). A ferramenta tem o dela em /app/sw.js. */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    for (const n of await caches.keys()) if (!n.startsWith('walkstamp-app-')) await caches.delete(n);
+    await self.registration.unregister();
+    for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url);
+  })());
+});
+""", encoding="utf-8")
+
+    # 4. o .htaccess da pasta app/
+    cab = json.loads((root / "src" / "cabecalhos.json").read_text(encoding="utf-8"))
+    csp = "; ".join(cab["csp"])
+    linhas = []
+    for c in cab["cabecalhos"]:
+        v = csp if c["value"] == "__CSP__" else c["value"]
+        if '"' in v:
+            raise SystemExit(f"pacote: aspas no cabeçalho {c['key']}")
+        linhas.append(f'  Header always set {c["key"]} "{v}"')
+    (app / ".htaccess").write_text(
+        "# Walkstamp: a ferramenta, na pasta /app/.\n"
+        "# GERADO pelo build.py a partir de src/cabecalhos.json. Não edite aqui:\n"
+        "# a próxima versão do pacote sobrescreve este arquivo.\n"
+        "Options -Indexes\n"
+        "DirectoryIndex index.html\n\n"
+        "<IfModule mod_mime.c>\n"
+        "  AddType application/manifest+json .webmanifest\n"
+        "  AddType text/vtt .vtt\n"
+        "  AddType video/webm .webm\n"
+        "  AddType video/mp4 .mp4\n"
+        "  AddType text/javascript .js\n"
+        "</IfModule>\n\n"
+        "<IfModule mod_headers.c>\n" + "\n".join(linhas) + "\n"
+        "  # A página, o service worker e o manifesto: sempre conferidos com o\n"
+        "  # servidor, para uma versão nova chegar na hora.\n"
+        "  <FilesMatch \"^(index\\.html|sw\\.js|manifest\\.webmanifest)$\">\n"
+        "    Header set Cache-Control \"no-cache\"\n"
+        "  </FilesMatch>\n"
+        "</IfModule>\n", encoding="utf-8")
+
+    # 5. a conferência: o que foi enviado é o que saiu daqui?
+    linhas = []
+    for f in sorted(p for p in app.rglob("*") if p.is_file()):
+        rel = f.relative_to(app).as_posix()
+        linhas.append(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {rel}")
+    (base / "CONFERENCIA.txt").write_text(
+        f"Walkstamp {versao}: o SHA-256 de cada arquivo da pasta app/.\n"
+        "Use com: node testes/conferir-no-ar.mjs https://walkstamp.com\n\n"
+        + "\n".join(linhas) + "\n", encoding="utf-8")
+
+    z = base / "walkstamp-app.zip"
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(p for p in app.rglob("*") if p.is_file()):
+            zf.write(f, "app/" + f.relative_to(app).as_posix())
+    print(f"dist/hostgator/walkstamp-app.zip  {z.stat().st_size / 1048576:.1f} MB")
+
+
+
 def main() -> int:
     template = ROOT / "src" / "template.html"
     vendor = ROOT / "vendor" / "jspdf.umd.min.js"
@@ -1572,6 +1751,7 @@ def main() -> int:
     # duas cópias do jsPDF em versões diferentes seria a lista paralela mais
     # cara desta casa, porque só apareceria no PDF de quem exportasse.
     (ROOT / "public" / "jspdf.umd.min.js").write_bytes(vendor.read_bytes())
+    escrever_pacote_hostgator(ROOT, web, rotas_app, vendor.read_bytes(), VER)
 
     # build offline: biblioteca embutida, sem nenhuma dependência de rede para o
     # PDF — e sem endereço de medição nenhum. As strings vazias fazem o `medir()`
