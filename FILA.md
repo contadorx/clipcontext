@@ -193,6 +193,10 @@ gratuita para a comunidade"*. Decidido com quem pediu:
   medidas com **DejaVu Sans** (o `preparar.sh` avisa). A medida do produto
   acompanha a fonte, e a mesma régua confirma que nada fica para fora da
   janela em nenhum idioma.
+- **A esteira:** 128 de 146 réguas rodaram, `pacote.mjs` e `csp.mjs`
+  inclusive. Três pularam por falta da amostra longa (`audio`, `espera`,
+  `varredura`). A única falha é a `janelinha.mjs`, com os mesmos números do
+  Build 72 (a fonte da máquina).
 
 ### Build 72 — a limpeza *(01/12)*
 
