@@ -140,9 +140,11 @@ for (const [chave, nome] of [['logoX', 'o logo começa no mesmo x'],
 const ehPrecos = (x) => /pre[çc]os|pricing|precios|preise|tarifs/i.test(x);
 for (const [nome, r] of todas) {
   ok(`${nome}: três itens de menu`, r.itens.length === 3, r.itens.join(' · '));
-  const iBlog = r.itens.findIndex(x => /blog/i.test(x));
-  ok(`${nome}: o Blog está no menu`, iBlog >= 0, r.itens.join(' · '));
-  ok(`${nome}: e é o último item`, iBlog === r.itens.length - 1, r.itens.join(' · '));
+  /* B91: o menu da comunidade — guias e artigos (o blog), ajuda e apoiar, nesta
+     ordem, antes do botão. "Apoiar" é o último: é o pedido, e não o caminho. */
+  const iBlog = r.itens.findIndex(x => /guias|guides|gu[ií]as|leitf|guides/i.test(x));
+  ok(`${nome}: os guias e artigos estão no menu`, iBlog === 0, r.itens.join(' · '));
+  ok(`${nome}: e o apoiar é o último item`, /apoiar|support|apoyar|unterst|soutenir/i.test(r.itens[r.itens.length - 1] || ''), r.itens.join(' · '));
   ok(`${nome}: nenhum item de preço`, !r.itens.some(ehPrecos), r.itens.join(' · '));
 }
 /* A raiz do site abre em inglês e a ferramenta e o blog aqui abrem em
@@ -175,12 +177,14 @@ ok('e texto', pt.every(l => l.texto.length > 1), JSON.stringify(pt.map(l => l.te
 /* O alemão é o caso que pega o defeito: lá `comparativo` vira `vergleich`.
    (Até o Build 68 a prova era o `precos` → `preise`; o Preços saiu da
    ferramenta no 69, e o Comparativo é o item que também muda de endereço.) */
-const deComp = de.find(l => l.rota === 'comparativo');
-ok('em alemão, o endereço do comparativo é o alemão',
-   !!deComp && /\/de\/vergleich$/.test(deComp.href), deComp && deComp.href);
+/* B91: o comparativo saiu do menu; quem prova a troca agora é o "Apoiar",
+   que em alemão vira `unterstuetzen`. */
+const deComp = de.find(l => l.rota === 'apoiar');
+ok('em alemão, o endereço do apoiar é o alemão',
+   !!deComp && /\/de\/unterstuetzen$/.test(deComp.href), deComp && deComp.href);
 ok('e o rótulo também mudou de idioma',
-   (pt.find(l => l.rota === 'comparativo') || {}).texto !== (deComp || {}).texto,
-   (pt.find(l => l.rota === 'comparativo') || {}).texto + ' / ' + (deComp || {}).texto);
+   (pt.find(l => l.rota === 'apoiar') || {}).texto !== (deComp || {}).texto,
+   (pt.find(l => l.rota === 'apoiar') || {}).texto + ' / ' + (deComp || {}).texto);
 ok('nenhuma rota de preços no menu da ferramenta', !pt.some(l => l.rota === 'precos'),
    pt.map(l => l.rota).join(','));
 

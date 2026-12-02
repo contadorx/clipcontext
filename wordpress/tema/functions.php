@@ -481,3 +481,96 @@ function ws_minutos($post) {
 }
 
 function ws_blog_url($L) { return home_url($L === 'en' ? '/en/blog' : '/blog'); }
+
+/* ---- APOIAR O PROJETO: O PIX (Build 91) ----
+ *
+ * A chave mora nas configurações do tema (Aparência → Personalizar → Apoio
+ * (Pix)), e não no código nem no conteudo.json: quem publica preenche, e trocar
+ * de chave não pede tema novo. Com a chave vazia, a página "Apoiar" mostra a
+ * frase que veio do site e nada mais.
+ *
+ * O código "copia e cola" é o BR Code estático do Banco Central (EMV): conta
+ * Pix no campo 26, moeda 986, país BR, nome (até 25) e cidade (até 15) sem
+ * acento, identificador "***" e o CRC16-CCITT no fim. O QR é desenhado no
+ * navegador de quem visita, a partir desse mesmo texto (js/pix.js). */
+add_action('customize_register', function ($wpc) {
+    $wpc->add_section('ws_pix', array(
+        'title' => 'Apoio (Pix)', 'priority' => 160,
+        'description' => 'A chave aparece na página "Apoiar o projeto", com o Pix copia e cola e o QR Code. Deixe em branco para não mostrar.',
+    ));
+    $campos = array(
+        'ws_pix_chave'  => array('Chave Pix (e-mail, telefone com +55, CPF/CNPJ ou chave aleatória)', 77),
+        'ws_pix_nome'   => array('Nome de quem recebe (até 25 letras)', 25),
+        'ws_pix_cidade' => array('Cidade de quem recebe (até 15 letras)', 15),
+    );
+    foreach ($campos as $id => $c) {
+        $max = $c[1];
+        $wpc->add_setting($id, array(
+            'type' => 'option', 'capability' => 'manage_options', 'default' => '',
+            'sanitize_callback' => function ($v) use ($max) { return mb_substr(trim(sanitize_text_field($v)), 0, $max); },
+        ));
+        $wpc->add_control($id, array('label' => $c[0], 'section' => 'ws_pix', 'type' => 'text'));
+    }
+});
+
+function ws_pix_ascii($s, $max) {
+    $s = preg_replace('/[^A-Za-z0-9 .\-]/', '', remove_accents((string) $s));
+    return rtrim(strtoupper(substr(trim(preg_replace('/\s+/', ' ', $s)), 0, $max)));
+}
+function ws_emv($id, $v) { return $id . str_pad((string) strlen($v), 2, '0', STR_PAD_LEFT) . $v; }
+function ws_crc16($s) {
+    $crc = 0xFFFF;
+    for ($i = 0, $n = strlen($s); $i < $n; $i++) {
+        $crc ^= ord($s[$i]) << 8;
+        for ($b = 0; $b < 8; $b++) {
+            $crc = ($crc & 0x8000) ? (($crc << 1) ^ 0x1021) : ($crc << 1);
+            $crc &= 0xFFFF;
+        }
+    }
+    return strtoupper(str_pad(dechex($crc), 4, '0', STR_PAD_LEFT));
+}
+function ws_pix_chave_normal($k) {
+    $k = trim((string) $k);
+    if (preg_match('/^[\d.\-\/ ]+$/', $k)) return preg_replace('/\D/', '', $k);   // CPF ou CNPJ com pontuação
+    if (strpos($k, '@') !== false) return strtolower($k);
+    return preg_replace('/\s+/', '', $k);
+}
+function ws_pix_payload($chave, $nome, $cidade) {
+    $conta = ws_emv('00', 'br.gov.bcb.pix') . ws_emv('01', $chave);
+    $p = ws_emv('00', '01') . ws_emv('26', $conta) . ws_emv('52', '0000') . ws_emv('53', '986')
+       . ws_emv('58', 'BR') . ws_emv('59', $nome) . ws_emv('60', $cidade) . ws_emv('62', ws_emv('05', '***')) . '6304';
+    return $p . ws_crc16($p);
+}
+function ws_pix_dados() {
+    $chave = ws_pix_chave_normal(get_option('ws_pix_chave', ''));
+    if ($chave === '') return null;
+    $nome = ws_pix_ascii(get_option('ws_pix_nome', ''), 25) ?: 'WALKSTAMP';
+    $cidade = ws_pix_ascii(get_option('ws_pix_cidade', ''), 15) ?: 'SAO PAULO';
+    return array('chave' => $chave, 'nome' => $nome, 'cidade' => $cidade, 'codigo' => ws_pix_payload($chave, $nome, $cidade));
+}
+/* Troca o bloco `<div class="pixCx" data-ws-pix>…</div>` da página pelo Pix. */
+function ws_pix_bloco($html) {
+    if (strpos($html, 'data-ws-pix') === false) return $html;
+    $d = ws_pix_dados();
+    if (!$d) return $html;
+    $en = ws_lang() === 'en';
+    $r = $en ? array('Pix key', 'Recipient', 'Pix copy and paste code', 'Copy the code', 'Copied.', 'Pix QR code')
+             : array('Chave Pix', 'Recebedor', 'Pix copia e cola', 'Copiar o código', 'Copiado.', 'QR Code do Pix');
+    $bloco = '<div class="pixCx" data-pix="' . esc_attr($d['codigo']) . '"><div>'
+        . '<dl><dt>' . $r[0] . '</dt><dd>' . esc_html($d['chave']) . '</dd>'
+        . '<dt>' . $r[1] . '</dt><dd>' . esc_html($d['nome']) . '</dd></dl>'
+        . '<label class="status" for="pixCola">' . $r[2] . '</label>'
+        . '<textarea id="pixCola" class="pixCola" rows="3" readonly>' . esc_textarea($d['codigo']) . '</textarea>'
+        . '<button type="button" class="pixCopiar" data-ok="' . esc_attr($r[4]) . '">' . $r[3] . '</button> '
+        . '<span class="pixMsg status" role="status"></span></div>'
+        . '<div class="pixQr" role="img" aria-label="' . esc_attr($r[5]) . '"></div></div>';
+    return preg_replace('#<div class="pixCx" data-ws-pix>.*?</div>#s', $bloco, $html, 1);
+}
+add_action('wp_enqueue_scripts', function () {
+    if (!is_singular('page')) return;
+    $c = (string) get_post_field('post_content', get_queried_object_id());
+    if (strpos($c, 'data-ws-pix') === false || !ws_pix_dados()) return;
+    $v = wp_get_theme()->get('Version');
+    wp_enqueue_script('ws-qrcode', get_template_directory_uri() . '/js/qrcode.js', array(), $v, true);
+    wp_enqueue_script('ws-pix', get_template_directory_uri() . '/js/pix.js', array('ws-qrcode'), $v, true);
+});

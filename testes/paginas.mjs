@@ -112,8 +112,9 @@ console.log('\n[2d] o cabeçalho tem a ação como botão');
   ok('o link do app virou botão', await btn.count()===1);
   const bg = await btn.evaluate(el => getComputedStyle(el).backgroundColor);
   ok('e tem fundo de botão de verdade', bg !== 'rgba(0, 0, 0, 0)', bg);
-  const comp = await pg.locator('header nav a[href="/comparativo"]').count();
-  ok('o comparativo entrou no menu', comp>=1, String(comp));
+  /* B91: o comparativo saiu do menu (o site deixou de vender) e ficou no rodapé. */
+  const comp = await pg.locator('footer a[href="/comparativo"]').count();
+  ok('o comparativo continua no rodapé', comp>=1, String(comp));
 }
 
 console.log('\n[2e] nenhuma página começa com prosa solta antes do cabeçalho');
@@ -168,7 +169,7 @@ console.log('\n[3] navegação e idiomas');
   const canon = await pg.locator('link[rel=canonical]').getAttribute('href');
   ok('o canonical aponta para si mesmo', canon==='https://walkstamp.com/en/security', canon);
   // o seletor de idioma tem que trocar de página, não voltar para a home
-  const es = await pg.locator('header nav a', {hasText:'ES'}).getAttribute('href');
+  const es = await pg.locator('header nav a', {hasText:/^ES$/}).getAttribute('href');
   // o ?lang= é o que faz a home lembrar a escolha; a página tem que ser a mesma
   ok('o seletor de idioma mantém a mesma página', es==='/es/seguridad?lang=es', es);
 }

@@ -30,7 +30,7 @@ if (is_singular('page')) {
         the_post();
         if (get_post_meta(get_the_ID(), '_ws_bruto', true)) {
             // as páginas vindas do site são HTML pronto: sem os filtros do editor
-            echo "\n" . get_post_field('post_content', get_the_ID()) . "\n";
+            echo "\n" . ws_pix_bloco(get_post_field('post_content', get_the_ID())) . "\n";   // B91: o Pix da página Apoiar
         } else {
             echo '<main id="conteudo" tabindex="-1"><section style="padding-top:40px"><div class="wrap">';
             echo '<h1>' . esc_html(get_the_title()) . '</h1>';

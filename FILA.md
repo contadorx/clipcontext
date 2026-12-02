@@ -167,6 +167,33 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 91 — o site da comunidade: moldura, cores e o Apoiar *(02/12)*
+
+Pedido: *"deixar o site com cara de Fiori elements e de SAP; sem venda, um
+site da comunidade"*, e *"preciso de um Donate"* — só Pix, com a chave
+colocada no WordPress. Mock em `mock-site-comunidade.html`.
+
+- **Cores.** A paleta das aplicações enterprise que esse público usa todo dia:
+  fundo #f5f6f7, superfícies brancas, azul de ação #0a6ed1, tinta #1d2d3e.
+  Só a paleta e o desenho: nenhum logotipo, nenhuma fonte proprietária.
+- **A barra superior** ficou lisa e branca, com "comunidade" ao lado da marca.
+  O menu virou "Guias e artigos · Ajuda · Apoiar · Abrir a ferramenta" nas
+  três telas (site, blog, ferramenta). "Como funciona" e "Comparativo" eram
+  do site de venda; o comparativo continua no rodapé.
+- **O rodapé** ganhou "Apoiar o projeto" e a linha "Projeto independente da
+  comunidade, sem vínculo com a SAP SE. SAP, S/4HANA e Fiori são marcas da
+  SAP SE."
+- **A página "Apoiar o projeto"** (`/apoiar`, `/en/support` e os outros três
+  idiomas): o que o apoio paga, o que ele NÃO muda (não existe versão paga) e
+  outras formas de ajudar.
+- **O Pix no WordPress.** Aparência → Personalizar → Apoio (Pix): chave, nome
+  e cidade. O tema troca o bloco da página pela chave, pelo "copia e cola"
+  (BR Code estático do Banco Central, com CRC16) e pelo QR Code, desenhado no
+  navegador de quem visita pela biblioteca qrcode-generator (MIT), servida do
+  próprio site por causa do CSP. Com a chave vazia, a página mostra a frase
+  "a chave ainda não foi cadastrada". Tema 1.2.
+- **Réguas:** `apoiar.mjs` (nova); `cabecalho` e `paginas` com o menu novo.
+
 ### Build 90 — o layout do mock *(02/12)*
 
 Relato: *"o resultado não ficou semelhante ao mock"*. Estava certo: os Builds

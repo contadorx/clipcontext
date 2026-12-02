@@ -33,15 +33,17 @@ export default async function CascaDoBlog({ children, params }: LayoutProps<'/[l
           <a className="brand" href={home}>
             <img src="/logo.svg" alt="" />
             <span>{marca.marcaA}<b>{marca.marcaB}</b></span>
+            <small className="marcaTag">{t.marcaTag}</small>
           </a>
           <nav>
-            <a href={`${home}#como`} className="hide-sm">{t.navHow}</a>
-            <a href={rota('comparativo')} className="hide-sm">{t.navComp}</a>
+            {/* B91: o menu da comunidade (ver home.html). */}
             {/* O Blog no menu do próprio blog. Faltava aqui e nas outras
                 telas — e faltar JUSTO aqui é o pior dos casos: quem está lendo
                 um post não tem como voltar para a lista sem o botão de voltar
                 do navegador. */}
             <a href={t.blog} className="hide-sm">{t.fBlog}</a>
+            <a href={rota('ajuda')} className="hide-sm">{t.navAjudaCurta}</a>
+            <a href={rota('apoiar')} className="hide-sm navApoiar">{t.navApoiar}</a>
             <a className="btnTop" href={`/app?lang=${L}`}>{t.navApp}</a>
             {/* O seletor leva para o MESMO lugar no outro idioma — o índice do
                 blog daquele idioma, e não a home. Mandar para a home seria

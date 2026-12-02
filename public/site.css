@@ -1,6 +1,9 @@
 :root{
-  --bg:#f7f8fa; --panel:#ffffff; --ink:#15171c; --muted:#5c6473;
-  --line:#e0e3ea; --accent:#3a3f9e; --accent-ink:#ffffff;
+  /* B91: a paleta das aplicações enterprise que a comunidade usa todo dia —
+     fundo cinza-claro, superfícies brancas, azul de ação e tinta azul-escura.
+     Só a paleta e o desenho: nenhum logotipo, nenhuma fonte proprietária. */
+  --bg:#f5f6f7; --panel:#ffffff; --ink:#1d2d3e; --muted:#556b82;
+  --line:#d9dde2; --accent:#0a6ed1; --accent-ink:#ffffff; --soft:#eaf1fb;
   /* `--err` nunca existiu aqui. A classe `.nao` da tabela de comparação pintava
      com uma variável indefinida desde sempre — ou seja, não pintava. O valor é
      o mesmo da ferramenta, para as duas telas terem o mesmo vermelho. */
@@ -13,8 +16,8 @@
 }
 @media (prefers-color-scheme:dark){
   :root{--err:#ef8484;
-        --bg:#121419;--panel:#1a1d24;--ink:#e9ebf1;--muted:#949bab;
-        --line:#282c36;--accent:#737cf0;--accent-ink:#121419}
+        --bg:#12171c;--panel:#1d232a;--ink:#eaecee;--muted:#a9b4be;
+        --line:#2f3943;--accent:#4db1ff;--accent-ink:#0c1720;--soft:#1c2a3a}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -48,8 +51,9 @@ body{margin:0;background:var(--bg);color:var(--ink);
    O que NÃO muda: as quatro telas continuam com a MESMA moldura, e o logo
    continua começando no mesmo x nas quatro. Ele só anda 30 px para fora, junto,
    que é o que preserva a única coisa que importava aqui. */
+/* B91: a barra superior lisa, branca, como uma shell bar. */
 header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;
-       background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(9px)}
+       background:var(--panel)}
 header .wrap, footer .wrap{max-width:var(--maxTopo)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
 /* A palavra pesa mais que o desenho. O símbolo já ficou grande numa rodada
@@ -63,6 +67,25 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 @media (max-width:560px){ .brand img{width:32px;height:32px} .brand{font-size:21px} }
 @media (max-width:430px){ .brand img{width:29px;height:29px} .brand{font-size:19px} }
 .brand b{font-weight:700;color:var(--accent)}
+.marcaTag{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0;align-self:center;
+          border-left:1px solid var(--line);padding-left:10px;margin-left:2px}
+@media (max-width:620px){ .marcaTag{display:none} }
+nav a.navApoiar{color:var(--accent);font-weight:600}
+/* O Pix: a chave, o copia e cola e o QR. */
+.pixCx{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 26px;
+       display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+.pixCx > p{grid-column:1/-1;margin:0;color:var(--muted)}
+.pixCx .pixQr{width:196px;height:196px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.pixCx .pixQr svg{width:100%;height:100%;display:block}
+.pixCx dl{margin:0;display:grid;gap:4px 0}
+.pixCx dt{font-size:13px;color:var(--muted)}
+.pixCx dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.pixCx .pixCola{width:100%;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);
+       border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);resize:none}
+.pixCx button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;background:var(--accent);
+       color:var(--accent-ink);cursor:pointer;margin-top:8px}
+@media (max-width:620px){ .pixCx{grid-template-columns:minmax(0,1fr)} .pixCx .pixQr{justify-self:center} }
+.rodapeFim .indep{display:inline-block;margin-top:6px;font-size:12px}
 nav{display:flex;gap:16px;align-items:center}
 /* `nowrap` porque o menu cresceu. Com quatro itens antes do botão, a fileira
    chega perto do limite dos 940 — e a primeira coisa que cede é o botão, que

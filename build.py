@@ -326,6 +326,8 @@ SLUGS = {
     "termos":      {"pt": "termos",      "en": "termos",      "es": "termos", "de": "termos", "fr": "termos"},
     "seguranca":   {"pt": "seguranca",   "en": "security",    "es": "seguridad", "de": "informationssicherheit", "fr": "securite-de-l-information"},
     "verificar":   {"pt": "verificar",   "en": "verify",      "es": "verificar", "de": "pruefen", "fr": "verifier"},
+    # B91: apoiar o projeto (Pix). No WordPress, a chave vem das configurações do tema.
+    "apoiar":      {"pt": "apoiar",      "en": "support",     "es": "apoyar", "de": "unterstuetzen", "fr": "soutenir"},
     "comparativo": {"pt": "comparativo",  "en": "compare",     "es": "comparativa", "de": "vergleich", "fr": "comparatif"},
     "link":        {"pt": "link",        "en": "link",        "es": "link", "de": "link", "fr": "link"},
     # A base de conhecimento. O endereço é traduzido porque é uma página de
@@ -412,6 +414,11 @@ METAS = {
                            "FlowShare, Scribe, Tosca, Steps Recorder: qué hace cada uno, el precio de tarifa y dónde gana cada uno — incluso a nosotros."),
                    "de": (f"Vergleich — Walkstamp und die Alternativen", "FlowShare, Scribe, Tosca, Steps Recorder: was jedes davon leistet, der Listenpreis und wo jedes gewinnt — auch gegen uns."),
                    "fr": (f"Comparatif — Walkstamp et les alternatives", "FlowShare, Scribe, Tosca, Steps Recorder : ce que fait chacun, le prix catalogue et le terrain où chacun gagne — y compris contre nous.")},
+    "apoiar": {"pt": (f"Apoiar o projeto — {MARCA}", "O Walkstamp é gratuito e feito pela comunidade. Se ele poupou o seu tempo, você pode apoiar com um Pix de qualquer valor."),
+               "en": (f"Support the project — {MARCA}", "Walkstamp is free and community-made. If it saved you time, you can support it with a Pix transfer of any amount."),
+               "es": (f"Apoyar el proyecto — {MARCA}", "Walkstamp es gratuito y hecho por la comunidad. Si te ahorró tiempo, puedes apoyarlo con un Pix de cualquier valor."),
+               "de": (f"Projekt unterstützen — {MARCA}", "Walkstamp ist kostenlos und von der Community gemacht. Wenn es Ihnen Zeit gespart hat, können Sie es mit einer Pix-Überweisung beliebiger Höhe unterstützen."),
+               "fr": (f"Soutenir le projet — {MARCA}", "Walkstamp est gratuit et fait par la communauté. S’il vous a fait gagner du temps, vous pouvez le soutenir par un Pix du montant de votre choix.")},
     "verificar": {"pt": (f"Conferir uma evidência — {MARCA}",
                          "Arraste o zip ou o json e confira, no seu próprio navegador, se as imagens continuam as mesmas."),
                   "en": (f"Check a piece of evidence — {MARCA}",
@@ -1720,7 +1727,7 @@ def main() -> int:
     # do template. Um menu que diz "Preços" no site e "Planos" na ferramenta é
     # a mesma marca falando duas línguas.
     CHAVES_RODAPE = ["fColProduto", "fColCasos", "fColConfianca",
-                     "navHow", "navComp",
+                     "navHow", "navComp", "navAjudaCurta", "navApoiar", "fApoiar", "fIndep",
                      "navApp", "fAjuda", "fBlog", "fComp",
                      "casoEvT", "casoInT", "casoAtaT", "casoUxT", "casoIaT",
                      "fSec", "fVerif", "fPriv", "fTerms", "fPsr"]

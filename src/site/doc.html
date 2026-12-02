@@ -34,10 +34,10 @@
 <a class="pular" href="#conteudo">{{pular}}</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="{{home}}"><img src="/logo.svg" alt=""><span>{{marcaA}}<b>{{marcaB}}</b></span></a>
+    <a class="brand" href="{{home}}"><img src="/logo.svg" alt=""><span>{{marcaA}}<b>{{marcaB}}</b></span><small class="marcaTag">{{marcaTag}}</small></a>
     <nav>
-      <a href="{{home}}#como" class="hide-sm">{{navHow}}</a>
-      <a href="{{comparativo}}" class="hide-sm">{{navComp}}</a>
+      <!-- B91: o menu da comunidade. "Como funciona" e "Comparativo" eram do
+           site de venda; o comparativo continua no rodapé. -->
       <!-- O BLOG ENTRA NO MENU, e antes do botão da ferramenta.
 
            Ele existia só no rodapé — o lugar onde se procura o que já se sabe
@@ -46,6 +46,8 @@
            para lá. E ele vem ANTES do botão: o botão é o fim do caminho, e o
            que vem depois dele não é lido. -->
       <a href="{{blog}}" class="hide-sm">{{fBlog}}</a>
+      <a href="{{ajuda}}" class="hide-sm">{{navAjudaCurta}}</a>
+      <a href="{{apoiar}}" class="hide-sm navApoiar">{{navApoiar}}</a>
       <a class="btnTop" href="{{app}}">{{navApp}}</a>
       {{switcher}}
     </nav>
@@ -84,6 +86,7 @@
         <a href="{{ajuda}}">{{fAjuda}}</a>
         <a href="{{blog}}">{{fBlog}}</a>
         <a href="{{comparativo}}">{{fComp}}</a>
+        <a href="{{apoiar}}">{{fApoiar}}</a>
       </div>
       <div>
         <h3>{{fColCasos}}</h3>
@@ -102,7 +105,7 @@
         <a href="{{steps}}">{{fPsr}}</a>
       </div>
     </div>
-    <div class="rodapeFim">{{fLicense}}</div>
+    <div class="rodapeFim">{{fLicense}}<br><span class="indep">{{fIndep}}</span></div>
   </div>
 </footer>
 
