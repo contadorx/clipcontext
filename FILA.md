@@ -157,7 +157,7 @@ Virou o **A27**.
 | 76 | não perder trabalho e entregar a evidência certa: A26, A01, A02, A08, A09, A10, A23 |
 | 77 | a janelinha com contexto: A05, A07, A16, A18 |
 | 78 | o PDF com escolha de peso e extensão: A03, A04, parte do A15 |
-| 79 | corrigir sem regravar: A06, A13 e **A27 (continuar a gravação)** |
+| 79 | corrigir sem regravar: A13 e **A27 (continuar a gravação)**; A06 adiado |
 
 Num ciclo próprio, depois: A11 e A12 (o contrato da verificação), A14
 (recuperar depois de uma queda), A19, A21, A22 e A24.
@@ -166,6 +166,27 @@ Num ciclo próprio, depois: A11 e A12 (o contrato da verificação), A14
 guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
+
+### Build 79 — corrigir sem regravar *(02/12)*
+
+- **A27, continuar a gravação** (a reclamação de uso): com um documento
+  aberto, gravado agora ou reaberto do `.json`, aparece "Continuar a
+  gravação" ao lado de "Gravar a tela". Ele não pergunta se pode apagar, mantém
+  os quadros, e os novos entram depois do último instante: na hora de parede
+  certa, quando o documento tem hora de início, ou um segundo depois do fim,
+  quando não tem. A fala antiga fica, e a nova vem depois dela.
+- **A13, reabrir sem perder:** o `.json` passou a guardar `marcado` e
+  `assinatura` (a miniatura que a limpeza de repetidos compara), escritos só
+  quando existem. Reaberto, o documento volta com a duração e a resolução que
+  o arquivo guarda (antes: "último instante + 1" e "—"), com as marcações e as
+  assinaturas. Documentos antigos abrem como antes.
+- **A06 (desfazer o último passo DURANTE a gravação) ficou para o ciclo
+  seguinte.** Ele mexe no ponteiro do roteiro, nos clipes e no espelho em
+  disco de uma vez; depois de parar, descartar uma tela marcada por engano já
+  é um clique na miniatura.
+- **Verificação rápida:** régua nova `continuar.mjs` (154), e `reabrir`,
+  `juntar`, `juntos`, `espelho`, `gravando`, `pipestado`, `hashimportado`,
+  `projetosujo`, `resumo` e `organiza` passaram.
 
 ### Build 78 — o PDF com escolha de peso e de extensão *(02/12)*
 

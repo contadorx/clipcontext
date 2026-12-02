@@ -1409,6 +1409,8 @@
         <p data-i18n="viaRecP"></p>
         <div class="row">
           <button id="rec" data-i18n="recBtn"></button>
+          <!-- A27: acrescenta passos ao documento aberto, em vez de recomeçar. -->
+          <button class="ghost hide" id="recCont" data-i18n="recContBtn"></button>
           <button class="sm hide" id="recStop" data-i18n="recStopBtn"></button>
           <button class="ghost sm hide" id="recPause" data-i18n="recPauseBtn"></button>
           <button class="ghost sm hide" id="recMark" data-i18n="recMarkBtn"></button>
@@ -3384,7 +3386,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       driveBlocked:'O navegador bloqueou a janela do Google. Libere os pop-ups para este site e tente de novo.',
       demoHasAudio:'O exemplo tem narração: a transcrição já veio preenchida, mas você pode apagá-la e clicar em "Transcrever automaticamente" para ver o reconhecimento de voz funcionando.',
       mark:'Marcar este momento',
-      recBtn:'Gravar a tela', recStopBtn:'Parar gravação',
+      recContBtn:'Continuar a gravação', recContDica:'Grava mais passos no fim deste documento, sem apagar os que já estão aqui.', recBtn:'Gravar a tela', recStopBtn:'Parar gravação',
       recAdiantando:'Baixando o modelo de voz agora, para não atrasar a gravação. Pode escolher a tela quando quiser.',
       recPronto:'Modelo pronto. A gravação começa na hora.',
       pipCurtoMarcar:'Marcar', pipCurtoTela:'+ Tela', pipCurtoErro:'Erro', ariaRecAutoMin:'Parar sozinho depois de quantos minutos', ariaCmpMistura:'Mistura entre o antes e o depois', pipCurtoPausa:'Pausar', pipCurtoVolta:'Retomar', pipCurtoCalar:'Mudo', pipCurtoSom:'Som', pipCurtoParar:'Parar', recErroBtn:'Marcar erro nesta tela', recErroFeito:'Erro marcado na tela {0} — descreva o que aconteceu.',
@@ -4033,7 +4035,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       driveBlocked:'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
       demoHasAudio:'The example is narrated: the transcript comes pre-filled, but you can clear it and click "Transcribe automatically" to watch speech recognition work.',
       mark:'Mark this moment',
-      recBtn:'Record the screen', recStopBtn:'Stop recording',
+      recContBtn:'Continue recording', recContDica:'Records more steps at the end of this document, without erasing the ones already here.', recBtn:'Record the screen', recStopBtn:'Stop recording',
       recAdiantando:'Downloading the speech model now, so it does not delay the recording. Pick your screen whenever you like.',
       recPronto:'Model ready. Recording starts immediately.',
       pipCurtoMarcar:'Mark', pipCurtoTela:'+ Screen', pipCurtoErro:'Error', ariaRecAutoMin:'Stop by itself after how many minutes', ariaCmpMistura:'Blend between before and after', pipCurtoPausa:'Pause', pipCurtoVolta:'Resume', pipCurtoCalar:'Mute', pipCurtoSom:'Sound', pipCurtoParar:'Stop', recErroBtn:'Mark an error on this screen', recErroFeito:'Error marked on screen {0} — describe what happened.',
@@ -4667,7 +4669,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       driveBlocked:'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes para este sitio e inténtalo de nuevo.',
       demoHasAudio:'El ejemplo está narrado: la transcripción ya viene rellenada, pero puedes borrarla y pulsar "Transcribir automáticamente" para ver el reconocimiento de voz en acción.',
       mark:'Marcar este momento',
-      recBtn:'Grabar la pantalla', recStopBtn:'Detener grabación',
+      recContBtn:'Continuar la grabación', recContDica:'Graba más pasos al final de este documento, sin borrar los que ya están aquí.', recBtn:'Grabar la pantalla', recStopBtn:'Detener grabación',
       recAdiantando:'Descargando el modelo de voz ahora, para no retrasar la grabación. Elige la pantalla cuando quieras.',
       recPronto:'Modelo listo. La grabación empieza al instante.',
       pipCurtoMarcar:'Marcar', pipCurtoTela:'+ Pantalla', pipCurtoErro:'Error', ariaRecAutoMin:'Parar solo después de cuántos minutos', ariaCmpMistura:'Mezcla entre el antes y el después', pipCurtoPausa:'Pausar', pipCurtoVolta:'Seguir', pipCurtoCalar:'Silencio', pipCurtoSom:'Sonido', pipCurtoParar:'Parar', recErroBtn:'Marcar un error en esta pantalla', recErroFeito:'Error marcado en la pantalla {0} — describe qué pasó.',
@@ -5300,7 +5302,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       driveBlocked:'Der Browser hat das Google-Fenster blockiert. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut.',
       demoHasAudio:'Das Beispiel ist vertont: Die Transkription ist bereits ausgefüllt, aber Sie können sie löschen und auf "Automatisch transkribieren" klicken, um die Spracherkennung in Aktion zu sehen.',
       mark:'Diesen Moment markieren',
-      recBtn:'Bildschirm aufnehmen', recStopBtn:'Aufnahme stoppen',
+      recContBtn:'Aufnahme fortsetzen', recContDica:'Nimmt weitere Schritte am Ende dieses Dokuments auf, ohne die vorhandenen zu löschen.', recBtn:'Bildschirm aufnehmen', recStopBtn:'Aufnahme stoppen',
       recAdiantando:'Das Spracherkennungsmodell wird jetzt heruntergeladen, damit es die Aufnahme nicht verzögert. Sie können den Bildschirm jederzeit auswählen.',
       recPronto:'Modell bereit. Die Aufnahme startet sofort.',
       pipCurtoMarcar:'Markieren', pipCurtoTela:'+ Bildschirm', pipCurtoErro:'Fehler', ariaRecAutoMin:'Nach wie vielen Minuten von selbst stoppen', ariaCmpMistura:'Übergang zwischen Vorher und Nachher', pipCurtoPausa:'Pause', pipCurtoVolta:'Weiter', pipCurtoCalar:'Stumm', pipCurtoSom:'Ton', pipCurtoParar:'Stopp', recErroBtn:'Fehler auf diesem Bildschirm markieren', recErroFeito:'Fehler auf Bildschirm {0} markiert — beschreiben Sie, was passiert ist.',
@@ -5939,7 +5941,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       driveBlocked:'Le navigateur a bloqué la fenêtre Google. Autorisez les fenêtres pop-up pour ce site et réessayez.',
       demoHasAudio:'L’exemple est narré : la transcription est déjà remplie, mais vous pouvez l’effacer et cliquer sur « Transcrire automatiquement » pour voir la reconnaissance vocale à l’œuvre.',
       mark:'Marquer ce moment',
-      recBtn:'Enregistrer l’écran', recStopBtn:'Arrêter l’enregistrement',
+      recContBtn:'Continuer l’enregistrement', recContDica:'Enregistre d’autres étapes à la fin de ce document, sans effacer celles qui y sont déjà.', recBtn:'Enregistrer l’écran', recStopBtn:'Arrêter l’enregistrement',
       recAdiantando:'Téléchargement du modèle de reconnaissance vocale maintenant, pour ne pas retarder l’enregistrement. Vous pouvez choisir l’écran quand vous voulez.',
       recPronto:'Modèle prêt. L’enregistrement démarre immédiatement.',
       pipCurtoMarcar:'Marquer', pipCurtoTela:'+ Écran', pipCurtoErro:'Erreur', ariaRecAutoMin:'S’arrêter tout seul après combien de minutes', ariaCmpMistura:'Fondu entre l’avant et l’après', pipCurtoPausa:'Pause', pipCurtoVolta:'Reprendre', pipCurtoCalar:'Muet', pipCurtoSom:'Son', pipCurtoParar:'Arrêter', recErroBtn:'Marquer une erreur sur cet écran', recErroFeito:'Erreur marquée sur l’écran {0} — décrivez ce qui s’est passé.',
@@ -9417,7 +9419,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-12';
+  const VERSAO = '2026.12.02-15';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -11410,6 +11412,18 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     pipMarcar = pipTela = pipPausa = pipAnotar = null;
   }
   let liveAgora = () => 0;
+  /* A27 — CONTINUAR A GRAVAÇÃO. Gravar sempre recomeçava: `trocarQuadros([])`
+     apagava o documento aberto (gravado agora ou reaberto do .json), e quem
+     esqueceu um passo tinha de regravar tudo. `continuar` é pedido pelo botão
+     "Continuar a gravação" e vale para UMA gravação: os quadros ficam, o
+     relógio novo começa depois do último instante (ou na hora certa, quando o
+     documento tem hora de início), e a fala nova entra depois da antiga. */
+  let continuar = null, liveOff = 0, trAntesDaContinuacao = '';
+  function pintarContinuar(){
+    const b = $('recCont'); if (!b) return;
+    b.classList.toggle('hide', !(frames.length > 0) || liveOn);
+    b.title = t('recContDica');
+  }
 
   /* Zera o que uma captura deixou para trás. Chamado ao carregar qualquer
      arquivo e ao começar uma captura nova. */
@@ -11431,6 +11445,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
                          $('caudaBar').classList.remove('indef'); }
     if (typeof progRec === 'function') progRec(false);
     liveDur = 0; liveW = 0; liveH = 0; liveCues = []; liveCanais = null;
+    reaberto = { dur: 0, w: 0, h: 0 };
     /* Voltando a haver vídeo, o botão volta a ser um botão. */
     autoTravado = null;
     if ($('auto')) { $('auto').textContent = t('autoBtn'); $('auto').title = ''; }
@@ -11478,9 +11493,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   /* Um vídeo carregado de arquivo tem duração no cabeçalho; uma captura ao vivo
      não tem — o elemento reporta Infinity. Tudo que precisa da duração passa
      por aqui. */
+  /* A13: o que um documento reaberto sabe de si, sem vídeo por trás. */
+  let reaberto = { dur: 0, w: 0, h: 0 };
   function duracaoTotal(){
     if (liveDur > 0) return liveDur;
     if (isFinite(video.duration) && video.duration > 0) return video.duration;
+    if (reaberto.dur > 0) return Math.max(reaberto.dur, frames.reduce((m, f) => Math.max(m, f.t), 0));
     /* Documento REABERTO: não há vídeo nenhum no elemento, e devolver zero
        fazia duas coisas erradas de uma vez — o último capítulo durava 00:00, e
        a fala do último quadro sumia, porque a janela dela é (instante, fim].
@@ -11491,7 +11509,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   /* Depois de uma captura ao vivo o srcObject é solto e o elemento passa a
      reportar 0x0. A resolução real fica guardada durante a gravação. */
   function resolucao(){
-    const w = video.videoWidth || liveW, h = video.videoHeight || liveH;
+    const w = video.videoWidth || liveW || reaberto.w, h = video.videoHeight || liveH || reaberto.h;
     return w ? w + ' x ' + h : '—';
   }
 
@@ -11946,8 +11964,13 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
 
   function escreverTranscricao(){
     const cs = liveCues.slice().sort((x, y) => x.a - y.a);
-    $('tr').value = 'WEBVTT\n\n' + cs.map(c =>
-      `${vttTime(c.a)} --> ${vttTime(c.b)}\n${c.rot}: ${c.t}`).join('\n\n');
+    const novas = cs.map(c =>
+      `${vttTime(c.a + liveOff)} --> ${vttTime(c.b + liveOff)}\n${c.rot}: ${c.t}`);
+    /* A27: na continuação, a fala que já existia fica, antes da nova. */
+    const antes = (liveOff && trAntesDaContinuacao)
+      ? parseTranscript(trAntesDaContinuacao).cues.map(c => `${vttTime(c.a)} --> ${vttTime(c.b)}\n${c.t}`)
+      : [];
+    $('tr').value = 'WEBVTT\n\n' + antes.concat(novas).join('\n\n');
     refreshTr();
     // as últimas falas, para a pessoa ver que está funcionando
     /* A prévia da transcrição saía aqui, no cartão 1, enquanto se gravava.
@@ -12067,13 +12090,24 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     return true;
   }
 
+  if ($('recCont')) $('recCont').onclick = () => {
+    if (!frames.length || liveOn) return;
+    const ultimo = frames.reduce((m, f) => Math.max(m, f.colado ? 0 : f.t), 0);
+    const origem = origemReal();
+    /* Com hora de início, o relógio continua na hora de parede: o passo novo
+       sai com a hora em que foi gravado. Sem ela, um segundo depois do último. */
+    const fim = Math.max(ultimo + 1, duracaoTotal());
+    const off = origem != null ? Math.max(fim, (Date.now() - origem) / 1000) : fim;
+    continuar = { off, trAntes: $('tr').value, temOrigem: origem != null };
+    $('rec').onclick();
+  };
   $('rec').onclick = async () => {
     if (!podeGravar) { $('recMsg').innerHTML = `<span class="err">${t('recNo')}</span>`; return; }
     if (!exigirCenario()) return;
     /* Gravar de novo descarta a lista atual — e a pergunta vem ANTES do seletor
        de tela do navegador, não depois. Perguntar depois de a pessoa já ter
        escolhido a tela é cobrar duas decisões pela mesma coisa. */
-    if (!podeRecomecar()) return;
+    if (!continuar && !podeRecomecar()) return;
     /* Antes de tudo: o roteiro que está escrito na caixa passa a valer. Depois
        daqui a janelinha já abre com o passo 1 na frente. */
     garantirRoteiro();
@@ -12106,6 +12140,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        deixava `abrindoCaptura` preso em true e o botão Gravar não voltava a
        funcionar até recarregar a página. */
     const desistir = (msg, classe) => {
+      continuar = null;
       if (telaStream) telaStream.getTracks().forEach(x => x.stop());
       if (micStream)  micStream.getTracks().forEach(x => x.stop());
       /* A JANELINHA DIZ O MOTIVO ANTES DE FECHAR.
@@ -12424,13 +12459,20 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     if (morreu()) return desistir(t('recEnded'), 'err');
 
     // ---- estado inicial da captura ----
-    trocarQuadros([]); manual = []; limparLive(); esqueceuOQueGerou();
+    liveOff = continuar ? continuar.off : 0;
+    trAntesDaContinuacao = continuar ? continuar.trAntes : '';
+    if (continuar) {
+      liveDur = 0;            // o `limparLive` só apaga quadros de uma captura anterior
+      limparLive();
+    } else {
+      trocarQuadros([]); manual = []; limparLive(); esqueceuOQueGerou();
+    }
     /* O espelho abre junto com a gravação e sem ser esperado: se o OPFS demorar
        ou falhar, quem não pode atrasar é a captura. */
     abrirEspelho().then(pintarEspelho).catch(() => {});
     $('grabbed').textContent = '';
     filaAsr.length = 0; asrPendentes = 0;
-    $('tr').value = ''; refreshTr();
+    if (!continuar) { $('tr').value = ''; refreshTr(); }
     $('liveBox').classList.remove('hide');
 
     video.srcObject = telaStream;
@@ -12608,11 +12650,13 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     }
 
     const t0 = performance.now();
-    liveAgora = () => (performance.now() - t0) / 1000;
+    const off0 = liveOff;
+    liveAgora = () => (performance.now() - t0) / 1000 + off0;
     const agora = liveAgora;
     /* O relógio de parede do instante zero. É a única hora que o produto pode
        afirmar sem estimar nada, e é ela que transforma a saída em evidência. */
-    porOrigem(Date.now(), false);
+    if (!continuar) porOrigem(Date.now(), false);
+    else if (!continuar.temOrigem) { /* sem hora no documento: nada a afirmar */ }
 
     /* A webcam ANTES do clipe: é ela que decide se o clipe grava a tela ou a
        composição, e essa decisão precisa estar tomada quando o gravador nasce. */
@@ -12625,6 +12669,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     else if (clipeAviso) avisos.push(clipeAviso);
 
     liveOn = true;
+    if (typeof pintarContinuar === 'function') pintarContinuar();
     abrindoCaptura = false;
     controle('gravando', { seg: 0, frames: 0 });
     passos();
@@ -13092,6 +13137,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          dois tiques de 700 ms ela se perderia. */
       try { capturar(!frames.length); } catch (e) {}
       liveOn = false;
+      if (typeof pintarContinuar === 'function') pintarContinuar();
       if (anima) cancelAnimationFrame(anima);
       /* Pico máximo de toda a gravação abaixo de 3 significa linha reta: aquele
          lado nunca produziu som. Melhor dizer agora do que deixar a pessoa
@@ -13104,6 +13150,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       clearInterval(relogio); clearInterval(relFrames);
       pintarRecMsg = () => {};
       liveDur = agora();
+      continuar = null;
       /* Fica guardado para o diagnóstico. Era o erro da rodada passada: eu pus
          os números na mensagem de fim, e o botão que a pessoa aperta quando
          algo dá errado chama-se Diagnóstico. */
@@ -21555,6 +21602,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      funcionado nenhuma das duas. */
   let filtroAtivo = null;
   function pintarFiltros(){
+    pintarContinuar();
     const b = $('soMarcados');
     if (b) {
       const n = frames.filter(f => f.manual).length;
@@ -21920,8 +21968,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       video: {
         arquivo: fileName,
         duracaoSegundos: +duracaoTotal().toFixed(2),
-        largura: video.videoWidth || liveW,
-        altura: video.videoHeight || liveH,
+        largura: video.videoWidth || liveW || reaberto.w,
+        altura: video.videoHeight || liveH || reaberto.h,
         tamanhoBytes: fileSize
       },
       frames: kept.map((f, i) => ({
@@ -21951,6 +21999,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
         largura: f.img.w,
         altura: f.img.h,
         sha256: f.hash || null,
+        /* A13: o que a reabertura perdia. "Marcado" é quem a pessoa marcou
+           gravando (a janelinha e "Manter só as marcadas" leem isso); a
+           assinatura é a miniatura que a limpeza de repetidos compara. Escritas
+           só quando existem, para um documento antigo continuar o que era. */
+        marcado: f.manual ? true : undefined,
+        assinatura: f.sig ? btoa(String.fromCharCode.apply(null, Array.from(f.sig))) : undefined,
         textoNaTela: f.ocr || '',
         /* As caixas das palavras, quando o leitor de texto rodou. Elas custam
            alguns kilobytes ao lado de imagens que pesam megabytes, e sem elas
@@ -22398,6 +22452,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
           ? f.palavrasNaTela.map(w => ({ txt: w.t, x: w.x, y: w.y, w: w.w, h: w.h }))
           : [],
         hash: f.sha256 || null,
+        ...(f.marcado ? { manual: true } : {}),
+        ...(typeof f.assinatura === 'string' ? (() => {
+          try { return { sig: Uint8Array.from(atob(f.assinatura), ch => ch.charCodeAt(0)) }; }
+          catch (e) { return {}; } })() : {}),
         colado: !!f.telaAnexada,
         tipo: f.tipoDoMomento || '',
         /* O agrupamento volta. Um arquivo antigo não tem esta chave, e a
@@ -22437,6 +22495,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     }
 
     if (soQuadros) return novos;
+
+    /* A13: a duração e a resolução que o arquivo guarda voltam. Antes a capa
+       do documento reaberto dizia "último instante + 1" e "—". */
+    if (j.video) {
+      reaberto = { dur: +j.video.duracaoSegundos || 0, w: +j.video.largura || 0, h: +j.video.altura || 0 };
+    }
 
     if (j.cenario && [...$('modelo').options].some(o => o.value === j.cenario)) {
       $('modelo').value = j.cenario;
