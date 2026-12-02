@@ -122,7 +122,7 @@ console.log('\n[4] documento baixado NÃO é projeto guardado');
   p.linhas.forEach(l => console.log('     ' + (l.sim ? '✓' : '•') + ' ' + l.txt));
   ok('são três linhas', p.linhas.length === 3, String(p.linhas.length));
   ok('o documento está marcado como baixado',
-     p.linhas.some(l => l.sim && /documento baixado/i.test(l.txt)),
+     p.linhas.some(l => l.sim && /download foi iniciado/i.test(l.txt)),
      JSON.stringify(p.linhas));
   /* A confusão que este painel existe para desfazer. */
   ok('e o projeto aparece como NÃO guardado',

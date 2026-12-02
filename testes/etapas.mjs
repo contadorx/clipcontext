@@ -337,7 +337,7 @@ console.log('\n[6] depois de baixar, a barra chega ao fim');
   const b = await barra();
   ok('a atual virou baixar', b.atual.join() === '3', b.atual.join());
   ok('e as três ficam marcadas', b.feitas.join() === '1,2,3', b.feitas.join());
-  ok('a frase diz que o documento saiu', /baixado/i.test(b.prox), b.prox);
+  ok('a frase diz que o documento saiu', /download iniciado/i.test(b.prox), b.prox);
 }
 
 console.log('\n[7] O CORAÇÃO: o estado é derivado, e não guardado');

@@ -321,7 +321,7 @@ let iEditado = -1;
   ok('a fita tem o botão de apontar', await bt.count() === 1);
   ok('e ele está ligado durante a gravação', await bt.isEnabled());
   const rotulo = (await bt.textContent() || '').trim();
-  ok('com o rótulo curto do idioma', rotulo === 'Apontar', rotulo);
+  ok('com o rótulo curto do idioma', rotulo === 'Destacar', rotulo);
 
   const antes = await quantos();
   await bt.click();

@@ -3402,7 +3402,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} telas',
       recPipBtn:'Trazer a janelinha de volta',
       pipVirarJanela:'Voltar à janela com todos os botões — pausar, microfone e tela adicional', pipVirarMinima:'Virar janela mínima — marcar, apontar e parar', 
-      pipDesfazer:'Desfazer a última captura (passo ou tela)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ passo {0} desfeito', pipDesfeitoTela:'↶ tela do passo {0} desfeita', pipNadaDesfazer:'nada para desfazer', pipAnotar:'Apontar nesta tela: seta, caixa ou caneta', pipCurtoAnotar:'Apontar', edTit:'Apontando no passo {0}', edPausado:'gravação pausada enquanto você aponta',
+      pipDesfazer:'Desfazer a última captura (passo ou tela)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ passo {0} desfeito', pipDesfeitoTela:'↶ tela do passo {0} desfeita', pipNadaDesfazer:'nada para desfazer', pipAnotar:'Novo passo com destaque: captura esta tela e pausa a gravação para você marcar seta, caixa ou caneta', pipCurtoAnotar:'Destacar', edTit:'Apontando no passo {0}', edPausado:'gravação pausada enquanto você aponta',
       edTamMenor:'o navegador abriu {0} em vez de {1} — arraste o canto uma vez e este tamanho fica',
       edFalhou:'não consegui voltar a gravar: {0}',
       copiarBtn:'Copiar a tela', copIndo:'copiando…', copFeito:'✓ copiado — é só colar',
@@ -3697,7 +3697,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       proxVideo:'O vídeo está pronto. Aperte “{0}” para as telas aparecerem aqui embaixo.',
       proxGravando:'Gravando. Marque os passos pela janelinha; ao parar, as telas aparecem para conferir.',
       proxTelas:'{0} telas prontas. Confira as que importam e desça para baixar o documento.',
-      proxFim:'Documento baixado. Dá para baixar de novo, ou guardar o projeto para reabrir depois.',
+      proxFim:'Documento gerado e download iniciado. Dá para baixar de novo, ou guardar o projeto para reabrir depois.',
       lockBaixar:'O documento é montado a partir das telas — ele aparece aqui quando elas existirem.',
       dropQuiet:'Descartar sem fala',
       ocrBtn:'Ler o texto da tela', ocrCusto:'Ler o texto da tela baixa um leitor na primeira vez — depois ele fica guardado no navegador e as próximas são imediatas. A imagem não sai daqui: o leitor é que vem.',
@@ -3729,7 +3729,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'Tamanho do PDF', pdfPesoCompleto:'Completo (imagens originais)', pdfPesoLeve:'Leve (imagens reduzidas, para e-mail)', pdfIndiceLbl:'Índice', pdfTrFimLbl:'Transcrição completa no fim', pdfTam:' Arquivo de {0}.', pHashSubLeve:'SHA-256 de cada imagem ORIGINAL, a que fica guardada no projeto (.json). Este é um PDF leve: as imagens dele foram reduzidas e não têm o mesmo SHA-256. Para conferir, use a imagem original em walkstamp.com/verificar — a conta é feita no seu navegador, e o arquivo não sai dele.', grFormato:'Formato', fmtLayout:'Layout', fmtPapel:'Papel',
       htmlPeso:'O HTML vai sair com cerca de {0} MB: ele carrega as imagens dentro do próprio arquivo, em texto, e isso pesa um terço a mais que o PDF. Acima de 10 MB a maioria dos e-mails recusa o anexo — se for mandar por e-mail, use o .zip, que leva as imagens ao lado.',
       grDoc:'O documento', grEntregar:'Entregar em outro sistema', grDados:'Dados e recuperação',
-      jsonBtn:'Guardar para recuperar depois (.json)', recTit:'Recomendado para o seu caso', recTodosBtn:'Ver todos os formatos', recMenos:'Recolher os outros formatos', recPor_go:'PDF: todo mundo abre, e ele sai igual em qualquer tela e na impressão. É o que se anexa a um chamado ou se manda por e-mail.', recPor_docx:'Word: dá para continuar escrevendo em cima — o texto ainda vai crescer.', fimTit:'✓ Documento pronto', fimResumo:'{0} telas', fimFalaOk:'{0} trechos de fala', fimFalaNao:'sem fala', fimFalaIndo:'fala ainda sendo transcrita', fimDoc:'Documento baixado.', fimProjSim:'Projeto guardado — dá para reabrir e corrigir depois.', fimProjNao:'Projeto ainda não guardado. Fechar esta aba encerra a possibilidade de reabrir.', fimVideo:'O vídeo nunca saiu deste computador.', fimDeNovo:'Baixar de novo', fimProjBtn:'Guardar projeto para editar depois', fimProjDeNovo:'Guardar projeto de novo', fimDepoisTit:'Próximos passos', fimPromptBtn:'Preparar instrução para uma IA', 
+      jsonBtn:'Guardar para recuperar depois (.json)', recTit:'Recomendado para o seu caso', recTodosBtn:'Ver todos os formatos', recMenos:'Recolher os outros formatos', recPor_go:'PDF: todo mundo abre, e ele sai igual em qualquer tela e na impressão. É o que se anexa a um chamado ou se manda por e-mail.', recPor_docx:'Word: dá para continuar escrevendo em cima — o texto ainda vai crescer.', fimTit:'✓ Documento pronto', fimResumo:'{0} telas', fimFalaOk:'{0} trechos de fala', fimFalaNao:'sem fala', fimFalaIndo:'fala ainda sendo transcrita', fimDoc:'Documento gerado: o download foi iniciado.', fimProjSim:'Projeto guardado — dá para reabrir e corrigir depois.', fimProjNao:'Projeto ainda não guardado. Fechar esta aba encerra a possibilidade de reabrir.', fimVideo:'O vídeo nunca saiu deste computador.', fimDeNovo:'Baixar de novo', fimProjBtn:'Guardar projeto para editar depois', fimProjDeNovo:'Guardar projeto de novo', fimDepoisTit:'Próximos passos', fimPromptBtn:'Preparar instrução para uma IA', 
       quietN:'{0} quadro(s) sem fala foram descartados.',
       quiet0:'Todos os quadros têm fala no trecho correspondente.',
       quietAudio:'Analisando o áudio para achar os trechos sem fala…',
@@ -3788,7 +3788,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       sbE3:'{0} campos preenchidos', sbE3v:'opcional, em branco',
       sbE3u:'1 campo preenchido',
       sbE2:'{0} trechos com tempo', sbE2t:'texto colado, sem marcação de tempo', sbE2v:'sem transcrição',
-      sbE1:'{0} quadros mantidos', sbE1v:'nenhum quadro ainda',
+      sbE1:'{0} telas capturadas', sbE1c:'{0} telas conferidas', sbOk1b:'Conferi — ir para baixar', sbE1v:'nenhum quadro ainda',
       sbOk1:'Pronto — ir para a fala', sbOk2:'Pronto — ir para a identificação', sbOk3:'Pronto — ir para gerar', sbOk4:'Pronto — ir para o prompt',
       sb1H:'Conferir os quadros', sb2H:'Revisar a fala', sb3H:'Identificar o documento', sb4H:'Gerar',
       clipeBotaoOn:'Clipe de {0} s ligado', clipeBotaoCam:' · com webcam',
@@ -3833,7 +3833,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revTrocarBtn:'Mudou — trocar a imagem',
       revForaBtn:'Não existe mais — descartar',
       revSairBtn:'Parar a revisão',
-      revFim:'Revisão concluída: {0} confirmados, {1} com imagem nova, {2} descartados.',
+      revInterrompida:'Revisão interrompida: {0} de {1} telas conferidas. Dá para retomar quando quiser.', revFim:'Revisão concluída: {0} confirmados, {1} com imagem nova, {2} descartados.',
       reabrirLbl:'Já começou antes?',
       reabrirBtn:'Abrir projeto Walkstamp',
       resetNota:'joga fora o que está na tela e começa do zero',
@@ -4051,7 +4051,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} screens',
       recPipBtn:'Bring the control window back',
       pipVirarJanela:'Back to the window with every button — pause, microphone and additional screen', pipVirarMinima:'Shrink to the minimal window — mark, point and stop', 
-      pipDesfazer:'Undo the last capture (step or screen)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ step {0} undone', pipDesfeitoTela:'↶ screen of step {0} undone', pipNadaDesfazer:'nothing to undo', pipAnotar:'Point at this screen: arrow, box or pen', pipCurtoAnotar:'Point', edTit:'Pointing at step {0}', edPausado:'recording paused while you point',
+      pipDesfazer:'Undo the last capture (step or screen)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ step {0} undone', pipDesfeitoTela:'↶ screen of step {0} undone', pipNadaDesfazer:'nothing to undo', pipAnotar:'New highlighted step: captures this screen and pauses the recording so you can add an arrow, box or pen', pipCurtoAnotar:'Highlight', edTit:'Pointing at step {0}', edPausado:'recording paused while you point',
       edTamMenor:'the browser opened {0} instead of {1} — drag the corner once and this size sticks',
       edFalhou:'could not get back to recording: {0}',
       copiarBtn:'Copy the screen', copIndo:'copying…', copFeito:'✓ copied — just paste it',
@@ -4337,7 +4337,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       proxVideo:'The video is ready. Press “{0}” and the screens show up below.',
       proxGravando:'Recording. Mark the steps from the little window; when you stop, the screens appear here to check.',
       proxTelas:'{0} screens ready. Check the ones that matter, then scroll down to download the document.',
-      proxFim:'Document downloaded. You can download it again, or save the project to reopen later.',
+      proxFim:'Document generated and download started. You can download it again, or save the project to reopen later.',
       lockBaixar:'The document is built from the screens — it shows up here once they exist.',
       dropQuiet:'Discard silent ones',
       ocrBtn:'Read the on-screen text', ocrCusto:'Reading the on-screen text downloads a reader the first time — after that it stays in the browser and the next ones are immediate. The image does not leave: the reader is what comes in.',
@@ -4369,7 +4369,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'PDF size', pdfPesoCompleto:'Full (original images)', pdfPesoLeve:'Light (reduced images, for e-mail)', pdfIndiceLbl:'Index', pdfTrFimLbl:'Full transcript at the end', pdfTam:' File of {0}.', pHashSubLeve:'SHA-256 of each ORIGINAL image, the one kept in the project (.json). This is a light PDF: its images were reduced and do not have the same SHA-256. To check, use the original image at walkstamp.com/verificar — the computation happens in your browser, and the file does not leave it.', grFormato:'Format', fmtLayout:'Layout', fmtPapel:'Paper',
       htmlPeso:'The HTML will come out at about {0} MB: it carries the images inside the file itself, as text, and that weighs a third more than the PDF. Above 10 MB most mail servers refuse the attachment — if you are sending it by e-mail, use the .zip, which keeps the images alongside.',
       grDoc:'The document', grEntregar:'Deliver to another system', grDados:'Data and recovery',
-      jsonBtn:'Save to reopen later (.json)', recTit:'Recommended for your case', recTodosBtn:'See all formats', recMenos:'Collapse the other formats', recPor_go:'PDF: everyone can open it, and it looks the same on any screen and on paper. It is what you attach to a ticket or send by e-mail.', recPor_docx:'Word: you can keep writing on top of it — the text is still going to grow.', fimTit:'✓ Document ready', fimResumo:'{0} screens', fimFalaOk:'{0} speech segments', fimFalaNao:'no speech', fimFalaIndo:'speech still being transcribed', fimDoc:'Document downloaded.', fimProjSim:'Project saved — you can reopen and fix it later.', fimProjNao:'Project not saved yet. Closing this tab ends the chance to reopen it.', fimVideo:'The video never left this computer.', fimDeNovo:'Download again', fimProjBtn:'Save project to edit later', fimProjDeNovo:'Save project again', fimDepoisTit:'Next steps', fimPromptBtn:'Prepare a prompt for an AI', 
+      jsonBtn:'Save to reopen later (.json)', recTit:'Recommended for your case', recTodosBtn:'See all formats', recMenos:'Collapse the other formats', recPor_go:'PDF: everyone can open it, and it looks the same on any screen and on paper. It is what you attach to a ticket or send by e-mail.', recPor_docx:'Word: you can keep writing on top of it — the text is still going to grow.', fimTit:'✓ Document ready', fimResumo:'{0} screens', fimFalaOk:'{0} speech segments', fimFalaNao:'no speech', fimFalaIndo:'speech still being transcribed', fimDoc:'Document generated: the download has started.', fimProjSim:'Project saved — you can reopen and fix it later.', fimProjNao:'Project not saved yet. Closing this tab ends the chance to reopen it.', fimVideo:'The video never left this computer.', fimDeNovo:'Download again', fimProjBtn:'Save project to edit later', fimProjDeNovo:'Save project again', fimDepoisTit:'Next steps', fimPromptBtn:'Prepare a prompt for an AI', 
       quietN:'{0} frame(s) with no speech were discarded.',
       quiet0:'Every frame has speech in its interval.',
       quietAudio:'Analysing the audio to find the silent stretches…',
@@ -4422,7 +4422,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       sbE3:'{0} fields filled', sbE3v:'optional, empty',
       sbE3u:'1 field filled',
       sbE2:'{0} time-stamped cues', sbE2t:'pasted text, no timing', sbE2v:'no transcript',
-      sbE1:'{0} frames kept', sbE1v:'no frames yet',
+      sbE1:'{0} screens captured', sbE1c:'{0} screens checked', sbOk1b:'Checked — go to download', sbE1v:'no frames yet',
       sbOk1:'Done — go to the speech', sbOk2:'Done — go to identification', sbOk3:'Done — go to generate', sbOk4:'Done — go to the prompt',
       sb1H:'Check the frames', sb2H:'Review the speech', sb3H:'Identify the document', sb4H:'Generate',
       clipeBotaoOn:'{0} s clip on', clipeBotaoCam:' · with webcam',
@@ -4467,7 +4467,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revTrocarBtn:'It changed — replace the image',
       revForaBtn:'It is gone — discard',
       revSairBtn:'Stop the review',
-      revFim:'Review done: {0} confirmed, {1} with a new image, {2} discarded.',
+      revInterrompida:'Review stopped: {0} of {1} screens checked. You can resume whenever you like.', revFim:'Review done: {0} confirmed, {1} with a new image, {2} discarded.',
       reabrirLbl:'Started this before?',
       reabrirBtn:'Open Walkstamp project',
       resetNota:'throws away what is on screen and starts from zero',
@@ -4685,7 +4685,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} pantallas',
       recPipBtn:'Traer la ventana de control de vuelta',
       pipVirarJanela:'Volver a la ventana con todos los botones — pausa, micrófono y pantalla adicional', pipVirarMinima:'Pasar a la ventana mínima — marcar, señalar y detener', 
-      pipDesfazer:'Deshacer la última captura (paso o pantalla)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ paso {0} deshecho', pipDesfeitoTela:'↶ pantalla del paso {0} deshecha', pipNadaDesfazer:'nada que deshacer', pipAnotar:'Señalar en esta pantalla: flecha, caja o lápiz', pipCurtoAnotar:'Señalar', edTit:'Señalando el paso {0}', edPausado:'grabación en pausa mientras señalas',
+      pipDesfazer:'Deshacer la última captura (paso o pantalla)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ paso {0} deshecho', pipDesfeitoTela:'↶ pantalla del paso {0} deshecha', pipNadaDesfazer:'nada que deshacer', pipAnotar:'Nuevo paso destacado: captura esta pantalla y pausa la grabación para marcar flecha, caja o lápiz', pipCurtoAnotar:'Destacar', edTit:'Señalando el paso {0}', edPausado:'grabación en pausa mientras señalas',
       edTamMenor:'el navegador abrió {0} en vez de {1} — arrastra la esquina una vez y este tamaño se queda',
       edFalhou:'no pude volver a grabar: {0}',
       copiarBtn:'Copiar la pantalla', copIndo:'copiando…', copFeito:'✓ copiado — solo pégalo',
@@ -4971,7 +4971,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       proxVideo:'El vídeo está listo. Pulsa “{0}” y las pantallas aparecerán aquí abajo.',
       proxGravando:'Grabando. Marca los pasos desde la ventanita; al parar, las pantallas aparecerán para comprobar.',
       proxTelas:'{0} pantallas listas. Comprueba las que importan y baja para descargar el documento.',
-      proxFim:'Documento descargado. Puedes descargarlo otra vez, o guardar el proyecto para reabrirlo después.',
+      proxFim:'Documento generado y descarga iniciada. Puedes descargarlo otra vez, o guardar el proyecto para reabrirlo después.',
       lockBaixar:'El documento se arma a partir de las pantallas — aparece aquí cuando existan.',
       dropQuiet:'Descartar sin habla',
       ocrBtn:'Leer el texto de la pantalla', ocrCusto:'Leer el texto de la pantalla descarga un lector la primera vez — después queda guardado en el navegador y las siguientes son inmediatas. La imagen no sale de aquí: lo que viene es el lector.',
@@ -5003,7 +5003,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'Tamaño del PDF', pdfPesoCompleto:'Completo (imágenes originales)', pdfPesoLeve:'Ligero (imágenes reducidas, para correo)', pdfIndiceLbl:'Índice', pdfTrFimLbl:'Transcripción completa al final', pdfTam:' Archivo de {0}.', pHashSubLeve:'SHA-256 de cada imagen ORIGINAL, la que queda guardada en el proyecto (.json). Este es un PDF ligero: sus imágenes se redujeron y no tienen el mismo SHA-256. Para comprobar, usa la imagen original en walkstamp.com/verificar — la cuenta se hace en tu navegador, y el archivo no sale de él.', grFormato:'Formato', fmtLayout:'Diseño', fmtPapel:'Papel',
       htmlPeso:'El HTML saldrá con unos {0} MB: lleva las imágenes dentro del propio archivo, como texto, y eso pesa un tercio más que el PDF. Por encima de 10 MB la mayoría de los correos rechaza el adjunto — si lo vas a enviar por correo, usa el .zip, que lleva las imágenes al lado.',
       grDoc:'El documento', grEntregar:'Entregar a otro sistema', grDados:'Datos y recuperación',
-      jsonBtn:'Guardar para recuperar después (.json)', recTit:'Recomendado para tu caso', recTodosBtn:'Ver todos los formatos', recMenos:'Recoger los otros formatos', recPor_go:'PDF: todo el mundo lo abre, y sale igual en cualquier pantalla y en papel. Es lo que se adjunta a un ticket o se envía por correo.', recPor_docx:'Word: puedes seguir escribiendo encima — el texto todavía va a crecer.', fimTit:'✓ Documento listo', fimResumo:'{0} pantallas', fimFalaOk:'{0} fragmentos de voz', fimFalaNao:'sin voz', fimFalaIndo:'la voz aún se está transcribiendo', fimDoc:'Documento descargado.', fimProjSim:'Proyecto guardado — puedes reabrirlo y corregirlo después.', fimProjNao:'Proyecto aún sin guardar. Cerrar esta pestaña termina la posibilidad de reabrirlo.', fimVideo:'El vídeo nunca salió de este ordenador.', fimDeNovo:'Descargar de nuevo', fimProjBtn:'Guardar proyecto para editar después', fimProjDeNovo:'Guardar proyecto otra vez', fimDepoisTit:'Próximos pasos', fimPromptBtn:'Preparar una instrucción para una IA', 
+      jsonBtn:'Guardar para recuperar después (.json)', recTit:'Recomendado para tu caso', recTodosBtn:'Ver todos los formatos', recMenos:'Recoger los otros formatos', recPor_go:'PDF: todo el mundo lo abre, y sale igual en cualquier pantalla y en papel. Es lo que se adjunta a un ticket o se envía por correo.', recPor_docx:'Word: puedes seguir escribiendo encima — el texto todavía va a crecer.', fimTit:'✓ Documento listo', fimResumo:'{0} pantallas', fimFalaOk:'{0} fragmentos de voz', fimFalaNao:'sin voz', fimFalaIndo:'la voz aún se está transcribiendo', fimDoc:'Documento generado: la descarga comenzó.', fimProjSim:'Proyecto guardado — puedes reabrirlo y corregirlo después.', fimProjNao:'Proyecto aún sin guardar. Cerrar esta pestaña termina la posibilidad de reabrirlo.', fimVideo:'El vídeo nunca salió de este ordenador.', fimDeNovo:'Descargar de nuevo', fimProjBtn:'Guardar proyecto para editar después', fimProjDeNovo:'Guardar proyecto otra vez', fimDepoisTit:'Próximos pasos', fimPromptBtn:'Preparar una instrucción para una IA', 
       quietN:'{0} fotograma(s) sin habla fueron descartados.',
       quiet0:'Todos los fotogramas tienen habla en su tramo.',
       quietAudio:'Analizando el audio para encontrar los tramos en silencio…',
@@ -5056,7 +5056,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       sbE3:'{0} campos rellenados', sbE3v:'opcional, en blanco',
       sbE3u:'1 campo rellenado',
       sbE2:'{0} tramos con tiempo', sbE2t:'texto pegado, sin marcas de tiempo', sbE2v:'sin transcripción',
-      sbE1:'{0} fotogramas mantenidos', sbE1v:'todavía sin fotogramas',
+      sbE1:'{0} pantallas capturadas', sbE1c:'{0} pantallas revisadas', sbOk1b:'Revisado — ir a descargar', sbE1v:'todavía sin fotogramas',
       sbOk1:'Listo — ir al habla', sbOk2:'Listo — ir a la identificación', sbOk3:'Listo — ir a generar', sbOk4:'Listo — ir al prompt',
       sb1H:'Revisar los fotogramas', sb2H:'Revisar el habla', sb3H:'Identificar el documento', sb4H:'Generar',
       clipeBotaoOn:'Clip de {0} s activado', clipeBotaoCam:' · con webcam',
@@ -5101,7 +5101,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revTrocarBtn:'Cambió — cambiar la imagen',
       revForaBtn:'Ya no existe — descartar',
       revSairBtn:'Parar la revisión',
-      revFim:'Revisión terminada: {0} confirmados, {1} con imagen nueva, {2} descartados.',
+      revInterrompida:'Revisión interrumpida: {0} de {1} pantallas revisadas. Puedes retomarla cuando quieras.', revFim:'Revisión terminada: {0} confirmados, {1} con imagen nueva, {2} descartados.',
       reabrirLbl:'¿Empezaste antes?',
       reabrirBtn:'Abrir proyecto Walkstamp',
       resetNota:'tira lo que está en pantalla y empieza de cero',
@@ -5318,7 +5318,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} Bildschirme',
       recPipBtn:'Steuerungsfenster zurückholen',
       pipVirarJanela:'Zurück zum Fenster mit allen Schaltflächen — Pause, Mikrofon und zusätzlicher Bildschirm', pipVirarMinima:'Zum Minimalfenster — markieren, zeigen und stoppen', 
-      pipDesfazer:'Letzte Aufnahme rückgängig machen (Schritt oder Bildschirm)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ Schritt {0} rückgängig gemacht', pipDesfeitoTela:'↶ Bildschirm von Schritt {0} rückgängig gemacht', pipNadaDesfazer:'nichts rückgängig zu machen', pipAnotar:'Auf diesen Bildschirm zeigen: Pfeil, Rahmen oder Stift', pipCurtoAnotar:'Zeigen', edTit:'Zeigen in Schritt {0}', edPausado:'Aufnahme pausiert, während Sie zeigen',
+      pipDesfazer:'Letzte Aufnahme rückgängig machen (Schritt oder Bildschirm)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ Schritt {0} rückgängig gemacht', pipDesfeitoTela:'↶ Bildschirm von Schritt {0} rückgängig gemacht', pipNadaDesfazer:'nichts rückgängig zu machen', pipAnotar:'Neuer hervorgehobener Schritt: nimmt diesen Bildschirm auf und pausiert die Aufnahme für Pfeil, Rahmen oder Stift', pipCurtoAnotar:'Hervorheben', edTit:'Zeigen in Schritt {0}', edPausado:'Aufnahme pausiert, während Sie zeigen',
       edTamMenor:'der Browser öffnete {0} statt {1} — ziehen Sie einmal an der Ecke, und diese Größe bleibt',
       edFalhou:'Aufnahme konnte nicht fortgesetzt werden: {0}',
       copiarBtn:'Bildschirm kopieren', copIndo:'wird kopiert…', copFeito:'✓ kopiert — einfach einfügen',
@@ -5604,7 +5604,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       proxVideo:'Das Video ist bereit. Drücken Sie „{0}“, dann erscheinen die Bildschirme hier unten.',
       proxGravando:'Aufnahme läuft. Markieren Sie die Schritte im kleinen Fenster; nach dem Stoppen erscheinen die Bildschirme zum Prüfen.',
       proxTelas:'{0} Bildschirme bereit. Prüfen Sie die wichtigen und scrollen Sie nach unten, um das Dokument herunterzuladen.',
-      proxFim:'Dokument heruntergeladen. Sie können es erneut herunterladen oder das Projekt zum späteren Öffnen sichern.',
+      proxFim:'Dokument erzeugt, Download gestartet. Sie können es erneut herunterladen oder das Projekt zum späteren Öffnen sichern.',
       lockBaixar:'Das Dokument entsteht aus den Bildschirmen — es erscheint hier, sobald sie existieren.',
       dropQuiet:'Ohne Sprache verwerfen',
       ocrBtn:'Text auf dem Bildschirm lesen', ocrCusto:'Text auf dem Bildschirm zu lesen lädt beim ersten Mal einen Leser herunter — danach bleibt er im Browser und die nächsten Male gehen sofort. Das Bild geht nicht hinaus: der Leser kommt herein.',
@@ -5636,7 +5636,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'PDF-Größe', pdfPesoCompleto:'Vollständig (Originalbilder)', pdfPesoLeve:'Leicht (verkleinerte Bilder, für E-Mail)', pdfIndiceLbl:'Inhaltsverzeichnis', pdfTrFimLbl:'Vollständiges Transkript am Ende', pdfTam:' Datei mit {0}.', pHashSubLeve:'SHA-256 jedes ORIGINALBILDS, das im Projekt (.json) gespeichert ist. Dies ist ein leichtes PDF: Seine Bilder wurden verkleinert und haben nicht denselben SHA-256. Zum Prüfen das Originalbild auf walkstamp.com/verificar verwenden — die Berechnung erfolgt in Ihrem Browser, und die Datei verlässt ihn nicht.', grFormato:'Format', fmtLayout:'Layout', fmtPapel:'Papierformat',
       htmlPeso:'Die HTML-Datei wird etwa {0} MB groß: Sie trägt die Bilder als Text in der Datei selbst, und das wiegt ein Drittel mehr als das PDF. Über 10 MB lehnen die meisten Mailserver den Anhang ab — wenn Sie sie per E-Mail versenden, nehmen Sie die .zip, die die Bilder daneben legt.',
       grDoc:'Das Dokument', grEntregar:'In ein anderes System übergeben', grDados:'Daten und Wiederherstellung',
-      jsonBtn:'Zum späteren Öffnen speichern (.json)', recTit:'Für Ihren Fall empfohlen', recTodosBtn:'Alle Formate anzeigen', recMenos:'Andere Formate einklappen', recPor_go:'PDF: Jeder kann es öffnen, und es sieht auf jedem Bildschirm und auf Papier gleich aus. Das hängt man an ein Ticket oder schickt es per E-Mail.', recPor_docx:'Word: Sie können darauf weiterschreiben — der Text wird noch wachsen.', fimTit:'✓ Dokument fertig', fimResumo:'{0} Bildschirme', fimFalaOk:'{0} Sprachabschnitte', fimFalaNao:'ohne Sprache', fimFalaIndo:'Sprache wird noch transkribiert', fimDoc:'Dokument heruntergeladen.', fimProjSim:'Projekt gesichert — Sie können es später erneut öffnen und korrigieren.', fimProjNao:'Projekt noch nicht gesichert. Wird dieser Tab geschlossen, lässt es sich nicht mehr öffnen.', fimVideo:'Das Video hat diesen Rechner nie verlassen.', fimDeNovo:'Erneut herunterladen', fimProjBtn:'Projekt zum späteren Bearbeiten sichern', fimProjDeNovo:'Projekt erneut sichern', fimDepoisTit:'Nächste Schritte', fimPromptBtn:'Anweisung für eine KI vorbereiten', 
+      jsonBtn:'Zum späteren Öffnen speichern (.json)', recTit:'Für Ihren Fall empfohlen', recTodosBtn:'Alle Formate anzeigen', recMenos:'Andere Formate einklappen', recPor_go:'PDF: Jeder kann es öffnen, und es sieht auf jedem Bildschirm und auf Papier gleich aus. Das hängt man an ein Ticket oder schickt es per E-Mail.', recPor_docx:'Word: Sie können darauf weiterschreiben — der Text wird noch wachsen.', fimTit:'✓ Dokument fertig', fimResumo:'{0} Bildschirme', fimFalaOk:'{0} Sprachabschnitte', fimFalaNao:'ohne Sprache', fimFalaIndo:'Sprache wird noch transkribiert', fimDoc:'Dokument erzeugt: der Download wurde gestartet.', fimProjSim:'Projekt gesichert — Sie können es später erneut öffnen und korrigieren.', fimProjNao:'Projekt noch nicht gesichert. Wird dieser Tab geschlossen, lässt es sich nicht mehr öffnen.', fimVideo:'Das Video hat diesen Rechner nie verlassen.', fimDeNovo:'Erneut herunterladen', fimProjBtn:'Projekt zum späteren Bearbeiten sichern', fimProjDeNovo:'Projekt erneut sichern', fimDepoisTit:'Nächste Schritte', fimPromptBtn:'Anweisung für eine KI vorbereiten', 
       quietN:'{0} Screenshot(s) ohne Sprache wurden verworfen.',
       quiet0:'Alle Screenshots haben Sprache im zugehörigen Abschnitt.',
       quietAudio:'Der Ton wird analysiert, um die Abschnitte ohne Sprache zu finden…',
@@ -5695,7 +5695,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       sbE3:'{0} Felder ausgefüllt', sbE3v:'optional, leer',
       sbE3u:'1 Feld ausgefüllt',
       sbE2:'{0} Abschnitte mit Zeitmarke', sbE2t:'eingefügter Text, ohne Zeitmarken', sbE2v:'keine Transkription',
-      sbE1:'{0} Screenshots behalten', sbE1v:'noch keine Screenshots',
+      sbE1:'{0} Bildschirme aufgenommen', sbE1c:'{0} Bildschirme geprüft', sbOk1b:'Geprüft — weiter zum Herunterladen', sbE1v:'noch keine Screenshots',
       sbOk1:'Fertig — weiter zur Transkription', sbOk2:'Fertig — weiter zur Identifikation', sbOk3:'Fertig — weiter zum Erzeugen', sbOk4:'Fertig — weiter zum Prompt',
       sb1H:'Screenshots prüfen', sb2H:'Transkription prüfen', sb3H:'Dokument identifizieren', sb4H:'Erzeugen',
       clipeBotaoOn:'Clip von {0} s aktiv', clipeBotaoCam:' · mit Webcam',
@@ -5740,7 +5740,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revTrocarBtn:'Hat sich geändert — Bild austauschen',
       revForaBtn:'Gibt es nicht mehr — verwerfen',
       revSairBtn:'Prüfung beenden',
-      revFim:'Prüfung abgeschlossen: {0} bestätigt, {1} mit neuem Bild, {2} verworfen.',
+      revInterrompida:'Prüfung unterbrochen: {0} von {1} Bildschirmen geprüft. Sie können jederzeit weitermachen.', revFim:'Prüfung abgeschlossen: {0} bestätigt, {1} mit neuem Bild, {2} verworfen.',
       reabrirLbl:'Schon einmal angefangen?',
       reabrirBtn:'Walkstamp-Projekt öffnen',
       resetNota:'verwirft, was auf dem Bildschirm steht, und beginnt bei null',
@@ -5957,7 +5957,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} écrans',
       recPipBtn:'Rouvrir la fenêtre de contrôle',
       pipVirarJanela:'Revenir à la fenêtre avec tous les boutons — pause, micro et écran supplémentaire', pipVirarMinima:'Passer à la fenêtre minimale — marquer, pointer et arrêter', 
-      pipDesfazer:'Annuler la dernière capture (étape ou écran)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ étape {0} annulée', pipDesfeitoTela:'↶ écran de l’étape {0} annulé', pipNadaDesfazer:'rien à annuler', pipAnotar:'Pointer sur cet écran : flèche, cadre ou stylo', pipCurtoAnotar:'Pointer', edTit:'Pointage à l’étape {0}', edPausado:'enregistrement en pause pendant le pointage',
+      pipDesfazer:'Annuler la dernière capture (étape ou écran)', pipCurtoDesfazer:'↶', pipDesfeitoPasso:'↶ étape {0} annulée', pipDesfeitoTela:'↶ écran de l’étape {0} annulé', pipNadaDesfazer:'rien à annuler', pipAnotar:'Nouvelle étape mise en évidence : capture cet écran et met l’enregistrement en pause pour ajouter flèche, cadre ou stylo', pipCurtoAnotar:'Surligner', edTit:'Pointage à l’étape {0}', edPausado:'enregistrement en pause pendant le pointage',
       edTamMenor:'le navigateur a ouvert {0} au lieu de {1} — tirez le coin une fois et cette taille est conservée',
       edFalhou:'impossible de reprendre l’enregistrement : {0}',
       copiarBtn:'Copier l’écran', copIndo:'copie…', copFeito:'✓ copié — il suffit de coller',
@@ -6243,7 +6243,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       proxVideo:'La vidéo est prête. Appuyez sur « {0} » et les écrans apparaissent ci-dessous.',
       proxGravando:'Enregistrement en cours. Marquez les étapes depuis la petite fenêtre; à l’arrêt, les écrans apparaissent pour vérification.',
       proxTelas:'{0} écrans prêts. Vérifiez ceux qui comptent puis descendez pour télécharger le document.',
-      proxFim:'Document téléchargé. Vous pouvez le télécharger à nouveau, ou enregistrer le projet pour le rouvrir plus tard.',
+      proxFim:'Document généré, téléchargement lancé. Vous pouvez le télécharger à nouveau, ou enregistrer le projet pour le rouvrir plus tard.',
       lockBaixar:'Le document est construit à partir des écrans — il apparaît ici dès qu’ils existent.',
       dropQuiet:'Écarter les captures sans parole',
       ocrBtn:'Lire le texte à l’écran', ocrCusto:'Lire le texte à l’écran télécharge un lecteur la première fois — ensuite il reste dans le navigateur et les suivantes sont immédiates. L’image ne sort pas d’ici : c’est le lecteur qui entre.',
@@ -6275,7 +6275,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'Taille du PDF', pdfPesoCompleto:'Complet (images originales)', pdfPesoLeve:'Léger (images réduites, pour l’e-mail)', pdfIndiceLbl:'Index', pdfTrFimLbl:'Transcription complète à la fin', pdfTam:' Fichier de {0}.', pHashSubLeve:'SHA-256 de chaque image ORIGINALE, celle gardée dans le projet (.json). Ceci est un PDF léger : ses images ont été réduites et n’ont pas le même SHA-256. Pour vérifier, utilisez l’image originale sur walkstamp.com/verificar — le calcul se fait dans votre navigateur, et le fichier n’en sort pas.', grFormato:'Format', fmtLayout:'Mise en page', fmtPapel:'Format de papier',
       htmlPeso:'Le HTML fera environ {0} Mo : il porte les images à l’intérieur du fichier lui-même, en texte, ce qui pèse un tiers de plus que le PDF. Au-delà de 10 Mo, la plupart des messageries refusent la pièce jointe — pour un envoi par courriel, utilisez le .zip, qui garde les images à côté.',
       grDoc:'Le document', grEntregar:'Livrer dans un autre système', grDados:'Données et récupération',
-      jsonBtn:'Enregistrer pour rouvrir plus tard (.json)', recTit:'Recommandé pour votre cas', recTodosBtn:'Voir tous les formats', recMenos:'Replier les autres formats', recPor_go:'PDF : tout le monde l’ouvre, et il s’affiche pareil sur tout écran et sur papier. C’est ce qu’on joint à un ticket ou envoie par e-mail.', recPor_docx:'Word : vous pouvez continuer à écrire dessus — le texte va encore grandir.', fimTit:'✓ Document prêt', fimResumo:'{0} écrans', fimFalaOk:'{0} passages de parole', fimFalaNao:'sans parole', fimFalaIndo:'la parole est encore en transcription', fimDoc:'Document téléchargé.', fimProjSim:'Projet enregistré — vous pourrez le rouvrir et le corriger plus tard.', fimProjNao:'Projet pas encore enregistré. Fermer cet onglet met fin à la possibilité de le rouvrir.', fimVideo:'La vidéo n’a jamais quitté cet ordinateur.', fimDeNovo:'Télécharger à nouveau', fimProjBtn:'Enregistrer le projet pour l’éditer plus tard', fimProjDeNovo:'Enregistrer le projet à nouveau', fimDepoisTit:'Étapes suivantes', fimPromptBtn:'Préparer une instruction pour une IA', 
+      jsonBtn:'Enregistrer pour rouvrir plus tard (.json)', recTit:'Recommandé pour votre cas', recTodosBtn:'Voir tous les formats', recMenos:'Replier les autres formats', recPor_go:'PDF : tout le monde l’ouvre, et il s’affiche pareil sur tout écran et sur papier. C’est ce qu’on joint à un ticket ou envoie par e-mail.', recPor_docx:'Word : vous pouvez continuer à écrire dessus — le texte va encore grandir.', fimTit:'✓ Document prêt', fimResumo:'{0} écrans', fimFalaOk:'{0} passages de parole', fimFalaNao:'sans parole', fimFalaIndo:'la parole est encore en transcription', fimDoc:'Document généré : le téléchargement a commencé.', fimProjSim:'Projet enregistré — vous pourrez le rouvrir et le corriger plus tard.', fimProjNao:'Projet pas encore enregistré. Fermer cet onglet met fin à la possibilité de le rouvrir.', fimVideo:'La vidéo n’a jamais quitté cet ordinateur.', fimDeNovo:'Télécharger à nouveau', fimProjBtn:'Enregistrer le projet pour l’éditer plus tard', fimProjDeNovo:'Enregistrer le projet à nouveau', fimDepoisTit:'Étapes suivantes', fimPromptBtn:'Préparer une instruction pour une IA', 
       quietN:'{0} capture(s) sans parole ont été écartées.',
       quiet0:'Toutes les captures ont de la parole dans le segment correspondant.',
       quietAudio:'Analyse de l’audio pour repérer les passages sans parole…',
@@ -6334,7 +6334,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       sbE3:'{0} champs remplis', sbE3v:'facultatif, vide',
       sbE3u:'1 champ rempli',
       sbE2:'{0} segments horodatés', sbE2t:'texte collé, sans marquage temporel', sbE2v:'sans transcription',
-      sbE1:'{0} captures gardées', sbE1v:'aucune capture pour l’instant',
+      sbE1:'{0} écrans capturés', sbE1c:'{0} écrans vérifiés', sbOk1b:'Vérifié — passer au téléchargement', sbE1v:'aucune capture pour l’instant',
       sbOk1:'Terminé — passer à la parole', sbOk2:'Terminé — passer à l’identification', sbOk3:'Terminé — passer à la génération', sbOk4:'Terminé — passer au prompt',
       sb1H:'Vérifier les captures', sb2H:'Réviser la parole', sb3H:'Identifier le document', sb4H:'Générer',
       clipeBotaoOn:'Clip de {0} s activé', clipeBotaoCam:' · avec webcam',
@@ -6379,7 +6379,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revTrocarBtn:'A changé — remplacer l’image',
       revForaBtn:'N’existe plus — écarter',
       revSairBtn:'Arrêter la révision',
-      revFim:'Révision terminée : {0} confirmées, {1} avec une nouvelle image, {2} écartées.',
+      revInterrompida:'Révision interrompue : {0} écrans vérifiés sur {1}. Vous pouvez la reprendre quand vous voulez.', revFim:'Révision terminée : {0} confirmées, {1} avec une nouvelle image, {2} écartées.',
       reabrirLbl:'Vous aviez déjà commencé ?',
       reabrirBtn:'Ouvrir un projet Walkstamp',
       resetNota:'jette ce qui est à l’écran et repart de zéro',
@@ -9419,7 +9419,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-30';
+  const VERSAO = '2026.12.02-33';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -18173,6 +18173,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      `typeof` estoura. Um guarda que parecia defensivo teria derrubado o script
      inteiro na primeira carga. */
   const sbDito = [false, false, false, false];
+  /* B84 (16) — "capturada" não é "conferida". O subpasso 1 acendia verde só
+     por existir quadro mantido, e a tela dizia "conferido" sobre telas que
+     ninguém olhou. Agora ele acende quando a revisão tela por tela chega ao fim
+     ou quando a pessoa diz "Conferi". */
+  let revisaoFeita = false;
 
   function pintarSubpassos(){
     if (!$('sb1')) return;
@@ -18180,8 +18185,9 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     const cues = parseTranscript($('tr').value).cues;
     const ev = (typeof evDados === 'function') ? evDados() : { algum:false, linhas:[] };
     const n3 = ev.digitado || 0;
+    const conferiu = keep.length > 0 && (sbDito[0] || revisaoFeita);
     const est = [
-      keep.length ? t('sbE1', keep.length) : t('sbE1v'),
+      keep.length ? t(conferiu ? 'sbE1c' : 'sbE1', keep.length) : t('sbE1v'),
       cues.length ? t('sbE2', cues.length) : ($('tr').value.trim() ? t('sbE2t') : t('sbE2v')),
       n3 ? t(n3 === 1 ? 'sbE3u' : 'sbE3', n3) : t('sbE3v'),
       baixouAlgo ? t('sbE4') : t('sbE4v')
@@ -18206,7 +18212,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
 
        E a declaração é apagada junto com os quadros (`esqueceuOQueGerou`), pelo
        motivo do primeiro parágrafo. */
-    const feito = [keep.length > 0,
+    const feito = [conferiu,
                    cues.length > 0 || !!$('tr').value.trim() || sbDito[1],
                    n3 > 0 || sbDito[2],
                    baixouAlgo];
@@ -18214,6 +18220,17 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       const el = $('sbEst' + (i + 1)); if (el) el.textContent = txt;
       const d = $('sb' + (i + 1)); if (d) d.classList.toggle('feito', feito[i]);
     });
+    /* B84 (4) — o "Pronto" do subpasso 1 leva a baixar. A fala e a
+       identificação são complementos opcionais; conduzir até elas era um desvio
+       entre a conferência e o PDF. Nos cenários com identificação (evidência,
+       sessão de usabilidade) ela faz parte do documento, e o caminho antigo
+       continua. */
+    const ok1 = document.querySelector('.sbOk[data-sb="1"]');
+    if (ok1) ok1.textContent = t(sbOk1Direto() ? 'sbOk1b' : 'sbOk1');
+  }
+  function sbOk1Direto(){
+    const m = (typeof MODELOS !== 'undefined' && $('modelo')) ? MODELOS[$('modelo').value] : null;
+    return !(m && m.ev);
   }
   /* A ÚNICA das quatro bolinhas que é guardada, e não calculada — porque "esta
      pessoa já baixou alguma coisa" não dá para deduzir olhando a tela. Por ser
@@ -18453,6 +18470,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        preenchida" sobreviveria a um documento que não existe mais, que é
        exatamente o defeito que o cálculo existia para evitar. */
     sbDito.fill(false);
+    revisaoFeita = false;
     const st = $('pdfStatus'); if (st) st.textContent = '';
   }
 
@@ -18460,9 +18478,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     b2.onclick = () => {
       const n = +b2.dataset.sb;
       sbDito[n - 1] = true;
-      const eu = $('sb' + n), prox = $('sb' + (n + 1));
+      const eu = $('sb' + n);
+      const prox = (n === 1 && sbOk1Direto()) ? $('sb4') : $('sb' + (n + 1));
       if (eu) eu.open = false;
-      if (prox) { prox.open = true; irPara('sb' + (n + 1), true); }
+      if (prox) { prox.open = true; irPara(prox.id, true); }
       /* O quarto não tem "próximo" dentro do cartão: o que vem depois dele é o
          cartão 4, o prompt para a IA. Sem esta linha o caminho conduzia até o
          penúltimo passo e largava no último — o que é pior do que não conduzir,
@@ -19004,6 +19023,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   }
 
   $('modelo').onchange = () => {
+    /* B84: o rótulo do "Pronto" do subpasso 1 depende do cenário. */
+    setTimeout(() => { if (typeof pintarSubpassos === 'function') pintarSubpassos(); }, 0);
     const m = modeloAtual();
     ritmoDoCenario();
     $('layout').value = m.layout;
@@ -21444,8 +21465,13 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   document.addEventListener('keydown', e => {
     if ($('lente').classList.contains('hide')) return;
     if (e.key === 'Escape') { e.preventDefault(); fecharLente(); }
-    // setas só quando o foco não está num campo de texto
-    if (e.target.tagName === 'INPUT') return;
+    /* Setas e P só quando o foco NÃO está num campo de texto. Até o Build 84 a
+       guarda olhava só o INPUT: na anotação (um TEXTAREA), digitar "passo"
+       virava o passo no "p" e as setas pulavam de tela em vez de mover o
+       cursor. */
+    const tg = e.target;
+    if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' ||
+               tg.tagName === 'SELECT' || tg.isContentEditable)) return;
     if (e.key === 'ArrowLeft')  { e.preventDefault(); $('lentePrev').click(); }
     if (e.key === 'ArrowRight') { e.preventDefault(); $('lenteProx').click(); }
     /* P de PASSO. Quem revisa quarenta quadros faz este gesto quarenta vezes,
@@ -22156,18 +22182,30 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     const kept = frames.filter(f => f.keep);
     if (semQuadros('movMsg')) return;
     revI = 0;
-    revConta = { igual: 0, trocada: 0, fora: 0 };
+    revConta = { igual: 0, trocada: 0, fora: 0, total: kept.length };
     $('revBox').classList.remove('hide');
     $('revSair').textContent = t('revSairBtn');
     revPintar();
-    irPara('prevCard', true);
+    /* B84 (3) — direto ao quadro de revisão. Ir ao topo do cartão deixava a
+       caixa depois das ferramentas de organização, e a pessoa rolava para achar
+       o que tinha acabado de abrir. O foco vai para o botão principal. */
+    irPara('revBox', true);
+    const bIg = $('revIgual'); if (bIg) bIg.focus({ preventScroll: true });
   }
 
+  /* B84 (2) — `fim` é 'interrompida' quando a pessoa aperta "Parar a
+     revisão". Antes as duas saídas diziam "Revisão concluída", e uma revisão
+     parada na terceira tela de doze era anunciada como feita. */
   function revFechar(fim){
     revI = -1;
     $('revBox').classList.add('hide');
-    if (fim && revConta) {
+    if (fim === 'interrompida' && revConta) {
+      const vistas = revConta.igual + revConta.trocada + revConta.fora;
+      $('movMsg').textContent = t('revInterrompida', vistas, revConta.total);
+    } else if (fim && revConta) {
       $('movMsg').textContent = t('revFim', revConta.igual, revConta.trocada, revConta.fora);
+      revisaoFeita = true;
+      if (typeof pintarSubpassos === 'function') pintarSubpassos();
     }
     revConta = null;
     render();
@@ -22248,7 +22286,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     }
     revAbrir();
   };
-  $('revSair').onclick = () => revFechar(true);
+  $('revSair').onclick = () => revFechar('interrompida');
 
   $('revIgual').onclick = () => { if (revConta) revConta.igual++; revAvancar(); };
 

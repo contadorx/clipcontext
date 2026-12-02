@@ -167,6 +167,34 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 84 — os consertos rápidos do layout *(02/12)*
+
+Da análise de layout e uso de 02/12 (mock em `mock-layout-84-88.html`). Os
+números entre parênteses são os itens dela.
+
+- **(1) A anotação da lente aceita texto.** A guarda do teclado olhava só o
+  INPUT: no campo da anotação, digitar "passo" virava o passo no "p", e as
+  setas pulavam de tela em vez de mover o cursor.
+- **(3) "Revisar tela por tela" abre no quadro**, com o foco no botão
+  principal. Antes rolava até o topo do cartão, e o quadro ficava depois das
+  ferramentas.
+- **(2) "Parar a revisão" diz "interrompida: 1 de 4 telas conferidas"**, e não
+  mais "Revisão concluída".
+- **(16) Capturada não é conferida.** O subpasso 1 dizia "N quadros mantidos" e
+  ficava verde só por haver quadro. Agora diz "N telas capturadas", e fica
+  verde ("N telas conferidas") quando a revisão chega ao fim ou quando a
+  pessoa aperta "Conferi".
+- **(4) No Passo a passo, o "Pronto" do subpasso 1 vira "Conferi — ir para
+  baixar"** e leva ao gerar. Na evidência e na sessão de usabilidade a
+  identificação faz parte do documento, e o caminho pela fala continua.
+- **(6) "Apontar" virou "Destacar"**, com a dica "Novo passo com destaque:
+  captura esta tela e pausa a gravação…". O botão sempre criou um passo novo,
+  e o nome não dizia isso.
+- **(27) "Documento baixado" virou "Documento gerado: o download foi
+  iniciado."** O navegador não confirma que o arquivo foi salvo.
+- **Réguas:** `b84.mjs` (nova, porta 8700) cobre os seis primeiros; `ux`,
+  `conclusao`, `etapas` e `edicaoaovivo` acompanham os textos novos.
+
 ### Build 83 — terminar o produto *(02/12)*
 
 Pedido: *"já publiquei, estou esperando os ajustes do produto, me dá as

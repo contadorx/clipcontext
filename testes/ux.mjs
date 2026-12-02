@@ -91,9 +91,12 @@ ok('gerar virou a etapa 3', (await pg.locator('#cardBaixar details.sub').count()
 ok('todos nascem abertos', (await pg.locator('#prevCard details.sub[open]').count()) === 3,
    String(await pg.locator('#prevCard details.sub[open]').count()));
 ok('e o de gerar também', (await pg.locator('#cardBaixar details.sub[open]').count()) === 1);
-ok('o primeiro diz quantos quadros', /3 quadros mantidos/.test(await pg.locator('#sbEst1').textContent()),
+ok('o primeiro diz quantas telas foram capturadas', /3 telas capturadas/.test(await pg.locator('#sbEst1').textContent()),
    await pg.locator('#sbEst1').textContent());
-ok('e já está marcado como feito', await pg.locator('#sb1').evaluate(e=>e.classList.contains('feito')));
+/* B84: capturar não é conferir. O verde do subpasso 1 só vem com a revisão
+   concluída ou com o "Conferi". */
+ok('e ainda NÃO está marcado como feito (capturada não é conferida)',
+   !(await pg.locator('#sb1').evaluate(e=>e.classList.contains('feito'))));
 ok('o segundo diz que não há transcrição', /sem transcrição/.test(await pg.locator('#sbEst2').textContent()),
    await pg.locator('#sbEst2').textContent());
 ok('o quarto diz que não há documento', /nenhum documento/.test(await pg.locator('#sbEst4').textContent()));
@@ -108,7 +111,11 @@ ok('e está no subpasso 1', (await pg.locator('#sb1 #revisar').count()) === 1);
 console.log('\n[4] concluir um subpasso leva ao seguinte');
 await pg.locator('#sb1 .sbOk').click(); await pg.waitForTimeout(400);
 ok('o primeiro fechou', (await pg.locator('#sb1').evaluate(e=>e.open)) === false);
-ok('e o segundo abriu', (await pg.locator('#sb2').evaluate(e=>e.open)) === true);
+ok('e o segundo abriu (na evidência, a identificação faz parte)', (await pg.locator('#sb2').evaluate(e=>e.open)) === true);
+ok('o primeiro agora está feito e diz conferidas',
+   (await pg.locator('#sb1').evaluate(e=>e.classList.contains('feito'))) &&
+   /3 telas conferidas/.test(await pg.locator('#sbEst1').textContent()),
+   await pg.locator('#sbEst1').textContent());
 await pg.fill('#tr','WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nabri a tela');
 await pg.dispatchEvent('#tr','input'); await pg.waitForTimeout(400);
 ok('o estado do segundo acompanha', /1 trechos com tempo/.test(await pg.locator('#sbEst2').textContent()),
