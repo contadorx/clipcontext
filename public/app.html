@@ -3884,7 +3884,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pEvid:'Identificação', pStart:'Início da gravação', pHash:'SHA-256 da imagem',
       pWhen:'Tempo decorrido', pRelogio:'Hora de relógio', pStep:'{0} de {1}',
       pHashH:'Impressões digitais das imagens',
-      pHashSub:'SHA-256 de cada imagem como ela está neste documento. Serve para conferir depois que a imagem não foi trocada; não é assinatura eletrônica e não atesta conformidade com norma nenhuma. Para conferir sem instalar nada, abra walkstamp.com/verificar e solte a imagem lá — a conta é feita no seu navegador, e o arquivo não sai dele.',
+      pHashSub:'SHA-256 de cada imagem ORIGINAL, a que vai no pacote .zip e no projeto .json. O PDF guarda os pixels das imagens, e não os arquivos delas: por isso a conferência se faz com o .zip ou o .json, em walkstamp.com/verificar — a conta é feita no seu navegador, e o arquivo não sai dele. Serve para mostrar que nenhuma imagem foi trocada; não é assinatura eletrônica e não atesta conformidade com norma nenhuma.',
       pNoteRel:'A hora de relógio de cada imagem é o início informado da gravação somado ao tempo decorrido. O documento registra o que foi capturado; a trilha de aprovação continua no seu sistema de mudanças.',
       gEvid:'Montar a ata de evidência de teste',
       modelH:'Modelo de saída',
@@ -4518,7 +4518,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pEvid:'Identification', pStart:'Recording started at', pHash:'Image SHA-256',
       pWhen:'Elapsed', pRelogio:'Clock time', pStep:'{0} of {1}',
       pHashH:'Image fingerprints',
-      pHashSub:'SHA-256 of each image exactly as it appears in this document. It lets you check later that an image was not swapped; it is not an electronic signature and does not certify compliance with any standard. To check without installing anything, open walkstamp.com/verificar and drop the image there — the sum is computed in your browser, and the file never leaves it.',
+      pHashSub:'SHA-256 of each ORIGINAL image, the one in the .zip package and the .json project. The PDF stores the images’ pixels, not their files: that is why the check is made with the .zip or the .json, at walkstamp.com/verificar — the computation happens in your browser, and the file does not leave it. It shows that no image was swapped; it is not an electronic signature and does not attest compliance with any standard.',
       pNoteRel:'The clock time of each image is the stated recording start plus the elapsed time. This document records what was captured; the approval trail stays in your change management system.',
       gEvid:'Write the test evidence record',
       modelH:'Output model',
@@ -5152,7 +5152,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pEvid:'Identificación', pStart:'Inicio de la grabación', pHash:'SHA-256 de la imagen',
       pWhen:'Tiempo transcurrido', pRelogio:'Hora de reloj', pStep:'{0} de {1}',
       pHashH:'Huellas digitales de las imágenes',
-      pHashSub:'SHA-256 de cada imagen tal como aparece en este documento. Sirve para comprobar después que la imagen no fue sustituida; no es firma electrónica ni certifica conformidad con ninguna norma. Para comprobarlo sin instalar nada, abre walkstamp.com/verificar y suelta ahí la imagen — la suma se calcula en tu navegador y el archivo no sale de él.',
+      pHashSub:'SHA-256 de cada imagen ORIGINAL, la que va en el paquete .zip y en el proyecto .json. El PDF guarda los píxeles de las imágenes, no sus archivos: por eso la comprobación se hace con el .zip o el .json, en walkstamp.com/verificar — la cuenta se hace en tu navegador, y el archivo no sale de él. Sirve para mostrar que ninguna imagen se cambió; no es firma electrónica y no certifica conformidad con ninguna norma.',
       pNoteRel:'La hora de reloj de cada imagen es el inicio indicado de la grabación más el tiempo transcurrido. El documento registra lo que se capturó; la traza de aprobación sigue en tu sistema de cambios.',
       gEvid:'Redactar el acta de evidencia de prueba',
       modelH:'Modelo de salida',
@@ -5791,7 +5791,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pEvid:'Identifikation', pStart:'Beginn der Aufnahme', pHash:'SHA-256 des Bildes',
       pWhen:'Verstrichene Zeit', pRelogio:'Uhrzeit', pStep:'{0} von {1}',
       pHashH:'Prüfsummen der Bilder',
-      pHashSub:'SHA-256 jedes Bildes genau so, wie es in diesem Dokument steht. Damit lässt sich später prüfen, dass das Bild nicht ausgetauscht wurde; es ist keine elektronische Signatur und bescheinigt keine Konformität mit irgendeiner Norm. Zum Prüfen ohne Installation öffnen Sie walkstamp.com/verificar und legen das Bild dort ab — die Summe wird in Ihrem Browser berechnet, die Datei verlässt ihn nicht.',
+      pHashSub:'SHA-256 jedes ORIGINALBILDS, das im .zip-Paket und im .json-Projekt liegt. Das PDF speichert die Pixel der Bilder, nicht ihre Dateien: Deshalb wird mit dem .zip oder dem .json auf walkstamp.com/verificar geprüft — die Berechnung erfolgt in Ihrem Browser, und die Datei verlässt ihn nicht. Es zeigt, dass kein Bild ausgetauscht wurde; es ist keine elektronische Signatur und bescheinigt keine Normkonformität.',
       pNoteRel:'Die Uhrzeit jedes Bildes ist der angegebene Beginn der Aufnahme plus die verstrichene Zeit. Das Dokument hält fest, was erfasst wurde; die Freigabekette bleibt in Ihrem Änderungsmanagement.',
       gEvid:'Das Protokoll des Testnachweises erstellen',
       modelH:'Art der Ausgabe',
@@ -6430,7 +6430,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pEvid:'Identification', pStart:'Début de l’enregistrement', pHash:'SHA-256 de l’image',
       pWhen:'Temps écoulé', pRelogio:'Heure d’horloge', pStep:'{0} sur {1}',
       pHashH:'Empreintes des images',
-      pHashSub:'SHA-256 de chaque image telle qu’elle figure dans ce document. Cela permet de vérifier plus tard qu’une image n’a pas été remplacée ; ce n’est pas une signature électronique et cela n’atteste la conformité à aucune norme. Pour vérifier sans rien installer, ouvrez walkstamp.com/verificar et déposez-y l’image — la somme est calculée dans votre navigateur, et le fichier n’en sort pas.',
+      pHashSub:'SHA-256 de chaque image ORIGINALE, celle du paquet .zip et du projet .json. Le PDF conserve les pixels des images, pas leurs fichiers : c’est pourquoi la vérification se fait avec le .zip ou le .json, sur walkstamp.com/verificar — le calcul se fait dans votre navigateur, et le fichier n’en sort pas. Cela montre qu’aucune image n’a été remplacée ; ce n’est pas une signature électronique et cela n’atteste la conformité à aucune norme.',
       pNoteRel:'L’heure d’horloge de chaque image est le début d’enregistrement déclaré plus le temps écoulé. Ce document consigne ce qui a été capturé ; la piste d’approbation reste dans votre système de gestion des changements.',
       gEvid:'Rédiger le compte rendu de preuve de test',
       modelH:'Modèle de document',
@@ -9419,7 +9419,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-26';
+  const VERSAO = '2026.12.02-29';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -22354,12 +22354,36 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   function achar(w,n){ while(w && n-- > 0){ if(w.API) return w.API; w = w.parent !== w ? w.parent : null; } return null; }
   var api = achar(window,7) || (window.opener ? achar(window.opener,7) : null);
   if(!api) return;                       // fora de um LMS: o documento vale sozinho
+  /* Build 83 (A21): concluído só quando o fim do guia aparece na tela. Antes
+     ele marcava "completed" ao abrir: o LMS dizia que o aluno tinha feito o
+     curso quem só abriu e fechou. Ao abrir, "incomplete"; o último elemento da
+     página entrando na tela vira "completed". Sem IntersectionObserver (LMS
+     muito antigo), vale o comportamento de antes. */
+  var feito = false;
+  function concluir(){
+    if (feito) return; feito = true;
+    try{ api.LMSSetValue('cmi.core.lesson_status','completed'); api.LMSCommit(''); }catch(e){}
+  }
   try{
     api.LMSInitialize('');
-    api.LMSSetValue('cmi.core.lesson_status','completed');
-    api.LMSCommit('');
+    var antes = '';
+    try{ antes = api.LMSGetValue('cmi.core.lesson_status') || ''; }catch(e){}
+    if (antes === 'completed' || antes === 'passed') feito = true;
+    else { api.LMSSetValue('cmi.core.lesson_status','incomplete'); api.LMSCommit(''); }
     window.addEventListener('unload', function(){ try{ api.LMSFinish(''); }catch(e){} });
   }catch(e){}
+  function vigiar(){
+    var alvos = document.body ? document.body.children : [];
+    var fim = alvos.length ? alvos[alvos.length - 1] : null;
+    while (fim && fim.tagName === 'SCRIPT') fim = fim.previousElementSibling;
+    if (!fim || !('IntersectionObserver' in window)) { concluir(); return; }
+    var io = new IntersectionObserver(function(es){
+      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { concluir(); io.disconnect(); }
+    });
+    io.observe(fim);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigiar);
+  else vigiar();
 })();`;
 
   /* O mesmo escape do .docx, que já existe mais abaixo com este nome. Aqui vale

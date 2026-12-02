@@ -92,8 +92,11 @@ try {
     const txtLeve = execSync('pdftotext /tmp/pdfperfis-hleve.pdf -', { encoding: 'utf8' });
     const txtCompleto = execSync('pdftotext /tmp/pdfperfis-hcompleto.pdf -', { encoding: 'utf8' });
     ok('há página de hashes', /SHA-256/.test(txtCompleto));
-    ok('o leve diz que os hashes são das imagens originais', /ORIGINAL/.test(txtLeve));
-    ok('o completo não diz isso', !/ORIGINAL/.test(txtCompleto));
+    /* Desde o Build 83 os dois dizem que o hash é da imagem ORIGINAL (o PDF
+       guarda pixels, não arquivos); o leve diz ALÉM disso que é um PDF leve. */
+    ok('o leve diz que os hashes são das imagens originais', /ORIGINAL/.test(txtLeve) && /PDF\s+leve/.test(txtLeve));
+    ok('o completo também aponta a imagem original, sem se dizer leve',
+       /ORIGINAL/.test(txtCompleto) && !/PDF\s+leve/.test(txtCompleto));
   }
 
   console.log('\n[4] sem índice e sem transcrição no fim');

@@ -167,6 +167,41 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 83 — terminar o produto *(02/12)*
+
+Pedido: *"já publiquei, estou esperando os ajustes do produto, me dá as
+decisões; no WordPress o artigo está lá porém não é apresentado"*. As
+decisões foram tomadas aqui, e estão abaixo.
+
+- **O artigo que não aparecia.** O blog em português mostrava só a categoria
+  `pt`, e um artigo escrito direto no WordPress nasce em "Sem categoria": ele
+  existia no painel e ficava fora da lista. Agora português é tudo o que não
+  é `en`. (O site no ar não abre desta sessão; a causa foi achada no código.)
+- **Itálico com asterisco no blog.** O conversor só aceitava `_assim_`, e os
+  textos usam `*assim*`: os asteriscos apareciam no artigo publicado. Agora
+  viram itálico (`lib/blog.ts`).
+- **O tema atualiza o site já publicado, sem tocar no que foi editado.** Antes,
+  reenviar o tema só criava o que faltava; a correção nunca chegava. Agora,
+  quando a versão do conteúdo muda, cada página e post importado é reescrito
+  SÓ se ninguém o editou (o tema anota quantas revisões havia quando ele mesmo
+  escreveu; revisão a mais é edição, e a edição vence). Com as revisões do
+  WordPress desligadas, não reescreve nada. Tema 1.1.
+- **Decisão: A11/A12, a verificação — o caminho 1, deixar claro.** O texto da
+  página de hashes do PDF dizia "a imagem como ela está neste documento" e
+  mandava soltar "a imagem" no verificador; o PDF guarda pixels, não o
+  arquivo, e o hash não bateria. Agora diz que o hash é da imagem ORIGINAL (a
+  do `.zip` e do `.json`) e que a conferência se faz com eles, nos cinco
+  idiomas. A "impressão do documento" do A12 já não existia (saiu no Build 71).
+  O arquivo de conferência do documento inteiro fica para quando uma
+  auditoria pedir.
+- **Decisão: A21, o SCORM.** Ao abrir, "em andamento"; "concluído" só quando o
+  fim do guia aparece na tela. Sem `IntersectionObserver`, como antes.
+- **Decisão: A19 (sessões longas) e A17 (tamanho real da janelinha no
+  Windows)** ficam como medição, não como build: precisam de uma gravação
+  longa de verdade e de um navegador com interface, que esta máquina não tem.
+- **Réguas:** `scorm.mjs` cobra o "em andamento" ao abrir e o "concluído" no
+  fim; `pdfperfis.mjs` acompanha o texto novo dos hashes.
+
 ### Build 82 — a ferramenta mais leve *(02/12)*
 
 - **A24, o publicado sem comentários:** o pacote da HostGator sai sem os

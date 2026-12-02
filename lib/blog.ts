@@ -120,6 +120,11 @@ function linha(txt: string): string {
     return `<a href="${href}"${fora ? ' target="_blank" rel="noopener noreferrer"' : ''}>${txt2}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  /* O itálico com UM asterisco. Só o sublinhado virava itálico, e os textos do
+     blog escrevem `*"criar pedido de venda"*`: os asteriscos apareciam no
+     artigo publicado. Abre e fecha colado no texto, para `2 * 3` não virar
+     itálico. */
+  s = s.replace(/\*(?=\S)([^*\n]+?)(?<=\S)\*/g, '<em>$1</em>');
   s = s.replace(/(^|[\s(])_([^_]+)_(?=[\s.,;:!?)]|$)/g, '$1<em>$2</em>');
   return s;
 }

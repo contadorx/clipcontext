@@ -63,7 +63,7 @@ const idx = execSync('unzip -p /tmp/scorm.zip index.html', {encoding:'utf8'});
 ok('o conteúdo é o HTML autocontido', /<img src="data:image\/(jpeg|png)/.test(idx));
 ok('e ele chama o scorm.js', /<script src="scorm\.js"><\/script>/.test(idx));
 const js = execSync('unzip -p /tmp/scorm.zip scorm.js', {encoding:'utf8'});
-ok('o js marca completed', /lesson_status','completed'/.test(js));
+ok('o js marca completed (no fim do guia)', /lesson_status','completed'/.test(js) && /IntersectionObserver/.test(js));
 
 console.log('\n[4] fora de um LMS o documento continua valendo');
 {
@@ -94,13 +94,23 @@ console.log('\n[5] dentro de um LMS de mentira, ele avisa a conclusão');
       LMSGetValue: () => '', LMSGetLastError: () => '0'
     };
   });
+  /* Build 83 (A21): abrir NÃO conclui. Concluído é quando o fim do guia
+     aparece na tela; antes disso, "incomplete". A janela pequena garante que
+     o fim começa fora da tela. */
+  await pg3.setViewportSize({ width: 900, height: 400 });
   await pg3.goto('file://' + dir + '/index.html');
-  await pg3.waitForTimeout(400);
-  const ch = await pg3.evaluate(() => window.__chamadas);
-  console.log('     ' + ch.join(' → '));
+  await pg3.waitForTimeout(600);
+  const ch = await pg3.evaluate(() => window.__chamadas.slice());
+  console.log('     ao abrir: ' + ch.join(' → '));
   ok('inicializou a sessão', ch.includes('init'));
-  ok('marcou como concluído', ch.includes('cmi.core.lesson_status=completed'));
-  ok('e gravou', ch.includes('commit'));
+  ok('ao abrir, fica "em andamento"', ch.includes('cmi.core.lesson_status=incomplete'));
+  ok('e não marca concluído só por abrir', !ch.includes('cmi.core.lesson_status=completed'));
+  await pg3.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await pg3.waitForTimeout(600);
+  const ch2 = await pg3.evaluate(() => window.__chamadas.slice());
+  console.log('     no fim: ' + ch2.slice(ch.length).join(' → '));
+  ok('chegando ao fim do guia, marca como concluído', ch2.includes('cmi.core.lesson_status=completed'));
+  ok('e gravou', ch2.filter((c) => c === 'commit').length >= 2);
   await pg3.close();
 }
 

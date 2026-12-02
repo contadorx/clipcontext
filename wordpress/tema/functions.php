@@ -83,6 +83,7 @@ function ws_instalar() {
             update_post_meta($id, '_ws_ogdesc', wp_slash($p['ogdesc']));
             update_post_meta($id, '_ws_ogtipo', $p['ogtipo']);
             update_post_meta($id, '_ws_bruto', '1');
+            ws_marcar_revisoes($id);
             if ($p['antes'] !== '') update_post_meta($id, '_ws_antes', wp_slash($p['antes']));
         }
         $ids[$p['chave'] . '|' . $p['lang']] = $id;
@@ -105,6 +106,7 @@ function ws_instalar() {
         update_post_meta($id, '_ws_capa', $p['capa']);
         update_post_meta($id, '_ws_minutos', (int) $p['minutos']);
         update_post_meta($id, '_ws_atualizado', $p['atualizado']);
+        ws_marcar_revisoes($id);
     }
     kses_init_filters();
 
@@ -135,6 +137,54 @@ function ws_instalar() {
     flush_rewrite_rules();
 }
 add_action('after_switch_theme', 'ws_instalar');
+
+/* ---- 1b. ATUALIZAR O QUE VEIO DO SITE, SEM TOCAR NO QUE VOCÊ EDITOU --------
+ *
+ * O tema novo traz o conteúdo corrigido (um texto do blog com itálico, uma
+ * página legal revista). Reativar só criava o que faltava, então a correção
+ * nunca chegava a um site já publicado. Agora, quando a versão do conteúdo
+ * muda, cada página e post importado é reescrito, MAS SÓ SE NINGUÉM O EDITOU:
+ * o WordPress guarda uma revisão a cada vez que alguém salva, e o tema anota
+ * quantas havia quando ele mesmo escreveu. Revisão a mais é edição sua, e a
+ * edição vence. */
+function ws_intocado($id) {
+    // sem revisões ligadas não há como saber o que foi editado: na dúvida, não reescreve
+    if (!wp_revisions_enabled(get_post($id))) return false;
+    $rev = count(wp_get_post_revisions($id, array('fields' => 'ids')));
+    $base = get_post_meta($id, '_ws_revisoes', true);
+    return $rev <= ($base === '' ? 1 : (int) $base);
+}
+
+function ws_marcar_revisoes($id) {
+    update_post_meta($id, '_ws_revisoes', count(wp_get_post_revisions($id, array('fields' => 'ids'))));
+}
+
+function ws_sincronizar() {
+    $d = ws_dados();
+    if (get_option('ws_versao') === $d['versao']) return;
+    kses_remove_filters();
+    foreach ($d['paginas'] as $p) {
+        $id = ws_achar('page', $p['chave'], $p['lang']);
+        if (!$id || !ws_intocado($id)) continue;
+        wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $p['conteudo'])));
+        update_post_meta($id, '_ws_titulo', wp_slash($p['titulo']));
+        update_post_meta($id, '_ws_desc', wp_slash($p['desc']));
+        update_post_meta($id, '_ws_ogdesc', wp_slash($p['ogdesc']));
+        if ($p['antes'] !== '') update_post_meta($id, '_ws_antes', wp_slash($p['antes']));
+        ws_marcar_revisoes($id);
+    }
+    foreach ($d['posts'] as $p) {
+        $id = ws_achar('post', $p['chave'], $p['lang']);
+        if (!$id || !ws_intocado($id)) continue;
+        wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $p['conteudo'],
+                                      'post_title' => $p['titulo'], 'post_excerpt' => $p['resumo'])));
+        update_post_meta($id, '_ws_minutos', (int) $p['minutos']);
+        ws_marcar_revisoes($id);
+    }
+    kses_init_filters();
+    ws_instalar();   // cria o que faltar e grava a versão nova
+}
+add_action('admin_init', 'ws_sincronizar');
 
 /* ---- 2. O IDIOMA ------------------------------------------------------- */
 
@@ -193,11 +243,18 @@ add_filter('term_link', function ($url, $term, $tax) {
 add_action('pre_get_posts', function ($q) {
     if (is_admin() || !$q->is_main_query()) return;
     $l = $q->get('ws_lang');
-    if (($q->get('ws_blog') || $q->is_tag() || $q->is_feed()) && ($l === 'pt' || $l === 'en')) {
+    /* Inglês é o post da categoria `en`; português é TODO o resto. Antes o
+       português era "categoria pt", e um artigo escrito direto no WordPress
+       nasce em "Sem categoria": ele existia no painel e não aparecia no blog. */
+    if (($q->get('ws_blog') || $q->is_tag() || $q->is_feed()) && ($l === 'pt' || $l === 'en' || ($q->is_feed() && !$l))) {
         $q->set('post_type', 'post');
-        $q->set('category_name', $l);
+        $en = get_term_by('slug', 'en', 'category');
+        if ($l === 'en') {
+            $q->set('category_name', 'en');
+        } elseif ($en) {
+            $q->set('category__not_in', array((int) $en->term_id));
+        }
     }
-    if ($q->is_feed() && !$l) $q->set('category_name', 'pt');
 });
 
 // o canônico do WordPress não pode "corrigir" o /en/blog/slug de volta
