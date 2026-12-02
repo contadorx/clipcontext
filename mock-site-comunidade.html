@@ -1,0 +1,330 @@
+<title>Walkstamp site comunidade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: proposta de redesenho para decidir
+   IDEA o site se comporta como um launchpad de comunidade no estilo enterprise: shell bar, tiles, list report com barra de filtros, object page
+   PICTURE o próprio protótipo navegável (Início / Guias / Artigo), precedido da análise
+   COLOUR fundo cinza-claro #f5f6f7, superfícies brancas, azul de ação #0a6ed1, tinta #1d2d3e, secundário #556b82, sucesso #256f3a
+   TYPE system-ui (a fonte proprietária do Fiori não é usada), 14px de base como nas telas enterprise
+   LAYOUT abas no topo do documento; cada visão ocupa a largura; no celular os tiles e a tabela empilham */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f7,#12171c);--shell:light-dark(#ffffff,#1c2228);--panel:light-dark(#ffffff,#1d232a);
+--ink:light-dark(#1d2d3e,#eaecee);--muted:light-dark(#556b82,#a9b4be);--line:light-dark(#d9dde2,#2f3943);
+--soft:light-dark(#eaf1fb,#1c2a3a);--blue:light-dark(#0a6ed1,#4db1ff);--blueInk:light-dark(#ffffff,#0c1720);
+--ok:light-dark(#256f3a,#6fd08c);--okSoft:light-dark(#e6f4ea,#173222);--warn:light-dark(#a9540a,#f5a35b);--warnSoft:light-dark(#fff3e6,#3a2a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.doc{padding-block:22px 10px}
+.doc h1{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.doc .lead{color:var(--muted);margin:0 0 14px;max-width:80ch;font-size:15px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14px;border:0;background:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;min-height:42px}
+.tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.tabs button:focus-visible,.btn:focus-visible,.tile:focus-visible,.chipf:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.view{padding-block:18px 40px}
+.an{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.an{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:16px;margin:0 0 8px}
+.card ul,.card ol{margin:6px 0 0;padding-left:20px}
+.card li{margin-bottom:5px}
+.mapa{width:100%;border-collapse:collapse;font-size:13.5px}
+.mapa th,.mapa td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.mapa th{color:var(--muted);font-weight:600;background:var(--bg)}
+.scroll{overflow-x:auto}
+.full{grid-column:1/-1}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;background:var(--soft);color:var(--blue);font-weight:600}
+.aviso{background:var(--warnSoft);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);color:var(--ink);border-radius:8px;padding:10px 12px;font-size:13.5px}
+/* ---- o protótipo ---- */
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.shellbar{display:flex;align-items:center;gap:14px;background:var(--shell);border-bottom:1px solid var(--line);padding:0 16px;height:48px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.logo i{width:24px;height:24px;border-radius:6px;background:var(--blue);display:inline-grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border:2px solid var(--blueInk);border-radius:2px}
+.logo small{font-weight:400;color:var(--muted);font-size:13px}
+.shellbar nav{display:flex;gap:2px;margin-left:8px}
+.shellbar nav a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.shellbar nav a.on{background:var(--soft);color:var(--blue);font-weight:600}
+.search{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:18px;padding:0 12px;height:32px;background:var(--bg);color:var(--muted);font-size:13px;width:min(260px,30vw)}
+.lang{font-size:13px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.shellbar nav{display:none}.search{width:auto;flex:1}}
+.page{padding:20px clamp(14px,3vw,28px) 28px}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:0 14px;height:36px;border:1px solid var(--line);background:var(--panel);color:var(--blue);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn.em{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
+.btn.tr{border-color:transparent;background:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
+.strip{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:10px 12px;font-size:13.5px;background:var(--okSoft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.strip b{color:var(--ok)}
+.grp{font-size:15px;font-weight:700;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px;margin-bottom:24px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:148px;display:flex;flex-direction:column;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:box-shadow .15s,border-color .15s}
+.tile:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.tile b{font-size:14.5px;line-height:1.3}
+.tile span{color:var(--muted);font-size:13px;margin-top:4px}
+.tile .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:10px}
+.tile .n{font-size:28px;font-weight:300;color:var(--blue);line-height:1}
+.tile .ic{width:28px;height:28px;border-radius:7px;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-weight:700;font-size:13px}
+.tile.main{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
+.tile.main span{color:color-mix(in srgb,var(--blueInk) 82%,transparent)}
+.tile.main .ic{background:color-mix(in srgb,var(--blueInk) 22%,transparent);color:var(--blueInk)}
+.dyn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:820px){.dyn{grid-template-columns:minmax(0,1fr)}}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lst li:last-child{border-bottom:0}
+.lst em{font-style:normal;color:var(--muted);font-size:12.5px;white-space:nowrap}
+/* list report */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hd h2{font-size:20px;margin:0}
+.fbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:12px}
+@media(max-width:760px){.fbar{grid-template-columns:minmax(0,1fr)}}
+.fbar label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.fbar input,.fbar select{width:100%;height:36px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chipf{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:3px 11px;cursor:pointer}
+.chipf[aria-pressed=true]{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:600;padding:9px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover td{background:var(--soft)}
+.tbl .t{font-weight:600;color:var(--blue)}
+.tbl .d{color:var(--muted);font-size:13px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vazio{padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:8px 0}.tbl td{border:0;padding:3px 12px}.tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12.5px}}
+/* object page */
+.oph{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:16px 20px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}
+.crumb a{cursor:pointer;text-decoration:none}
+.oph h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 10px;line-height:1.2}
+.attrs{display:flex;gap:28px;flex-wrap:wrap;font-size:13.5px}
+.attrs div span{display:block;color:var(--muted);font-size:12.5px}
+.oph .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.anchor{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:0 12px;margin-bottom:14px;overflow-x:auto}
+.anchor a{padding:10px 12px;font-size:13.5px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.anchor a.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.secs{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start}
+@media(max-width:860px){.secs{grid-template-columns:minmax(0,1fr)}}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.sec h3{font-size:16px;margin:0 0 8px}
+.sec p{margin:0 0 10px;font-size:15px;line-height:1.6;max-width:72ch}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.side .sec h3{font-size:14px}
+.foot2{border-top:1px solid var(--line);background:var(--shell);padding:16px clamp(14px,3vw,28px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.amostra{font-size:12.5px;color:var(--muted);margin-top:10px}
+</style>
+
+<div class="wrap doc">
+  <h1>Walkstamp como site da comunidade</h1>
+  <p class="lead">Sem venda, o site deixa de ser uma página de convencimento e vira um ponto de encontro de quem testa, documenta e treina em projetos SAP. A proposta usa a linguagem visual de aplicações enterprise no estilo Fiori, que esse público usa todos os dias, sem usar a marca de ninguém.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="analise" aria-selected="true">Análise</button>
+    <button role="tab" data-v="inicio" aria-selected="false">Mock · Início</button>
+    <button role="tab" data-v="guias" aria-selected="false">Mock · Guias e artigos</button>
+    <button role="tab" data-v="artigo" aria-selected="false">Mock · Artigo</button>
+  </div>
+</div>
+
+<div class="wrap view" id="v-analise">
+  <div class="an">
+    <div class="card">
+      <h2>Hoje: uma landing page de produto</h2>
+      <ul>
+        <li>O título promete ("Execute os casos. O Walkstamp organiza a prova.") e o resto da página convence: "por que a gravação crua não resolve", "o que ele faz diferente", comparativo, FAQ, chamada final.</li>
+        <li>É a estrutura de quem vende. Sem preço e sem conta, os blocos de convencimento sobram, e o que um usuário recorrente procura (abrir a ferramenta, achar o guia do seu cenário, ver o que mudou) não tem lugar próprio.</li>
+        <li>O visual é de startup (índigo #3a3f9e, cartões soltos, seções longas). Quem vive no ecossistema SAP reconhece outra gramática: barra superior fixa, atalhos em blocos, listas com filtro, página de detalhe com cabeçalho.</li>
+        <li>O blog tem 16 artigos bons e específicos (Cloud ALM, key user, IBS/CBS), mas eles aparecem como uma lista cronológica, sem filtro por área.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Proposta: um launchpad da comunidade</h2>
+      <ul>
+        <li><b>Início = launchpad.</b> A primeira ação é abrir a ferramenta, num bloco em destaque. Abaixo, grupos de atalhos: Ferramenta, Aprender, Comunidade.</li>
+        <li><b>Guias e artigos = list report.</b> Barra de filtros (busca, área, tipo), filtros rápidos por cenário e tabela com título, área, tempo de leitura e idioma.</li>
+        <li><b>Artigo = object page.</b> Cabeçalho com atributos (área, leitura, atualizado) e ações; barra de âncoras por seção; coluna lateral com o atalho para a ferramenta e os relacionados.</li>
+        <li><b>Confiança em faixa de mensagem</b> ("nada sai do seu computador"), no padrão de message strip, em vez de um bloco de marketing.</li>
+        <li><b>Comunidade explícita:</b> sugerir melhoria, novidades por versão, como contribuir com um guia.</li>
+      </ul>
+    </div>
+    <div class="card full">
+      <h2>De onde vem cada padrão</h2>
+      <div class="scroll"><table class="mapa">
+        <thead><tr><th>Padrão de aplicação enterprise</th><th>Onde entra no site</th><th>O que substitui</th></tr></thead>
+        <tbody>
+          <tr><td>Shell bar (marca, navegação, busca, idioma)</td><td>Todas as páginas</td><td>O cabeçalho atual com menu de produto</td></tr>
+          <tr><td>Launchpad com tiles agrupados</td><td>Início</td><td>Hero de venda, "por que", "diferente", comparativo</td></tr>
+          <tr><td>List report com filter bar</td><td>Guias e artigos (o blog)</td><td>Lista cronológica do blog</td></tr>
+          <tr><td>Object page com anchor bar</td><td>Cada artigo e cada guia de cenário</td><td>Página de artigo corrida</td></tr>
+          <tr><td>Message strip</td><td>Privacidade, avisos de versão</td><td>Seção "não temos servidor"</td></tr>
+          <tr><td>Cards de dados dinâmicos</td><td>"Novidades" e "Mais lidos" no Início</td><td>FAQ e chamada final</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Cuidados com marca</h2>
+      <div class="aviso">SAP e Fiori são marcas registradas da SAP SE. O site adota o estilo visual (layout, espaçamento, componentes), mas não usa logotipo, nome de produto na marca, nem a fonte proprietária "72". O rodapé passa a dizer: "Projeto independente da comunidade, sem vínculo com a SAP SE."</div>
+      <p style="margin:10px 0 0">Os termos SAP aparecem só como assunto (S/4HANA, Cloud ALM, key user), que é como a comunidade já escreve.</p>
+    </div>
+    <div class="card">
+      <h2>Como isso vira builds</h2>
+      <ol>
+        <li><b>Tokens e shell bar:</b> cores, tipografia e o cabeçalho novo em <code>site.css</code> e no tema WordPress.</li>
+        <li><b>Início como launchpad:</b> a home troca as seções de venda pelos grupos de tiles e pelos cards de novidades.</li>
+        <li><b>Blog como list report:</b> filtros por área e tipo; cada post ganha "área" e "tempo de leitura".</li>
+        <li><b>Artigo como object page:</b> cabeçalho com atributos e âncoras geradas dos subtítulos.</li>
+        <li><b>A ferramenta acompanha:</b> os mesmos tokens no <code>/app/</code>, para o site e a ferramenta parecerem um só produto.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="wrap view" id="v-proto" hidden>
+  <div class="frame">
+    <div class="shellbar">
+      <span class="logo"><i></i>Walkstamp <small>comunidade</small></span>
+      <nav id="nav">
+        <a data-p="inicio">Início</a><a data-p="guias">Guias e artigos</a><a data-p="artigo">Novidades</a><a>Sobre</a>
+      </nav>
+      <span class="search">⌕ Buscar guias, cenários…</span>
+      <span class="lang">PT · EN</span>
+    </div>
+    <div id="pg"></div>
+    <div class="foot2"><span>Walkstamp · ferramenta gratuita, feita pela e para a comunidade. Projeto independente, sem vínculo com a SAP SE.</span><span>Privacidade · Termos · Segurança · Verificar pacote</span></div>
+  </div>
+  <p class="amostra">Mock com conteúdo de exemplo: os títulos vêm dos artigos atuais do blog; tempos de leitura e datas são ilustrativos.</p>
+</div>
+
+<script>
+{
+const ART=[
+ {s:'evidencia-que-o-auditor-aceita',t:'Evidência que o auditor aceita',a:'Auditoria',k:'Artigo',m:7,l:'PT',d:'O que uma evidência de teste precisa ter para não voltar com pendência.'},
+ {s:'solman-cloud-alm-e-a-evidencia',t:'SolMan, Cloud ALM e a evidência',a:'Testes e UAT',k:'Guia',m:9,l:'PT',d:'Onde a evidência entra no ciclo de teste e como anexar sem retrabalho.'},
+ {s:'key-user-nao-e-testador',t:'Key user não é testador',a:'Testes e UAT',k:'Artigo',m:6,l:'PT',d:'O papel do key user no teste integrado e o que pedir a ele.'},
+ {s:'teste-sem-rede-ibs-cbs',t:'Teste sem rede na reforma tributária (IBS/CBS)',a:'Reforma tributária',k:'Guia',m:8,l:'PT',d:'Roteiro para documentar cenários de IBS e CBS com evidência por passo.'},
+ {s:'cenario-nao-e-roteiro',t:'Cenário não é roteiro',a:'Testes e UAT',k:'Artigo',m:5,l:'PT',d:'A diferença entre o que se testa e a ordem em que se executa.'},
+ {s:'defeito-que-ninguem-reproduz',t:'O defeito que ninguém reproduz',a:'Suporte',k:'Artigo',m:6,l:'PT',d:'Como gravar o passo a passo do erro para o chamado chegar completo.'},
+ {s:'o-que-o-print-perde',t:'O que o print perde',a:'Treinamento',k:'Artigo',m:4,l:'PT',d:'Hora, contexto e fala: o que some quando a evidência é uma colagem de prints.'},
+ {s:'motor-novo-chassi-velho',t:'Motor novo, chassi velho',a:'Treinamento',k:'Artigo',m:5,l:'PT',d:'Instrução de trabalho para a transação que mudou de tela no S/4HANA.'}];
+const AREAS=[...new Set(ART.map(x=>x.a))];
+const st={v:'analise',p:'inicio',q:'',area:'',tipo:'',chip:'',art:ART[1]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const tile=(b,s,ic,foot,main,go)=>`<button class="tile${main?' main':''}" ${go?`data-go="${go}"`:''}><b>${b}</b><span>${s}</span><div class="foot">${foot||'<span></span>'}<span class="ic">${ic}</span></div></button>`;
+
+const INICIO=()=>`<div class="page">
+ <div class="hero">
+  <div><h2>Grave os passos da tela e entregue a evidência em PDF.</h2>
+   <p>Ferramenta gratuita para quem testa, documenta e treina em projetos SAP. Roda no navegador: o vídeo e as telas não saem do seu computador.</p>
+   <div class="acts"><a class="btn em">Abrir a ferramenta</a><a class="btn" data-go="guias">Ver guias por cenário</a></div></div>
+  <div class="strip"><b>✓</b><span><b>Sem servidor, sem conta.</b> O processamento acontece no seu navegador. Dá para conferir: o pacote publicado tem o SHA-256 de cada arquivo.</span></div>
+ </div>
+ <p class="grp">Ferramenta</p>
+ <div class="tiles">
+  ${tile('Gravar passos','Janelinha por cima do sistema, um passo por clique','▶','',1)}
+  ${tile('Evidência de teste','Hora de relógio, caso e resultado em cada passo','✓')}
+  ${tile('Instrução de trabalho','Passo a passo com a anotação como título','≡')}
+  ${tile('Verificar um pacote','Confere o SHA-256 das imagens do .zip ou .json','#')}
+  ${tile('Versão offline','Um arquivo .html que roda sem internet','⇩')}
+ </div>
+ <p class="grp">Aprender</p>
+ <div class="tiles">
+  ${tile('Guias e artigos','Por área: testes, auditoria, treinamento, reforma tributária','❐',`<span class="n">${ART.length}</span>`,0,'guias')}
+  ${tile('Primeiros passos','Da primeira gravação ao PDF em cinco minutos','?')}
+  ${tile('Evidência para Cloud ALM','Onde anexar e o que o revisor procura','→','',0,'artigo')}
+  ${tile('IBS e CBS','Documentar os cenários da reforma tributária','%')}
+ </div>
+ <p class="grp">Comunidade</p>
+ <div class="tiles">
+  ${tile('Sugerir melhoria','Conte o que travou no seu projeto','+')}
+  ${tile('Novidades','O que mudou em cada versão da ferramenta','★')}
+  ${tile('Escrever um guia','Compartilhe o roteiro do seu cenário','✎')}
+  ${tile('Segurança e privacidade','Cabeçalhos, licença e o que não guardamos','⚿')}
+ </div>
+ <div class="dyn">
+  <div class="card"><h2>Novidades da ferramenta</h2><ul class="lst">
+   <li><span>Cada tela diz se está no documento, sugerida ou fora</span><em>versão 89</em></li>
+   <li><span>Resumo com "X de N telas conferidas"</span><em>versão 90</em></li>
+   <li><span>Janelinha mínima com pausar</span><em>versão 87</em></li></ul></div>
+  <div class="card"><h2>Mais lidos</h2><ul class="lst">
+   ${ART.slice(0,3).map(x=>`<li><a data-art="${x.s}" style="cursor:pointer">${esc(x.t)}</a><em>${x.m} min</em></li>`).join('')}</ul></div>
+ </div>
+</div>`;
+
+const GUIAS=()=>{
+ const f=ART.filter(x=>(!st.q||(x.t+' '+x.d).toLowerCase().includes(st.q.toLowerCase()))&&(!st.area||x.a===st.area)&&(!st.tipo||x.k===st.tipo)&&(!st.chip||x.a===st.chip));
+ return `<div class="page">
+ <div class="hd"><h2>Guias e artigos (${f.length})</h2><span class="btn tr">Escrever um guia</span></div>
+ <div class="fbar">
+  <div><label for="fq">Buscar</label><input id="fq" value="${esc(st.q)}" placeholder="Título ou assunto"></div>
+  <div><label for="fa">Área</label><select id="fa"><option value="">Todas</option>${AREAS.map(a=>`<option ${st.area===a?'selected':''}>${a}</option>`).join('')}</select></div>
+  <div><label for="ft">Tipo</label><select id="ft"><option value="">Todos</option><option ${st.tipo==='Guia'?'selected':''}>Guia</option><option ${st.tipo==='Artigo'?'selected':''}>Artigo</option></select></div>
+  <button class="btn" id="fl">Limpar</button>
+ </div>
+ <div class="chips">${AREAS.map(a=>`<button class="chipf" data-chip="${a}" aria-pressed="${st.chip===a}">${a}</button>`).join('')}</div>
+ <div class="scroll"><table class="tbl"><thead><tr><th>Título</th><th>Área</th><th>Tipo</th><th>Leitura</th><th>Idioma</th></tr></thead><tbody>
+ ${f.length?f.map(x=>`<tr data-art="${x.s}"><td><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></td><td data-l="Área">${x.a}</td><td data-l="Tipo"><span class="tag">${x.k}</span></td><td data-l="Leitura" class="num">${x.m} min</td><td data-l="Idioma">${x.l}</td></tr>`).join(''):`<tr><td colspan="5" class="vazio">Nenhum guia com esses filtros. <a id="fl2" style="cursor:pointer">Limpar filtros</a></td></tr>`}
+ </tbody></table></div></div>`};
+
+const ARTIGO=()=>{const x=st.art;const rel=ART.filter(y=>y.a===x.a&&y!==x).slice(0,3);
+ return `<div class="page">
+ <div class="oph"><div class="crumb"><a data-go="inicio">Início</a> › <a data-go="guias">Guias e artigos</a> › ${x.a}</div>
+  <h2>${esc(x.t)}</h2>
+  <div class="attrs"><div><span>Área</span>${x.a}</div><div><span>Tipo</span>${x.k}</div><div><span>Leitura</span>${x.m} min</div><div><span>Atualizado</span>nov. 2026</div><div><span>Idioma</span>${x.l} · EN</div></div>
+  <div class="acts"><a class="btn em">Abrir a ferramenta neste cenário</a><span class="btn">Copiar link</span><span class="btn tr">Sugerir correção</span></div></div>
+ <div class="anchor"><a class="on">Resumo</a><a>Passo a passo</a><a>A evidência pronta</a><a>Relacionados</a></div>
+ <div class="secs"><div>
+  <div class="sec"><h3>Resumo</h3><p>${esc(x.d)} O guia mostra o caminho completo, do roteiro de teste ao PDF anexado, com o que costuma voltar da revisão.</p></div>
+  <div class="sec"><h3>Passo a passo</h3><ol class="steps">
+   <li>Cole o roteiro do caso de teste: cada linha vira o título de um passo.</li>
+   <li>Grave com a janelinha por cima do sistema e marque cada passo.</li>
+   <li>Marque o erro na hora em que ele aparece: a tela fica destacada no documento.</li>
+   <li>Revise tela por tela e gere o PDF de evidência com hora de relógio.</li>
+   <li>Anexe o PDF e o pacote .zip no caso de teste; o .zip permite conferir o SHA-256.</li></ol></div>
+  <div class="sec"><h3>A evidência pronta</h3><p>Cada passo sai com a imagem original, a hora, a anotação e o trecho da fala. O revisor confere sem abrir o vídeo.</p></div>
+ </div><aside class="side">
+  <div class="sec"><h3>Use agora</h3><p style="font-size:14px">Tipo de documento já escolhido: Evidência de teste.</p><a class="btn em">Abrir a ferramenta</a></div>
+  <div class="sec"><h3>Relacionados</h3><ul class="lst">${(rel.length?rel:ART.slice(0,2)).map(y=>`<li><a data-art="${y.s}" style="cursor:pointer">${esc(y.t)}</a><em>${y.m} min</em></li>`).join('')}</ul></div>
+ </aside></div></div>`};
+
+function pintar(){
+ document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.v));
+ $('#v-analise').hidden=st.v!=='analise'; $('#v-proto').hidden=st.v==='analise';
+ if(st.v!=='analise'){
+  st.p=st.v;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===st.p&&st.p!=='artigo'));
+  $('#pg').innerHTML={inicio:INICIO,guias:GUIAS,artigo:ARTIGO}[st.p]();
+ }
+}
+function ir(v){st.v=v;pintar();}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[role=tab],[data-go],[data-p],[data-art],[data-chip],#fl,#fl2');if(!t)return;
+ if(t.matches('[role=tab]'))return ir(t.dataset.v);
+ if(t.dataset.go)return ir(t.dataset.go);
+ if(t.dataset.p)return ir(t.dataset.p);
+ if(t.dataset.art){st.art=ART.find(x=>x.s===t.dataset.art)||ART[0];return ir('artigo');}
+ if(t.dataset.chip){st.chip=st.chip===t.dataset.chip?'':t.dataset.chip;return pintar();}
+ if(t.id==='fl'||t.id==='fl2'){st.q='';st.area='';st.tipo='';st.chip='';return pintar();}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='fq'){st.q=e.target.value;const pos=e.target.selectionStart;pintar();const n=$('#fq');if(n){n.focus();n.setSelectionRange(pos,pos);}}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='fa'){st.area=e.target.value;pintar();}
+ if(e.target.id==='ft'){st.tipo=e.target.value;pintar();}
+});
+pintar();
+}
+</script>
