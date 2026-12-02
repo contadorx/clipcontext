@@ -167,6 +167,29 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 78 — o PDF com escolha de peso e de extensão *(02/12)*
+
+- **A03, o PDF leve:** "Tamanho do PDF: Completo (imagens originais) / Leve
+  (imagens reduzidas, para e-mail)". O leve faz uma cópia de cada imagem só
+  para o PDF, com até 1500 px e JPEG 0,80, e fica com a original se a cópia
+  sair maior. Os quadros do projeto, o `.json` e os hashes continuam sendo os
+  originais, e a página de hashes do leve diz isso. A escolha é lembrada.
+  Na régua: 248 KB no completo, 107 KB no leve, mesmas páginas.
+- **A04:** índice e transcrição integral no fim viraram caixas, ligadas por
+  padrão. Sem as duas, a amostra foi de 5 para 3 páginas, e a fala de cada
+  passo continua junto da imagem.
+- **A15, em parte:** no cenário "Passo a passo" a saída recomendada passou a
+  ser o PDF (era Word), e as escolhas de peso e extensão aparecem junto do
+  botão recomendado quando ele é o PDF (o mesmo elemento, movido; não uma
+  cópia). O motivo escrito ao lado deixou de prometer "ninguém edita depois".
+- **O tamanho do arquivo** aparece na mensagem de PDF gerado.
+- **Verificação rápida:** régua nova `pdfperfis.mjs` (153), e `pesagem`,
+  `pdfev`, `pdflib`, `saidas`, `conclusao`, `escolhas`, `evidencia`, `grade`
+  passaram. A `pdfaguarde` falhou uma vez e passou duas em seguida; a mesma
+  falha aparece no `app.html` de antes do Build 76. Ela amostra a barra a cada
+  15 ms e fica instável com a máquina carregada: está anotada para a
+  verificação completa do fim.
+
 ### Build 77 — a janelinha com contexto *(02/12)*
 
 - **A05:** a janelinha conta **passos**, pela mesma `listaDePassos` dos
