@@ -199,6 +199,12 @@ decisões foram tomadas aqui, e estão abaixo.
 - **Decisão: A19 (sessões longas) e A17 (tamanho real da janelinha no
   Windows)** ficam como medição, não como build: precisam de uma gravação
   longa de verdade e de um navegador com interface, que esta máquina não tem.
+- **Achado na bateria final: o /verificar não lia os .zip novos.** Desde o
+  Build 82 o pacote sai comprimido (DEFLATE), e a página pública do
+  verificador só sabia ler entradas sem compressão: dizia "este pacote não tem
+  impressões digitais" para um pacote íntegro. Agora ela descomprime, nos
+  cinco idiomas, e os pacotes antigos continuam valendo. A régua
+  `verificador.mjs` pegou; foi o único vermelho dos 155.
 - **Réguas:** `scorm.mjs` cobra o "em andamento" ao abrir e o "concluído" no
   fim; `pdfperfis.mjs` acompanha o texto novo dos hashes.
 

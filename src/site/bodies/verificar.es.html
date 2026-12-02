@@ -85,9 +85,9 @@
     .map(b => b.toString(16).padStart(2, '0')).join('');
   const sha = async bytes => hex(await crypto.subtle.digest('SHA-256', bytes));
 
-  /* Os pacotes desta ferramenta são gravados sem compressão (método 0), então
-     ler as entradas é percorrer os cabeçalhos locais e copiar os bytes. */
-  function lerZip(buf) {
+  /* Desde o Build 82 a ferramenta grava o .zip comprimido (DEFLATE, método 8).
+     Os pacotes antigos, sem compressão (método 0), continuam valendo. */
+  async function lerZip(buf) {
     const b = new Uint8Array(buf), dv = new DataView(buf), saida = {};
     for (let i = 0; i + 30 < b.length; ) {
       if (dv.getUint32(i, true) !== 0x04034b50) { i++; continue; }
@@ -97,6 +97,13 @@
       const nome = new TextDecoder().decode(b.subarray(i + 30, i + 30 + nl));
       const ini = i + 30 + nl + el;
       if (metodo === 0) saida[nome] = b.subarray(ini, ini + n);
+      else if (metodo === 8 && typeof DecompressionStream !== 'undefined') {
+        try {
+          const st = new Blob([b.subarray(ini, ini + n)]).stream()
+            .pipeThrough(new DecompressionStream('deflate-raw'));
+          saida[nome] = new Uint8Array(await new Response(st).arrayBuffer());
+        } catch (e) { /* entrada ilegível: fica de fora e aparece como ausente */ }
+      }
       i = ini + n;
     }
     return saida;
@@ -144,7 +151,7 @@
   }
 
   async function verZip(buf) {
-    const z = lerZip(buf);
+    const z = await lerZip(buf);
     const idx = z['indice.txt'];
     if (!idx) return mostrar([]);
     const texto = new TextDecoder().decode(idx);
