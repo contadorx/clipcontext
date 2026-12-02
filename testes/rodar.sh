@@ -19,7 +19,7 @@ for i in $(seq 1 30); do
 done
 
 cd "$(cd "$(dirname "$0")" && pwd)"
-TESTES="smoke.mjs pacote.mjs hashimportado.mjs projetosujo.mjs ultimasaida.mjs dedupevidencia.mjs capalonga.mjs pipestado.mjs pdfperfis.mjs continuar.mjs saidas.mjs passos.mjs evidencia.mjs modelos.mjs cenarios.mjs
+TESTES="smoke.mjs pacote.mjs hashimportado.mjs projetosujo.mjs ultimasaida.mjs dedupevidencia.mjs capalonga.mjs pipestado.mjs pdfperfis.mjs continuar.mjs desfazer.mjs saidas.mjs passos.mjs evidencia.mjs modelos.mjs cenarios.mjs
          juntos.mjs reabrir.mjs trocar.mjs scorm.mjs pptx.mjs miudos.mjs miudos2.mjs
          ignorar.mjs tarjaauto.mjs revisao.mjs multiidioma.mjs
          clipe.mjs canais.mjs capitulos.mjs comparar.mjs
