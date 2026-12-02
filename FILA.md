@@ -167,6 +167,15 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 97 — a lista de guias no ar *(02/12)*
+
+Pelos prints do site publicado: o tema novo entrou (home com atalhos, artigo
+como página de detalhe, ferramenta com as cores novas), mas a lista de guias
+saiu com a barra de filtros e as etiquetas lado a lado, as etiquetas em
+caixas altas e a tabela estreita. A causa: o nome `.lista` já era de outro
+formulário do site, com `display:flex`. A lista virou `.guiasLista`. O link de
+RSS ganhou a cor do site. Tema 1.5.
+
 ### Build 96 — o site publicado ficava velho e quebrado *(02/12)*
 
 Relato: *"subi e não deu certo"* — o site ficou com a cara antiga e sem estilo.

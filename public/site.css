@@ -671,7 +671,8 @@ p.erro{border:1px solid var(--err);color:var(--err);background:transparent}
 @media (max-width:520px){ .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .tile{min-height:120px} }
 
 /* ---- B93: GUIAS E ARTIGOS, COMO UMA LISTA COM FILTROS ---- */
-.lista{max-width:var(--maxTopo)}
+/* `.guiasLista`, e não `.lista`: esse nome já era de outro formulário do site (display:flex). */
+.guiasLista{max-width:var(--maxTopo)}
 .listaTopo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .listaTopo .conta{font-weight:400;color:var(--muted);font-size:.7em}
 .fbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:18px 0 10px;
@@ -729,3 +730,4 @@ p.erro{border:1px solid var(--err);color:var(--err);background:transparent}
 
 /* B92: o tour, depois dos atalhos. */
 .tourSec{padding:0 0 34px}
+.listaTopo a{color:var(--accent);font-size:14px;text-decoration:none}

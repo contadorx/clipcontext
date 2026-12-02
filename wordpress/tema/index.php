@@ -152,7 +152,7 @@ if (is_singular('page')) {
         $linhas[] = array($p, $nomes);
     }
     ksort($todas, SORT_NATURAL | SORT_FLAG_CASE);
-    echo '<main id="conteudo" tabindex="-1"><section style="padding-top:40px"><div class="wrap lista">';
+    echo '<main id="conteudo" tabindex="-1"><section style="padding-top:40px"><div class="wrap guiasLista">';
     echo '<div class="listaTopo"><h1>' . esc_html($r[0]) . ' <span class="conta" id="blogConta">(' . count($linhas) . ')</span></h1>';
     echo '<a class="small" href="' . esc_url(home_url($en ? '/en/blog/rss.xml' : '/blog/rss.xml')) . '">' . esc_html(ws_txt('rss')) . '</a></div>';
     echo '<p class="lead">' . ws_txt('blogLead') . '</p>';
