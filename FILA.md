@@ -167,6 +167,25 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 88 — o acabamento *(02/12)*
+
+- **(14) Os textos que mandavam a uma "etapa 2/3" que não era a dela** (as
+  telas aparecem, a transcrição pronta entra, o limite de quadros, a saída sem
+  quadros) agora dizem o lugar pelo nome: "Revisar a fala", "nos ajustes",
+  "etapa 1". E a queda do modelo de voz não promete mais "transcrever depois":
+  o áudio da captura não é guardado, e a frase diz isso e oferece trazer a
+  transcrição da reunião.
+- **(18) O resultado do PDF, o reabrir e a posição da revisão são anunciados**
+  ao leitor de tela (`aria-live="polite"`). O relógio, não.
+- **(19) Os blocos recolhíveis mostram a seta** (▸/▾) no fim do título. O
+  `<details>` nativo já diz aberto/fechado ao leitor de tela.
+- **(24) Em tela de 1400 px ou mais, a revisão aberta alarga a página para
+  1240 px**, e volta a 1000 ao fechar.
+- **(28) ficou como está:** o topo da ferramenta tem três links, os mesmos do
+  site, de propósito (Build 69).
+- **Réguas:** `b88.mjs` (nova, porta 8703); `travado`, `dobra` e `reuniao`
+  acompanham os textos novos.
+
 ### Build 87 — a janelinha *(02/12)*
 
 - **(22) A ordem do Tab é a ordem da tela.** O corpo da janelinha estava numa
