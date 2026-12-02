@@ -695,3 +695,60 @@ p.erro{border:1px solid var(--err);color:var(--err);background:transparent}
 .tile.tileMain span{color:color-mix(in srgb,var(--accent-ink) 85%,transparent)}
 .tile.tileMain .tileIc{background:color-mix(in srgb,var(--accent-ink) 22%,transparent);color:var(--accent-ink)}
 @media (max-width:520px){ .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .tile{min-height:120px} }
+
+/* ---- B93: GUIAS E ARTIGOS, COMO UMA LISTA COM FILTROS ---- */
+.lista{max-width:var(--maxTopo)}
+.listaTopo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.listaTopo .conta{font-weight:400;color:var(--muted);font-size:.7em}
+.fbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:18px 0 10px;
+      display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.fbar label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.fbar input,.fbar select{width:100%;height:38px;border:1px solid var(--line);border-radius:6px;padding:0 10px;
+      font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.btnFiltro{height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+      color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+@media (max-width:640px){ .fbar{grid-template-columns:minmax(0,1fr)} }
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chipf{font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;
+      padding:3px 11px;text-decoration:none}
+.chipf[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:600;padding:9px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .t{font-weight:600;text-decoration:none;color:var(--accent)}
+.tbl .d{color:var(--muted);font-size:13.5px;margin-top:2px}
+.tbl .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vazio{padding:20px;text-align:center;color:var(--muted)}
+@media (max-width:640px){
+  .tbl thead{display:none} .tbl tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:3px 12px} .tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12.5px}
+}
+
+/* ---- B94: O ARTIGO COMO PÁGINA DE DETALHE ----
+   Cabeçalho com trilha, título, atributos e ações; barra de seções; texto à
+   esquerda e a coluna da ferramenta, dos relacionados e do apoio à direita. */
+.artigo{max-width:var(--maxTopo)}
+.oph{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:18px 22px}
+.oph .crumb{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+.oph .crumb a{color:var(--accent);text-decoration:none}
+.oph h1{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px}
+.attrs{display:flex;gap:10px 30px;flex-wrap:wrap;font-size:14px}
+.attrs span{display:block;color:var(--muted);font-size:12.5px}
+.oph .acts{margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.anchor{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;
+        padding:0 12px;margin:0 0 18px;overflow-x:auto}
+.anchor a{padding:11px 12px;font-size:13.5px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.anchor a:hover,.anchor a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+.oph:last-child,.oph + .secs{border-radius:12px}
+.oph + .secs{margin-top:18px}
+.secs{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.secs .post{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;min-width:0}
+.secs .postCorpo h2{scroll-margin-top:80px}
+.lado{display:grid;gap:12px;position:sticky;top:76px}
+.ladoCx{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.ladoCx h2{font-size:15px;margin:0 0 6px}
+.ladoCx p{margin:0 0 10px;color:var(--muted)}
+.ladoCx ul{margin:0;padding-left:18px}
+.ladoCx li{margin-bottom:6px}
+@media (max-width:900px){ .secs{grid-template-columns:minmax(0,1fr)} .lado{position:static} }

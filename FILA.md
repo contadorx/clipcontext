@@ -167,6 +167,28 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Builds 93 e 94 — guias e artigos: a lista com filtros e o artigo como página de detalhe *(02/12)*
+
+No WordPress, a lista do blog e o post são montados pelo tema (PHP), e é lá
+que estes dois builds moram.
+
+- **A lista (93).** "Guias e artigos (N)": todos os posts numa tabela
+  (título e resumo, temas, leitura, data), com busca, seletor de tema e
+  filtros rápidos. Os temas são as etiquetas do WordPress, então um artigo
+  novo escrito no painel entra nos filtros pela etiqueta que você der. A
+  filtragem roda no navegador (`js/blog.js`, servido do próprio site); os
+  filtros rápidos são links de verdade para a página da etiqueta. No celular,
+  a tabela vira uma lista.
+- **O artigo (94).** Cabeçalho com trilha (Início › Guias e artigos),
+  título, temas, leitura, data e o link para a outra língua; botões "Abrir a
+  ferramenta" e "Todos os guias". Uma barra de seções sai dos subtítulos (h2)
+  do texto: cada um ganha um id, inclusive os repetidos. Ao lado, "Use
+  agora" (a ferramenta), "Relacionados" (mesma etiqueta, mesmo idioma) e
+  "Apoiar o projeto".
+- Tema 1.3. O WordPress não roda nesta máquina: o PHP foi validado com `php -l`
+  e as funções novas foram testadas à parte (os ids das seções, o filtro no
+  navegador).
+
 ### Build 92 — a home como launchpad *(02/12)*
 
 - **A dobra fala com a comunidade:** "Grave os passos da tela. Entregue a

@@ -59,54 +59,127 @@ if (is_singular('page')) {
         );
         if ($capa) $ld['image'] = array(strpos($capa, 'http') === 0 ? $capa : home_url($capa));
         echo '<script type="application/ld+json">' . wp_json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
-        echo '<div class="wrap" style="max-width:760px">';
-        echo '<p class="small"><a href="' . esc_url(ws_blog_url($L)) . '">← ' . esc_html(ws_txt('todas')) . '</a></p>';
-        echo '<article class="post"><h1>' . esc_html(get_the_title()) . '</h1>';
-        echo '<p class="small muted">' . ws_data($p) . ' · ' . ws_minutos($p) . ' ' . esc_html(ws_txt('leitura')) . '</p>';
-        if ($tags) {
-            echo '<p class="small muted postTags">';
-            foreach ($tags as $t) {
-                echo '<a href="' . esc_url(get_term_link($t)) . '" class="tagChip">' . esc_html($t->name) . '</a>';
-            }
-            echo '</p>';
+        // ---- B94: o artigo como página de detalhe --------------------------
+        // Cabeçalho com trilha, título, atributos e ações; barra de seções
+        // gerada dos subtítulos (h2) do próprio texto; coluna lateral com a
+        // ferramenta, os relacionados e o apoio.
+        $en = ($L === 'en');
+        $r = $en ? array('Home', 'Guides and articles', 'Topics', 'Reading', 'Published', 'Open the tool', 'All guides', 'Use it now',
+                         'Record the steps and get the PDF ready to attach. No account, nothing leaves your computer.', 'Related', 'Support the project',
+                         'Free and community-made. A Pix transfer of any amount keeps it running.', 'Sections', 'min')
+                 : array('Início', 'Guias e artigos', 'Temas', 'Leitura', 'Publicado', 'Abrir a ferramenta', 'Todos os guias', 'Use agora',
+                         'Grave os passos e receba o PDF pronto para anexar. Sem conta, nada sai do seu computador.', 'Relacionados', 'Apoiar o projeto',
+                         'Gratuito e feito pela comunidade. Um Pix de qualquer valor mantém a ferramenta no ar.', 'Seções', 'min');
+        if (get_post_meta($p->ID, '_ws_chave', true)) {
+            $corpo = get_post_field('post_content', $p->ID);   // os posts vindos do site já são HTML pronto
+        } else {
+            $corpo = apply_filters('the_content', get_the_content());
         }
+        // as seções: cada <h2> ganha um id (se não tiver) e vira um item da barra
+        $secoes = array(); $usados = array();
+        $corpo = preg_replace_callback('#<h2([^>]*)>(.*?)</h2>#si', function ($m) use (&$secoes, &$usados) {
+            $txt = trim(wp_strip_all_tags($m[2]));
+            if (preg_match('/\sid="([^"]+)"/', $m[1], $idm)) { $id = $idm[1]; $attrs = $m[1]; }
+            else {
+                $id = sanitize_title($txt) ?: 'secao'; $b = $id; $n = 2;
+                while (isset($usados[$id])) $id = $b . '-' . $n++;
+                $attrs = $m[1] . ' id="' . esc_attr($id) . '"';
+            }
+            $usados[$id] = true;
+            if ($txt !== '') $secoes[] = array($id, $txt);
+            return '<h2' . $attrs . '>' . $m[2] . '</h2>';
+        }, $corpo);
+        $app = home_url('/app/' . ($en ? '?lang=en' : ''));
+        echo '<div class="wrap artigo">';
+        echo '<div class="oph"><p class="crumb"><a href="' . esc_url(home_url($en ? '/en' : '/')) . '">' . esc_html($r[0]) . '</a> › <a href="' .
+             esc_url(ws_blog_url($L)) . '">' . esc_html($r[1]) . '</a></p>';
+        echo '<h1>' . esc_html(get_the_title()) . '</h1><div class="attrs">';
+        if ($tags) {
+            echo '<div><span>' . esc_html($r[2]) . '</span>';
+            foreach ($tags as $t) echo '<a href="' . esc_url(get_term_link($t)) . '" class="tagChip">' . esc_html($t->name) . '</a> ';
+            echo '</div>';
+        }
+        echo '<div><span>' . esc_html($r[3]) . '</span>' . ws_minutos($p) . ' ' . esc_html($r[13]) . '</div>';
+        echo '<div><span>' . esc_html($r[4]) . '</span>' . ws_data($p) . '</div>';
+        if ($par) echo '<div><span>' . ($en ? 'Also in' : 'Também em') . '</span><a href="' . esc_url($par) . '">' . ($en ? 'Português' : 'English') . '</a></div>';
+        echo '</div><p class="acts"><a class="btn" href="' . esc_url($app) . '">' . esc_html($r[5]) . '</a> <a class="btn ghost" href="' .
+             esc_url(ws_blog_url($L)) . '">' . esc_html($r[6]) . '</a></p></div>';
+        if (count($secoes) >= 2) {
+            echo '<nav class="anchor" aria-label="' . esc_attr($r[12]) . '">';
+            foreach ($secoes as $sx) echo '<a href="#' . esc_attr($sx[0]) . '">' . esc_html($sx[1]) . '</a>';
+            echo '</nav>';
+        }
+        echo '<div class="secs"><article class="post">';
         if ($p->post_excerpt) echo '<p class="lead">' . esc_html($p->post_excerpt) . '</p>';
         if ($capa) echo '<img class="postCapa" src="' . esc_url($capa) . '" alt="">';
-        echo '<div class="postCorpo">';
-        if (get_post_meta($p->ID, '_ws_chave', true)) {
-            echo get_post_field('post_content', $p->ID);   // os posts vindos do site já são HTML pronto
-        } else {
-            the_content();
-        }
-        echo '</div></article>';
+        echo '<div class="postCorpo">' . $corpo . '</div>';
         echo strtr(ws_txt('partilhar'), array(
             '%URLENC%' => rawurlencode($url), '%URL%' => esc_url($url),
             '%TITULOENC%' => rawurlencode(get_the_title()),
         ));
-        if ($par) {
-            echo '<p class="small muted" style="margin-top:20px"><a href="' . esc_url($par) .
-                 '" style="margin-right:14px">' . ($L === 'en' ? 'PT' : 'EN') . '</a></p>';
+        echo '</article><aside class="lado">';
+        echo '<div class="ladoCx"><h2>' . esc_html($r[7]) . '</h2><p>' . esc_html($r[8]) . '</p><a class="btn" href="' . esc_url($app) . '">' . esc_html($r[5]) . '</a></div>';
+        $rel = $tags ? get_posts(array('tag_id' => $tags[0]->term_id, 'post__not_in' => array($p->ID), 'numberposts' => 4,
+                                       'meta_query' => array(array('key' => '_ws_lang', 'value' => $L)))) : array();
+        if (!$rel && $tags) $rel = get_posts(array('tag_id' => $tags[0]->term_id, 'post__not_in' => array($p->ID), 'numberposts' => 4));
+        $rel = array_values(array_filter($rel, function ($q) use ($L) { return ws_lang_do_post($q) === $L; }));
+        if ($rel) {
+            echo '<div class="ladoCx"><h2>' . esc_html($r[9]) . '</h2><ul>';
+            foreach (array_slice($rel, 0, 3) as $q) echo '<li><a href="' . esc_url(get_permalink($q)) . '">' . esc_html(get_the_title($q)) . '</a> <span class="muted">' . ws_minutos($q) . ' ' . esc_html($r[13]) . '</span></li>';
+            echo '</ul></div>';
         }
+        $ap = home_url($en ? '/en/support' : '/apoiar');
+        echo '<div class="ladoCx"><h2>' . esc_html($r[10]) . '</h2><p>' . esc_html($r[11]) . '</p><a href="' . esc_url($ap) . '">' . esc_html($r[10]) . ' →</a></div>';
+        echo '</aside></div></div>';
         echo '</div></section></main>';
     }
 
 } elseif (get_query_var('ws_blog')) {
-    // ---- a lista do blog ------------------------------------------------
-    echo '<main id="conteudo" tabindex="-1"><section style="padding-top:40px"><div class="wrap">';
-    echo '<h1>Blog</h1><p class="lead">' . ws_txt('blogLead') . '</p>';
-    echo '<p class="small"><a href="' . esc_url(home_url($L === 'en' ? '/en/blog/rss.xml' : '/blog/rss.xml')) .
-         '">' . esc_html(ws_txt('rss')) . '</a></p>';
-    echo '<ul class="postList">';
+    // ---- a lista do blog: guias e artigos, como uma lista com filtros (B93) ----
+    // Todos os posts numa tabela (título e resumo, temas, leitura, data), com
+    // busca, tema e filtros rápidos. A filtragem roda no navegador (js/blog.js):
+    // com algumas dezenas de posts, uma página só e sem ida ao servidor.
+    $en = ($L === 'en');
+    $r = $en ? array('Guides and articles', 'Search', 'Title or subject', 'Topic', 'All', 'Clear', 'Title', 'Topics', 'Reading', 'Date', 'No guide matches these filters.', 'min')
+             : array('Guias e artigos', 'Buscar', 'Título ou assunto', 'Tema', 'Todos', 'Limpar', 'Título', 'Temas', 'Leitura', 'Data', 'Nenhum guia com esses filtros.', 'min');
+    $linhas = array(); $todas = array();
     while (have_posts()) {
         the_post();
         $p = get_post();
-        $capa = ws_capa($p);
-        echo '<li><a href="' . esc_url(get_permalink($p)) . '"' . ($capa ? ' class="comCapa"' : '') . '>';
-        if ($capa) echo '<img src="' . esc_url($capa) . '" alt="" loading="lazy">';
-        echo '<div><h2>' . esc_html(get_the_title()) . '</h2><p>' . esc_html($p->post_excerpt) . '</p></div></a>';
-        echo '<p class="small muted">' . ws_data($p) . '</p></li>';
+        $tags = get_the_tags($p->ID) ?: array();
+        $nomes = array();
+        foreach ($tags as $t) { $nomes[] = $t->name; $todas[$t->name] = get_term_link($t); }
+        $linhas[] = array($p, $nomes);
     }
-    echo '</ul></div></section></main>';
+    ksort($todas, SORT_NATURAL | SORT_FLAG_CASE);
+    echo '<main id="conteudo" tabindex="-1"><section style="padding-top:40px"><div class="wrap lista">';
+    echo '<div class="listaTopo"><h1>' . esc_html($r[0]) . ' <span class="conta" id="blogConta">(' . count($linhas) . ')</span></h1>';
+    echo '<a class="small" href="' . esc_url(home_url($en ? '/en/blog/rss.xml' : '/blog/rss.xml')) . '">' . esc_html(ws_txt('rss')) . '</a></div>';
+    echo '<p class="lead">' . ws_txt('blogLead') . '</p>';
+    echo '<form class="fbar" role="search" id="blogFiltro">';
+    echo '<div><label for="fBusca">' . esc_html($r[1]) . '</label><input id="fBusca" type="search" placeholder="' . esc_attr($r[2]) . '"></div>';
+    echo '<div><label for="fTema">' . esc_html($r[3]) . '</label><select id="fTema"><option value="">' . esc_html($r[4]) . '</option>';
+    foreach ($todas as $nome => $u) echo '<option>' . esc_html($nome) . '</option>';
+    echo '</select></div><button type="button" class="btnFiltro" id="fLimpar">' . esc_html($r[5]) . '</button></form>';
+    if ($todas) {
+        echo '<div class="chips">';
+        foreach ($todas as $nome => $u) echo '<a class="chipf" href="' . esc_url($u) . '" data-tema="' . esc_attr($nome) . '">' . esc_html($nome) . '</a>';
+        echo '</div>';
+    }
+    echo '<div class="tabRola"><table class="tbl" id="blogTab"><thead><tr><th>' . esc_html($r[6]) . '</th><th>' . esc_html($r[7]) .
+         '</th><th>' . esc_html($r[8]) . '</th><th>' . esc_html($r[9]) . '</th></tr></thead><tbody>';
+    foreach ($linhas as $l) {
+        list($p, $nomes) = $l;
+        $busca = mb_strtolower(get_the_title($p) . ' ' . $p->post_excerpt . ' ' . implode(' ', $nomes));
+        echo '<tr data-temas="' . esc_attr(implode('|', $nomes)) . '" data-busca="' . esc_attr($busca) . '">';
+        echo '<td><a class="t" href="' . esc_url(get_permalink($p)) . '">' . esc_html(get_the_title($p)) . '</a>';
+        echo '<div class="d">' . esc_html($p->post_excerpt) . '</div></td>';
+        echo '<td data-l="' . esc_attr($r[7]) . '">' . esc_html(implode(', ', $nomes)) . '</td>';
+        echo '<td data-l="' . esc_attr($r[8]) . '" class="num">' . ws_minutos($p) . ' ' . esc_html($r[11]) . '</td>';
+        echo '<td data-l="' . esc_attr($r[9]) . '" class="num">' . ws_data($p) . '</td></tr>';
+    }
+    echo '</tbody></table></div><p class="vazio" id="blogVazio" hidden>' . esc_html($r[10]) . '</p>';
+    echo '</div></section></main>';
 
 } elseif (is_tag()) {
     // ---- a etiqueta -----------------------------------------------------

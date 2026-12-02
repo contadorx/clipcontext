@@ -574,3 +574,9 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('ws-qrcode', get_template_directory_uri() . '/js/qrcode.js', array(), $v, true);
     wp_enqueue_script('ws-pix', get_template_directory_uri() . '/js/pix.js', array('ws-qrcode'), $v, true);
 });
+
+/* A lista de guias e artigos filtra no navegador (Build 93). */
+add_action('wp_enqueue_scripts', function () {
+    if (!get_query_var('ws_blog')) return;
+    wp_enqueue_script('ws-blog', get_template_directory_uri() . '/js/blog.js', array(), wp_get_theme()->get('Version'), true);
+});
