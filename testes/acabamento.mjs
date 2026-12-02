@@ -101,8 +101,10 @@ console.log('\n[2] apertar "Pronto" pinta o subpasso de verde');
      seria a bolinha mentindo — que é o defeito que o cálculo evitava. */
   const temQuadros = (await pg.locator('#thumbs figure').count()) > 0;
   ok('há quadros nesta gravação', temQuadros, String(await pg.locator('#thumbs figure').count()));
-  ok('e por isso o subpasso 1 já está verde por cálculo',
-     await pg.locator('#sb1').evaluate(e => e.classList.contains('feito')));
+  /* B84 (16): capturada não é conferida — o verde do subpasso 1 deixou de
+     ser só "há quadros"; vem com a revisão até o fim ou com o "Conferi". */
+  ok('e mesmo assim o subpasso 1 ainda NÃO está verde: capturada não é conferida',
+     !(await pg.locator('#sb1').evaluate(e => e.classList.contains('feito'))));
 }
 
 console.log('\n[3] o último quadro da revisão diz que é o último');
@@ -124,12 +126,13 @@ await pg.waitForTimeout(700);
   const posN = (await pg.locator('#revPos').textContent() || '').trim();
   ok('no último, a posição avisa', /último/i.test(posN), posN);
   const btnN = (await pg.locator('#revIgual').textContent() || '').trim();
-  ok('e o botão vira um finalizar', /finalizar/i.test(btnN), btnN);
+  /* B85 (7): numa gravação nova o verbo é "concluir"; "finalizar" é do projeto reaberto. */
+  ok('e o botão vira um concluir', /finalizar|concluir/i.test(btnN), btnN);
   ok('e ele ganha destaque, porque é o gesto de terminar',
      await pg.locator('#revIgual').evaluate(e => e.classList.contains('destaque')));
   /* As outras duas saídas também terminam — e também dizem. */
   ok('descartar no último também diz que finaliza',
-     /finalizar/i.test(await pg.locator('#revFora').textContent() || ''),
+     /finalizar|concluir/i.test(await pg.locator('#revFora').textContent() || ''),
      await pg.locator('#revFora').textContent());
 
   await pg.locator('#revIgual').click();
