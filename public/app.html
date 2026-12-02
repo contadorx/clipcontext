@@ -1028,8 +1028,9 @@
   .tag b{color:var(--ink);font-weight:600}
   /* Os mesmos números do site: 62px de altura, fundo com 88% de opacidade,
      desfoque de 9px e uma borda de 1px embaixo. */
+  /* B92: a barra superior lisa e branca, igual à do site (B91). */
   header.topo{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;
-    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(9px)}
+    background:var(--panel)}
   /* ---- O CABEÇALHO TEM A MEDIDA DO SITE, E NÃO A DO CORPO DESTA PÁGINA ----
 
      Medido a 1440 de largura, antes: o logo da página principal começava em
@@ -9491,7 +9492,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-48';
+  const VERSAO = '2026.12.02-51';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

@@ -216,9 +216,12 @@ console.log('\n[M6] a manchete nova, nos três idiomas');
   const esperado = {
     /* O "roteiro de casos" saiu da manchete no Build 71, com a conta que o
        guardava. No lugar dele, o link que abre a ferramenta com o caso. */
-    '/':   ['Execute os casos', 'organiza a prova', 'um link abre a ferramenta', '3.600', 'Evidência de teste', 'Contexto para IA'],
-    '/en': ['Run the cases', 'organises the proof', 'a link opens the tool', '3,600', 'Test evidence', 'Context for AI'],
-    '/es': ['Ejecuta los casos', 'organiza la prueba', 'un enlace abre la herramienta', '3.600', 'Evidencia de prueba', 'Contexto para IA'],
+    /* B92: o site virou da comunidade, e a manchete diz o uso principal —
+       gravar os passos e entregar a evidência em PDF. Continuam cobrados os
+       3.600 quadros e os casos de uso, que seguem na página. */
+    '/':   ['Grave os passos da tela', 'evidência em PDF', 'projetos SAP', '3.600', 'Evidência de teste', 'Contexto para IA'],
+    '/en': ['Record the steps on screen', 'evidence as a PDF', 'SAP projects', '3,600', 'Test evidence', 'Context for AI'],
+    '/es': ['Graba los pasos de la pantalla', 'evidencia en PDF', 'proyectos SAP', '3.600', 'Evidencia de prueba', 'Contexto para IA'],
   };
   for (const [rota, termos] of Object.entries(esperado)) {
     const ctx = await br.newContext(); const pg = await ctx.newPage();

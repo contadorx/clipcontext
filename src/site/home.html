@@ -84,12 +84,51 @@
              precos, que saiu no Build 71 junto com os planos: a ferramenta
              ficou inteira gratis, e o que sobrou daquele trabalho e o link. -->
         <p class="ctas"><a class="btn" href="{{app}}">{{cta}}</a>
-        <a class="btn ghost" href="{{link}}">{{cta2}}</a></p>
+        <a class="btn ghost" href="{{blog}}">{{cta2}}</a></p>
         <p class="small muted" style="margin-top:16px">{{ctaSub}}</p>
       </div>
       {{figuraDobra}}
     </div>
 
+
+  </div>
+</section>
+
+<!-- B92 — OS ATALHOS, COMO NUM LAUNCHPAD.
+     Sem venda, a home deixou de convencer e passou a levar: a ferramenta, os
+     guias e a comunidade, em grupos, logo abaixo da dobra. Cada bloco leva a uma
+     página que já existe; nenhum número inventado. -->
+<section class="lpSec" id="atalhos">
+  <div class="wrap">
+    <h2 class="soLeitor">{{lpH}}</h2>
+    <h3 class="lpGrupo">{{lpFerr}}</h3>
+    <div class="tiles">
+      <a class="tile tileMain" href="{{app}}"><b>{{navApp}}</b><span>{{lpAppD}}</span><i class="tileIc" aria-hidden="true">▶</i></a>
+      <a class="tile" href="{{casoEv}}"><b>{{casoEvT}}</b><span>{{lpEvD}}</span><i class="tileIc" aria-hidden="true">✓</i></a>
+      <a class="tile" href="{{casoIn}}"><b>{{casoInT}}</b><span>{{lpInD}}</span><i class="tileIc" aria-hidden="true">≡</i></a>
+      <a class="tile" href="{{verificar}}"><b>{{fVerif}}</b><span>{{lpVerD}}</span><i class="tileIc" aria-hidden="true">#</i></a>
+      <a class="tile" href="{{link}}"><b>{{lpLinkT}}</b><span>{{lpLinkD}}</span><i class="tileIc" aria-hidden="true">↗</i></a>
+    </div>
+    <h3 class="lpGrupo">{{lpApr}}</h3>
+    <div class="tiles">
+      <a class="tile" href="{{blog}}"><b>{{fBlog}}</b><span>{{lpBlogD}}</span><i class="tileIc" aria-hidden="true">❐</i></a>
+      <a class="tile" href="{{ajuda}}"><b>{{navAjudaCurta}}</b><span>{{lpAjudaD}}</span><i class="tileIc" aria-hidden="true">?</i></a>
+      <a class="tile" href="{{steps}}"><b>{{fPsr}}</b><span>{{lpPsrD}}</span><i class="tileIc" aria-hidden="true">⟳</i></a>
+      <a class="tile" href="{{casoAta}}"><b>{{casoAtaT}}</b><span>{{lpAtaD}}</span><i class="tileIc" aria-hidden="true">✎</i></a>
+    </div>
+    <h3 class="lpGrupo">{{lpCom}}</h3>
+    <div class="tiles">
+      <a class="tile" href="{{apoiar}}"><b>{{fApoiar}}</b><span>{{lpApoiarD}}</span><i class="tileIc" aria-hidden="true">♥</i></a>
+      <a class="tile" href="{{seguranca}}"><b>{{fSec}}</b><span>{{lpSecD}}</span><i class="tileIc" aria-hidden="true">⚿</i></a>
+      <a class="tile" href="{{comparativo}}"><b>{{fComp}}</b><span>{{lpCompD}}</span><i class="tileIc" aria-hidden="true">⇄</i></a>
+      <a class="tile" href="{{privacidade}}"><b>{{fPriv}}</b><span>{{lpPrivD}}</span><i class="tileIc" aria-hidden="true">◎</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- B92: o tour desceu para depois dos atalhos — a dobra leva, o vídeo mostra. -->
+<section class="tourSec">
+  <div class="wrap">
     <figure class="tour">
       <video poster="/demo/tour.{{demoLang}}.jpg" autoplay muted loop playsinline preload="metadata"
              aria-label="{{tourAlt}}">
@@ -102,38 +141,9 @@
   </div>
 </section>
 
-<!-- ANTES E DEPOIS, e nao mais uma lista de recursos.
 
-     A home explicava bem o MECANISMO e nunca dizia que TRABALHO ela substitui.
-     Um recurso se compara com outro recurso; um fluxo se compara com a
-     segunda-feira de quem executa uma rodada de casos. As quatro linhas abaixo
-     sao o dia dessa pessoa, na ordem em que ele acontece — e cada uma delas
-     aponta para uma peca que ja existe no produto, e nao para uma promessa. -->
-<section id="antesdepois">
-  <div class="wrap">
-    <h2>{{adH}}</h2>
-    <p class="lead">{{adP}}</p>
-    <table class="antesDepois">
-      <caption class="soLeitor">{{adH}}</caption>
-      <thead>
-        <tr><th scope="col">{{adAntes}}</th><th scope="col">{{adDepois}}</th></tr>
-      </thead>
-      <tbody>
-        <tr><td data-rot="{{adAntes}}">{{ad1A}}</td><td data-rot="{{adDepois}}">{{ad1D}}</td></tr>
-        <tr><td data-rot="{{adAntes}}">{{ad2A}}</td><td data-rot="{{adDepois}}">{{ad2D}}</td></tr>
-        <tr><td data-rot="{{adAntes}}">{{ad3A}}</td><td data-rot="{{adDepois}}">{{ad3D}}</td></tr>
-        <tr><td data-rot="{{adAntes}}">{{ad4A}}</td><td data-rot="{{adDepois}}">{{ad4D}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <h2>{{whyH}}</h2>
-    <p class="lead" style="margin-bottom:0">{{whyP}}</p>
-  </div>
-</section>
+
 
 <!-- As saídas, como fichas.
 
@@ -180,29 +190,7 @@
   </div>
 </section>
 
-<section id="usos">
-  <div class="wrap">
-    <p class="eyebrow">{{duoEyebrow}}</p>
-    <h2>{{duoH}}</h2>
-    <p class="lead">{{duoP}}</p>
-    <div class="duo">
-      <div class="via um">
-        <span class="vtag">{{viaAtag}}</span>
-        <h3>{{viaAh}}</h3>
-        <p>{{viaAp}}</p>
-        <ul><li>{{viaA1}}</li><li>{{viaA2}}</li><li>{{viaA3}}</li><li>{{viaA4}}</li></ul>
-      </div>
-      <div class="via">
-        <span class="vtag">{{viaBtag}}</span>
-        <h3>{{viaBh}}</h3>
-        <p>{{viaBp}}</p>
-        <ul><li>{{viaB1}}</li><li>{{viaB2}}</li><li>{{viaB3}}</li><li>{{viaB4}}</li></ul>
-      </div>
-    </div>
-    <p class="ponte">{{duoPonte}}</p>
-    <p class="small muted" style="margin-top:14px">{{duoCompLinked}}</p>
-  </div>
-</section>
+
 
 <section id="como">
   <div class="wrap">
@@ -221,17 +209,7 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>{{diffH}}</h2>
-    <div class="cards" style="margin-top:26px">
-      <div class="card"><h3>{{d1H}}</h3><p>{{d1P}}</p></div>
-      <div class="card"><h3>{{d2H}}</h3><p>{{d2P}}</p></div>
-      <div class="card"><h3>{{d3H}}</h3><p>{{d3P}}</p></div>
-      <div class="card"><h3>{{d4H}}</h3><p>{{d4P}}</p></div>
-    </div>
-  </div>
-</section>
+
 
 <section id="privacidade">
   <div class="wrap">
@@ -264,13 +242,7 @@
   </div>
 </section>
 
-<section style="text-align:center">
-  <div class="wrap">
-    <h2>{{endH}}</h2>
-    <p class="lead" style="margin:0 auto 26px">{{endP}}</p>
-    <a class="btn" href="{{app}}">{{endCta}}</a>
-  </div>
-</section>
+
 
 </main>
 

@@ -674,3 +674,24 @@ p.ok,p.aviso,p.erro{border-radius:8px;padding:10px 12px;margin:0 0 14px;font-siz
 p.ok,p.aviso{border:1px solid var(--line);background:var(--bg)}
 p.erro{border:1px solid var(--err);color:var(--err);background:transparent}
 
+
+/* ---- B92: OS ATALHOS DA HOME, COMO TILES ----
+   Grupos com nome e blocos do mesmo tamanho, como num launchpad: título,
+   uma linha do que faz e o ícone no canto. O primeiro (abrir a ferramenta) é o
+   único cheio. */
+.lpSec{padding:8px 0 30px}
+.lpSec .wrap{max-width:var(--maxTopo)}
+.lpGrupo{font-size:15px;font-weight:700;margin:22px 0 10px;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;min-height:132px;padding:14px 14px 40px;
+      background:var(--panel);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);
+      transition:border-color .15s, box-shadow .15s}
+.tile:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tile b{font-size:15px;line-height:1.3}
+.tile span{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:5px}
+.tileIc{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:7px;background:var(--soft);
+        color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.tile.tileMain{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tile.tileMain span{color:color-mix(in srgb,var(--accent-ink) 85%,transparent)}
+.tile.tileMain .tileIc{background:color-mix(in srgb,var(--accent-ink) 22%,transparent);color:var(--accent-ink)}
+@media (max-width:520px){ .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .tile{min-height:120px} }

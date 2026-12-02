@@ -167,6 +167,26 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 92 — a home como launchpad *(02/12)*
+
+- **A dobra fala com a comunidade:** "Grave os passos da tela. Entregue a
+  evidência em PDF.", para quem testa, documenta e treina em projetos SAP. Os
+  botões são "Abrir a ferramenta" e "Ver guias por cenário".
+- **Os atalhos, em três grupos, logo abaixo da dobra:** Ferramenta (abrir,
+  evidência de teste, instrução de trabalho, conferir evidência, link para o
+  sistema de teste), Aprender (guias e artigos, ajuda, substituto do Steps
+  Recorder, ata) e Comunidade (apoiar, segurança, comparativo, privacidade).
+  Cada bloco leva a uma página que existe; nenhum número inventado.
+- **Saíram as seções de venda:** "a segunda-feira de quem executa", "por que a
+  gravação crua não resolve", "uma gravação, duas coisas", "o que ele faz
+  diferente" e a chamada final. Ficaram formatos, casos, como funciona,
+  privacidade e perguntas frequentes.
+- **O tour desceu** para depois dos atalhos. **Pendente:** o vídeo ainda
+  mostra a ferramenta antiga ("My account", o subtítulo de antes) e precisa
+  ser regravado.
+- **A barra da ferramenta também ficou branca**, igual à do site.
+- **Réguas:** `medicao` com a manchete nova; `marca` cobra o fundo igual.
+
 ### Build 91 — o site da comunidade: moldura, cores e o Apoiar *(02/12)*
 
 Pedido: *"deixar o site com cara de Fiori elements e de SAP; sem venda, um
