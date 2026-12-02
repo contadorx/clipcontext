@@ -119,15 +119,14 @@ console.log('\n[4] no passo 3, o resultado vem DEPOIS da ação');
   const iOrg = fonte.indexOf('id="orgCx"');
   ok('as ações de lote ficam depois da grade, no bloco recolhido',
      iGrade < iOrg && iOrg < iTit && iOrg < iAcao, `${iGrade} < ${iOrg} < ${iAcao}`);
-  ok('e o conferir vem depois do placar, já perto da grade',
-     iPlac < iRev && iRev < iGrade, `${iPlac} < ${iRev} < ${iGrade}`);
-  /* O NÚMERO QUE IMPORTA: entre o botão de conferir e a grade não sobra
-     nenhuma outra AÇÃO. "Mais próximo do quadro" é isto — se um botão novo se
-     enfiar no meio, esta conta acusa. */
-  const miolo = fonte.slice(fonte.indexOf('id="conferirCx"'), iGrade);
-  const botoesNoMeio = (miolo.match(/<button/g) || []).length;
-  ok('e nada se enfia entre o conferir e a grade', botoesNoMeio === 1,
-     botoesNoMeio + ' botão(ões) no trecho');
+  /* B90: o botão de revisar mora no RESUMO, ao lado de "Ir para baixar" — o
+     resumo do mock. O bloco próprio dele acima da grade, com um gêmeo no
+     resumo, saiu: um botão só, onde a pessoa olha. */
+  const iRes = fonte.indexOf('id="resumoRev"');
+  ok('o revisar está no resumo, antes da grade', iRes > 0 && iRes < iRev && iRev < iGrade,
+     `${iRes} < ${iRev} < ${iGrade}`);
+  ok('e há um botão de revisar só', (fonte.match(/id="revisar"/g) || []).length === 1 &&
+     !/id="resumoRevisar"/.test(fonte));
   ok('o placar está separado por uma linha', /class="row placar"/.test(fonte));
   /* O "começar outro" fica DEPOIS de tudo, no fim da página: quem terminou não
      desistiu — gerou o documento e tem a próxima gravação esperando. O

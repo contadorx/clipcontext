@@ -167,6 +167,29 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 90 — o layout do mock *(02/12)*
+
+Relato: *"o resultado não ficou semelhante ao mock"*. Estava certo: os Builds
+84–88 mudaram comportamento e textos, mas a disposição das telas continuou a
+antiga. Comparados os prints reais com o `mock-layout-84-88.html`:
+
+- **Abrir.** A primeira frase virou manchete ("Grave os passos da tela e baixe
+  um PDF.", 24 px); o resto ficou como apoio. Gravar ocupa a largura inteira e
+  vem primeiro; "Usar um arquivo" virou uma linha compacta abaixo. O roteiro
+  mora dentro do cartão de gravar. Em 1366×768 o botão Gravar aparece sem
+  rolar (antes ficava no rodapé da tela).
+- **Depois de parar.** O resumo ganhou "X de N telas conferidas" com a barra
+  de progresso, e os três botões do mock na mesma linha: revisar, "Ir para
+  baixar", "Gravar mais passos". O bloco "3 · Conferir tela por tela", que
+  repetia o botão de revisar logo acima da grade, saiu: é um botão só.
+- **A barra de etapas.** Conferir termina quando alguém confere (a revisão até
+  o fim ou o "Conferi"), e a etapa 2 fica ✓, como no mock. A limpeza deixou de
+  acender "!" e de virar "próxima ação: remover 1 tela repetida": ela é
+  sugestão, no resumo.
+- **Plural:** "Tira 1 tela da conferência (1 repetida)".
+- **Réguas:** `b86` [6] cobra o layout; `etapas`, `organiza`, `b85` e
+  `resumo` acompanham o desenho novo.
+
 ### Build 89 — o que está marcado na limpeza *(02/12)*
 
 Relato: *"na limpeza das telas não ficou claro o que estava marcado"*.

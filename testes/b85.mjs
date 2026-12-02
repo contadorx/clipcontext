@@ -47,7 +47,7 @@ try {
 
   console.log('\n[2] conferir é o destaque');
   const dest = await pg.evaluate(() => ({
-    rev: document.getElementById('resumoRevisar').classList.contains('destaque'),
+    rev: document.getElementById('revisar').classList.contains('destaque'),
     fax: document.getElementById('faxina').classList.contains('destaque') }));
   ok('o "Revisar tela por tela" do resumo é o destaque', dest.rev);
   ok('e a limpeza não é', !dest.fax);

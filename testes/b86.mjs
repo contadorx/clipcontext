@@ -27,8 +27,11 @@ try {
   await pg.waitForTimeout(400);
 
   console.log('[1] a abertura fala do uso principal');
+  /* B90: a primeira frase virou a manchete (p.lead), como no mock. */
+  const lead = (await pg.locator('p.lead[data-i18n="subLead"]').textContent() || '').trim();
   const sub = (await pg.locator('p.sub[data-i18n="sub"]').textContent() || '').trim();
-  ok('começa por gravar os passos e baixar o PDF', /^Grave os passos da tela e baixe um PDF/.test(sub), sub.slice(0, 60));
+  ok('a manchete é gravar os passos e baixar o PDF', /^Grave os passos da tela e baixe um PDF/.test(lead), lead);
+  ok('e ela é grande', await pg.locator('p.lead').evaluate((e) => parseFloat(getComputedStyle(e).fontSize) >= 20));
   ok('e não promete mais "entregar a uma IA" na primeira linha', !/entregar a uma IA/.test(sub));
 
   console.log('\n[2] tipo de documento');
@@ -75,6 +78,32 @@ try {
   ok('e aparece depois de gerar', await pg.locator('#fimCx').isVisible());
   ok('com "baixar de novo" e "guardar projeto"',
      (await pg.locator('#fimDeNovo').isVisible()) && (await pg.locator('#fimProjeto').isVisible()));
+
+  console.log('\n[6] o layout do mock (B90)');
+  await pg.goto('http://localhost:8702/app.html?lang=pt'); await pg.waitForTimeout(600);
+  const ent = await pg.evaluate(() => {
+    const r = (id) => document.getElementById(id).getBoundingClientRect();
+    return { arqAbaixo: r('viaArq').top >= r('viaRec').bottom - 1,
+             largura: Math.round(r('viaRec').width), cartao: Math.round(document.getElementById('cardVideo').getBoundingClientRect().width),
+             roteiroNoGravar: document.getElementById('viaRec').contains(document.getElementById('roteiroBloco')),
+             gravarNaTela: r('rec').bottom <= innerHeight || document.getElementById('rec').classList.contains('hide') };
+  });
+  ok('gravar ocupa a largura do cartão', ent.largura > ent.cartao * 0.85, `${ent.largura} de ${ent.cartao}`);
+  ok('e usar um arquivo vem abaixo, compacto', ent.arqAbaixo);
+  ok('o roteiro mora no cartão de gravar', ent.roteiroNoGravar);
+  ok('o botão Gravar aparece sem rolar, em 1366×768', ent.gravarNaTela);
+  await pg.setInputFiles('#file', AMOSTRA); await pg.waitForTimeout(2500);
+  await pg.selectOption('#mode', 'count'); await pg.fill('#count', '3');
+  await pg.locator('#extract').click();
+  await pg.waitForFunction(() => document.querySelectorAll('#thumbs figure').length >= 3, null, { timeout: 40000 });
+  await pg.waitForTimeout(500);
+  const res = await pg.evaluate(() => ({
+    prog: document.getElementById('resumoProg').textContent,
+    noResumo: ['revisar', 'irBaixar'].every((i) => document.getElementById('resumoRev').contains(document.getElementById(i))),
+    atencao: !!document.querySelector('.etapa.atencao') }));
+  ok('o resumo diz quantas telas foram conferidas', /0 de 3 telas conferidas/.test(res.prog), res.prog);
+  ok('com revisar e ir para baixar lado a lado', res.noResumo);
+  ok('e a barra não acusa "!" pela limpeza', !res.atencao);
   ok('sem erro de JS', erros.length === 0, erros[0]);
 } finally {
   await br.close(); srv.close();

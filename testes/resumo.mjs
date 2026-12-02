@@ -294,7 +294,7 @@ console.log('\n[7] os cinco idiomas, sem chave crua');
     await p2.waitForTimeout(500);
     const v = await p2.evaluate(() => ({
       faxina: (document.getElementById('faxina').textContent || '').trim(),
-      revisar: (document.getElementById('resumoRevisar').textContent || '').trim(),
+      revisar: (document.getElementById('irBaixar').textContent || '').trim(),
       cru: /\b(faxinaBtn|revResumoTit|faxinaVai|faxinaDesfazerBtn)\b/.test(document.body.innerText),
     }));
     ok(L + ': os rótulos estão traduzidos', v.faxina.length > 0 && v.revisar.length > 0,

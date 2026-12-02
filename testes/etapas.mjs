@@ -180,11 +180,13 @@ console.log('\n[3b] COM ATENÇÃO sai da mesma conta do botão de faxina');
   await pg.waitForTimeout(700);
 
   const est = await ler();
-  ok('com um repetido, a barra acusa', est.atencao === true, est.rot);
-  ok('e o botão de faxina junto — é a mesma conta', est.botao === true,
+  /* B90: a limpeza virou SUGESTÃO (análise de layout, item 5). Ela aparece no
+     resumo, com o botão; a barra não acusa "!" e a próxima ação continua sendo
+     conferir e baixar. */
+  ok('com um repetido, o botão de limpeza aparece como sugestão', est.botao === true,
      `barra ${est.atencao}, botão ${est.botao}`);
-  ok('"com atenção" entra por palavra, não só por cor', /com atenção/.test(est.rot), est.rot);
-  ok('e a frase diz o que remover', /remover/.test(est.frase), est.frase);
+  ok('e a barra NÃO trata isso como pendência', est.atencao === false, est.rot);
+  ok('e a próxima ação continua sendo conferir e baixar', /Confira/.test(est.frase), est.frase);
   /* O defeito que esta linha guarda: a primeira versão dizia "1 telas
      repetidas". O código já tinha o padrão do singular em outros lugares; a
      frase nova nasceu sem ele. */

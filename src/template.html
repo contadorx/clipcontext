@@ -135,7 +135,23 @@
   /* Os dois caminhos do passo 1. O de gravar tem borda de destaque porque é o
      que a maioria vem fazer; o de arquivo continua inteiro ao lado, e não
      escondido atrás de um "ou". */
-  .caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  /* B90 — A ENTRADA DO MOCK. Gravar ocupa a largura inteira e vem primeiro;
+     usar um arquivo vira uma alternativa compacta logo abaixo. Eram dois
+     cartões do mesmo tamanho lado a lado, e numa tela de notebook o botão
+     Gravar ficava no rodapé. */
+  .caminhos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .caminhos #viaArq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 16px}
+  .caminhos #viaArq > .vtag{display:none}
+  .caminhos #viaArq > h3{margin:0;font-size:15px}
+  .caminhos #viaArq > p{grid-column:1;margin:0;font-size:13px}
+  .caminhos #viaArq > .drop{grid-column:2;grid-row:1 / span 2;padding:12px 18px}
+  .caminhos #viaArq > .drop strong{font-size:14px;margin:0}
+  .caminhos #viaArq > .drop span{display:none}
+  .caminhos #viaArq > :not(.vtag):not(h3):not(p):not(.drop){grid-column:1 / -1}
+  @media (max-width:640px){ .caminhos #viaArq{grid-template-columns:minmax(0,1fr)} .caminhos #viaArq > .drop{grid-column:1;grid-row:auto} }
+  #viaRec #roteiroBloco{margin:14px 0 0;background:var(--panel)}
+  main .lead{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+  @media (max-width:560px){ main .lead{font-size:20px} }
   /* ENQUANTO SE ANOTA, O CARTÃO DE GRAVAR OCUPA A FILEIRA INTEIRA.
      Ele é uma coluna de ~280px entre outras, e numa coluna dessas a caixa de
      anotação nasce com 233px de campo — dá para escrever "ok", não dá para
@@ -151,6 +167,10 @@
   /* B88 (24): em tela larga, a revisão ganha largura — a imagem que se confere
      cresce, em vez de sobrar margem dos dois lados. Só enquanto ela está aberta. */
   @media (min-width:1400px){ body.revendo main.wrap{max-width:1240px} }
+  .resumoProg{margin:10px 0 6px;font-size:14px;color:var(--muted)}
+  .progBarra{height:6px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px}
+  .progBarra i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  @media (prefers-reduced-motion:reduce){ .progBarra i{transition:none} }
   details.org{margin:14px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--panel)}
   details.org > summary{cursor:pointer;font-weight:600;font-size:14px;padding:2px 0}
   details.org[open] > summary{margin-bottom:10px}
@@ -1214,6 +1234,9 @@
      nu: um seletor sem dono é um defeito esperando a próxima tela existir. -->
 <main class="wrap corpo" id="conteudo" tabindex="-1">
   <h1 class="soLeitor">__MARCA__</h1>
+  <!-- B90: a manchete do mock. A primeira frase é o uso principal, grande; o
+       resto é apoio, discreto. -->
+  <p class="lead" data-i18n="subLead"></p>
   <p class="sub" data-i18n="sub"></p>
 
   <!-- ---- AS TRES ETAPAS ----
@@ -1346,28 +1369,6 @@
          E ele fica DEPOIS do cenário porque é complemento dele, não fonte: só
          faz sentido perguntar "você já tem os passos escritos?" depois de saber
          que o documento é de passos. -->
-    <div class="cenario hide" id="roteiroBloco">
-      <div class="row" style="gap:9px 12px;align-items:center;flex-wrap:wrap">
-        <i class="sbN"></i>
-        <label for="roteiroAbrir" data-i18n="rotLbl"></label>
-        <span class="opc" data-i18n="opcional"></span>
-        <button class="ghost" id="roteiroAbrir" data-i18n="rotBtn"
-                style="padding:9px 14px;font-size:14.5px"></button>
-        <input type="file" id="roteiroArq" accept=".txt,.csv,text/plain,text/csv" class="hide">
-        <span class="status" id="roteiroMsg" data-i18n="rotDica"></span>
-      </div>
-      <div class="hide" id="roteiroCx" style="margin-top:10px">
-        <textarea id="roteiroTxt" rows="5" spellcheck="false" data-i18n-ph="rotPh"
-                  style="font:13px/1.6 ui-monospace,Menlo,Consolas,monospace"></textarea>
-        <div class="row" style="margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap">
-          <button class="ghost sm" id="roteiroUsar" data-i18n="rotUsar"></button>
-          <button class="ghost sm" id="roteiroArqBtn" data-i18n="rotArq"></button>
-          <button class="ghost sm hide" id="roteiroTirar" data-i18n="rotTirar"></button>
-          <span class="status" id="roteiroConta"></span>
-        </div>
-      </div>
-    </div>
-
     <!-- ---- a gravação que ficou para trás ----
 
          Este bloco só existe porque uma aba pode morrer. Enquanto se grava, cada
@@ -1521,6 +1522,29 @@
           </div>
         </div>
         <span class="status" id="recMsg" data-i18n="recHint"></span>
+        <!-- B90: o roteiro mora no cartão de gravar, como no mock — é ele que dá
+             nome aos passos da janelinha. Continua depois do tipo de documento. -->
+        <div class="cenario hide" id="roteiroBloco">
+          <div class="row" style="gap:9px 12px;align-items:center;flex-wrap:wrap">
+            <i class="sbN"></i>
+            <label for="roteiroAbrir" data-i18n="rotLbl"></label>
+            <span class="opc" data-i18n="opcional"></span>
+            <button class="ghost" id="roteiroAbrir" data-i18n="rotBtn"
+                    style="padding:9px 14px;font-size:14.5px"></button>
+            <input type="file" id="roteiroArq" accept=".txt,.csv,text/plain,text/csv" class="hide">
+            <span class="status" id="roteiroMsg" data-i18n="rotDica"></span>
+          </div>
+          <div class="hide" id="roteiroCx" style="margin-top:10px">
+            <textarea id="roteiroTxt" rows="5" spellcheck="false" data-i18n-ph="rotPh"
+                      style="font:13px/1.6 ui-monospace,Menlo,Consolas,monospace"></textarea>
+            <div class="row" style="margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap">
+              <button class="ghost sm" id="roteiroUsar" data-i18n="rotUsar"></button>
+              <button class="ghost sm" id="roteiroArqBtn" data-i18n="rotArq"></button>
+              <button class="ghost sm hide" id="roteiroTirar" data-i18n="rotTirar"></button>
+              <span class="status" id="roteiroConta"></span>
+            </div>
+          </div>
+        </div>
         <!-- A07: sem a janelinha, os botões de gravar ficam só nesta aba. Dito
              ANTES de gravar, e não descoberto no meio do teste. -->
         <p class="status hide" id="semPip" role="note" data-i18n="semPip"></p>
@@ -2200,17 +2224,23 @@
     <div class="resumoRev hide" id="resumoRev">
       <p class="resumoTit" id="resumoTit"></p>
       <p class="resumoConta" id="resumoConta"></p>
-      <div class="row" style="margin-top:10px">
-        <!-- B85 (5): conferir é o destaque, e a limpeza é sugestão. "Sem fala"
-             não quer dizer inútil: num passo a passo sem narração, toda tela é
-             muda. -->
-        <button class="ghost" id="faxina"></button>
-        <!-- Ele não é um segundo "revisar": delega no `#revisar` que já existe
-             lá embaixo, junto da grade. Dois botões para a mesma coisa é a
-             segunda verdade de sempre. -->
-        <button class="destaque" id="resumoRevisar"></button>
+      <!-- B90 — O RESUMO DO MOCK. Quanto já foi conferido, com a barra, e as três
+           saídas na mesma linha: revisar, ir para baixar, gravar mais. O botão
+           de revisar é o `#revisar` de sempre, que antes tinha um segundo bloco
+           só para ele logo acima da grade ("3 · Conferir tela por tela") e um
+           gêmeo aqui. Agora é um botão só, no lugar onde a pessoa olha. -->
+      <p class="resumoProg" id="resumoProg"></p>
+      <div class="progBarra" aria-hidden="true"><i id="resumoProgBarra"></i></div>
+      <div class="row" style="margin-top:12px" id="resumoAcoes">
+        <button class="destaque" id="revisar" data-i18n="revisarBtn"></button>
+        <button class="ghost" id="irBaixar" data-i18n="irBaixarBtn"></button>
+        <button class="ghost hide" id="resumoMais" data-i18n="resumoMaisBtn"></button>
       </div>
-      <p class="note" id="faxinaVai"></p>
+      <!-- B85 (5): a limpeza é SUGESTÃO, numa linha própria, depois das ações. -->
+      <div class="row sugestaoFaxina" style="margin-top:10px;align-items:center">
+        <button class="ghost sm" id="faxina"></button>
+        <span class="note" id="faxinaVai" style="margin:0"></span>
+      </div>
       <p class="status ok hide" id="faxinaMsg" role="status">
         <span id="faxinaMsgTxt"></span>
         <button type="button" class="ghost sm hide" id="faxinaDesfazer"></button>
@@ -2326,14 +2356,6 @@
          botões cinzas, o mais valioso era o mais apagado. A contagem vai no
          próprio botão porque ninguém entra numa fila sem saber o tamanho
          dela. -->
-    <div class="grupoOrg conferir hide" id="conferirCx">
-      <p class="grupoTit"><b data-i18n="orgConferirH"></b>
-        <span class="status" data-i18n="orgConferirP"></span></p>
-      <div class="row">
-        <button class="sm destaque" id="revisar" data-i18n="revisarBtn"></button>
-      </div>
-    </div>
-
     <div class="thumbs" id="thumbs"></div>
     <!-- B85 (8) — AS IMAGENS ANTES DAS FERRAMENTAS.
          Depois de parar, a pessoa encontrava o nome da unidade, os modelos, os
@@ -3396,7 +3418,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       docTitle:'__MARCA__ — transforme vídeo em contexto para IA',
       supportLine:'Gratuita, sem anúncio e sem exigir cadastro — nada do que você processa sai deste computador. ',
       pesSeg:'Segurança da informação', pesComp:'Comparativo', pesPrecos:'Preços',
-      sub:'Grave os passos da tela e baixe um PDF com cada um — ou transforme um vídeo pronto em documento. Tudo roda no seu navegador: nada sai do seu computador.',
+      subLead:'Grave os passos da tela e baixe um PDF.',
+  sub:'Ou transforme um vídeo pronto em documento. Tudo roda no seu navegador: nada sai do seu computador.',
       viaSemTag:'Neste aparelho não dá', viaSemH:'Grave pelo próprio aparelho',
       viaSemP:'Este navegador não permite gravar a tela — e em celular e tablet nenhum permite, nem Chrome nem Safari. Mas o seu aparelho já tem um gravador de tela, e ele grava a tela com o microfone junto.',
       viaSemComo:'iPhone e iPad: Central de Controle → Gravação de Tela. Android: puxe os atalhos rápidos → Gravador de tela. Depois traga o arquivo em “Usar um arquivo”, nesta mesma página.',
@@ -3592,10 +3615,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          Os dois, e não um dos dois. */
       revResumoTit:'Seu material está pronto para conferência',
       revResumoTelas:'{0} telas', revResumoComFala:'{0} com fala',
-      revResumoRevisar:'Revisar tela por tela',
+      irBaixarBtn:'Ir para baixar', resumoMaisBtn:'Gravar mais passos', resumoProg:'{0} de {1} telas conferidas', proxConferido:'Telas conferidas. Gere o PDF logo abaixo.', revResumoRevisar:'Revisar tela por tela',
       faxinaBtn:'Aplicar limpeza recomendada',
-      faxinaRepet:'{0} repetidas', faxinaSemFala:'{0} sem fala',
-      faxinaVai:'Tira {0} telas da conferência ({1}). Nada é apagado — dá para desfazer, e as fixadas ficam.',
+      faxinaRepetU:'1 repetida', faxinaRepet:'{0} repetidas', faxinaSemFala:'{0} sem fala',
+      faxinaVaiU:'Tira 1 tela da conferência ({1}). Nada é apagado — dá para desfazer, e as fixadas ficam.', faxinaVai:'Tira {0} telas da conferência ({1}). Nada é apagado — dá para desfazer, e as fixadas ficam.',
       faxinaNada:'Nada a limpar: nenhuma tela parece repetida ou sem fala.',
       faxinaFeito:'Tirei {0} telas.', faxinaDesfazerBtn:'Desfazer',
       faxinaDesfeito:'Desfeito — as telas voltaram.',
@@ -4046,7 +4069,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       docTitle:'__MARCA__ — turn video into context an AI can read',
       supportLine:'Free, no ads, no sign-up — nothing you process leaves this computer. ',
       pesSeg:'Information security', pesComp:'Compare', pesPrecos:'Pricing',
-      sub:'Record the steps on your screen and download a PDF with each one — or turn a video you already have into a document. It all runs in your browser: nothing leaves your computer.',
+      subLead:'Record the steps on your screen and download a PDF.',
+  sub:'Or turn a video you already have into a document. It all runs in your browser: nothing leaves your computer.',
       viaSemTag:'Not on this device', viaSemH:'Record with the device itself',
       viaSemP:'This browser cannot record the screen — and on phones and tablets none can, neither Chrome nor Safari. But your device already has a screen recorder, and it captures the screen with the microphone.',
       viaSemComo:'iPhone and iPad: Control Centre → Screen Recording. Android: pull down the quick settings → Screen recorder. Then bring the file in “Use a file”, on this same page.',
@@ -4239,10 +4263,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       keepMarked:'Keep only the marked ones ({0})',
       revResumoTit:'Your material is ready for review',
       revResumoTelas:'{0} screens', revResumoComFala:'{0} with speech',
-      revResumoRevisar:'Review screen by screen',
+      irBaixarBtn:'Go to download', resumoMaisBtn:'Record more steps', resumoProg:'{0} of {1} screens checked', proxConferido:'Screens checked. Generate the PDF just below.', revResumoRevisar:'Review screen by screen',
       faxinaBtn:'Apply recommended cleanup',
-      faxinaRepet:'{0} repeated', faxinaSemFala:'{0} with no speech',
-      faxinaVai:'Takes {0} screens out of the review ({1}). Nothing is deleted — you can undo, and pinned ones stay.',
+      faxinaRepetU:'1 repeated', faxinaRepet:'{0} repeated', faxinaSemFala:'{0} with no speech',
+      faxinaVaiU:'Takes 1 screen out of the review ({1}). Nothing is deleted — you can undo, and pinned ones stay.', faxinaVai:'Takes {0} screens out of the review ({1}). Nothing is deleted — you can undo, and pinned ones stay.',
       faxinaNada:'Nothing to clean up: no screen looks repeated or silent.',
       faxinaFeito:'Took out {0} screens.', faxinaDesfazerBtn:'Undo',
       faxinaDesfeito:'Undone — the screens are back.',
@@ -4681,7 +4705,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       docTitle:'__MARCA__ — convierte tu vídeo en contexto para la IA',
       supportLine:'Gratuita, sin anuncios ni registro — nada de lo que procesas sale de este equipo. ',
       pesSeg:'Seguridad de la información', pesComp:'Comparativa', pesPrecos:'Precios',
-      sub:'Graba los pasos de la pantalla y descarga un PDF con cada uno — o convierte un vídeo que ya tienes en documento. Todo se ejecuta en tu navegador: nada sale de tu ordenador.',
+      subLead:'Graba los pasos de la pantalla y descarga un PDF.',
+  sub:'O convierte un vídeo que ya tienes en documento. Todo se ejecuta en tu navegador: nada sale de tu ordenador.',
       viaSemTag:'En este aparato no se puede', viaSemH:'Graba con el propio aparato',
       viaSemP:'Este navegador no permite grabar la pantalla — y en móviles y tabletas ninguno lo permite, ni Chrome ni Safari. Pero tu aparato ya tiene un grabador de pantalla, y graba la pantalla junto con el micrófono.',
       viaSemComo:'iPhone y iPad: Centro de Control → Grabación de Pantalla. Android: despliega los ajustes rápidos → Grabador de pantalla. Luego trae el archivo en “Usar un archivo”, en esta misma página.',
@@ -4874,10 +4899,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       keepMarked:'Mantener solo las marcadas ({0})',
       revResumoTit:'Tu material está listo para la revisión',
       revResumoTelas:'{0} pantallas', revResumoComFala:'{0} con voz',
-      revResumoRevisar:'Revisar pantalla por pantalla',
+      irBaixarBtn:'Ir a descargar', resumoMaisBtn:'Grabar más pasos', resumoProg:'{0} de {1} pantallas revisadas', proxConferido:'Pantallas revisadas. Genera el PDF justo abajo.', revResumoRevisar:'Revisar pantalla por pantalla',
       faxinaBtn:'Aplicar la limpieza recomendada',
-      faxinaRepet:'{0} repetidas', faxinaSemFala:'{0} sin voz',
-      faxinaVai:'Saca {0} pantallas de la revisión ({1}). No se borra nada — puedes deshacer, y las fijadas se quedan.',
+      faxinaRepetU:'1 repetida', faxinaRepet:'{0} repetidas', faxinaSemFala:'{0} sin voz',
+      faxinaVaiU:'Saca 1 pantalla de la revisión ({1}). No se borra nada — puedes deshacer, y las fijadas se quedan.', faxinaVai:'Saca {0} pantallas de la revisión ({1}). No se borra nada — puedes deshacer, y las fijadas se quedan.',
       faxinaNada:'Nada que limpiar: ninguna pantalla parece repetida ni sin voz.',
       faxinaFeito:'Saqué {0} pantallas.', faxinaDesfazerBtn:'Deshacer',
       faxinaDesfeito:'Deshecho — las pantallas volvieron.',
@@ -5314,7 +5339,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       docTitle:'__MARCA__ — Video in Kontext für KI verwandeln',
       supportLine:'Kostenlos, ohne Werbung und ohne Registrierung — nichts, was Sie verarbeiten, verlässt diesen Computer. ',
       pesSeg:'Informationssicherheit', pesComp:'Vergleich', pesPrecos:'Preise',
-      sub:'Nehmen Sie die Schritte auf dem Bildschirm auf und laden Sie ein PDF mit jedem Schritt herunter — oder machen Sie aus einem vorhandenen Video ein Dokument. Alles läuft in Ihrem Browser: nichts verlässt Ihren Computer.',
+      subLead:'Nehmen Sie die Schritte auf dem Bildschirm auf und laden Sie ein PDF herunter.',
+  sub:'Oder machen Sie aus einem vorhandenen Video ein Dokument. Alles läuft in Ihrem Browser: nichts verlässt Ihren Computer.',
       viaSemTag:'Auf diesem Gerät geht es nicht', viaSemH:'Nehmen Sie mit dem Gerät selbst auf',
       viaSemP:'Dieser Browser kann den Bildschirm nicht aufnehmen — und auf Handys und Tablets kann es keiner, weder Chrome noch Safari. Ihr Gerät hat aber bereits einen Bildschirmrekorder, und der nimmt den Bildschirm zusammen mit dem Mikrofon auf.',
       viaSemComo:'iPhone und iPad: Kontrollzentrum → Bildschirmaufnahme. Android: Schnelleinstellungen aufziehen → Bildschirmrekorder. Bringen Sie die Datei danach unter „Eine Datei verwenden“ herüber, auf derselben Seite.',
@@ -5507,10 +5533,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       keepMarked:'Nur die markierten behalten ({0})',
       revResumoTit:'Ihr Material ist bereit zur Durchsicht',
       revResumoTelas:'{0} Bildschirme', revResumoComFala:'{0} mit Sprache',
-      revResumoRevisar:'Bildschirm für Bildschirm durchgehen',
+      irBaixarBtn:'Zum Herunterladen', resumoMaisBtn:'Weitere Schritte aufnehmen', resumoProg:'{0} von {1} Bildschirmen geprüft', proxConferido:'Bildschirme geprüft. Erzeugen Sie das PDF gleich darunter.', revResumoRevisar:'Bildschirm für Bildschirm durchgehen',
       faxinaBtn:'Empfohlene Bereinigung anwenden',
-      faxinaRepet:'{0} doppelte', faxinaSemFala:'{0} ohne Sprache',
-      faxinaVai:'Nimmt {0} Bildschirme aus der Durchsicht ({1}). Nichts wird gelöscht — Sie können es rückgängig machen, und angeheftete bleiben.',
+      faxinaRepetU:'1 doppelter', faxinaRepet:'{0} doppelte', faxinaSemFala:'{0} ohne Sprache',
+      faxinaVaiU:'Nimmt 1 Bildschirm aus der Durchsicht ({1}). Nichts wird gelöscht — Sie können es rückgängig machen, und angeheftete bleiben.', faxinaVai:'Nimmt {0} Bildschirme aus der Durchsicht ({1}). Nichts wird gelöscht — Sie können es rückgängig machen, und angeheftete bleiben.',
       faxinaNada:'Nichts zu bereinigen: kein Bildschirm wirkt doppelt oder stumm.',
       faxinaFeito:'{0} Bildschirme herausgenommen.', faxinaDesfazerBtn:'Rückgängig',
       faxinaDesfeito:'Rückgängig gemacht — die Bildschirme sind wieder da.',
@@ -5953,7 +5979,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       docTitle:'__MARCA__ — transformez une vidéo en contexte pour l’IA',
       supportLine:'Gratuit, sans publicité et sans inscription — rien de ce que vous traitez ne quitte cet ordinateur. ',
       pesSeg:'Sécurité de l’information', pesComp:'Comparatif', pesPrecos:'Tarifs',
-      sub:'Enregistrez les étapes à l’écran et téléchargez un PDF avec chacune — ou transformez une vidéo existante en document. Tout tourne dans votre navigateur : rien ne quitte votre ordinateur.',
+      subLead:'Enregistrez les étapes à l’écran et téléchargez un PDF.',
+  sub:'Ou transformez une vidéo existante en document. Tout tourne dans votre navigateur : rien ne quitte votre ordinateur.',
       viaSemTag:'Pas sur cet appareil', viaSemH:'Enregistrez avec l’appareil lui-même',
       viaSemP:'Ce navigateur ne permet pas d’enregistrer l’écran — et sur téléphone et tablette aucun ne le permet, ni Chrome ni Safari. Mais votre appareil a déjà un enregistreur d’écran, et il capte l’écran avec le microphone.',
       viaSemComo:'iPhone et iPad : Centre de contrôle → Enregistrement de l’écran. Android : ouvrez les réglages rapides → Enregistreur d’écran. Apportez ensuite le fichier dans « Utiliser un fichier », sur cette même page.',
@@ -6146,10 +6173,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       keepMarked:'Garder seulement les marquées ({0})',
       revResumoTit:'Votre matériel est prêt pour la relecture',
       revResumoTelas:'{0} écrans', revResumoComFala:'{0} avec parole',
-      revResumoRevisar:'Relire écran par écran',
+      irBaixarBtn:'Aller au téléchargement', resumoMaisBtn:'Enregistrer d’autres étapes', resumoProg:'{0} écrans vérifiés sur {1}', proxConferido:'Écrans vérifiés. Générez le PDF juste en dessous.', revResumoRevisar:'Relire écran par écran',
       faxinaBtn:'Appliquer le nettoyage recommandé',
-      faxinaRepet:'{0} en double', faxinaSemFala:'{0} sans parole',
-      faxinaVai:'Retire {0} écrans de la relecture ({1}). Rien n’est supprimé — vous pouvez annuler, et les écrans épinglés restent.',
+      faxinaRepetU:'1 en double', faxinaRepet:'{0} en double', faxinaSemFala:'{0} sans parole',
+      faxinaVaiU:'Retire 1 écran de la relecture ({1}). Rien n’est supprimé — vous pouvez annuler, et les écrans épinglés restent.', faxinaVai:'Retire {0} écrans de la relecture ({1}). Rien n’est supprimé — vous pouvez annuler, et les écrans épinglés restent.',
       faxinaNada:'Rien à nettoyer : aucun écran ne semble en double ni muet.',
       faxinaFeito:'{0} écrans retirés.', faxinaDesfazerBtn:'Annuler',
       faxinaDesfeito:'Annulé — les écrans sont revenus.',
@@ -18372,6 +18399,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      em lugar nenhum para ficar velha. */
   function etapaAtual(){
     if (baixouAlgo) return 3;
+    if (frames.some(f => f.keep) && (revisaoFeita || sbDito[0])) return 3;
     return frames.length ? 2 : 1;
   }
   /* A ETAPA ANTERIOR, para saber quando houve TRAVESSIA.
@@ -18388,7 +18416,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        entrada produz material; conferir e baixar so terminam quando um
        documento sai. Marcar como feita uma etapa por onde a pessoa passou seria
        a bolinha mentindo, que e a mesma regra dos subpassos. */
-    const feita = { 1: frames.length > 0, 2: baixouAlgo, 3: baixouAlgo };
+    /* B90: conferir termina quando alguém confere (revisão até o fim ou o
+       "Conferi"), e não só quando o documento sai — como no mock. */
+    const conferiu = frames.some(f => f.keep) && (revisaoFeita || sbDito[0]);
+    const feita = { 1: frames.length > 0, 2: baixouAlgo || conferiu, 3: baixouAlgo };
     /* BLOQUEADA sai do `inert` do cartao, e nao de uma regra escrita de novo
        aqui. `passos()` ja decidiu quem pode ser tocado; a barra le a decisao
        dele. Duas regras para "da para agir nesta etapa?" e o jeito de um dia a
@@ -18401,10 +18432,9 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        Hoje so a etapa de conferir tem esse sinal — telas repetidas ou sem fala,
        que e a mesma conta do botao de faxina. Nao invento um segundo calculo:
        se `planoDaFaxina` mudar, a barra muda junto. */
-    const atencao = (n) => {
-      if (n !== 2 || !frames.some(f => f.keep)) return false;
-      try { return planoDaFaxina().todos.length > 0; } catch (e) { return false; }
-    };
+    /* B90: a limpeza virou SUGESTÃO (B85, item 5); um "!" na barra e "remover
+       N telas" como próxima ação a tratavam como pendência. Fica desligado. */
+    const atencao = () => false;
     nav.querySelectorAll('.etapa').forEach(b => {
       const n = +b.dataset.etapa;
       const trancada = bloqueada(n);
@@ -18517,21 +18547,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     if (liveOn)               txt = t('proxGravando');
     else if (baixouAlgo)      txt = t('proxFim');
     else if (frames.length) {
-      /* A LIMPEZA VEM ANTES DA CONTAGEM. "4 telas prontas" e verdade e nao
-         ajuda; "remover 4 telas repetidas" e a proxima acao de verdade — e e a
-         mesma conta que acende o "!" na barra, para as duas nunca discordarem. */
-      let faxina = null;
-      try { faxina = planoDaFaxina(); } catch (e) {}
+      /* B90: a próxima ação é conferir e baixar. A limpeza é sugestão, e mora
+         no resumo — não é mais a "próxima ação". */
       const kept = frames.filter(f => f.keep).length;
-      if (kept && faxina && faxina.todos.length) {
-        const quais = [];
-        const nR = faxina.rep.length, nM = faxina.mudas.length;
-        if (nR) quais.push(nR === 1 ? t('proxRepetidaU') : t('proxRepetidas', nR));
-        if (nM) quais.push(nM === 1 ? t('proxSemFalaU')  : t('proxSemFala',  nM));
-        txt = t('proxLimpar', quais.join(' \u00b7 '));
-      } else {
-        txt = t('proxTelas', kept);
-      }
+      txt = ((revisaoFeita || sbDito[0]) && kept) ? t('proxConferido') : t('proxTelas', kept);
     }
     else if (modoAtual() === 'arquivo') txt = t('proxVideo', t('autoBtn'));
     else                      txt = t('proxNada');
@@ -18590,6 +18609,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     b2.onclick = () => {
       const n = +b2.dataset.sb;
       sbDito[n - 1] = true;
+      if (n === 1) { pintarResumoRev(); pintarEtapas(); pintarProxAcao(); }
       const eu = $('sb' + n);
       const prox = (n === 1 && sbOk1Direto()) ? $('sb4') : $('sb' + (n + 1));
       if (eu) eu.open = false;
@@ -21882,7 +21902,6 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        eles com paciência. */
     $('resumoTit').textContent = t('revResumoTit');
     $('faxina').textContent = t('faxinaBtn');
-    $('resumoRevisar').textContent = t('revResumoRevisar');
     if ($('faxinaDesfazer')) $('faxinaDesfazer').textContent = t('faxinaDesfazerBtn');
 
     const kept = frames.filter(f => f.keep);
@@ -21895,15 +21914,26 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     const partes = [t('revResumoTelas', kept.length)];
     if (comFala != null) partes.push(t('revResumoComFala', comFala));
     $('resumoConta').innerHTML = partes.map(p => `<b>${esc(p)}</b>`).join(' · ');
+    /* B90: quanto já foi conferido — tela por tela, ou tudo de uma vez pelo
+       "Conferi". A mesma regra do subpasso 1. */
+    {
+      const conf = (sbDito[0] || revisaoFeita) ? kept.length
+                 : kept.filter(f => f.conferida).length;
+      $('resumoProg').textContent = t('resumoProg', conf, kept.length);
+      $('resumoProgBarra').style.width = Math.round(100 * conf / kept.length) + '%';
+      const mais = $('resumoMais'), rc = $('recCont');
+      if (mais) mais.classList.toggle('hide', !rc || rc.classList.contains('hide'));
+    }
 
     const p = planoDaFaxina();
     $('faxina').classList.toggle('hide', p.todos.length === 0);
     /* A CONSEQUÊNCIA, em números, antes do clique. */
     if (p.todos.length) {
       const quais = [];
-      if (p.rep.length) quais.push(t('faxinaRepet', p.rep.length));
+      if (p.rep.length) quais.push(p.rep.length === 1 ? t('faxinaRepetU') : t('faxinaRepet', p.rep.length));
       if (p.mudas.length) quais.push(t('faxinaSemFala', p.mudas.length));
-      $('faxinaVai').textContent = t('faxinaVai', p.todos.length, quais.join(', '));
+      $('faxinaVai').textContent = p.todos.length === 1 ? t('faxinaVaiU', 0, quais.join(', '))
+                                                     : t('faxinaVai', p.todos.length, quais.join(', '));
     } else {
       $('faxinaVai').textContent = t('faxinaNada');
     }
@@ -21946,8 +21976,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   if ($('faxinaDesfazer')) $('faxinaDesfazer').onclick = () => desfazerAOperacao();
   /* Delegado, e não uma cópia: é o mesmo botão de sempre, que mora junto da
      grade porque é lá que ele age. */
-  if ($('resumoRevisar')) $('resumoRevisar').onclick = () => {
-    const b = $('revisar'); if (b) b.click();
+  /* B90: ir para baixar e gravar mais, a partir do resumo. */
+  if ($('irBaixar')) $('irBaixar').onclick = () => {
+    const sb4 = $('sb4'); if (sb4) sb4.open = true;
+    irPara('sb4', true);
+    const prim = $('recPrim'); if (prim && prim.offsetParent) prim.focus({ preventScroll: true });
+  };
+  if ($('resumoMais')) $('resumoMais').onclick = () => {
+    const b = $('recCont'); if (b && !b.classList.contains('hide')) { irPara('cardVideo', true); b.click(); }
   };
   /* ---- O QUADRO FIXADO ----
 
@@ -22338,6 +22374,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       $('movMsg').textContent = t('revFim', revConta.igual, revConta.trocada, revConta.fora);
       revisaoFeita = true;
       if (typeof pintarSubpassos === 'function') pintarSubpassos();
+      pintarResumoRev(); pintarEtapas(); pintarProxAcao();
       /* B85 (9) — concluir a revisão entrega a próxima ação: o bloco de gerar,
          com o foco no botão recomendado. Antes a caixa sumia e a pessoa
          procurava o PDF em outro cartão. */
@@ -22439,7 +22476,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   };
   $('revSair').onclick = () => revFechar('interrompida');
 
-  $('revIgual').onclick = () => { if (revConta) revConta.igual++; revAvancar(); };
+  $('revIgual').onclick = () => {
+    const f = frames.filter(q => q.keep)[revI]; if (f) f.conferida = true;
+    if (revConta) revConta.igual++; revAvancar();
+    pintarResumoRev();
+  };
 
   $('revFora').onclick = () => {
     const kept = frames.filter(f => f.keep);
@@ -22499,8 +22540,6 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   function pintarRevisar(){
     const b = $('revisar'); if (!b) return;
     const n = frames.filter(f => f.keep).length;
-    const cx = $('conferirCx');
-    if (cx) cx.classList.toggle('hide', n === 0);
     b.classList.toggle('hide', n === 0);
     /* O número vem da MESMA conta do placar (`nKeep`), e não de uma segunda
        varredura: dois números diferentes para "quantas telas" na mesma tela é
