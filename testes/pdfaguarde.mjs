@@ -129,9 +129,19 @@ const amostrar = () => pg.evaluate(() => {
     });
   };
   ler();
+  /* O RELÓGIO NÃO BASTA (Build 80). A amostra a cada 15 ms perdia o aviso de
+     "salvando" e o fim da barra quando a máquina estava carregada: o
+     `setInterval` não roda dentro do trecho síncrono do jsPDF, e a tela muda
+     e volta entre duas amostras. O observador anota CADA mudança, na hora em
+     que ela acontece, e o relógio fica só de reforço. */
+  window.__amObs = new MutationObserver(ler);
+  for (const id of ['pdfStatus', 'recPrim', 'go', 'faixa', 'faixaTxt', 'pdfBarWrap', 'pdfBar']) {
+    const el = document.getElementById(id);
+    if (el) window.__amObs.observe(el, { attributes: true, childList: true, characterData: true, subtree: true });
+  }
   window.__amTic = setInterval(ler, 15);
 });
-const parar = () => pg.evaluate(() => { clearInterval(window.__amTic); return window.__am; });
+const parar = () => pg.evaluate(() => { clearInterval(window.__amTic); if (window.__amObs) window.__amObs.disconnect(); return window.__am; });
 
 const rodada = async (rotulo) => {
   await amostrar();

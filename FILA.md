@@ -167,6 +167,32 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 80 — desfazer, a janelinha maior e réguas confiáveis *(02/12)*
+
+- **A06, desfazer durante a gravação:** botão "↶" na janelinha e tecla D (na
+  janelinha e na aba). Descarta a captura manual mais recente desta gravação
+  (passo, "+ Tela" ou erro); não apaga, então clipe, espelho em disco e
+  índice continuam coerentes, e o quadro volta com um clique na revisão. O
+  título do roteiro que ela tinha levado volta para a fila. A janelinha diz o
+  que desfez: "↶ passo 2 desfeito". Régua `desfazer.mjs`.
+- **A janelinha 20% maior**, a pedido ("ficou pequena"; a medição mostrou que
+  nenhum build a tinha diminuído, e ela era pequena na tela de quem usa). A
+  fita ganhou `zoom: 1.2` (o modo mínimo continua mínimo), a medição passou a
+  multiplicar margens e espaços pelo zoom, e a altura pedida ganhou 10 px de
+  folga, para a linha dos passos não sair cortada onde a barra de título come
+  altura. Fica em 364×129 em pt (era 273×100). A reserva usada quando a
+  medição falha subiu para 460×140; a régua achou que ela não cobria mais o
+  alemão.
+- **`janelinha.mjs` sem depender da fonte:** saíram as larguras exatas por
+  idioma (medidas com DejaVu), entraram tetos (≤ 460×150, ≥ 250 de largura) e
+  "nada fica para fora". Crescer além do teto continua aparecendo.
+- **`pdfaguarde.mjs` sem depender do relógio:** um `MutationObserver` anota
+  cada mudança de status e da barra na hora, e o intervalo de 15 ms fica de
+  reforço. Passou também com outras réguas rodando junto.
+- **Verificação rápida:** `desfazer` (155), `janelinha`, `pdfaguarde`,
+  `pipestado`, `continuar`, `roteirojanela`, `gravando`, `edicaoaovivo`,
+  `marcar`, `a11y`, `foco`, `chaves`, `semundefined`.
+
 ### A verificação completa dos Builds 76 a 79 *(02/12)*
 
 `bash testes/rodar.sh`: **148 ok · 3 pulados · 3 falharam**, de 154.

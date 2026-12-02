@@ -9530,6 +9530,13 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        mais alta, no lugar de uma linha de 560px. Com roteiro o passo entra na
        primeira fileira, no lugar da contagem: a mesma altura nos dois casos. */
     body.min{flex-wrap:wrap;align-content:center;row-gap:0}
+    /* BUILD 80 — A FITA 20% MAIOR. O relato de uso foi "a janelinha ficou
+       pequena": numa tela comum de notebook, letras de 10,5 a 13 px num
+       controle que se usa durante a gravação inteira cansam a vista e pedem
+       mira. O zoom vale para a fita (o modo mínimo continua mínimo, de
+       propósito), e a medição da janela usa o mesmo CSS, então a janela é
+       pedida já do tamanho novo. */
+    body.min:not(.micro){zoom:1.2;height:calc(100vh / 1.2)}   /* 100vh com zoom passaria da janela */
     /* ESCONDIDA POR PADRAO, e nao so na fita: na janela completa ela e um filho
        do corpo em coluna, e um filho de altura zero ainda paga o respiro de 9px
        entre irmaos. Foram dois pixels a mais numa janela que a regua mede ate o
@@ -10098,7 +10105,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
    * O Chrome tem mínimo próprio: medido, 240x52 de conteúdo. A mínima mede
    * menos que isso e vem com 240, com o conteúdo centrado. Estes números são
    * a reserva para o caso de a medida falhar, e não o pedido. */
-  const TAM_PIP = { w: 380, h: 104 };
+  const TAM_PIP = { w: 460, h: 140 };   // Build 80: a fita ficou 20% maior; a reserva cobre o alemão
   const TAM_PIP_MICRO = { w: 240, h: 52 };
   const guardarPipModo = (m) => {
     try { localStorage.setItem(PIP_MODO_CHAVE, m); } catch (e) {}
@@ -10301,8 +10308,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       else if (g('txt')) g('txt').textContent = '·';
       const b = d.body, cs = w.getComputedStyle(b);
       const elasticos = [g('txt'), g('rot')];
-      const respiro = parseFloat(cs.columnGap || 0) || 0;
-      const lados = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      /* O zoom da fita (Build 80) multiplica tudo na tela; os botões já vêm
+         medidos com ele pelo `getBoundingClientRect`, mas o espaço entre eles
+         e as margens vêm do CSS sem zoom. */
+      const zoom = parseFloat(cs.zoom) || 1;
+      const respiro = (parseFloat(cs.columnGap || 0) || 0) * zoom;
+      const lados = (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) * zoom;
       let fileira = [], maior = 0;
       const fechar = () => {
         let n = lados + respiro * Math.max(0, fileira.length - 1);
@@ -10328,7 +10339,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          depois que a largura existe. */
       fr.style.width = larg + 'px';
       b.style.height = 'auto';
-      const alt = Math.ceil(b.getBoundingClientRect().height) + 2;
+      /* +10 px de folga na altura: em alguns sistemas a barra de título da
+         janelinha come parte da altura pedida, e a última linha (a contagem de
+         passos) saía cortada. O conteúdo é centralizado, então sobra é só
+         respiro. */
+      const alt = Math.ceil(b.getBoundingClientRect().height) + 2 + (modo === 'micro' ? 0 : 10);
       fr.remove();
       return (larg > 60 && alt > 20) ? { w: larg, h: alt } : null;
     } catch (e) {

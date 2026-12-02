@@ -160,22 +160,23 @@ console.log('\n[1] o tamanho é medido pelo produto, antes de abrir');
 
 console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
 {
-  /* A LARGURA DE CADA IDIOMA, ESCRITA. Medida em 21/10, no Build 68, com
-     DejaVu Sans (o `preparar.sh` avisa quando a fonte é outra). Não é para
-     congelar o desenho: é para que crescer apareça no diff, com nome e idioma,
-     em vez de aparecer no relato de quem usa. */
-  const LARGURA = { pt: 294, en: 288, es: 322, de: 360, fr: 322 };
-  const ALTURA = 100;
-  const FOLGA = 12;
+  /* TETOS, E NÃO LARGURAS EXATAS (Build 80). A régua escrevia a largura de
+     cada idioma em pixels, medida com DejaVu Sans; numa máquina com outra
+     fonte (Inter, aqui) ela reprovava sem nada estar errado, e uma régua que
+     falha sempre ensina a ignorar a régua. O que importa para quem grava é
+     que nada fique para fora e que a janela não CRESÇA sem ninguém decidir:
+     os tetos abaixo são a fita do Build 80 (zoom de 1,2, botão de desfazer)
+     com folga de fonte. Crescer além deles aparece aqui, com o idioma. */
+  const TETO_L = 460, TETO_A = 150, PISO_L = 250;
   for (const L of IDIOMAS) {
     const tam = MEDIDA[L] && MEDIDA[L].min;
     if (!tam) { ok(`${L}: medida`, false, '(sem medida)'); continue; }
     await montar(L, 'min gravando', tam);
     const vaza = await fora();
     const f = await fileiras();
-    const bate = Math.abs(tam.w - LARGURA[L]) <= FOLGA && Math.abs(tam.h - ALTURA) <= 6;
-    ok(`${L}: ${tam.w}×${tam.h}, e nada fica para fora`, bate && vaza.length === 0,
-       (bate ? '' : `escrito ${LARGURA[L]}×${ALTURA}; `) + (vaza.length ? 'para fora: ' + vaza.join(' ') : ''));
+    const cabe = tam.w >= PISO_L && tam.w <= TETO_L && tam.h <= TETO_A;
+    ok(`${L}: ${tam.w}×${tam.h}, e nada fica para fora`, cabe && vaza.length === 0,
+       (cabe ? '' : `fora de ${PISO_L}–${TETO_L} × até ${TETO_A}; `) + (vaza.length ? 'para fora: ' + vaza.join(' ') : ''));
     if (L === 'pt' || L === 'de') {
       /* AS FILEIRAS DEPOIS DO RELATO "o passo na parte de baixo que sobra":
          os comandos da gravação junto do relógio, os gestos de captura no
@@ -190,11 +191,13 @@ console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
   }
   /* A RESERVA tem que caber no idioma mais comprido, e ser estreita. */
   const maior = Math.max(...IDIOMAS.map((L) => (MEDIDA[L] && MEDIDA[L].min.w) || 0));
-  ok('a reserva cobre o idioma mais largo', RW >= maior && RH >= ALTURA, `${RW}×${RH} para ${maior}`);
-  /* "O MENOR FORMATO POSSÍVEL": três fileiras, e não uma pilha. 110 é três
-     fileiras de 32 com o respiro; passou disso, alguém empilhou uma quarta. */
-  ok('e ela continua sendo três fileiras, e não uma pilha', ALTURA <= 110 && maior <= 380,
-     `${maior}×${ALTURA}`);
+  const maisAlta = Math.max(...IDIOMAS.map((L) => (MEDIDA[L] && MEDIDA[L].min.h) || 0));
+  ok('a reserva cobre o idioma mais largo', RW >= maior && RH >= maisAlta, `${RW}×${RH} para ${maior}×${maisAlta}`);
+  /* "O MENOR FORMATO POSSÍVEL": três fileiras, e não uma pilha. Com o zoom
+     de 1,2 e a folga de 10 px do Build 80, três fileiras dão uns 130 px;
+     passou do teto, alguém empilhou uma quarta. */
+  ok('e ela continua sendo três fileiras, e não uma pilha', maisAlta <= TETO_A && maior <= TETO_L,
+     `${maior}×${maisAlta}`);
 
   /* O DETALHE DOS COMANDOS, medido em português. */
   await montar('pt', 'min gravando', MEDIDA.pt.min);
@@ -208,9 +211,9 @@ console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
     return {
       tamNoCanto: Math.abs(innerWidth - parseFloat(cs.paddingRight) - r('tam').right) <= 2,
       pausaSoDesenho: parseFloat(getComputedStyle(document.getElementById('pausa')).fontSize) === 0 &&
-                      r('pausa').width <= 34 && icone('pausa'),
+                      r('pausa').width <= 34 * (parseFloat(getComputedStyle(document.body).zoom) || 1) && icone('pausa'),
       calarSoDesenho: parseFloat(getComputedStyle(document.getElementById('calar')).fontSize) === 0 &&
-                      r('calar').width <= 34 && icone('calar'),
+                      r('calar').width <= 34 * (parseFloat(getComputedStyle(document.body).zoom) || 1) && icone('calar'),
       pararTemPalavra: parseFloat(getComputedStyle(document.getElementById('stop')).fontSize) >= 9,
       alvos: ['marcar', 'maisTela', 'erro', 'anotar', 'pausa', 'calar', 'stop', 'tam']
         .every((i) => r(i).width >= 28 && r(i).height >= 28),
