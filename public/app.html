@@ -12,13 +12,14 @@
 
 <style>
   :root{
-    --bg:#f7f8fa; --panel:#ffffff; --ink:#15171c; --muted:#5c6473;
-    --line:#e0e3ea; --accent:#3a3f9e; --accent-ink:#ffffff; --warn:#8a6a12; --err:#b32a3a;
+    /* B95: a mesma paleta do site da comunidade (B91). */
+    --bg:#f5f6f7; --panel:#ffffff; --ink:#1d2d3e; --muted:#556b82;
+    --line:#d9dde2; --accent:#0a6ed1; --accent-ink:#ffffff; --warn:#8a6a12; --err:#b32a3a;
     --ok:#1e7a35;
   }
   @media (prefers-color-scheme:dark){
-    :root{--bg:#121419;--panel:#1a1d24;--ink:#e9ebf1;--muted:#949bab;
-          --line:#282c36;--accent:#737cf0;--accent-ink:#121419;--warn:#d8bd63;--err:#ef8484;
+    :root{--bg:#12171c;--panel:#1d232a;--ink:#eaecee;--muted:#a9b4be;
+          --line:#2f3943;--accent:#4db1ff;--accent-ink:#0c1720;--warn:#d8bd63;--err:#ef8484;
           --ok:#68c47d}
   }
   *{box-sizing:border-box}
@@ -256,8 +257,8 @@
   .caminhos .via h3{margin:8px 0 4px;font-size:16.5px}
   .caminhos .via > p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
   .caminhos .vtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
-      text-transform:uppercase;color:var(--accent);
-      background:color-mix(in srgb,var(--accent) 14%,transparent);
+      text-transform:uppercase;color:color-mix(in srgb,var(--accent) 72%,var(--ink));
+      background:color-mix(in srgb,var(--accent) 10%,transparent);
       border-radius:99px;padding:3px 9px}
   .caminhos .vtag.alt{color:var(--muted);background:var(--panel);border:1px solid var(--line)}
   /* O cartão do "não dá para gravar aqui". Ele NÃO leva a borda de destaque do
@@ -9492,7 +9493,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-51';
+  const VERSAO = '2026.12.02-53';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

@@ -167,6 +167,14 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 95 — a ferramenta com as cores do site *(02/12)*
+
+- A página da ferramenta usa a mesma paleta do site da comunidade (fundo
+  #f5f6f7, azul #0a6ed1, tinta #1d2d3e, e o par escuro). A janelinha fica como
+  está: ela é escura de propósito e tem a régua própria das cores dos botões.
+- A etiqueta "Comece por aqui" ficou com o azul escurecido (a régua de
+  contraste mediu 3,9:1 com o azul novo; agora passa de 4,5:1).
+
 ### Builds 93 e 94 — guias e artigos: a lista com filtros e o artigo como página de detalhe *(02/12)*
 
 No WordPress, a lista do blog e o post são montados pelo tema (PHP), e é lá
