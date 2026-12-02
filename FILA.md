@@ -141,6 +141,58 @@ campo de emissor, a contagem de erros na identificação. Marcar uma tela é
 
 ---
 
+## DEC-26 — O diagnóstico de uso: PDF, passos e janelinha *(decidida 02/12, Builds 76 a 79)*
+
+**O pedido:** um diagnóstico do app com foco no uso real (gravar passos com a
+janelinha e gerar o PDF), feito fora daqui sobre o `app.html` da versão
+`2026.10.21-15`. Ele trouxe 26 itens (A01 a A26) com evidência por linha; cada
+um foi conferido no código atual antes de entrar num build. O A20
+(telemetria) já estava resolvido pelos Builds 69 e 75. Quem pediu acrescentou
+uma reclamação real: **continuar uma gravação** depois de reabrir o projeto,
+que não existe hoje (gravar de novo apaga os quadros, `trocarQuadros([])`).
+Virou o **A27**.
+
+| build | o quê |
+|---|---|
+| 76 | não perder trabalho e entregar a evidência certa: A26, A01, A02, A08, A09, A10, A23 |
+| 77 | a janelinha com contexto: A05, A07, A16, A18 |
+| 78 | o PDF com escolha de peso e extensão: A03, A04, parte do A15 |
+| 79 | corrigir sem regravar: A06, A13 e **A27 (continuar a gravação)** |
+
+Num ciclo próprio, depois: A11 e A12 (o contrato da verificação), A14
+(recuperar depois de uma queda), A19, A21, A22 e A24.
+
+**Sobre o PDF pesado:** na amostra do diagnóstico, 98% do peso são as imagens,
+guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
+tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
+conferindo que centavos e códigos continuam legíveis).
+
+### Build 76 — não perder trabalho, e a evidência certa *(02/12)*
+
+- **A26:** o hash que vem no `.json` é conferido contra a imagem ao reabrir; se
+  não bater, vale o medido, e a reabertura diz quantos não batiam. Antes, 64
+  zeros no arquivo saíam impressos no PDF. Régua `hashimportado.mjs`.
+- **A01:** "projeto guardado" passou a ser "o que está na tela é o que foi para
+  o `.json`" (uma assinatura do projeto), e não um sinal que nunca voltava.
+  Editar uma nota, a fala ou a identificação depois de salvar volta a pedir
+  confirmação ao fechar. Régua `projetosujo.mjs`.
+- **A02:** a limpeza em lote ("Descartar repetidos", "sem fala") não tira
+  quadro marcado, anotado, tarjado, desenhado ou de defeito; e o número no
+  botão acompanha a nota na hora. Régua `dedupevidencia.mjs`.
+- **A08:** `controle('gravando')` sem dados (o modelo de voz chegando com a
+  janelinha aberta) lançava erro e parava o `bombearAsr()`. Guardado nos dois
+  pontos que liam `dados`. Coberto por inspeção; o caminho exige o modelo de
+  voz real.
+- **A09:** o PDF passa pela porta que anota a última saída: "Baixar de novo"
+  entrega o PDF que acabou de sair. Régua `ultimasaida.mjs`.
+- **A10:** a capa quebra a página quando a identificação é longa; o bloco de
+  autoria não invade mais o rodapé. A régua `capalonga.mjs` reprova o
+  `app.html` anterior (autoria a 824 pt numa folha de 842) e aprova o novo.
+- **A23:** o idioma de revisão do PowerPoint segue o da saída. No `pptx.mjs`.
+- **Réguas:** 151.
+
+---
+
 ## DEC-25 — Do Vercel para o WordPress na HostGator *(decidida 01/12, Builds 72 a 75)*
 
 **O pedido:** *"preciso realmente levar para o wordpress e manter a ferramenta

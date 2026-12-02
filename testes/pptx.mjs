@@ -70,6 +70,10 @@ console.log('\n[3] o conteúdo chegou nos slides');
   ok('o primeiro passo tem o título numerado', /Passo 1/.test(s2),
      (s2.match(/<a:t>[^<]*<\/a:t>/g)||[])[0]);
   ok('e a anotação do usuário', /passo 1 da instrucao/.test(s2));
+  /* Build 76, A23: o idioma de revisão do Office era `pt-BR` fixo, mesmo no
+     arquivo em inglês. Aqui (pt) ele é pt-BR; no código, sai do idioma. */
+  ok('o idioma de revisão do texto é o da saída', /<a:rPr lang="pt-BR"/.test(s2));
+  ok('e não está fixo no código', /LANG_OFFICE\[LANG\]/.test(html) && !/<a:rPr lang="pt-BR"/.test(html));
   ok('a imagem entra como imagem, não como texto', /<p:pic>/.test(s2));
   {
     /* Um rId solto é o defeito clássico do OOXML escrito à mão: o slide abre,
