@@ -1491,6 +1491,9 @@
           </div>
         </div>
         <span class="status" id="recMsg" data-i18n="recHint"></span>
+        <!-- A07: sem a janelinha, os botões de gravar ficam só nesta aba. Dito
+             ANTES de gravar, e não descoberto no meio do teste. -->
+        <p class="status hide" id="semPip" role="note" data-i18n="semPip"></p>
         <!-- ---- O ESTADO DA TRANSCRIÇÃO, AO LADO DO BOTÃO ----
 
              A escolha de transcrever vive ABAIXO dos dois cartões, e é ali que
@@ -3370,8 +3373,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAdiantando:'Baixando o modelo de voz agora, para não atrasar a gravação. Pode escolher a tela quando quiser.',
       recPronto:'Modelo pronto. A gravação começa na hora.',
       pipCurtoMarcar:'Marcar', pipCurtoTela:'+ Tela', pipCurtoErro:'Erro', ariaRecAutoMin:'Parar sozinho depois de quantos minutos', ariaCmpMistura:'Mistura entre o antes e o depois', pipCurtoPausa:'Pausar', pipCurtoVolta:'Retomar', pipCurtoCalar:'Mudo', pipCurtoSom:'Som', pipCurtoParar:'Parar', recErroBtn:'Marcar erro nesta tela', recErroFeito:'Erro marcado na tela {0} — descreva o que aconteceu.',
-      recPauseBtn:'Pausar', recResumeBtn:'Retomar', recMarkBtn:'Marcar este passo',
-      recTelaBtn:'Tela adicional a este passo',
+      recPauseBtn:'Pausar', recResumeBtn:'Retomar', recMarkBtn:'Marcar um passo novo',
+      recTelaBtn:'Mais uma tela no mesmo passo (não abre passo novo)',
       recTelaFeita:'Mais uma tela guardada no {0}.',
       rotLbl:'Já tem o roteiro?', rotBtn:'Colar os passos',
       rotDica:'uma linha por passo — do documento que você já tem',
@@ -3382,7 +3385,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} telas',
       recPipBtn:'Trazer a janelinha de volta',
       pipVirarJanela:'Voltar à janela com todos os botões — pausar, microfone e tela adicional', pipVirarMinima:'Virar janela mínima — marcar, apontar e parar', 
-      pipAnotar:'Apontar nesta tela', pipCurtoAnotar:'Apontar', edTit:'Apontando no passo {0}', edPausado:'gravação pausada enquanto você aponta',
+      pipAnotar:'Apontar nesta tela: seta, caixa ou caneta', pipCurtoAnotar:'Apontar', edTit:'Apontando no passo {0}', edPausado:'gravação pausada enquanto você aponta',
       edTamMenor:'o navegador abriu {0} em vez de {1} — arraste o canto uma vez e este tamanho fica',
       edFalhou:'não consegui voltar a gravar: {0}',
       copiarBtn:'Copiar a tela', copIndo:'copiando…', copFeito:'✓ copiado — é só colar',
@@ -3406,8 +3409,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAskTela:'Agora escolha a tela ou a janela para compartilhar.',
       pipTit:'__MARCA__ — gravando',
       pipBaixando:'baixando o modelo · {0}%', pipErro:'O modelo de voz não carregou. Nada foi gravado — veja a aba do Walkstamp.', pipPrep:'preparando…', pipMic:'liberando o microfone', pipModelo:'baixando o modelo',
-      pipTela:'escolha a tela', pipStop:'Parar', pipFrames:'{0} quadros',
-      pipMarcado:'✓ tela marcada ({0})', pipMarcados:'{0} marcadas', pipRotCurto:'{0}/{1}', pipRotN:'Passo {0} de {1}', pipRotProx:'A seguir: {0}', pipRotFim:'Roteiro concluído', pipRotFimP:'Os próximos passos saem sem título do roteiro.',
+      pipTela:'escolha a tela', pipStop:'Parar', semPip:'Este navegador não abre a janelinha de controle. Durante a gravação, Marcar e Parar ficam nesta aba: deixe-a visível ao lado do sistema, ou use o Chrome ou o Edge no computador.', pipFrames:'{0} quadros', pipPasso1:'1 passo', pipPassos:'{0} passos', pipTelas:'{0} telas',
+      pipMarcado:'✓ passo {0} marcado', pipMarcados:'{0} marcadas', pipRotCurto:'{0}/{1}', pipRotN:'Passo {0} de {1}', pipRotProx:'A seguir: {0}', pipRotFim:'Roteiro concluído', pipRotFimP:'Os próximos passos saem sem título do roteiro.',
       pipNoVideo:'nenhum vídeo é guardado',
       lockHint:'Escolha um vídeo na etapa 1 para continuar.',
       lockPrevTr:'A transcrição está aqui embaixo, em Transcrição — dá para corrigir e exportar.',
@@ -4019,8 +4022,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAdiantando:'Downloading the speech model now, so it does not delay the recording. Pick your screen whenever you like.',
       recPronto:'Model ready. Recording starts immediately.',
       pipCurtoMarcar:'Mark', pipCurtoTela:'+ Screen', pipCurtoErro:'Error', ariaRecAutoMin:'Stop by itself after how many minutes', ariaCmpMistura:'Blend between before and after', pipCurtoPausa:'Pause', pipCurtoVolta:'Resume', pipCurtoCalar:'Mute', pipCurtoSom:'Sound', pipCurtoParar:'Stop', recErroBtn:'Mark an error on this screen', recErroFeito:'Error marked on screen {0} — describe what happened.',
-      recPauseBtn:'Pause', recResumeBtn:'Resume', recMarkBtn:'Mark this step',
-      recTelaBtn:'Additional screen for this step',
+      recPauseBtn:'Pause', recResumeBtn:'Resume', recMarkBtn:'Mark a new step',
+      recTelaBtn:'One more screen in the same step (does not start a new step)',
       recTelaFeita:'One more screen saved in {0}.',
       rotLbl:'Already have the script?', rotBtn:'Paste the steps',
       rotDica:'one line per step — from the document you already have',
@@ -4031,7 +4034,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} screens',
       recPipBtn:'Bring the control window back',
       pipVirarJanela:'Back to the window with every button — pause, microphone and additional screen', pipVirarMinima:'Shrink to the minimal window — mark, point and stop', 
-      pipAnotar:'Point at this screen', pipCurtoAnotar:'Point', edTit:'Pointing at step {0}', edPausado:'recording paused while you point',
+      pipAnotar:'Point at this screen: arrow, box or pen', pipCurtoAnotar:'Point', edTit:'Pointing at step {0}', edPausado:'recording paused while you point',
       edTamMenor:'the browser opened {0} instead of {1} — drag the corner once and this size sticks',
       edFalhou:'could not get back to recording: {0}',
       copiarBtn:'Copy the screen', copIndo:'copying…', copFeito:'✓ copied — just paste it',
@@ -4055,8 +4058,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAskTela:'Now pick the screen or window to share.',
       pipTit:'__MARCA__ — recording',
       pipBaixando:'downloading the model · {0}%', pipErro:'The speech model did not load. Nothing was recorded — check the Walkstamp tab.', pipPrep:'getting ready…', pipMic:'allowing the microphone', pipModelo:'downloading the model',
-      pipTela:'pick the screen', pipStop:'Stop', pipFrames:'{0} frames',
-      pipMarcado:'✓ screen marked ({0})', pipMarcados:'{0} marked', pipRotCurto:'{0}/{1}', pipRotN:'Step {0} of {1}', pipRotProx:'Next: {0}', pipRotFim:'Script finished', pipRotFimP:'Further steps go out without a script title.',
+      pipTela:'pick the screen', pipStop:'Stop', semPip:'This browser does not open the small control window. While recording, Mark and Stop stay in this tab: keep it visible next to the system, or use Chrome or Edge on a computer.', pipFrames:'{0} frames', pipPasso1:'1 step', pipPassos:'{0} steps', pipTelas:'{0} screens',
+      pipMarcado:'✓ step {0} marked', pipMarcados:'{0} marked', pipRotCurto:'{0}/{1}', pipRotN:'Step {0} of {1}', pipRotProx:'Next: {0}', pipRotFim:'Script finished', pipRotFimP:'Further steps go out without a script title.',
       pipNoVideo:'no video is kept',
       lockHint:'Choose a video in step 1 to continue.',
       lockPrevTr:'The transcript is below, under Transcript — you can fix it and export it.',
@@ -4653,8 +4656,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAdiantando:'Descargando el modelo de voz ahora, para no retrasar la grabación. Elige la pantalla cuando quieras.',
       recPronto:'Modelo listo. La grabación empieza al instante.',
       pipCurtoMarcar:'Marcar', pipCurtoTela:'+ Pantalla', pipCurtoErro:'Error', ariaRecAutoMin:'Parar solo después de cuántos minutos', ariaCmpMistura:'Mezcla entre el antes y el después', pipCurtoPausa:'Pausar', pipCurtoVolta:'Seguir', pipCurtoCalar:'Silencio', pipCurtoSom:'Sonido', pipCurtoParar:'Parar', recErroBtn:'Marcar un error en esta pantalla', recErroFeito:'Error marcado en la pantalla {0} — describe qué pasó.',
-      recPauseBtn:'Pausar', recResumeBtn:'Reanudar', recMarkBtn:'Marcar este paso',
-      recTelaBtn:'Pantalla adicional de este paso',
+      recPauseBtn:'Pausar', recResumeBtn:'Reanudar', recMarkBtn:'Marcar un paso nuevo',
+      recTelaBtn:'Una pantalla más en el mismo paso (no abre un paso nuevo)',
       recTelaFeita:'Una pantalla más guardada en {0}.',
       rotLbl:'¿Ya tienes el guion?', rotBtn:'Pegar los pasos',
       rotDica:'una línea por paso — del documento que ya tienes',
@@ -4665,7 +4668,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} pantallas',
       recPipBtn:'Traer la ventana de control de vuelta',
       pipVirarJanela:'Volver a la ventana con todos los botones — pausa, micrófono y pantalla adicional', pipVirarMinima:'Pasar a la ventana mínima — marcar, señalar y detener', 
-      pipAnotar:'Señalar en esta pantalla', pipCurtoAnotar:'Señalar', edTit:'Señalando el paso {0}', edPausado:'grabación en pausa mientras señalas',
+      pipAnotar:'Señalar en esta pantalla: flecha, caja o lápiz', pipCurtoAnotar:'Señalar', edTit:'Señalando el paso {0}', edPausado:'grabación en pausa mientras señalas',
       edTamMenor:'el navegador abrió {0} en vez de {1} — arrastra la esquina una vez y este tamaño se queda',
       edFalhou:'no pude volver a grabar: {0}',
       copiarBtn:'Copiar la pantalla', copIndo:'copiando…', copFeito:'✓ copiado — solo pégalo',
@@ -4689,8 +4692,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAskTela:'Ahora elige la pantalla o la ventana que vas a compartir.',
       pipTit:'__MARCA__ — grabando',
       pipBaixando:'descargando el modelo · {0}%', pipErro:'El modelo de voz no cargó. No se grabó nada — mira la pestaña de Walkstamp.', pipPrep:'preparando…', pipMic:'permitiendo el micrófono', pipModelo:'descargando el modelo',
-      pipTela:'elige la pantalla', pipStop:'Detener', pipFrames:'{0} fotogramas',
-      pipMarcado:'✓ pantalla marcada ({0})', pipMarcados:'{0} marcadas', pipRotCurto:'{0}/{1}', pipRotN:'Paso {0} de {1}', pipRotProx:'A continuación: {0}', pipRotFim:'Guion terminado', pipRotFimP:'Los próximos pasos salen sin título del guion.',
+      pipTela:'elige la pantalla', pipStop:'Detener', semPip:'Este navegador no abre la ventanita de control. Durante la grabación, Marcar y Detener quedan en esta pestaña: déjala visible junto al sistema, o usa Chrome o Edge en el ordenador.', pipFrames:'{0} fotogramas', pipPasso1:'1 paso', pipPassos:'{0} pasos', pipTelas:'{0} pantallas',
+      pipMarcado:'✓ paso {0} marcado', pipMarcados:'{0} marcadas', pipRotCurto:'{0}/{1}', pipRotN:'Paso {0} de {1}', pipRotProx:'A continuación: {0}', pipRotFim:'Guion terminado', pipRotFimP:'Los próximos pasos salen sin título del guion.',
       pipNoVideo:'no se guarda ningún vídeo',
       lockHint:'Elige un vídeo en la etapa 1 para continuar.',
       lockPrevTr:'La transcripción está aquí abajo, en Transcripción — puedes corregirla y exportarla.',
@@ -5286,8 +5289,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAdiantando:'Das Spracherkennungsmodell wird jetzt heruntergeladen, damit es die Aufnahme nicht verzögert. Sie können den Bildschirm jederzeit auswählen.',
       recPronto:'Modell bereit. Die Aufnahme startet sofort.',
       pipCurtoMarcar:'Markieren', pipCurtoTela:'+ Bildschirm', pipCurtoErro:'Fehler', ariaRecAutoMin:'Nach wie vielen Minuten von selbst stoppen', ariaCmpMistura:'Übergang zwischen Vorher und Nachher', pipCurtoPausa:'Pause', pipCurtoVolta:'Weiter', pipCurtoCalar:'Stumm', pipCurtoSom:'Ton', pipCurtoParar:'Stopp', recErroBtn:'Fehler auf diesem Bildschirm markieren', recErroFeito:'Fehler auf Bildschirm {0} markiert — beschreiben Sie, was passiert ist.',
-      recPauseBtn:'Pause', recResumeBtn:'Fortsetzen', recMarkBtn:'Diesen Schritt markieren',
-      recTelaBtn:'Zusätzlicher Bildschirm zu diesem Schritt',
+      recPauseBtn:'Pause', recResumeBtn:'Fortsetzen', recMarkBtn:'Einen neuen Schritt markieren',
+      recTelaBtn:'Noch ein Bildschirm im selben Schritt (kein neuer Schritt)',
       recTelaFeita:'Noch ein Bildschirm in {0} gespeichert.',
       rotLbl:'Haben Sie das Skript schon?', rotBtn:'Schritte einfügen',
       rotDica:'eine Zeile pro Schritt — aus dem Dokument, das Sie schon haben',
@@ -5298,7 +5301,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} Bildschirme',
       recPipBtn:'Steuerungsfenster zurückholen',
       pipVirarJanela:'Zurück zum Fenster mit allen Schaltflächen — Pause, Mikrofon und zusätzlicher Bildschirm', pipVirarMinima:'Zum Minimalfenster — markieren, zeigen und stoppen', 
-      pipAnotar:'Auf diesen Bildschirm zeigen', pipCurtoAnotar:'Zeigen', edTit:'Zeigen in Schritt {0}', edPausado:'Aufnahme pausiert, während Sie zeigen',
+      pipAnotar:'Auf diesen Bildschirm zeigen: Pfeil, Rahmen oder Stift', pipCurtoAnotar:'Zeigen', edTit:'Zeigen in Schritt {0}', edPausado:'Aufnahme pausiert, während Sie zeigen',
       edTamMenor:'der Browser öffnete {0} statt {1} — ziehen Sie einmal an der Ecke, und diese Größe bleibt',
       edFalhou:'Aufnahme konnte nicht fortgesetzt werden: {0}',
       copiarBtn:'Bildschirm kopieren', copIndo:'wird kopiert…', copFeito:'✓ kopiert — einfach einfügen',
@@ -5322,8 +5325,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAskTela:'Wählen Sie jetzt den Bildschirm oder das Fenster zur Freigabe aus.',
       pipTit:'__MARCA__ — Aufnahme läuft',
       pipBaixando:'Modell wird geladen · {0}%', pipErro:'Das Sprachmodell wurde nicht geladen. Es wurde nichts aufgenommen — siehe den Walkstamp-Tab.', pipPrep:'wird vorbereitet…', pipMic:'Mikrofon wird freigegeben', pipModelo:'Modell wird heruntergeladen',
-      pipTela:'Bildschirm auswählen', pipStop:'Stopp', pipFrames:'{0} Screenshots',
-      pipMarcado:'✓ Bildschirm markiert ({0})', pipMarcados:'{0} markiert', pipRotCurto:'{0}/{1}', pipRotN:'Schritt {0} von {1}', pipRotProx:'Als Nächstes: {0}', pipRotFim:'Ablauf beendet', pipRotFimP:'Weitere Schritte erscheinen ohne Titel aus dem Ablauf.',
+      pipTela:'Bildschirm auswählen', pipStop:'Stopp', semPip:'Dieser Browser öffnet das kleine Steuerfenster nicht. Während der Aufnahme bleiben Markieren und Stopp in diesem Tab: Lassen Sie ihn neben dem System sichtbar, oder nutzen Sie Chrome oder Edge am Computer.', pipFrames:'{0} Screenshots', pipPasso1:'1 Schritt', pipPassos:'{0} Schritte', pipTelas:'{0} Bildschirme',
+      pipMarcado:'✓ Schritt {0} markiert', pipMarcados:'{0} markiert', pipRotCurto:'{0}/{1}', pipRotN:'Schritt {0} von {1}', pipRotProx:'Als Nächstes: {0}', pipRotFim:'Ablauf beendet', pipRotFimP:'Weitere Schritte erscheinen ohne Titel aus dem Ablauf.',
       pipNoVideo:'es wird kein Video gespeichert',
       lockHint:'Wählen Sie in Schritt 1 ein Video aus, um fortzufahren.',
       lockPrevTr:'Die Transkription steht hier unten im Bereich Transkription — dort können Sie sie korrigieren und exportieren.',
@@ -5925,8 +5928,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAdiantando:'Téléchargement du modèle de reconnaissance vocale maintenant, pour ne pas retarder l’enregistrement. Vous pouvez choisir l’écran quand vous voulez.',
       recPronto:'Modèle prêt. L’enregistrement démarre immédiatement.',
       pipCurtoMarcar:'Marquer', pipCurtoTela:'+ Écran', pipCurtoErro:'Erreur', ariaRecAutoMin:'S’arrêter tout seul après combien de minutes', ariaCmpMistura:'Fondu entre l’avant et l’après', pipCurtoPausa:'Pause', pipCurtoVolta:'Reprendre', pipCurtoCalar:'Muet', pipCurtoSom:'Son', pipCurtoParar:'Arrêter', recErroBtn:'Marquer une erreur sur cet écran', recErroFeito:'Erreur marquée sur l’écran {0} — décrivez ce qui s’est passé.',
-      recPauseBtn:'Pause', recResumeBtn:'Reprendre', recMarkBtn:'Marquer cette étape',
-      recTelaBtn:'Écran supplémentaire pour cette étape',
+      recPauseBtn:'Pause', recResumeBtn:'Reprendre', recMarkBtn:'Marquer une nouvelle étape',
+      recTelaBtn:'Un écran de plus dans la même étape (sans nouvelle étape)',
       recTelaFeita:'Un écran de plus enregistré dans {0}.',
       rotLbl:'Vous avez déjà le script ?', rotBtn:'Coller les étapes',
       rotDica:'une ligne par étape — du document que vous avez déjà',
@@ -5937,7 +5940,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       passoTelas:'{0} écrans',
       recPipBtn:'Rouvrir la fenêtre de contrôle',
       pipVirarJanela:'Revenir à la fenêtre avec tous les boutons — pause, micro et écran supplémentaire', pipVirarMinima:'Passer à la fenêtre minimale — marquer, pointer et arrêter', 
-      pipAnotar:'Pointer sur cet écran', pipCurtoAnotar:'Pointer', edTit:'Pointage à l’étape {0}', edPausado:'enregistrement en pause pendant le pointage',
+      pipAnotar:'Pointer sur cet écran : flèche, cadre ou stylo', pipCurtoAnotar:'Pointer', edTit:'Pointage à l’étape {0}', edPausado:'enregistrement en pause pendant le pointage',
       edTamMenor:'le navigateur a ouvert {0} au lieu de {1} — tirez le coin une fois et cette taille est conservée',
       edFalhou:'impossible de reprendre l’enregistrement : {0}',
       copiarBtn:'Copier l’écran', copIndo:'copie…', copFeito:'✓ copié — il suffit de coller',
@@ -5961,8 +5964,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       recAskTela:'Choisissez maintenant l’écran ou la fenêtre à partager.',
       pipTit:'__MARCA__ — enregistrement en cours',
       pipBaixando:'téléchargement du modèle · {0}%', pipErro:'Le modèle vocal n’a pas chargé. Rien n’a été enregistré — voyez l’onglet Walkstamp.', pipPrep:'préparation…', pipMic:'autorisation du microphone', pipModelo:'téléchargement du modèle',
-      pipTela:'choisissez l’écran', pipStop:'Arrêter', pipFrames:'{0} captures',
-      pipMarcado:'✓ écran marqué ({0})', pipMarcados:'{0} marquées', pipRotCurto:'{0}/{1}', pipRotN:'Étape {0} sur {1}', pipRotProx:'Ensuite : {0}', pipRotFim:'Script terminé', pipRotFimP:'Les étapes suivantes sortent sans titre du script.',
+      pipTela:'choisissez l’écran', pipStop:'Arrêter', semPip:'Ce navigateur n’ouvre pas la petite fenêtre de contrôle. Pendant l’enregistrement, Marquer et Arrêter restent dans cet onglet : gardez-le visible à côté du système, ou utilisez Chrome ou Edge sur ordinateur.', pipFrames:'{0} captures', pipPasso1:'1 étape', pipPassos:'{0} étapes', pipTelas:'{0} écrans',
+      pipMarcado:'✓ étape {0} marquée', pipMarcados:'{0} marquées', pipRotCurto:'{0}/{1}', pipRotN:'Étape {0} sur {1}', pipRotProx:'Ensuite : {0}', pipRotFim:'Script terminé', pipRotFimP:'Les étapes suivantes sortent sans titre du script.',
       pipNoVideo:'aucune vidéo n’est conservée',
       lockHint:'Choisissez une vidéo à l’étape 1 pour continuer.',
       lockPrevTr:'La transcription est juste en dessous, dans Transcription — vous pouvez la corriger et l’exporter.',
@@ -7381,6 +7384,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     const seco = window.matchMedia &&
                  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollIntoView({ behavior: seco ? 'auto' : 'smooth', block: 'start' });
+    /* A18 — o foco vai junto, como no `levarAEtapa`: quem navega por teclado ou
+       leitor de tela via a página rolar e continuava lendo do botão que
+       apertou, lá em cima. Mesma regra de lá: nunca tira o cursor de quem está
+       escrevendo, e só foca o título que já aceita foco. */
+    const escrevendo = document.activeElement &&
+      /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    const h = !escrevendo && el.querySelector('h2[tabindex]');
+    if (h) h.focus({ preventScroll: true });
   }
 
   const pad2 = n => String(n).padStart(2,'0');
@@ -9584,7 +9595,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     #erro:hover:not(:disabled){filter:brightness(1.12)}
     body.min #erro{flex:none;width:auto;height:32px;padding:0 9px;font-size:11px;
                    font-weight:700;border-radius:7px;white-space:nowrap}
-    .tam{position:absolute;top:6px;right:7px;width:26px;height:22px;padding:0;
+    .tam{position:absolute;top:6px;right:7px;width:28px;height:26px;padding:0;
          background:transparent;border:1px solid rgba(233,235,241,.22);
          border-radius:6px;color:#a7adbe;cursor:pointer;
          display:flex;align-items:center;justify-content:center}
@@ -11124,6 +11135,24 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       });
   }
 
+  /* A05 — A JANELINHA CONTA PASSOS, E NÃO QUADROS. Ela dizia "15 quadros ·
+     3 marcadas", e quem grava passos não sabia quantos PASSOS o documento ia
+     ter: a tela a mais de um passo ("+ Tela") e a captura automática entravam
+     na mesma conta. Agora ela diz o que o documento vai dizer, pela mesma
+     função que os formatos de saída usam (`listaDePassos`), e só fala em
+     telas quando há mais telas do que passos. */
+  // A07: sem a API, o aviso aparece no cartão de gravar desde a abertura
+  try {
+    if (!('documentPictureInPicture' in window) && $('semPip')) $('semPip').classList.remove('hide');
+  } catch (e) {}
+
+  function contagemDaJanelinha(){
+    const passos = listaDePassos().length;
+    const telas = frames.filter(f => f.keep).length;
+    const p = passos === 1 ? t('pipPasso1') : t('pipPassos', passos);
+    return telas > passos ? p + ' · ' + t('pipTelas', telas) : p;
+  }
+
   function controle(etapa, dados){
     if (!pipWin) return;
     /* Aqui em cima, e não dentro de um ramo: `controle` volta cedo em vários
@@ -11159,12 +11188,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          guardada com prazo, repetida enquanto vale. Sem isto, clicar em "marcar"
          na janelinha não produzia sinal NENHUM — e quem está gravando olha para
          a janelinha, não para a página atrás dela. */
-      const marcados = frames.filter(f => f.manual).length;
       const aviso = (performance.now() < pipAvisoAte) ? pipAviso : '';
       if (pipTexto) pipTexto.classList.toggle('aviso', !!aviso);
       if (pipTexto) pipTexto.textContent = aviso ? aviso
         : pausado ? t('pipPausado')
-        : t('pipFrames', dados && dados.frames != null ? dados.frames : frames.length) + (marcados ? ' · ' + t('pipMarcados', marcados) : '');
+        : contagemDaJanelinha();
       /* O DESTAQUE VAI PARA O BOTÃO QUE FOI APERTADO, e não sempre para o
          primeiro. Antes qualquer aviso acendia o "marcar": apertar "mais uma
          tela" fazia o OUTRO botão mudar de cor, e quem apertou concluía que
@@ -12879,7 +12907,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
         avisoAte = performance.now() + 2600;
         pintarRecMsg();
         /* E na janelinha, que é para onde a pessoa está olhando. */
-        pipAviso = t('pipMarcado', frames.filter(f => f.manual).length);
+        pipAviso = t('pipMarcado', dono ? dono.n : listaDePassos().length);
         pipAvisoDe = 'marcar';
         pipAvisoAte = performance.now() + 2200;
         /* A caixa passa a comentar ESTE quadro, e o que estava escrito sobre o

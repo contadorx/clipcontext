@@ -167,6 +167,26 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 77 — a janelinha com contexto *(02/12)*
+
+- **A05:** a janelinha conta **passos**, pela mesma `listaDePassos` dos
+  formatos de saída, e só fala em telas quando há mais telas que passos
+  ("3 passos · 4 telas"). Saíram o "N quadros" (e o "1 quadros") e o
+  "N marcadas". A confirmação de Marcar diz o número: "✓ passo 2 marcado".
+- **A07:** num navegador sem a janelinha, o cartão de gravar avisa ANTES de
+  gravar que Marcar e Parar ficam na aba, e o que fazer.
+- **A16:** as dicas dos botões dizem o que cada um faz: "Marcar um passo
+  novo", "Mais uma tela no mesmo passo (não abre passo novo)", "Apontar nesta
+  tela: seta, caixa ou caneta". As palavras curtas da fita não mudaram, para
+  a largura da janela não mudar.
+- **A18:** o botão de trocar o tamanho, na janela completa, passou de 26×22
+  para 28×26 px; o `irPara` leva o foco ao título do cartão junto com a
+  rolagem (sem tirar o cursor de quem está escrevendo), como o `levarAEtapa`.
+- **Verificação rápida** (a completa fica para o fim do 79): régua nova
+  `pipestado.mjs`, e `gravando`, `roteirojanela`, `etapas`, `a11y`, `foco`,
+  `nomes-a11y`, `chaves`, `semundefined`, `appidioma`, `marcar` e
+  `marcos-a11y` passaram. Réguas: 152.
+
 ### Build 76 — não perder trabalho, e a evidência certa *(02/12)*
 
 - **A26:** o hash que vem no `.json` é conferido contra a imagem ao reabrir; se
