@@ -300,9 +300,10 @@ console.log('\n[4] a mínima: ponto, marcar, apontar, parar e o tamanho');
     });
     const vaza = await fora();
     if (L === 'pt') {
-      ok('na tela ficam marcar, apontar, PARAR e o tamanho — e só eles',
-         r.ve.marcar && r.ve.anotar && r.ve.stop && r.ve.tam &&
-         !r.ve.maisTela && !r.ve.erro && !r.ve.pausa && !r.ve.calar && !r.ve.rel && !r.ve.txt,
+      /* B87 (11): o PAUSAR voltou, só desenho — sem ele a mínima não pausava. */
+      ok('na tela ficam marcar, apontar, PAUSAR, PARAR e o tamanho — e só eles',
+         r.ve.marcar && r.ve.anotar && r.ve.pausa && r.ve.stop && r.ve.tam &&
+         !r.ve.maisTela && !r.ve.erro && !r.ve.calar && !r.ve.rel && !r.ve.txt,
          JSON.stringify(r.ve));
       ok('  e o ponto, que pisca', r.ponto === 'pulsa', r.ponto);
       ok('os três são desenho, e a palavra fica para o leitor de tela', r.icones && r.nomes);
@@ -372,6 +373,29 @@ console.log('\n[5] contando: o número aparece, grande, e o parar continua');
   }
 }
 
+console.log('\n[5b] a ordem do teclado é a ordem da tela (B87, item 22)');
+{
+  await montar('pt', 'min gravando', MEDIDA.pt.min);
+  const o = await pg.evaluate(() => {
+    const ids = ['pausa', 'stop', 'tam', 'marcar', 'maisTela', 'erro', 'anotar', 'desfazer'];
+    const dom = [...document.querySelectorAll('button')].map((b) => b.id).filter((i) => ids.includes(i));
+    const vis = ids.map((i) => { const r = document.getElementById(i).getBoundingClientRect();
+                                 return { i, y: Math.round(r.top / 10), x: r.left }; })
+                   .sort((a, b) => a.y - b.y || a.x - b.x).map((v) => v.i);
+    return { dom: dom.join(), vis: vis.join() };
+  });
+  ok('o Tab percorre os botões na ordem em que o olho os lê', o.dom === o.vis, `${o.dom}  ×  ${o.vis}`);
+  await montar('pt', 'min micro gravando pausado', MEDIDA.pt.micro);
+  const pz = await pg.evaluate(() => {
+    const d = getComputedStyle(document.querySelector('.dot'));
+    return { cor: d.backgroundColor, anima: d.animationName };
+  });
+  ok('pausado, o ponto fica amarelo e parado', /216, 189, 99/.test(pz.cor) && pz.anima === 'none', JSON.stringify(pz));
+  await montar('pt', 'min gravando comRoteiro pausado', MEDIDA.pt.min);
+  const rt = await pg.evaluate(() => getComputedStyle(document.getElementById('txt')).display);
+  ok('com roteiro, a pausa continua escrita (B87, item 25)', rt !== 'none', rt);
+}
+
 console.log('\n[6] a hierarquia dos botões, que é lida de relance');
 {
   await montar('pt', 'min gravando', MEDIDA.pt.min);
@@ -389,8 +413,12 @@ console.log('\n[6] a hierarquia dos botões, que é lida de relance');
      b.maisTela.fundo !== b.marcar.fundo && b.anotar.fundo !== b.marcar.fundo &&
      (azul(b.maisTela.fundo) || azul(b.maisTela.cor)), b.maisTela.fundo);
   const vermelho = (c) => { const m = c.match(/\d+/g) || []; return +m[0] > 170 && +m[1] < 80 && +m[2] < 80; };
-  ok('erro e parar são vermelhos — os dois que se apertam com pressa',
-     vermelho(b.erro.fundo) && vermelho(b.stop.fundo), `${b.erro.fundo} / ${b.stop.fundo}`);
+  /* B87 (23): o erro é um marcador, o parar é o irreversível. Eram o mesmo
+     vermelho cheio; agora o vermelho cheio é só do parar, e o erro é da
+     família pelo contorno e pelo texto. */
+  ok('parar é o vermelho cheio', vermelho(b.stop.fundo), b.stop.fundo);
+  ok('erro é da família vermelha, mas sem o fundo cheio',
+     !vermelho(b.erro.fundo) && /255, 179, 179|239, 132, 132/.test(b.erro.cor + b.erro.fundo), `${b.erro.fundo} / ${b.erro.cor}`);
   ok('e o pausar fica fora das duas famílias', !azul(b.pausa.fundo) && !vermelho(b.pausa.fundo), b.pausa.fundo);
   /* O desenho vem da cor do próprio texto: pausado, ele fica vermelho junto. */
   ok('o desenho toma a cor do texto do botão',

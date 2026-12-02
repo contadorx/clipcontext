@@ -167,6 +167,26 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 87 — a janelinha *(02/12)*
+
+- **(22) A ordem do Tab é a ordem da tela.** O corpo da janelinha estava numa
+  ordem e o CSS reordenava com `order`; o teclado andava marcar → erro →
+  pausar. Agora o corpo segue as fileiras (relógio, pausar, microfone, parar,
+  tamanho; os gestos de captura; o passo), e só a mínima, uma linha de
+  desenhos, tem `order` próprio.
+- **(11) A mínima ganhou o pausar**, só desenho, ao lado do parar (216 px,
+  dentro dos 240 do mínimo do Chrome). Pausada, o ponto fica amarelo e parado,
+  e a barra do navegador diz "Walkstamp — pausado" (o título da janela, nas
+  duas formas).
+- **(25) Com roteiro, a pausa e os avisos continuam escritos.** A contagem
+  cede lugar ao passo; o estado, não.
+- **(23) O erro deixou de ser o vermelho cheio do parar:** contorno e texto
+  vermelhos. Os botões da janela já tinham 38 px com o zoom do Build 80.
+- **Conserto do Build 84:** o rótulo alemão "Hervorheben" alargava a janela
+  para 468 px (teto 460). Virou "Betonen" (441 px).
+- **Régua:** `janelinha.mjs` cobra a ordem do Tab, o pausar na mínima, o
+  ponto amarelo, a pausa escrita com roteiro e o erro sem o fundo cheio.
+
 ### Build 86 — a abertura e a saída *(02/12)*
 
 - **(10) A abertura fala do uso principal:** "Grave os passos da tela e baixe
