@@ -167,6 +167,9 @@
   /* B88 (24): em tela larga, a revisão ganha largura — a imagem que se confere
      cresce, em vez de sobrar margem dos dois lados. Só enquanto ela está aberta. */
   @media (min-width:1400px){ body.revendo main.wrap{max-width:1240px} }
+  .passoN{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;flex:none}
+  #passoLimpar.semPasso .passoN{display:none}
   .resumoProg{margin:10px 0 6px;font-size:14px;color:var(--muted)}
   .progBarra{height:6px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px}
   .progBarra i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
@@ -2232,20 +2235,25 @@
            gêmeo aqui. Agora é um botão só, no lugar onde a pessoa olha. -->
       <p class="resumoProg" id="resumoProg"></p>
       <div class="progBarra" aria-hidden="true"><i id="resumoProgBarra"></i></div>
-      <div class="row" style="margin-top:12px" id="resumoAcoes">
-        <button class="destaque" id="revisar" data-i18n="revisarBtn"></button>
-        <button class="ghost" id="irBaixar" data-i18n="irBaixarBtn"></button>
-        <button class="ghost hide" id="resumoMais" data-i18n="resumoMaisBtn"></button>
-      </div>
-      <!-- B85 (5): a limpeza é SUGESTÃO, numa linha própria, depois das ações. -->
-      <div class="row sugestaoFaxina" style="margin-top:10px;align-items:center">
-        <button class="ghost sm" id="faxina"></button>
+      <!-- B99 — A LIMPEZA VEM ANTES DA REVISÃO. O pedido: "coloque a limpeza
+           das telas antes da revisão, pois já reviso com as limpezas". Com
+           sugestões, o primeiro gesto é limpar (e ver o que saiu, com desfazer);
+           a revisão tela por tela vem depois, sobre o que ficou. -->
+      <div class="row sugestaoFaxina" id="passoLimpar" style="margin-top:12px;align-items:center">
+        <span class="passoN" aria-hidden="true">1</span>
+        <button class="ghost" id="faxina"></button>
         <span class="note" id="faxinaVai" style="margin:0"></span>
       </div>
       <p class="status ok hide" id="faxinaMsg" role="status">
         <span id="faxinaMsgTxt"></span>
         <button type="button" class="ghost sm hide" id="faxinaDesfazer"></button>
       </p>
+      <div class="row" style="margin-top:12px;align-items:center" id="resumoAcoes">
+        <span class="passoN" id="passoRevN" aria-hidden="true">2</span>
+        <button class="destaque" id="revisar" data-i18n="revisarBtn"></button>
+        <button class="ghost" id="irBaixar" data-i18n="irBaixarBtn"></button>
+        <button class="ghost hide" id="resumoMais" data-i18n="resumoMaisBtn"></button>
+      </div>
     </div>
     <!-- Revisar quadro a quadro mora aqui, e não no cartão do vídeo: é o que se
          faz COM os quadros que já estão na tela, não uma forma de trazê-los.
@@ -9890,7 +9898,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-58';
+  const VERSAO = '2026.12.02-59';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -22322,6 +22330,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
     const p = planoDaFaxina();
     $('faxina').classList.toggle('hide', p.todos.length === 0);
+    /* B99: com sugestões, limpar é o passo 1 e o destaque; sem elas, o passo
+       some e revisar volta a ser o primeiro gesto. */
+    {
+      const tem = p.todos.length > 0;
+      $('faxina').classList.toggle('destaque', tem);
+      $('faxina').classList.toggle('ghost', !tem);
+      const rv = $('revisar');
+      if (rv) { rv.classList.toggle('destaque', !tem); rv.classList.toggle('ghost', tem); }
+      const pl = $('passoLimpar'); if (pl) pl.classList.toggle('semPasso', !tem);
+      const n2 = $('passoRevN'); if (n2) n2.hidden = !tem;
+    }
     /* A CONSEQUÊNCIA, em números, antes do clique. */
     if (p.todos.length) {
       const quais = [];

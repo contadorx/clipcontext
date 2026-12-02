@@ -2,7 +2,7 @@
  *
  *   [1] (8)  as imagens vêm antes das ferramentas: lote e configuração moram
  *            depois da grade, num bloco recolhido;
- *   [2] (5)  conferir é o destaque do resumo; a limpeza é sugestão;
+ *   [2] (5, B99) a limpeza vem antes da revisão; com sugestões, é o destaque;
  *   [3] (7)  numa gravação nova, os botões são manter / substituir / descartar;
  *   [4] (21) num passo com várias telas, o título diz "Passo N · tela X de Y";
  *   [5] (9)  concluir a revisão leva ao bloco de gerar;
@@ -45,12 +45,31 @@ try {
   ok('e nasce recolhido', ordem.fechado);
   ok('a grade aparece sem rolar dentro do bloco', await pg.locator('#thumbs figure').first().isVisible());
 
-  console.log('\n[2] conferir é o destaque');
-  const dest = await pg.evaluate(() => ({
-    rev: document.getElementById('revisar').classList.contains('destaque'),
-    fax: document.getElementById('faxina').classList.contains('destaque') }));
-  ok('o "Revisar tela por tela" do resumo é o destaque', dest.rev);
-  ok('e a limpeza não é', !dest.fax);
+  console.log('\n[2] a limpeza vem antes da revisão (B99)');
+  /* B99: "coloque a limpeza das telas antes da revisão, pois já reviso com as
+     limpezas". Com sugestões, limpar é o passo 1 e o destaque; sem elas, revisar
+     é o primeiro gesto. */
+  const dest = await pg.evaluate(() => {
+    const f = document.getElementById('faxina'), r = document.getElementById('revisar');
+    const temSug = !f.classList.contains('hide');
+    return { temSug, faxDest: f.classList.contains('destaque'), revDest: r.classList.contains('destaque'),
+             antes: !!(f.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING) };
+  });
+  ok('a limpeza vem antes do revisar', dest.antes);
+  if (dest.temSug) {
+    ok('com sugestões, limpar é o destaque', dest.faxDest && !dest.revDest, JSON.stringify(dest));
+  } else {
+    ok('sem sugestões, revisar é o destaque', dest.revDest && !dest.faxDest, JSON.stringify(dest));
+  }
+  {
+    // o caminho real: aplicar a limpeza; sem sugestões restantes, revisar volta a ser o destaque
+    if (dest.temSug) { await pg.locator('#faxina').click(); await pg.waitForTimeout(400); }
+    const d2 = await pg.evaluate(() => ({ fax: document.getElementById('faxina').classList.contains('hide'),
+      rev: document.getElementById('revisar').classList.contains('destaque') }));
+    // e devolve as telas, para o resto do teste
+    if (dest.temSug) { await pg.locator('#faxinaDesfazer').click().catch(() => {}); await pg.waitForTimeout(300); }
+    ok('depois de limpar, o passo some e revisar é o destaque', d2.fax && d2.rev, JSON.stringify(d2));
+  }
 
   console.log('\n[3] gravação nova: manter, substituir, descartar');
   await pg.evaluate(() => { const q = window.__quadros(); q[1].junto = true; q[2].junto = true; });

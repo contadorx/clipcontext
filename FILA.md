@@ -167,6 +167,15 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 99 — a limpeza antes da revisão *(02/12)*
+
+Pedido: *"coloque a limpeza das telas antes da revisão, pois já reviso com as
+limpezas"*. No resumo, a limpeza virou o passo 1 (número, botão e o que vai
+sair) e a revisão tela por tela o passo 2. Com sugestões, "Aplicar limpeza
+recomendada" é o destaque; depois de limpar (ou sem sugestões), o passo 1 some
+e "Revisar" volta a ser o destaque. O desfazer continua logo abaixo da
+limpeza. Régua: `b85` [2].
+
 ### Build 98 — mais perto do mock *(02/12)*
 
 Relato: *"a mock estava diferente, mais próxima de Fiori"*. Comparados os
