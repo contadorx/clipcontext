@@ -26,7 +26,7 @@ for (const [L, cam] of [['pt', '/apoiar'], ['en', '/en/support'], ['es', '/es/ap
 console.log('\n[2] o código Pix do tema');
 let php = true;
 try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch (e) { php = false; }
-if (!php) console.log('  PULADO  falta o php para rodar as funções do tema');
+if (!php) console.log('  BLOCO PULADO  falta o php para rodar as funções do tema');
 else {
   const src = `${RAIZ_WS}/wordpress/tema/functions.php`;
   const saida = execFileSync('php', ['-r', `

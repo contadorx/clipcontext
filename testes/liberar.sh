@@ -84,6 +84,8 @@ read -r -d '' MAPA <<'MAPA_FIM'
 ^src/site/bodies/caso[A-Za-z]*[.] => site:vitrine.mjs cenarios.mjs
 ^src/site/bodies/ajuda[.] => site:ajuda.mjs site:buscaajuda.mjs
 ^src/site/bodies/verificar[.] => verificador.mjs
+^src/site/bodies/apoiar[.] => site:apoiar.mjs
+^wordpress/tema/ => site:apoiar.mjs
 ^src/site/bodies/ => folha.mjs site:paginas.mjs site:legal.mjs site:ajuda.mjs site:vitrine.mjs site:buscaajuda.mjs
 ^src/site/(doc|home)[.]html$ => site:paginas.mjs site:cinco.mjs
 ^src/site/support[.]js$ => site:ficha.mjs site:paginas.mjs site:buscaajuda.mjs
