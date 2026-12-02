@@ -159,13 +159,17 @@ function ws_marcar_revisoes($id) {
     update_post_meta($id, '_ws_revisoes', count(wp_get_post_revisions($id, array('fields' => 'ids'))));
 }
 
-function ws_sincronizar() {
+function ws_sincronizar($forcar = array()) {
     $d = ws_dados();
-    if (get_option('ws_versao') === $d['versao']) return;
+    if (!$forcar && get_option('ws_versao') === $d['versao']) return;
+    $forcarPag = in_array('paginas', (array) $forcar, true);
+    $forcarPost = in_array('posts', (array) $forcar, true);
+    $n = 0;
     kses_remove_filters();
     foreach ($d['paginas'] as $p) {
         $id = ws_achar('page', $p['chave'], $p['lang']);
-        if (!$id || !ws_intocado($id)) continue;
+        if (!$id || (!$forcarPag && !ws_intocado($id))) continue;
+        $n++;
         wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $p['conteudo'])));
         update_post_meta($id, '_ws_titulo', wp_slash($p['titulo']));
         update_post_meta($id, '_ws_desc', wp_slash($p['desc']));
@@ -175,7 +179,8 @@ function ws_sincronizar() {
     }
     foreach ($d['posts'] as $p) {
         $id = ws_achar('post', $p['chave'], $p['lang']);
-        if (!$id || !ws_intocado($id)) continue;
+        if (!$id || (!$forcarPost && !ws_intocado($id))) continue;
+        $n++;
         wp_update_post(wp_slash(array('ID' => $id, 'post_content' => $p['conteudo'],
                                       'post_title' => $p['titulo'], 'post_excerpt' => $p['resumo'])));
         update_post_meta($id, '_ws_minutos', (int) $p['minutos']);
@@ -183,8 +188,40 @@ function ws_sincronizar() {
     }
     kses_init_filters();
     ws_instalar();   // cria o que faltar e grava a versão nova
+    return $n;
 }
-add_action('admin_init', 'ws_sincronizar');
+add_action('admin_init', function () { ws_sincronizar(); });
+
+/* ---- FORÇAR A ATUALIZAÇÃO (Ferramentas → Walkstamp) ----
+ * A sincronização automática só reescreve o que ninguém editou, e para saber
+ * disso ela depende do histórico de revisões. Com as revisões desligadas na
+ * hospedagem, ou com uma página editada sem querer, a página fica velha. Aqui
+ * quem administra manda reescrever as páginas (e, se quiser, os posts) que
+ * vieram do tema. Artigos escritos no próprio WordPress não são tocados. */
+add_action('admin_menu', function () {
+    add_management_page('Walkstamp', 'Walkstamp', 'manage_options', 'ws-atualizar', 'ws_tela_atualizar');
+});
+function ws_tela_atualizar() {
+    if (!current_user_can('manage_options')) return;
+    $msg = '';
+    if (isset($_POST['ws_forcar']) && check_admin_referer('ws_forcar')) {
+        $o = array();
+        if (!empty($_POST['ws_pag'])) $o[] = 'paginas';
+        if (!empty($_POST['ws_post'])) $o[] = 'posts';
+        if ($o) { $n = ws_sincronizar($o); $msg = sprintf('%d itens reescritos a partir do tema.', (int) $n); }
+    }
+    $d = ws_dados();
+    echo '<div class="wrap"><h1>Walkstamp</h1>';
+    if ($msg) echo '<div class="notice notice-success"><p>' . esc_html($msg) . '</p></div>';
+    echo '<p>Conteúdo do tema: <b>' . esc_html($d['versao']) . '</b> · instalado: <b>' . esc_html((string) get_option('ws_versao')) . '</b> · revisões ' .
+         (wp_revisions_enabled(get_post(get_option('page_on_front'))) ? 'ligadas' : '<b>desligadas</b> (por isso a atualização automática não reescreve nada)') . '.</p>';
+    echo '<form method="post">';
+    wp_nonce_field('ws_forcar');
+    echo '<p><label><input type="checkbox" name="ws_pag" value="1" checked> Reescrever as páginas do site (home, ajuda, casos, apoiar…)</label><br>';
+    echo '<label><input type="checkbox" name="ws_post" value="1"> Reescrever também os artigos que vieram do site (os que você escreveu no WordPress não são tocados)</label></p>';
+    echo '<p><b>Atenção:</b> uma edição feita no painel nessas páginas é substituída pelo conteúdo do tema.</p>';
+    echo '<p><button class="button button-primary" name="ws_forcar" value="1">Atualizar agora</button></p></form></div>';
+}
 
 /* ---- 2. O IDIOMA ------------------------------------------------------- */
 
@@ -415,7 +452,9 @@ function ws_cabeca() {
     echo '<link rel="icon" href="/favicon.ico?v=3" sizes="any">' . "\n";
     echo '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' . "\n";
     echo '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">' . "\n";
-    echo '<link rel="stylesheet" href="/site.css">' . "\n";
+    // a versão no endereço: um envio novo do site.css não fica preso em cache
+    $at = isset(ws_dados()['ativos']['css']) ? ws_dados()['ativos']['css'] : '';
+    echo '<link rel="stylesheet" href="/site.css' . ($at ? '?v=' . esc_attr($at) : '') . '">' . "\n";
 }
 add_action('wp_head', 'ws_cabeca', 1);
 

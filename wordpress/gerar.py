@@ -111,7 +111,13 @@ def main() -> int:
     tema = SAIDA / "tema" / "walkstamp"
     shutil.copytree(TEMA_SRC, tema)
 
-    dados = {"versao": (ROOT / "src" / ".build").read_text().strip(),
+    # A VERSÃO DOS ATIVOS NO ENDEREÇO. Sem ela, o navegador e o cache da
+    # hospedagem continuam servindo o site.css antigo depois de um envio novo,
+    # e a página sai com o HTML novo sobre o CSS velho — quebrada.
+    def _v(nome):
+        return hashlib.sha256((ROOT / "public" / nome).read_bytes()).hexdigest()[:10]
+    ATIVOS = {"css": _v("site.css"), "js": _v("support.js")}
+    dados = {"versao": (ROOT / "src" / ".build").read_text().strip(), "ativos": ATIVOS,
              "moldura": {}, "textos": {}, "paginas": [], "posts": [], "redirecionar": {}}
     problemas = []
 
@@ -126,7 +132,7 @@ def main() -> int:
                     problemas.append(f"{url}: o seletor de idioma não foi achado no cabeçalho")
                 dados["moldura"][L] = {
                     "cabecalho": TROCA.sub("<!--WS_TROCA-->", cab),
-                    "rodape": rod + '\n<script src="/support.js"></script>',
+                    "rodape": rod + '\n<script src="/support.js?v=' + ATIVOS["js"] + '"></script>',
                 }
             if pg == "home" and L == "pt":
                 # o site só tem pt e en: quem lê espanhol, alemão ou francês vai para o inglês

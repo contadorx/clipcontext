@@ -167,6 +167,22 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 96 — o site publicado ficava velho e quebrado *(02/12)*
+
+Relato: *"subi e não deu certo"* — o site ficou com a cara antiga e sem estilo.
+
+- **A causa provável: o `site.css` sem versão no endereço.** O tema pedia
+  `/site.css` puro; o navegador e o cache da hospedagem serviam o arquivo
+  antigo, e o HTML novo saía sobre o CSS velho. Agora o tema pede
+  `/site.css?v=<sha256>` e `/support.js?v=<sha256>`, calculados pelo
+  `gerar.py`: cada envio novo é um endereço novo.
+- **Ferramentas → Walkstamp**, no painel: mostra a versão do conteúdo do tema e
+  a instalada, diz se as revisões estão ligadas e tem o botão "Atualizar
+  agora", que reescreve as páginas que vieram do tema (e, se marcado, os
+  artigos que vieram do site). A sincronização automática só reescreve o que
+  ninguém editou e depende das revisões; com elas desligadas na hospedagem, a
+  home não mudava nunca. Artigos escritos no WordPress não são tocados. Tema 1.4.
+
 ### Build 95 — a ferramenta com as cores do site *(02/12)*
 
 - A página da ferramenta usa a mesma paleta do site da comunidade (fundo
