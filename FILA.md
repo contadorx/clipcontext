@@ -167,6 +167,28 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 81 — não perder a gravação se o navegador cair (A14) *(02/12)*
+
+**O A14 já existia, quase todo.** O diagnóstico de 02/12 leu uma versão em
+que o espelho era opcional e numa pasta escolhida; hoje ele é automático: em
+toda gravação, cada tela e cada nota vão para o armazenamento privado do
+navegador (OPFS), o passo 1 oferece "trazer de volta" e "jogar fora", e a
+cópia some quando um documento sai ou depois de sete dias. A política de
+privacidade já descrevia isso.
+
+- **O buraco que havia: a continuação (Build 79) só espelhava os passos
+  novos.** Se a aba caísse depois de "Continuar a gravação", a recuperação
+  trazia a continuação sem o começo. Agora o espelho da continuação leva o
+  documento inteiro. Na régua: com o Build 80, 5 imagens no disco para 7
+  quadros; com o 81, uma imagem por quadro.
+- **Uma correção minha, no meio do build:** anunciei que o PDF não apagava o
+  espelho, contrariando a política. Estava errado: o PDF passa por
+  `registrarSaida`, que apaga. A régua nova confere a promessa, e ela passa
+  nos dois builds. A chamada repetida que eu tinha posto saiu.
+- **Régua:** `espelho.mjs` ganhou o bloco [B81] (continuação inteira no disco;
+  o PDF apaga o espelho). Verificação rápida: `espelho`, `continuar`,
+  `desfazer`, `gravando`, `pipestado`, `conclusao`, `ultimasaida`.
+
 ### Build 80 — desfazer, a janelinha maior e réguas confiáveis *(02/12)*
 
 - **A06, desfazer durante a gravação:** botão "↶" na janelinha e tecla D (na

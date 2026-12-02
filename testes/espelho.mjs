@@ -490,6 +490,54 @@ console.log('\n[7] sem OPFS nenhum, gravar continua igual');
   await c2.close();
 }
 
+// ---------------------------------------------------------------------------
+console.log('\n[B81] a continuação espelha o documento inteiro; o PDF apaga o espelho');
+{
+  /* O buraco achado no Build 81: o "Continuar a gravação" (Build 79) só
+     espelhava os passos novos — se a aba caísse, voltava a continuação sem o
+     começo. E a promessa da política, conferida junto: gerar o PDF apaga a
+     cópia no disco (ela já valia, pelo `documentoSaiu`). */
+  const c3 = await br.newContext({ viewport: { width: 1250, height: 980 },
+                                   permissions: ['microphone'], acceptDownloads: true });
+  const { pg, erros } = await paginaGravando(c3, 3);
+  await pg.locator('#recStop').click();
+  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+  await pg.waitForTimeout(1500);
+  const n1 = await pg.evaluate(() => (window.__quadros() || []).length);
+  for (const d of await noDisco(pg)) await pg.evaluate(async (id) => {
+    const raiz = await navigator.storage.getDirectory();
+    const pai = await raiz.getDirectoryHandle('gravacoes');
+    await pai.removeEntry(id, { recursive: true });
+  }, d.id);
+  // continuar: o espelho novo tem de ter TODOS os quadros, os antigos e os novos
+  await pg.evaluate(telaFalsa);   // a tela falsa da primeira gravação já foi encerrada
+  await pg.evaluate(() => window.__contagem(1));
+  await pg.locator('#recCont').click();
+  await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
+  await pg.waitForTimeout(3000);
+  await pg.waitForTimeout(1500);
+  const disco = await noDisco(pg);
+  // lidos juntos: a gravação continua capturando, e o disco anda um passo atrás
+  const n2 = await pg.evaluate(() => (window.__quadros() || []).length);
+  const imagens = disco.reduce((m, d) => Math.max(m, d.arquivos.filter((a) => /^\d{4}\.(webp|jpg)$/.test(a.nome)).length), 0);
+  ok('a continuação espelha o documento inteiro', n2 > n1 && imagens >= n2 - 1 && imagens <= n2,
+     `${imagens} imagens no disco para ${n2} quadros (${n1} de antes)`);
+  await pg.locator('#recStop').click();
+  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+  await pg.waitForTimeout(1500);
+  ok('depois de parar, o espelho continua lá', (await noDisco(pg)).length === 1);
+  const jspdf = fs.readFileSync(`${RAIZ_WS}/vendor/jspdf.umd.min.js`, 'utf8');
+  await pg.route('**/jspdf**', (r) => r.fulfill({ status: 200, headers: { 'content-type': 'text/javascript' }, body: jspdf }));
+  const dl = pg.waitForEvent('download', { timeout: 120000 });
+  await pg.locator('#go').click();
+  await (await dl).saveAs('/tmp/espelho-b81.pdf');
+  await pg.waitForTimeout(2000);
+  ok('gerar o PDF apaga o espelho, como a política promete', (await noDisco(pg)).length === 0,
+     JSON.stringify((await noDisco(pg)).map((d) => d.id)));
+  ok('sem erro de JavaScript', erros.length === 0, erros.join(' | ').slice(0, 200));
+  await c3.close();
+}
+
 await br.close(); srv.close();
 console.log(falhas ? `\n${falhas} FALHA(S)` : '\nEspelho no disco: tudo passou.');
 process.exit(falhas ? 1 : 0);

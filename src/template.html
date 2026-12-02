@@ -12507,7 +12507,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     }
     /* O espelho abre junto com a gravação e sem ser esperado: se o OPFS demorar
        ou falhar, quem não pode atrasar é a captura. */
-    abrirEspelho().then(pintarEspelho).catch(() => {});
+    /* Build 81: na continuação (A27), o espelho leva o documento INTEIRO, e
+       não só os passos novos — senão, se a aba caísse, a recuperação traria só
+       a continuação, sem o começo. */
+    const espelharAntes = continuar ? frames.slice() : null;
+    abrirEspelho().then((e) => {
+      if (e && espelharAntes) espelharAntes.forEach((f) => espelharQuadro(f, frames.indexOf(f) + 1));
+      return pintarEspelho();
+    }).catch(() => {});
     $('grabbed').textContent = '';
     filaAsr.length = 0; asrPendentes = 0;
     if (!continuar) { $('tr').value = ''; refreshTr(); }
