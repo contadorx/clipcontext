@@ -59,6 +59,8 @@ await pg.addInitScript(() => {
 });
 
 await pg.goto('http://localhost:8906/app.html?lang=pt');
+/* B85: as ações de lote moram no bloco recolhido depois da grade. */
+await pg.locator('#orgCx').evaluate((e) => { e.open = true; });
 // o cenário de uso passou a ser obrigatório: sem ele o botão Gravar cobra a escolha
 await pg.selectOption('#modelo', 'ia').catch(() => {});
 await pg.waitForTimeout(500);

@@ -167,6 +167,31 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 85 — a revisão *(02/12)*
+
+- **(8) As imagens antes das ferramentas.** Depois de parar, o subpasso 1
+  mostrava o nome da unidade, os modelos, os padrões e as ações em lote antes
+  das telas. Tudo isso desceu para depois da grade, num bloco recolhido
+  ("Organizar o conjunto e configurar o documento"), com o mesmo conteúdo.
+- **(5) Conferir é o destaque do resumo; a limpeza é sugestão.** "Sem fala" não
+  quer dizer inútil: num passo a passo sem narração toda tela é muda.
+- **(7) Numa gravação nova, a revisão diz "Manter e próxima", "Substituir
+  imagem", "Descartar tela"** (e "… e concluir" na última). "Continua assim /
+  Mudou / Não existe mais" fica para o projeto reaberto, que é quando se está
+  atualizando um procedimento antigo.
+- **(21) "Passo 1 · tela 2 de 3".** A revisão contava telas e chamava cada uma
+  de passo.
+- **(9) Concluir a revisão leva ao bloco de gerar**, aberto e com o foco no
+  botão recomendado.
+- **(20) A miniatura diz a ação: "Descartar — Passo 1 · 00:01"**, com o
+  `aria-pressed` dizendo se vale, e a dica no mouse. Clicar na imagem continua
+  alternando (é o gesto que 30 pontos das réguas e quem já usa conhecem); abrir
+  a imagem é o "Editar", ao lado.
+- **Réguas:** `b85.mjs` (nova, porta 8701, com o Playwright direto para ver o
+  bloco recolhido); `organiza` com a ordem nova; `fluxo` com a bolinha 1 que
+  só acende ao conferir; `marcados` e `resumo` abrem o bloco; `_navegador`
+  abre `details.org` como abre os subpassos.
+
 ### Build 84 — os consertos rápidos do layout *(02/12)*
 
 Da análise de layout e uso de 02/12 (mock em `mock-layout-84-88.html`). Os

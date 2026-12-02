@@ -56,6 +56,8 @@ const ctx = await br.newContext({ viewport: { width: 1250, height: 980 } });
 const pg = await ctx.newPage();
 const erros = []; pg.on('pageerror', e => erros.push(e.message));
 await pg.goto('http://localhost:8955/app.html?lang=pt');
+/* B85: as ações de lote moram no bloco recolhido depois da grade. */
+await pg.locator('#orgCx').evaluate((e) => { e.open = true; });
 await pg.selectOption('#modelo', 'evidencia').catch(() => {});
 await pg.setInputFiles('#file', '/tmp/amostra.webm');
 await pg.waitForFunction(() => document.querySelectorAll('#thumbs figure').length >= 3,

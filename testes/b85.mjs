@@ -1,0 +1,99 @@
+/* A REVISÃO (Build 85, análise de layout de 02/12).
+ *
+ *   [1] (8)  as imagens vêm antes das ferramentas: lote e configuração moram
+ *            depois da grade, num bloco recolhido;
+ *   [2] (5)  conferir é o destaque do resumo; a limpeza é sugestão;
+ *   [3] (7)  numa gravação nova, os botões são manter / substituir / descartar;
+ *   [4] (21) num passo com várias telas, o título diz "Passo N · tela X de Y";
+ *   [5] (9)  concluir a revisão leva ao bloco de gerar;
+ *   [6] (20) a miniatura diz a AÇÃO no nome ("Descartar — …").
+ */
+import { chromium } from 'playwright';    // direto: o bloco recolhido é o que se mede
+import http from 'http'; import fs from 'fs';
+import { RAIZ_WS, CHROME_WS } from './_caminhos.mjs';
+const html = fs.readFileSync(`${RAIZ_WS}/public/app.html`, 'utf8');
+const AMOSTRA = '/tmp/amostra.webm';
+if (!fs.existsSync(AMOSTRA)) { console.log('PULADO  ' + AMOSTRA + ' não existe. Rode testes/preparar.sh'); process.exit(0); }
+const srv = http.createServer((q, r) => { r.writeHead(200, { 'Content-Type': 'text/html' }); r.end(html); });
+await new Promise((r) => srv.listen(8701, r));
+const br = await chromium.launch({ executablePath: CHROME_WS });
+let falhas = 0;
+const ok = (n, c, e) => { console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (e ? '  → ' + e : '')); if (!c) falhas++; };
+
+try {
+  const ctx = await br.newContext({ viewport: { width: 1366, height: 768 } });
+  const pg = await ctx.newPage();
+  const erros = []; pg.on('pageerror', (e) => erros.push(e.message));
+  await pg.goto('http://localhost:8701/app.html?lang=pt');
+  await pg.selectOption('#modelo', 'tutorial');
+  await pg.setInputFiles('#file', AMOSTRA); await pg.waitForTimeout(2500);
+  await pg.selectOption('#mode', 'count'); await pg.fill('#count', '4');
+  await pg.locator('#extract').click();
+  await pg.waitForFunction(() => document.querySelectorAll('#thumbs figure').length >= 4, null, { timeout: 40000 });
+  await pg.waitForTimeout(400);
+
+  console.log('[1] as imagens antes das ferramentas');
+  const ordem = await pg.evaluate(() => {
+    const pos = (id) => { const e = document.getElementById(id); return e ? e.compareDocumentPosition.bind(e) : null; };
+    const g = document.getElementById('thumbs'), o = document.getElementById('orgCx');
+    return { depois: !!(g && o && (g.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)),
+             dentro: !!(o && o.contains(document.getElementById('dedup')) && o.contains(document.getElementById('unNome'))),
+             fechado: !!(o && !o.open) };
+  });
+  ok('o bloco de ferramentas vem depois da grade', ordem.depois);
+  ok('com o lote e a configuração dentro dele', ordem.dentro);
+  ok('e nasce recolhido', ordem.fechado);
+  ok('a grade aparece sem rolar dentro do bloco', await pg.locator('#thumbs figure').first().isVisible());
+
+  console.log('\n[2] conferir é o destaque');
+  const dest = await pg.evaluate(() => ({
+    rev: document.getElementById('resumoRevisar').classList.contains('destaque'),
+    fax: document.getElementById('faxina').classList.contains('destaque') }));
+  ok('o "Revisar tela por tela" do resumo é o destaque', dest.rev);
+  ok('e a limpeza não é', !dest.fax);
+
+  console.log('\n[3] gravação nova: manter, substituir, descartar');
+  await pg.evaluate(() => { const q = window.__quadros(); q[1].junto = true; q[2].junto = true; });
+  await pg.locator('#revisar').click(); await pg.waitForTimeout(500);
+  const bt = async () => ({
+    ig: (await pg.locator('#revIgual').textContent() || '').trim(),
+    tr: (await pg.locator('#revTrocar').textContent() || '').trim(),
+    fo: (await pg.locator('#revFora').textContent() || '').trim(),
+    tit: (await pg.locator('#revTit').textContent() || '').trim() });
+  let b = await bt();
+  ok('Manter e próxima', /^Manter e próxima/.test(b.ig), b.ig);
+  ok('Substituir imagem', /^Substituir imagem/.test(b.tr), b.tr);
+  ok('Descartar tela', /^Descartar tela/.test(b.fo), b.fo);
+
+  console.log('\n[4] o título separa passo de tela');
+  ok('a primeira tela do passo 1 diz tela 1 de 3', /1 · tela 1 de 3/.test(b.tit), b.tit);
+  await pg.locator('#revIgual').click(); await pg.waitForTimeout(250);
+  b = await bt();
+  ok('a segunda diz tela 2 de 3, ainda do passo 1', /1 · tela 2 de 3/.test(b.tit), b.tit);
+  await pg.locator('#revIgual').click(); await pg.waitForTimeout(250);
+  await pg.locator('#revIgual').click(); await pg.waitForTimeout(250);
+  b = await bt();
+  ok('o passo de uma tela só não fala em tela', /2$/.test(b.tit) && !/tela/.test(b.tit), b.tit);
+  ok('e a última diz concluir', /concluir/i.test(b.ig), b.ig);
+
+  console.log('\n[5] concluir leva ao bloco de gerar');
+  await pg.locator('#revIgual').click(); await pg.waitForTimeout(1200);
+  const fim = await pg.evaluate(() => {
+    const sb4 = document.getElementById('sb4'); const r = sb4.getBoundingClientRect();
+    return { aberto: sb4.open, naTela: r.top < innerHeight && r.bottom > 0,
+             foco: document.activeElement && document.activeElement.id };
+  });
+  ok('o bloco de gerar está aberto', fim.aberto);
+  ok('e na tela', fim.naTela);
+  ok('com o foco no botão recomendado', fim.foco === 'recPrim', fim.foco);
+
+  console.log('\n[6] a miniatura diz a ação');
+  const nome = await pg.locator('#thumbs .toque').first().getAttribute('aria-label');
+  ok('o nome começa por Descartar', /^Descartar — /.test(nome || ''), nome);
+  ok('e não termina em "descartado"', !/descartado$/.test(nome || ''), nome);
+  ok('sem erro de JS', erros.length === 0, erros[0]);
+} finally {
+  await br.close(); srv.close();
+}
+console.log(falhas ? `\n${falhas} falha(s)` : '\nRevisão do Build 85: tudo passou.');
+process.exit(falhas ? 1 : 0);

@@ -32,6 +32,9 @@ import { chromium as verdadeiro } from 'playwright';
 function abrirPaineis(){
   const abre = () => {
     document.querySelectorAll('details.sub').forEach((d) => { d.open = true; });
+    /* B85: as ferramentas de organizar e configurar desceram para depois da
+       grade, num bloco recolhido (`details.org`). Mesmo argumento. */
+    document.querySelectorAll('details.org').forEach((d) => { d.open = true; });
     /* E a gaveta das saídas, pelo mesmo argumento e no mesmo lugar. Onze
        botões com o mesmo peso eram onze decisões; agora a recomendação
        responde e o catálogo fica atrás de um clique. Trinta e nove arquivos

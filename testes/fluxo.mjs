@@ -174,7 +174,13 @@ await pg.waitForTimeout(700);
 
 console.log('\n[4] as bolinhas dizem a verdade');
 {
-  ok('a 1 acende com quadro', (await bolinhas())[0] === '✓', await bolinhas());
+  /* B84 (16): capturada não é conferida. A 1 só acende quando alguém confere
+     — a revisão até o fim, ou o "Conferi"/"Pronto" do próprio bloco. */
+  ok('a 1 NÃO acende só por haver quadro', (await bolinhas())[0] === '·', await bolinhas());
+  await pg.locator('#sb1 .sbOk').click(); await pg.waitForTimeout(300);
+  ok('e acende quando a pessoa diz que conferiu', (await bolinhas())[0] === '✓', await bolinhas());
+  /* O "Conferi" fecha o bloco 1 (é o que ele faz); o resto deste teste mexe lá dentro. */
+  await pg.locator('#sb1').evaluate((e) => { e.open = true; });
   ok('a 3 NÃO acende sem ninguém digitar nada', (await bolinhas())[2] === '·', await bolinhas());
   await pg.locator('#evBox').evaluate((e) => { e.open = true; });
   await pg.fill('#evCaso', 'CT-01');

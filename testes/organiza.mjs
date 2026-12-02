@@ -113,7 +113,12 @@ console.log('\n[4] no passo 3, o resultado vem DEPOIS da ação');
   const iRev  = fonte.indexOf('id="revisar"');
   const iGrade = fonte.indexOf('id="thumbs"');
   ok('o título de organizar vem antes das ações', iTit > 0 && iTit < iRed && iRed < iAcao);
-  ok('as ações de lote vêm antes do placar', iAcao < iPlac, `${iAcao} < ${iPlac}`);
+  /* B85 (8): a ordem mudou de novo, pela análise de layout de 02/12 — as
+     IMAGENS antes das ferramentas. As ações de lote e a configuração do
+     documento desceram para depois da grade, num bloco recolhido. */
+  const iOrg = fonte.indexOf('id="orgCx"');
+  ok('as ações de lote ficam depois da grade, no bloco recolhido',
+     iGrade < iOrg && iOrg < iTit && iOrg < iAcao, `${iGrade} < ${iOrg} < ${iAcao}`);
   ok('e o conferir vem depois do placar, já perto da grade',
      iPlac < iRev && iRev < iGrade, `${iPlac} < ${iRev} < ${iGrade}`);
   /* O NÚMERO QUE IMPORTA: entre o botão de conferir e a grade não sobra
