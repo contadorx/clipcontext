@@ -167,6 +167,27 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 86 — a abertura e a saída *(02/12)*
+
+- **(10) A abertura fala do uso principal:** "Grave os passos da tela e baixe
+  um PDF com cada um — ou transforme um vídeo pronto em documento." Antes ela
+  prometia um PDF "pronto para entregar a uma IA".
+- **(17) "Cenário de uso" virou "Tipo de documento"**, nos cinco idiomas.
+- **(26) O tipo escolhido fica lembrado neste navegador** (só a escolha, na
+  chave `ws_cenario`). Na primeira visita a caixa continua pedindo, e Gravar
+  sem escolher continua assumindo "Outro", como foi pedido em 2026. Decidi não
+  pré-escolher "Passo a passo" por isso.
+- **(13) Com telas na mesa, "Continuar a gravação" é o botão principal**, e o
+  de gravar do zero fica secundário e diz "Começar outro documento". Não
+  acrescentei uma confirmação para telas sem anotação: o `confirm` do
+  navegador quebraria quem grava duas vezes seguidas, e os dois botões agora
+  dizem o que fazem.
+- **(12) O "Documento pronto" mora no cartão de baixar**, antes do convite para
+  divulgar: o que saiu, "Baixar de novo" e "Guardar projeto" vêm primeiro.
+- **(15) ficou como estava:** as opções do PDF já vão junto do PDF recomendado
+  desde o Build 78, e o "Ver todos os formatos" é o caminho dos outros.
+- **Régua:** `b86.mjs` (nova, porta 8702).
+
 ### Build 85 — a revisão *(02/12)*
 
 - **(8) As imagens antes das ferramentas.** Depois de parar, o subpasso 1

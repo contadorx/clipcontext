@@ -2925,6 +2925,34 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          e só aparece depois que um documento existe: um "marcar como feito" ao
          lado de um caso não executado é um convite para mentir na planilha. -->
 
+    <!-- B86 (12): o fim do trabalho mora DENTRO do cartão de baixar, antes do
+         convite: o que saiu, baixar de novo e guardar o projeto vêm primeiro;
+         divulgar e usar com uma IA, depois. -->
+    <!-- ---- O FIM DO TRABALHO, DITO POR ESCRITO ----
+
+         O download acontecia e a tela ficava igual: os mesmos botões, o mesmo
+         cartão, como se nada tivesse ocorrido. Quem terminou não tinha como saber
+         que terminou — e, pior, não tinha como saber o que AINDA não estava
+         guardado. Documento baixado e projeto guardado são duas coisas
+         diferentes, e a única que a pessoa via era nenhuma das duas.
+
+         Ele nasce escondido e só existe depois que um documento sai. -->
+    <div class="fimCx hide" id="fimCx">
+      <h3 class="fimTit" id="fimTit"></h3>
+      <p class="fimArq" id="fimArq"></p>
+      <p class="fimResumo" id="fimResumo"></p>
+      <!-- O que está guardado e o que não está. Três linhas, uma vez só. -->
+      <ul class="fimLista" id="fimLista"></ul>
+      <div class="row" style="margin-top:14px">
+        <button class="sm" id="fimDeNovo"></button>
+        <button class="ghost sm" id="fimProjeto"></button>
+      </div>
+      <p class="fimDepois" id="fimDepoisTit"></p>
+      <div class="row" id="fimDepois">
+        <button class="ghost sm" id="fimPrompt"></button>
+      </div>
+    </div>
+
     <!-- O convite, depois de o documento sair.
          Este produto não tem cadastro, não tem anúncio e não rastreia ninguém —
          então o único jeito de mais alguém saber que ele existe é uma pessoa
@@ -3230,31 +3258,6 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        o fim da tarefa, e ninguém rola por cima de dezesseis links institucionais
        procurando o botão de recomeçar. Ele é o passo seguinte do trabalho, e o
        lugar dele é onde o trabalho acaba. -->
-  <!-- ---- O FIM DO TRABALHO, DITO POR ESCRITO ----
-
-       O download acontecia e a tela ficava igual: os mesmos botões, o mesmo
-       cartão, como se nada tivesse ocorrido. Quem terminou não tinha como saber
-       que terminou — e, pior, não tinha como saber o que AINDA não estava
-       guardado. Documento baixado e projeto guardado são duas coisas
-       diferentes, e a única que a pessoa via era nenhuma das duas.
-
-       Ele nasce escondido e só existe depois que um documento sai. -->
-  <div class="fimCx hide" id="fimCx">
-    <h3 class="fimTit" id="fimTit"></h3>
-    <p class="fimArq" id="fimArq"></p>
-    <p class="fimResumo" id="fimResumo"></p>
-    <!-- O que está guardado e o que não está. Três linhas, uma vez só. -->
-    <ul class="fimLista" id="fimLista"></ul>
-    <div class="row" style="margin-top:14px">
-      <button class="sm" id="fimDeNovo"></button>
-      <button class="ghost sm" id="fimProjeto"></button>
-    </div>
-    <p class="fimDepois" id="fimDepoisTit"></p>
-    <div class="row" id="fimDepois">
-      <button class="ghost sm" id="fimPrompt"></button>
-    </div>
-  </div>
-
   <div class="entreCards hide" id="novoFluxoCx">
     <button class="sm" id="novoFluxo" data-i18n="novoFluxoBtn"></button>
     <span class="note" data-i18n="novoFluxoNota"></span>
@@ -3765,7 +3768,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       docTitle:'Walkstamp — transforme vídeo em contexto para IA',
       supportLine:'Gratuita, sem anúncio e sem exigir cadastro — nada do que você processa sai deste computador. ',
       pesSeg:'Segurança da informação', pesComp:'Comparativo', pesPrecos:'Preços',
-      sub:'Transforme um vídeo em um PDF com os quadros que importam e a transcrição sincronizada — pronto para entregar a uma IA. Tudo roda no seu navegador: o vídeo não sai do seu computador.',
+      sub:'Grave os passos da tela e baixe um PDF com cada um — ou transforme um vídeo pronto em documento. Tudo roda no seu navegador: nada sai do seu computador.',
       viaSemTag:'Neste aparelho não dá', viaSemH:'Grave pelo próprio aparelho',
       viaSemP:'Este navegador não permite gravar a tela — e em celular e tablet nenhum permite, nem Chrome nem Safari. Mas o seu aparelho já tem um gravador de tela, e ele grava a tela com o microfone junto.',
       viaSemComo:'iPhone e iPad: Central de Controle → Gravação de Tela. Android: puxe os atalhos rápidos → Gravador de tela. Depois traga o arquivo em “Usar um arquivo”, nesta mesma página.',
@@ -3798,7 +3801,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       driveBlocked:'O navegador bloqueou a janela do Google. Libere os pop-ups para este site e tente de novo.',
       demoHasAudio:'O exemplo tem narração: a transcrição já veio preenchida, mas você pode apagá-la e clicar em "Transcrever automaticamente" para ver o reconhecimento de voz funcionando.',
       mark:'Marcar este momento',
-      recContBtn:'Continuar a gravação', recContDica:'Grava mais passos no fim deste documento, sem apagar os que já estão aqui.', recBtn:'Gravar a tela', recStopBtn:'Parar gravação',
+      recContBtn:'Continuar a gravação', recNovoDoc:'Começar outro documento', recContDica:'Grava mais passos no fim deste documento, sem apagar os que já estão aqui.', recBtn:'Gravar a tela', recStopBtn:'Parar gravação',
       recAdiantando:'Baixando o modelo de voz agora, para não atrasar a gravação. Pode escolher a tela quando quiser.',
       recPronto:'Modelo pronto. A gravação começa na hora.',
       pipCurtoMarcar:'Marcar', pipCurtoTela:'+ Tela', pipCurtoErro:'Erro', ariaRecAutoMin:'Parar sozinho depois de quantos minutos', ariaCmpMistura:'Mistura entre o antes e o depois', pipCurtoPausa:'Pausar', pipCurtoVolta:'Retomar', pipCurtoCalar:'Mudo', pipCurtoSom:'Som', pipCurtoParar:'Parar', recErroBtn:'Marcar erro nesta tela', recErroFeito:'Erro marcado na tela {0} — descreva o que aconteceu.',
@@ -4268,7 +4271,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       reabrirVazio:'este arquivo não tem quadros dentro',
       reabrirSemImg:'não achei imagem nenhuma aqui dentro',
       reabertoTag:'reaberto',
-      cenLbl:'Cenário de uso',
+      cenLbl:'Tipo de documento',
       mUx:'Teste de usabilidade',
       mUxH:'Sessão com participante: cada momento marcado vira um bloco, com a fala do moderador e a do participante separadas. O código do participante entra no lugar do nome.',
       uxH:'Dados da sessão', uxHsub:'— opcional: estudo, código do participante, tarefa, moderador',
@@ -4301,7 +4304,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       pNoteRel:'A hora de relógio de cada imagem é o início informado da gravação somado ao tempo decorrido. O documento registra o que foi capturado; a trilha de aprovação continua no seu sistema de mudanças.',
       gEvid:'Montar a ata de evidência de teste',
       modelH:'Modelo de saída',
-      mEscolha:'— escolha o cenário de uso —',
+      mEscolha:'— escolha o tipo de documento —',
       cenAssumido:'Nenhum cenário escolhido — usei “Outro (documento genérico)”. Dá para trocar depois, na etapa 1.',
       cenFalta:'Escolha primeiro o cenário de uso, ali em cima. Ele decide o formato do documento inteiro.',
       cenPorQue:'O cenário decide o cabeçalho, a hora de relógio, o nome de cada passo e o prompt. Escolha antes de gravar.',
@@ -4415,7 +4418,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       docTitle:'Walkstamp — turn video into context an AI can read',
       supportLine:'Free, no ads, no sign-up — nothing you process leaves this computer. ',
       pesSeg:'Information security', pesComp:'Compare', pesPrecos:'Pricing',
-      sub:'Turn a video into a PDF with the frames that matter and a synced transcript — ready to hand to an AI. It all runs in your browser: the video never leaves your computer.',
+      sub:'Record the steps on your screen and download a PDF with each one — or turn a video you already have into a document. It all runs in your browser: nothing leaves your computer.',
       viaSemTag:'Not on this device', viaSemH:'Record with the device itself',
       viaSemP:'This browser cannot record the screen — and on phones and tablets none can, neither Chrome nor Safari. But your device already has a screen recorder, and it captures the screen with the microphone.',
       viaSemComo:'iPhone and iPad: Control Centre → Screen Recording. Android: pull down the quick settings → Screen recorder. Then bring the file in “Use a file”, on this same page.',
@@ -4448,7 +4451,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       driveBlocked:'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
       demoHasAudio:'The example is narrated: the transcript comes pre-filled, but you can clear it and click "Transcribe automatically" to watch speech recognition work.',
       mark:'Mark this moment',
-      recContBtn:'Continue recording', recContDica:'Records more steps at the end of this document, without erasing the ones already here.', recBtn:'Record the screen', recStopBtn:'Stop recording',
+      recContBtn:'Continue recording', recNovoDoc:'Start another document', recContDica:'Records more steps at the end of this document, without erasing the ones already here.', recBtn:'Record the screen', recStopBtn:'Stop recording',
       recAdiantando:'Downloading the speech model now, so it does not delay the recording. Pick your screen whenever you like.',
       recPronto:'Model ready. Recording starts immediately.',
       pipCurtoMarcar:'Mark', pipCurtoTela:'+ Screen', pipCurtoErro:'Error', ariaRecAutoMin:'Stop by itself after how many minutes', ariaCmpMistura:'Blend between before and after', pipCurtoPausa:'Pause', pipCurtoVolta:'Resume', pipCurtoCalar:'Mute', pipCurtoSom:'Sound', pipCurtoParar:'Stop', recErroBtn:'Mark an error on this screen', recErroFeito:'Error marked on screen {0} — describe what happened.',
@@ -4903,7 +4906,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       reabrirVazio:'this file has no frames inside',
       reabrirSemImg:'I found no image in here',
       reabertoTag:'reopened',
-      cenLbl:'Use case',
+      cenLbl:'Document type',
       mUx:'Usability test',
       mUxH:'A session with a participant: each marked moment becomes a block, with the moderator\u2019s speech and the participant\u2019s kept apart. The participant code goes in place of the name.',
       uxH:'Session details', uxHsub:'— optional: study, participant code, task, moderator',
@@ -4936,7 +4939,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       pNoteRel:'The clock time of each image is the stated recording start plus the elapsed time. This document records what was captured; the approval trail stays in your change management system.',
       gEvid:'Write the test evidence record',
       modelH:'Output model',
-      mEscolha:'— choose what this recording is for —',
+      mEscolha:'— choose the document type —',
       cenAssumido:'No use case chosen — I used “Other (generic document)”. You can change it later, in step 1.',
       cenFalta:'Choose what this recording is for, up above. It decides the format of the whole document.',
       cenPorQue:'The scenario decides the header, the wall-clock time, what each step is called and the prompt. Choose before recording.',
@@ -5050,7 +5053,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       docTitle:'Walkstamp — convierte tu vídeo en contexto para la IA',
       supportLine:'Gratuita, sin anuncios ni registro — nada de lo que procesas sale de este equipo. ',
       pesSeg:'Seguridad de la información', pesComp:'Comparativa', pesPrecos:'Precios',
-      sub:'Convierte un vídeo en un PDF con los fotogramas que importan y la transcripción sincronizada, listo para entregar a una IA. Todo se ejecuta en tu navegador: el vídeo no sale de tu ordenador.',
+      sub:'Graba los pasos de la pantalla y descarga un PDF con cada uno — o convierte un vídeo que ya tienes en documento. Todo se ejecuta en tu navegador: nada sale de tu ordenador.',
       viaSemTag:'En este aparato no se puede', viaSemH:'Graba con el propio aparato',
       viaSemP:'Este navegador no permite grabar la pantalla — y en móviles y tabletas ninguno lo permite, ni Chrome ni Safari. Pero tu aparato ya tiene un grabador de pantalla, y graba la pantalla junto con el micrófono.',
       viaSemComo:'iPhone y iPad: Centro de Control → Grabación de Pantalla. Android: despliega los ajustes rápidos → Grabador de pantalla. Luego trae el archivo en “Usar un archivo”, en esta misma página.',
@@ -5083,7 +5086,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       driveBlocked:'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes para este sitio e inténtalo de nuevo.',
       demoHasAudio:'El ejemplo está narrado: la transcripción ya viene rellenada, pero puedes borrarla y pulsar "Transcribir automáticamente" para ver el reconocimiento de voz en acción.',
       mark:'Marcar este momento',
-      recContBtn:'Continuar la grabación', recContDica:'Graba más pasos al final de este documento, sin borrar los que ya están aquí.', recBtn:'Grabar la pantalla', recStopBtn:'Detener grabación',
+      recContBtn:'Continuar la grabación', recNovoDoc:'Empezar otro documento', recContDica:'Graba más pasos al final de este documento, sin borrar los que ya están aquí.', recBtn:'Grabar la pantalla', recStopBtn:'Detener grabación',
       recAdiantando:'Descargando el modelo de voz ahora, para no retrasar la grabación. Elige la pantalla cuando quieras.',
       recPronto:'Modelo listo. La grabación empieza al instante.',
       pipCurtoMarcar:'Marcar', pipCurtoTela:'+ Pantalla', pipCurtoErro:'Error', ariaRecAutoMin:'Parar solo después de cuántos minutos', ariaCmpMistura:'Mezcla entre el antes y el después', pipCurtoPausa:'Pausar', pipCurtoVolta:'Seguir', pipCurtoCalar:'Silencio', pipCurtoSom:'Sonido', pipCurtoParar:'Parar', recErroBtn:'Marcar un error en esta pantalla', recErroFeito:'Error marcado en la pantalla {0} — describe qué pasó.',
@@ -5537,7 +5540,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       reabrirVazio:'este archivo no tiene fotogramas dentro',
       reabrirSemImg:'no encontré ninguna imagen aquí dentro',
       reabertoTag:'reabierto',
-      cenLbl:'Escenario de uso',
+      cenLbl:'Tipo de documento',
       mUx:'Prueba de usabilidad',
       mUxH:'Sesión con participante: cada momento marcado se vuelve un bloque, con el habla del moderador y la del participante separadas. El código del participante va en lugar del nombre.',
       uxH:'Datos de la sesión', uxHsub:'— opcional: estudio, código del participante, tarea, moderador',
@@ -5570,7 +5573,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       pNoteRel:'La hora de reloj de cada imagen es el inicio indicado de la grabación más el tiempo transcurrido. El documento registra lo que se capturó; la traza de aprobación sigue en tu sistema de cambios.',
       gEvid:'Redactar el acta de evidencia de prueba',
       modelH:'Modelo de salida',
-      mEscolha:'— elige el escenario de uso —',
+      mEscolha:'— elige el tipo de documento —',
       cenAssumido:'Ningún escenario elegido — usé “Otro (documento genérico)”. Puedes cambiarlo después, en la etapa 1.',
       cenFalta:'Elige primero el escenario de uso, ahí arriba. Decide el formato de todo el documento.',
       cenPorQue:'El escenario decide el encabezado, la hora de reloj, el nombre de cada paso y el prompt. Elige antes de grabar.',
@@ -5683,7 +5686,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       docTitle:'Walkstamp — Video in Kontext für KI verwandeln',
       supportLine:'Kostenlos, ohne Werbung und ohne Registrierung — nichts, was Sie verarbeiten, verlässt diesen Computer. ',
       pesSeg:'Informationssicherheit', pesComp:'Vergleich', pesPrecos:'Preise',
-      sub:'Machen Sie aus einem Video ein PDF mit den Screenshots, die zählen, und der synchronisierten Transkription — fertig zur Übergabe an eine KI. Alles läuft in Ihrem Browser: Das Video verlässt Ihren Computer nicht.',
+      sub:'Nehmen Sie die Schritte auf dem Bildschirm auf und laden Sie ein PDF mit jedem Schritt herunter — oder machen Sie aus einem vorhandenen Video ein Dokument. Alles läuft in Ihrem Browser: nichts verlässt Ihren Computer.',
       viaSemTag:'Auf diesem Gerät geht es nicht', viaSemH:'Nehmen Sie mit dem Gerät selbst auf',
       viaSemP:'Dieser Browser kann den Bildschirm nicht aufnehmen — und auf Handys und Tablets kann es keiner, weder Chrome noch Safari. Ihr Gerät hat aber bereits einen Bildschirmrekorder, und der nimmt den Bildschirm zusammen mit dem Mikrofon auf.',
       viaSemComo:'iPhone und iPad: Kontrollzentrum → Bildschirmaufnahme. Android: Schnelleinstellungen aufziehen → Bildschirmrekorder. Bringen Sie die Datei danach unter „Eine Datei verwenden“ herüber, auf derselben Seite.',
@@ -5716,7 +5719,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       driveBlocked:'Der Browser hat das Google-Fenster blockiert. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut.',
       demoHasAudio:'Das Beispiel ist vertont: Die Transkription ist bereits ausgefüllt, aber Sie können sie löschen und auf "Automatisch transkribieren" klicken, um die Spracherkennung in Aktion zu sehen.',
       mark:'Diesen Moment markieren',
-      recContBtn:'Aufnahme fortsetzen', recContDica:'Nimmt weitere Schritte am Ende dieses Dokuments auf, ohne die vorhandenen zu löschen.', recBtn:'Bildschirm aufnehmen', recStopBtn:'Aufnahme stoppen',
+      recContBtn:'Aufnahme fortsetzen', recNovoDoc:'Neues Dokument beginnen', recContDica:'Nimmt weitere Schritte am Ende dieses Dokuments auf, ohne die vorhandenen zu löschen.', recBtn:'Bildschirm aufnehmen', recStopBtn:'Aufnahme stoppen',
       recAdiantando:'Das Spracherkennungsmodell wird jetzt heruntergeladen, damit es die Aufnahme nicht verzögert. Sie können den Bildschirm jederzeit auswählen.',
       recPronto:'Modell bereit. Die Aufnahme startet sofort.',
       pipCurtoMarcar:'Markieren', pipCurtoTela:'+ Bildschirm', pipCurtoErro:'Fehler', ariaRecAutoMin:'Nach wie vielen Minuten von selbst stoppen', ariaCmpMistura:'Übergang zwischen Vorher und Nachher', pipCurtoPausa:'Pause', pipCurtoVolta:'Weiter', pipCurtoCalar:'Stumm', pipCurtoSom:'Ton', pipCurtoParar:'Stopp', recErroBtn:'Fehler auf diesem Bildschirm markieren', recErroFeito:'Fehler auf Bildschirm {0} markiert — beschreiben Sie, was passiert ist.',
@@ -6176,7 +6179,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       reabrirVazio:'diese Datei enthält keine Screenshots',
       reabrirSemImg:'hier drin wurde kein Bild gefunden',
       reabertoTag:'erneut geöffnet',
-      cenLbl:'Anwendungsfall',
+      cenLbl:'Dokumenttyp',
       mUx:'Usability-Test',
       mUxH:'Sitzung mit einem Teilnehmer: Jeder markierte Moment wird zu einem Block, in dem die Redebeiträge von Moderator und Teilnehmer getrennt bleiben. Anstelle des Namens steht der Teilnehmercode.',
       uxH:'Daten der Sitzung', uxHsub:'— optional: Studie, Teilnehmercode, Aufgabe, Moderator',
@@ -6209,7 +6212,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       pNoteRel:'Die Uhrzeit jedes Bildes ist der angegebene Beginn der Aufnahme plus die verstrichene Zeit. Das Dokument hält fest, was erfasst wurde; die Freigabekette bleibt in Ihrem Änderungsmanagement.',
       gEvid:'Das Protokoll des Testnachweises erstellen',
       modelH:'Art der Ausgabe',
-      mEscolha:'— Einsatzszenario wählen —',
+      mEscolha:'— Dokumenttyp wählen —',
       cenAssumido:'Kein Anwendungsfall gewählt — ich habe „Sonstiges (generisches Dokument)“ genommen. Änderbar später, in Schritt 1.',
       cenFalta:'Wählen Sie zuerst oben das Einsatzszenario. Es bestimmt das Format des gesamten Dokuments.',
       cenPorQue:'Das Szenario bestimmt die Kopfzeile, die Uhrzeit, die Bezeichnung jedes Schritts und den Prompt. Wählen Sie vor der Aufnahme.',
@@ -6322,7 +6325,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       docTitle:'Walkstamp — transformez une vidéo en contexte pour l’IA',
       supportLine:'Gratuit, sans publicité et sans inscription — rien de ce que vous traitez ne quitte cet ordinateur. ',
       pesSeg:'Sécurité de l’information', pesComp:'Comparatif', pesPrecos:'Tarifs',
-      sub:'Transformez une vidéo en PDF, avec les captures qui comptent et la transcription synchronisée — prêt à remettre à une IA. Tout tourne dans votre navigateur : la vidéo ne quitte pas votre ordinateur.',
+      sub:'Enregistrez les étapes à l’écran et téléchargez un PDF avec chacune — ou transformez une vidéo existante en document. Tout tourne dans votre navigateur : rien ne quitte votre ordinateur.',
       viaSemTag:'Pas sur cet appareil', viaSemH:'Enregistrez avec l’appareil lui-même',
       viaSemP:'Ce navigateur ne permet pas d’enregistrer l’écran — et sur téléphone et tablette aucun ne le permet, ni Chrome ni Safari. Mais votre appareil a déjà un enregistreur d’écran, et il capte l’écran avec le microphone.',
       viaSemComo:'iPhone et iPad : Centre de contrôle → Enregistrement de l’écran. Android : ouvrez les réglages rapides → Enregistreur d’écran. Apportez ensuite le fichier dans « Utiliser un fichier », sur cette même page.',
@@ -6355,7 +6358,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       driveBlocked:'Le navigateur a bloqué la fenêtre Google. Autorisez les fenêtres pop-up pour ce site et réessayez.',
       demoHasAudio:'L’exemple est narré : la transcription est déjà remplie, mais vous pouvez l’effacer et cliquer sur « Transcrire automatiquement » pour voir la reconnaissance vocale à l’œuvre.',
       mark:'Marquer ce moment',
-      recContBtn:'Continuer l’enregistrement', recContDica:'Enregistre d’autres étapes à la fin de ce document, sans effacer celles qui y sont déjà.', recBtn:'Enregistrer l’écran', recStopBtn:'Arrêter l’enregistrement',
+      recContBtn:'Continuer l’enregistrement', recNovoDoc:'Commencer un autre document', recContDica:'Enregistre d’autres étapes à la fin de ce document, sans effacer celles qui y sont déjà.', recBtn:'Enregistrer l’écran', recStopBtn:'Arrêter l’enregistrement',
       recAdiantando:'Téléchargement du modèle de reconnaissance vocale maintenant, pour ne pas retarder l’enregistrement. Vous pouvez choisir l’écran quand vous voulez.',
       recPronto:'Modèle prêt. L’enregistrement démarre immédiatement.',
       pipCurtoMarcar:'Marquer', pipCurtoTela:'+ Écran', pipCurtoErro:'Erreur', ariaRecAutoMin:'S’arrêter tout seul après combien de minutes', ariaCmpMistura:'Fondu entre l’avant et l’après', pipCurtoPausa:'Pause', pipCurtoVolta:'Reprendre', pipCurtoCalar:'Muet', pipCurtoSom:'Son', pipCurtoParar:'Arrêter', recErroBtn:'Marquer une erreur sur cet écran', recErroFeito:'Erreur marquée sur l’écran {0} — décrivez ce qui s’est passé.',
@@ -6815,7 +6818,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       reabrirVazio:'ce fichier ne contient aucune capture',
       reabrirSemImg:'aucune image trouvée là-dedans',
       reabertoTag:'rouvert',
-      cenLbl:'Cas d’usage',
+      cenLbl:'Type de document',
       mUx:'Test d’utilisabilité',
       mUxH:'Session avec un participant : chaque moment marqué devient un bloc, avec la parole du modérateur et celle du participant séparées. Le code du participant remplace le nom.',
       uxH:'Données de la session', uxHsub:'— facultatif : étude, code du participant, tâche, modérateur',
@@ -6848,7 +6851,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       pNoteRel:'L’heure d’horloge de chaque image est le début d’enregistrement déclaré plus le temps écoulé. Ce document consigne ce qui a été capturé ; la piste d’approbation reste dans votre système de gestion des changements.',
       gEvid:'Rédiger le compte rendu de preuve de test',
       modelH:'Modèle de document',
-      mEscolha:'— choisissez le cas d’usage —',
+      mEscolha:'— choisissez le type de document —',
       cenAssumido:'Aucun cas d’usage choisi — j’ai pris « Autre (document générique) ». Modifiable ensuite, à l’étape 1.',
       cenFalta:'Choisissez d’abord le cas d’usage, ci-dessus. Il décide du format de tout le document.',
       cenPorQue:'Le cas d’usage décide de l’en-tête, de l’heure d’horloge, du nom de chaque étape et du prompt. Choisissez avant d’enregistrer.',
@@ -9833,7 +9836,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-34';
+  const VERSAO = '2026.12.02-35';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -11874,6 +11877,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const b = $('recCont'); if (!b) return;
     b.classList.toggle('hide', !(frames.length > 0) || liveOn);
     b.title = t('recContDica');
+    /* B86 (13) — com telas na mesa, o gesto provável é GRAVAR MAIS, e o botão
+       grande era o que começa do zero. Os dois trocam de peso, e o de começar
+       do zero passa a dizer que começa outro documento. */
+    const r = $('rec');
+    const tem = frames.length > 0 && !liveOn;
+    b.classList.toggle('ghost', !tem);
+    if (r) {
+      r.classList.toggle('ghost', tem);
+      r.textContent = t(tem ? 'recNovoDoc' : 'recBtn');
+    }
   }
 
   /* Zera o que uma captura deixou para trás. Chamado ao carregar qualquer
@@ -19443,6 +19456,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
 
   $('modelo').onchange = () => {
+    /* B86 (26) — o tipo escolhido fica lembrado NESTE navegador, para quem volta
+       na semana seguinte. Só a escolha; nada do conteúdo. */
+    try { if ($('modelo').value) localStorage.setItem('ws_cenario', $('modelo').value); } catch (e) {}
     /* B84: o rótulo do "Pronto" do subpasso 1 depende do cenário. */
     setTimeout(() => { if (typeof pintarSubpassos === 'function') pintarSubpassos(); }, 0);
     const m = modeloAtual();
@@ -19471,6 +19487,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (frames.length) render();           // a legenda da miniatura muda com o modelo
     else buildPrompt();
   };
+  /* B86 (26) — quem volta encontra o tipo que usou da última vez. Na primeira
+     visita a caixa continua pedindo a escolha, e Gravar sem escolher continua
+     assumindo "Outro" (o pedido de 2026: "quando não colocar cenário,
+     considerar o outros"). */
+  setTimeout(() => {
+    try {
+      const sel = $('modelo'); const v = localStorage.getItem('ws_cenario');
+      if (sel && !sel.value && v && MODELOS[v] && [...sel.options].some(o => o.value === v)) {
+        sel.value = v; sel.onchange();
+      }
+    } catch (e) {}
+  }, 0);
 
   /* O clipe nasce ligado na sessão de pesquisa e desligado no resto, e isso é
      uma afirmação sobre para que ele serve. Numa evidência de teste o vídeo do
