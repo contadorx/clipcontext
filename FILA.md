@@ -167,6 +167,22 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### A verificação completa dos Builds 76 a 79 *(02/12)*
+
+`bash testes/rodar.sh`: **148 ok · 3 pulados · 3 falharam**, de 154.
+
+- **Pulados:** `varredura`, `audio`, `espera`. Falta a amostra longa
+  (`/tmp/longo.webm`) nesta máquina. Pulado não é passado.
+- **`saidarec` e o item [8] da `janelinha`:** cobravam o comportamento antigo,
+  mudado de propósito (o Passo a passo recomenda o PDF; o nome novo do botão
+  "+ Tela"). Atualizados para a decisão nova, e passam.
+- **`janelinha`, larguras:** a fonte desta máquina (Inter no lugar da DejaVu
+  em que as larguras foram medidas). Nada fica para fora da janela.
+- **`pdfaguarde`:** amostra a barra a cada 15 ms e falha com a máquina
+  carregada. Isolada, passou duas vezes; a mesma falha aparece no `app.html`
+  de antes do Build 76. É instabilidade da régua, não do produto. Fica
+  anotada para virar uma régua que não dependa do relógio.
+
 ### Build 79 — corrigir sem regravar *(02/12)*
 
 - **A27, continuar a gravação** (a reclamação de uso): com um documento

@@ -452,22 +452,23 @@ console.log('\n[7] a palavra curta é para os olhos; o nome é a frase inteira')
 
 console.log('\n[8] o nome do segundo botão, nos cinco idiomas');
 {
-  /* "Mais uma tela deste passo" virou "Tela adicional a este passo" — e um nome
-     que muda em um idioma só é a forma mais barata de o produto passar a dizer
-     duas coisas diferentes. */
+  /* "Mais uma tela deste passo" virou "Tela adicional a este passo", e no
+     Build 77 (A16) virou a frase que diz o que o botão FAZ — e o que não faz:
+     não abre passo novo. Um nome que muda em um idioma só é a forma mais
+     barata de o produto passar a dizer duas coisas diferentes. */
   const ESPERADO = {
-    pt: 'Tela adicional a este passo',
-    en: 'Additional screen for this step',
-    es: 'Pantalla adicional de este paso',
-    de: 'Zusätzlicher Bildschirm zu diesem Schritt',
-    fr: 'Écran supplémentaire pour cette étape',
+    pt: 'Mais uma tela no mesmo passo (não abre passo novo)',
+    en: 'One more screen in the same step (does not start a new step)',
+    es: 'Una pantalla más en el mismo paso (no abre un paso nuevo)',
+    de: 'Noch ein Bildschirm im selben Schritt (kein neuer Schritt)',
+    fr: 'Un écran de plus dans la même étape (sans nouvelle étape)',
   };
   for (const [L, txt] of Object.entries(ESPERADO)) {
     const achou = app.includes(`recTelaBtn:'${txt}'`);
     ok(`${L}: ${txt}`, achou, achou ? '' : '(não achei)');
   }
-  ok('e o nome antigo não sobrou em lugar nenhum',
-     !/recTelaBtn:'[^']*(ais uma tela|ne more screen|na pantalla más|och ein Bildschirm|e plus pour)/
+  ok('e o nome anterior não sobrou em lugar nenhum',
+     !/recTelaBtn:'(Tela adicional|Additional screen|Pantalla adicional|Zusätzlicher Bildschirm|Écran supplémentaire)/
        .test(app));
 }
 

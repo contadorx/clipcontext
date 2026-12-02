@@ -84,9 +84,10 @@ console.log('[1] a recomendação segue o cenário');
   await pg.waitForTimeout(250);
   const r2 = await rec();
   console.log('     tutorial   →  ' + r2.prim.txt + '  |  ' + r2.seg.txt);
-  /* Um tutorial é um texto que alguém vai continuar escrevendo. */
-  ok('tutorial recomenda o Word', r2.prim.alvo === 'docx', r2.prim.alvo);
-  ok('e a razão muda junto', r2.porque !== r.porque, r2.porque);
+  /* Build 78 (A15): quem grava passos usa o PDF — o "Passo a passo" passou a
+     recomendá-lo, com o Word como segunda, para quem vai continuar escrevendo. */
+  ok('tutorial recomenda o PDF', r2.prim.alvo === 'go', r2.prim.alvo);
+  ok('e oferece o Word como segunda', r2.seg.alvo === 'docx', r2.seg.alvo);
 
   await pg.selectOption('#modelo', 'ata');
   await pg.waitForTimeout(250);
