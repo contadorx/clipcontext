@@ -432,8 +432,26 @@
   .thumbs figure{margin:0;position:relative;border-radius:6px;overflow:hidden;
                  border:2px solid transparent;transition:.12s;background:var(--bg)}
   .thumbs figure:hover{border-color:var(--accent)}
-  .thumbs figure.off{opacity:.32}
-  .thumbs figure.off::after{content:attr(data-off);position:absolute;inset:auto 0 0 0;background:var(--err);
+  /* O QUE ESTÁ FORA E O QUE ESTÁ DENTRO, DE RELANCE (relato de 02/12: "na
+     limpeza das telas não ficou claro o que estava marcado"). Antes o cartão
+     inteiro ficava a 32% — inclusive a etiqueta que dizia "descartado", que
+     era justamente o que se precisava ler. Agora só a IMAGEM apaga (cinza), e
+     a etiqueta, com o motivo, fica em cor cheia. */
+  .thumbs figure.off{opacity:1;border-color:var(--err);border-style:dashed}
+  .thumbs figure.off img,.thumbs figure.off canvas{opacity:.35;filter:grayscale(1)}
+  .thumbs figure.off .nota,.thumbs figure.off figcaption{opacity:.5}
+  .thumbs figure.sugerida{border-color:#d99a00;border-style:dashed}
+  .thumbs .estadoSelo{position:absolute;right:4px;top:4px;z-index:2;font-size:10.5px;font-weight:700;
+      padding:2px 7px;border-radius:99px;pointer-events:none;line-height:1.35;max-width:calc(100% - 8px);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .thumbs .estadoSelo.dentro{background:#e3f4e8;color:#156b33;border:1px solid #9fd3b0}
+  .thumbs .estadoSelo.sugestao{background:#fff4cc;color:#7a5800;border:1px solid #e2b93b}
+  .thumbs .estadoSelo.fora{background:var(--err);color:#fff;border:1px solid var(--err)}
+  @media (prefers-color-scheme:dark){
+    .thumbs .estadoSelo.dentro{background:#173a24;color:#8fdca8;border-color:#2f6b45}
+    .thumbs .estadoSelo.sugestao{background:#3d3210;color:#f0cf6a;border-color:#7a6320}
+  }
+  .thumbs figure.off::after{display:none;content:attr(data-off);position:absolute;inset:auto 0 0 0;background:var(--err);
         color:#fff;font-size:10px;text-align:center;padding:2px;font-weight:600;pointer-events:none}
   /* A miniatura virou duas coisas: um botão (descartar) e um campo de texto (a
      anotação do passo). Um <input> dentro de algo com role=button seria
@@ -4156,7 +4174,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Todos os quadros têm fala no trecho correspondente.',
       quietAudio:'Analisando o áudio para achar os trechos sem fala…',
       quietNone:'Não há transcrição nem áudio utilizável para identificar silêncio.',
-      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
       clickHint:'Clique na imagem para descartar ou trazer de volta. O campo abaixo dela é a sua anotação daquele passo.',
       stepN:'Passo {0}', notaPh:'anotação do passo',
       dropDupN:'Descartar repetidos ({0})',
@@ -4797,7 +4815,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Every frame has speech in its interval.',
       quietAudio:'Analysing the audio to find the silent stretches…',
       quietNone:'There is no transcript and no usable audio to detect silence.',
-      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
+      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
       clickHint:'Click the image to discard it or bring it back. The field below it is your note for that step.',
       stepN:'Step {0}', notaPh:'note for this step',
       dropDupN:'Discard duplicates ({0})',
@@ -5432,7 +5450,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Todos los fotogramas tienen habla en su tramo.',
       quietAudio:'Analizando el audio para encontrar los tramos en silencio…',
       quietNone:'No hay transcripción ni audio utilizable para detectar el silencio.',
-      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
       clickHint:'Haz clic en la imagen para descartarla o recuperarla. El campo de abajo es tu anotación de ese paso.',
       stepN:'Paso {0}', notaPh:'anotación del paso',
       dropDupN:'Descartar repetidos ({0})',
@@ -6065,7 +6083,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Alle Screenshots haben Sprache im zugehörigen Abschnitt.',
       quietAudio:'Der Ton wird analysiert, um die Abschnitte ohne Sprache zu finden…',
       quietNone:'Es gibt weder eine Transkription noch verwertbaren Ton, um Stille zu erkennen.',
-      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
+      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
       clickHint:'Klicken Sie auf das Bild, um es zu verwerfen oder zurückzuholen. Das Feld darunter ist Ihre Notiz zu diesem Schritt.',
       stepN:'Schritt {0}', notaPh:'Notiz zum Schritt',
       dropDupN:'Wiederholungen verwerfen ({0})',
@@ -6704,7 +6722,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Toutes les captures ont de la parole dans le segment correspondant.',
       quietAudio:'Analyse de l’audio pour repérer les passages sans parole…',
       quietNone:'Il n’y a ni transcription ni audio exploitable pour repérer les silences.',
-      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
+      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
       clickHint:'Cliquez sur l’image pour l’écarter ou la remettre. Le champ en dessous est votre note pour cette étape.',
       stepN:'Étape {0}', notaPh:'note de l’étape',
       dropDupN:'Écarter les doublons ({0})',
@@ -9843,7 +9861,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-39';
+  const VERSAO = '2026.12.02-41';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -17984,9 +18002,25 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const falas = new Map();
     mantidos.forEach((q, k) => { if (falasK[k]) falas.set(q, falasK[k]); });
 
+    /* Quem a limpeza recomendada tiraria, e por quê — calculado UMA vez por
+       desenho, a mesma conta do botão "Aplicar limpeza recomendada". */
+    let planoF = { rep: [], mudas: [] };
+    try { planoF = planoDaFaxina(); } catch (e) {}
+    const motivoSug = q => planoF.rep.includes(q) ? t('seloRepetida')
+                         : planoF.mudas.includes(q) ? t('seloSemFala') : '';
     frames.forEach((f, i) => {
       const fig = document.createElement('figure');
       if (!f.keep) fig.className = 'off';
+      {
+        const sug = f.keep ? motivoSug(f) : '';
+        const selo = document.createElement('span');
+        selo.className = 'estadoSelo ' + (!f.keep ? 'fora' : sug ? 'sugestao' : 'dentro');
+        selo.textContent = !f.keep ? (f.motivoFora ? t('seloForaPor', f.motivoFora) : t('seloFora'))
+                         : sug ? t('seloSugestao', sug) : t('seloDentro');
+        selo.setAttribute('aria-hidden', 'true');
+        if (sug) fig.classList.add('sugerida');
+        fig.appendChild(selo);
+      }
       if (f.colado) fig.classList.add('colada');
       /* O tipo do momento na própria miniatura: numa sessão de uma hora, achar
          as três frustrações é o trabalho, e abrir vinte lentes para procurar
@@ -18120,6 +18154,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       const alterna = () => {
         f.keep = !f.keep;
+        if (f.keep) delete f.motivoFora;
         render();          // renumera todo mundo: o passo 3 tem que virar o 2
       };
       toque.onclick = alterna;
@@ -22294,7 +22329,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const p = planoDaFaxina();
     if (!p.todos.length) return;
     guardarParaDesfazer('faxina', t('faxinaFeito', p.todos.length));
-    p.todos.forEach(f => { f.keep = false; });
+    p.todos.forEach(f => {
+      f.keep = false;
+      f.motivoFora = p.rep.includes(f) ? t('seloRepetida') : t('seloSemFala');
+    });
     filtroAtivo = null;
     render();                                  // o `pintarResumoRev` mostra a linha
   };
@@ -22330,7 +22368,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   $('dedup').onclick = () => {
     const fora = repetidosAgora();
     if (fora.length) guardarParaDesfazer('repetidos');
-    fora.forEach(f => { f.keep = false; });
+    fora.forEach(f => { f.keep = false; f.motivoFora = t('seloRepetida'); });
     filtroAtivo = 'repetidos';
     render();
     $('status').textContent = fora.length ? tr('dedupN', fora.length) : tr('dedup0');
@@ -22380,7 +22418,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
     const fora = frames.filter((f, i) => !temFala[i] && f.keep && !f.fixo);
     if (fora.length) guardarParaDesfazer('semfala');
-    fora.forEach(f => { f.keep = false; });
+    fora.forEach(f => { f.keep = false; f.motivoFora = t('seloSemFala'); });
     filtroAtivo = 'semfala';
     render();
     $('status').textContent = fora.length ? t('quietN', fora.length) : t('quiet0');

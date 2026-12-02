@@ -91,6 +91,21 @@ try {
   const nome = await pg.locator('#thumbs .toque').first().getAttribute('aria-label');
   ok('o nome começa por Descartar', /^Descartar — /.test(nome || ''), nome);
   ok('e não termina em "descartado"', !/descartado$/.test(nome || ''), nome);
+
+  console.log('\n[7] cada tela diz se está dentro, sugerida ou fora (relato de 02/12)');
+  await pg.evaluate(() => { const q = window.__quadros(); q[0].keep = false; q[0].motivoFora = 'repetida'; });
+  await pg.locator('#thumbs .toque').nth(1).click(); await pg.locator('#thumbs .toque').nth(1).click();
+  await pg.waitForTimeout(300);
+  const selos = await pg.evaluate(() => [...document.querySelectorAll('#thumbs figure')].map((f) => {
+    const s = f.querySelector('.estadoSelo');
+    return { cls: s && s.className, txt: s && s.textContent, op: getComputedStyle(f).opacity,
+             opSelo: s && getComputedStyle(s).opacity };
+  }));
+  ok('toda tela tem a etiqueta de estado', selos.every((x) => x.cls), JSON.stringify(selos.map((x) => x.txt)));
+  ok('a descartada diz "Fora" e o motivo', /^Fora \(repetida\)$/.test(selos[0].txt), selos[0].txt);
+  ok('e a etiqueta dela não fica apagada', selos[0].op === '1' && selos[0].opSelo === '1', selos[0].op);
+  ok('as mantidas dizem que estão no documento',
+     selos.slice(1).every((x) => /no documento|Sugestão/.test(x.txt)));
   ok('sem erro de JS', erros.length === 0, erros[0]);
 } finally {
   await br.close(); srv.close();

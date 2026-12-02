@@ -167,6 +167,23 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 89 — o que está marcado na limpeza *(02/12)*
+
+Relato: *"na limpeza das telas não ficou claro o que estava marcado"*.
+
+- **Toda miniatura tem uma etiqueta de estado**, no canto de cima à direita:
+  "✓ no documento" (verde), "Sugestão: tirar (repetida / sem fala)" (amarela,
+  com borda tracejada) e "Fora (repetida)" ou "Fora do documento" (vermelha,
+  com borda tracejada).
+- **A sugestão aparece ANTES do clique** em "Aplicar limpeza recomendada":
+  são as mesmas telas que o botão tiraria, com o motivo de cada uma.
+- **Na tela descartada só a imagem apaga** (cinza, 35%). Antes o cartão
+  inteiro ia a 32%, inclusive a etiqueta "descartado", que era o que se
+  precisava ler.
+- **O motivo fica guardado** quando a tela sai pela limpeza, pelo "Descartar
+  repetidos" ou pelo "sem fala"; trazer a tela de volta apaga o motivo.
+- **Régua:** `b85.mjs` [7].
+
 ### Build 88 — o acabamento *(02/12)*
 
 - **(14) Os textos que mandavam a uma "etapa 2/3" que não era a dela** (as
