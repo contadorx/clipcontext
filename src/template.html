@@ -1134,6 +1134,47 @@
   .live .who{font-weight:600;color:var(--accent)}
   .live .who.sys{color:var(--warn)}
   .live .tm{font:11px ui-monospace,Menlo,monospace;color:var(--muted);margin-right:6px}
+
+  /* ====================================================================
+     B100 — A FERRAMENTA NO VISUAL FIORI DO MOCK DO SITE
+     "Os dois": a disposição do mock da ferramenta (84–88) com o visual do
+     mock do site. Só aparência: a estrutura, os ids e a ordem do teclado
+     continuam os mesmos.
+     ==================================================================== */
+  body{font-size:14px;line-height:1.5}
+  /* os títulos dos cartões: título de painel, e não etiqueta em caixa alta */
+  .card > h2,.card h2:first-child{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);
+     display:flex;align-items:center;gap:10px;margin:0 0 14px}
+  .card{border-radius:12px;padding:18px 20px}
+  /* as etapas como um assistente (wizard): círculos ligados por uma linha */
+  @media (min-width:561px){
+    .etapas{gap:0;position:relative;margin:0 0 8px}
+    .etapa{border:0;background:transparent;border-radius:0;padding:6px 8px 6px 0;min-width:0;
+           color:var(--muted);font-size:13.5px;position:relative}
+    .etapa:not(:last-child)::after{content:'';flex:1 1 auto;height:2px;background:var(--line);margin:0 12px;border-radius:2px}
+    .etapa.feita:not(:last-child)::after{background:var(--ok)}
+    .etapa .etapaN{width:26px;height:26px;font-size:12.5px;background:var(--panel);border:2px solid var(--line);color:var(--muted)}
+    .etapa:hover{border-color:transparent;color:var(--accent)}
+    .etapa[aria-current="step"]{color:var(--ink);font-weight:700;border-color:transparent}
+    .etapa[aria-current="step"] .etapaN{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .etapa.feita{color:var(--ink);border-color:transparent}
+    .etapa.feita .etapaN{background:var(--ok);border-color:var(--ok);color:#fff}
+    .etapasFixa{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px 8px;margin-bottom:16px}
+  }
+  /* o tipo de documento: uma linha, e não uma caixa */
+  #cenarioBloco{background:transparent;border:0;padding:0 0 4px;margin:0 0 14px}
+  #cenarioBloco #cenDica{flex-basis:100%;margin:2px 0 0;font-size:13px}
+  /* gravar: cartão branco; o destaque é o botão */
+  .caminhos .via{background:var(--panel);border-radius:12px}
+  .caminhos #viaRec{border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:none;background:var(--panel)}
+  .caminhos .via h3{font-size:16px}
+  #viaRec #roteiroBloco{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;margin-top:14px;background:transparent}
+  /* botões no tamanho Fiori: 36 px, cantos de 8 */
+  button,.btnLike{border-radius:8px}
+  button.destaque,#rec,#recPrim,#go{min-height:36px}
+  /* painéis (details) como cabeçalhos de painel */
+  details.sub{border-radius:12px}
+  details.sub > summary{font-size:14.5px}
 </style>
 </head>
 <body>

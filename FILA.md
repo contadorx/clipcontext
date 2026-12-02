@@ -167,6 +167,21 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 100 — a ferramenta no visual Fiori *(02/12)*
+
+Relato: *"a ferramenta não parece o mock"*, respondido como "os dois": a
+disposição do mock da ferramenta com o visual do mock do site. Um bloco de
+CSS no fim do estilo da ferramenta, sem mexer na estrutura nem nos ids:
+
+- As etapas viraram um assistente: círculos numerados ligados por uma linha
+  (verde quando a etapa está feita), num cartão branco com a próxima ação.
+- Os títulos dos cartões são títulos de painel (16 px, negrito), e não mais
+  etiquetas cinzas em caixa alta.
+- O tipo de documento é uma linha, e não uma caixa cinza.
+- O cartão de gravar é branco, com uma faixa azul no topo (o realce de item
+  selecionado); o destaque é o botão. O roteiro é uma linha de painel.
+- Letra de 14 px, cantos de 12 nos cartões e de 8 nos botões.
+
 ### Build 99 — a limpeza antes da revisão *(02/12)*
 
 Pedido: *"coloque a limpeza das telas antes da revisão, pois já reviso com as
