@@ -1502,6 +1502,23 @@ def escrever_pacote_hostgator(root: pathlib.Path, web: str, rotas_app: dict,
         if proibido in h:
             raise SystemExit(f"pacote: {proibido!r} ficou no app da HostGator")
     (app / "index.html").write_text(h, encoding="utf-8")
+    # Build 82 (A24): o arquivo publicado vai sem os comentários de
+    # desenvolvimento (um terço do tamanho). Quem decide o que é comentário é um
+    # analisador de JavaScript de verdade (ferramentas/sem-comentarios.mjs, com
+    # o acorn que vem no Next). Sem Node, ou se ele não entender o código, o
+    # pacote sai com comentários — mais pesado, nunca quebrado.
+    import subprocess
+    try:
+        r = subprocess.run(["node", str(root / "ferramentas" / "sem-comentarios.mjs"),
+                            str(app / "index.html"), str(app / "index.html")],
+                           capture_output=True, text=True, timeout=120, cwd=str(root))
+        if r.returncode == 0:
+            print("pacote: " + r.stdout.strip())
+        else:
+            print("pacote: comentários mantidos — " + (r.stderr or r.stdout).strip()[:200], file=sys.stderr)
+            (app / "index.html").write_text(h, encoding="utf-8")
+    except (OSError, subprocess.TimeoutExpired) as e:
+        print(f"pacote: comentários mantidos (sem Node: {e})", file=sys.stderr)
     (app / "jspdf.umd.min.js").write_bytes(jspdf)
 
     pub = root / "public"

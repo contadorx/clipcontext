@@ -13,6 +13,11 @@ dist/hostgator/
 
 A pasta `dist/` não entra no git. Cada build entrega o zip junto.
 
+Desde o Build 82 o `index.html` do pacote vai **sem os comentários de
+desenvolvimento** (cerca de 920 KB em vez de 1,5 MB); eles continuam no
+`src/template.html`. Para isso o build usa o Node; sem ele, o pacote sai com
+comentários, e o build avisa.
+
 ## Enviar pelo gerenciador de arquivos do cPanel
 
 1. **Entre no cPanel → Gerenciador de Arquivos** e abra a pasta do site

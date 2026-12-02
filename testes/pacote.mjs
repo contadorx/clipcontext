@@ -116,6 +116,12 @@ try {
   ok('nenhum pedido ao domínio fora de /app/', fora.length === 0, fora.join(' '));
   const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
   ok('sem a contagem de visitas da Vercel', !/_vercel\/insights/.test(html));
+  /* Build 82: o publicado vai sem os comentários de desenvolvimento. */
+  const fonte = fs.readFileSync(path.join(RAIZ_WS, 'public', 'app.html'), 'utf8');
+  ok('o publicado é bem menor que a fonte (sem os comentários)', html.length < fonte.length * 0.75,
+     `${Math.round(html.length / 1024)} KB contra ${Math.round(fonte.length / 1024)} KB`);
+  ok('e não sobrou comentário de bloco longo no código',
+     !/\/\*[^*]{400,}\*\//.test(html.replace(/'(?:[^'\\\n]|\\.)*'|`[^`]*`/g, '')));
   for (const r of ["'/app/jspdf.umd.min.js'", "register('/app/sw.js'", "'/app/demo/'",
                    'href="/app/manifest.webmanifest"']) {
     ok(`o app cita ${r}`, html.includes(r));

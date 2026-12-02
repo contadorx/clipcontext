@@ -24,6 +24,7 @@ import { chromium } from './_navegador.mjs';   // abre os painéis e a gaveta da
 import http from 'http'; import fs from 'fs'; import path from 'path';
 
 import { CHROME_WS } from './_caminhos.mjs';
+import { lerZip } from './_zip.mjs';
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'public');
 const CHROME = process.env.CHROME || CHROME_WS;
 const html = fs.readFileSync(RAIZ + '/app.html', 'utf8');
@@ -37,18 +38,8 @@ await new Promise(r => srv.listen(8973, r));
 
 /* Ler um zip sem biblioteca: caminhar pelos cabeçalhos locais. Os nossos vão
    sem compressão para o XML, que é o que este arquivo precisa. */
-function lerZip(caminho){
-  const b = fs.readFileSync(caminho);
-  const saida = {};
-  let i = 0;
-  while ((i = b.indexOf('PK\x03\x04', i)) !== -1) {
-    const nl = b.readUInt16LE(i+26), el = b.readUInt16LE(i+28), n = b.readUInt32LE(i+18);
-    const nome = b.subarray(i+30, i+30+nl).toString('utf8');
-    saida[nome] = b.subarray(i+30+nl+el, i+30+nl+el+n);
-    i = i+30+nl+el+n;
-  }
-  return saida;
-}
+/* O leitor de ZIP é o comum (testes/_zip.mjs): ele entende o pacote comprimido do Build 82. */
+
 
 let falhas = 0;
 const ok = (n, c, e) => { console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (e ? '  → ' + e : '')); if (!c) falhas++; };

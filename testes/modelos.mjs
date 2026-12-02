@@ -4,6 +4,7 @@ import { chromium } from './_navegador.mjs';
 import http from 'http'; import fs from 'fs'; import zlib from 'zlib';
 
 import { RAIZ_WS, CHROME_WS } from './_caminhos.mjs';
+import { lerZip } from './_zip.mjs';
 const ROOT=`${RAIZ_WS}/public`;
 const html=fs.readFileSync(ROOT+'/app.html','utf8');
 const jspdf=fs.readFileSync(`${RAIZ_WS}/vendor/jspdf.umd.min.js`,'utf8');
@@ -13,15 +14,8 @@ const br=await chromium.launch({executablePath:CHROME_WS});
 let falhas=0;
 const ok=(n,c,extra)=>{console.log((c?'  ok   ':'  FALHA')+'  '+n+(extra?'  → '+extra:''));if(!c)falhas++;};
 
-function lerZip(caminho){
-  const b=fs.readFileSync(caminho); const saida={}; let i=0;
-  while((i=b.indexOf('PK\x03\x04',i))!==-1){
-    const nl=b.readUInt16LE(i+26), el=b.readUInt16LE(i+28), n=b.readUInt32LE(i+18);
-    saida[b.subarray(i+30,i+30+nl).toString('utf8')]=b.subarray(i+30+nl+el,i+30+nl+el+n);
-    i=i+30+nl+el+n;
-  }
-  return saida;
-}
+/* O leitor de ZIP é o comum (testes/_zip.mjs): ele entende o pacote comprimido do Build 82. */
+
 function textoDoPdf(caminho){
   const buf=fs.readFileSync(caminho); let out=''; let i=0;
   while((i=buf.indexOf('stream',i))!==-1){

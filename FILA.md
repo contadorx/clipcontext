@@ -167,6 +167,30 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 82 — a ferramenta mais leve *(02/12)*
+
+- **A24, o publicado sem comentários:** o pacote da HostGator sai sem os
+  comentários de desenvolvimento, de 1.494 KB para 922 KB (−38%). Eles
+  continuam no `src/template.html`. Quem decide o que é comentário é um
+  analisador de JavaScript de verdade, o `acorn` que já vem dentro do Next
+  (`ferramentas/sem-comentarios.mjs`); instalar um pacote novo foi recusado
+  pelo modo automático, e o do Next resolveu sem dependência nova. Sem Node,
+  o pacote sai com comentários, e o build avisa. Prova: 17 réguas de
+  comportamento rodaram contra a versão sem comentários; as duas que falharam
+  falharam também com os comentários (era a compressão, abaixo).
+- **A22, ZIP comprimido:** Word, PowerPoint, SCORM e o `.zip` comprimem o que
+  é texto (DEFLATE, pelo `CompressionStream` do navegador); imagem e vídeo
+  ficam como estão. Sem o compressor, sai como antes. O LibreOffice abriu e
+  converteu um `.pptx` e um `.docx` comprimidos; o Microsoft Office lê o
+  mesmo formato, mas não foi testado aqui.
+- **Um defeito que a compressão criaria, pego antes de sair:** reabrir um
+  `.zip` usava um leitor que só aceitava arquivo sem compressão, e perdia o
+  índice com as anotações em silêncio. O leitor da ferramenta agora
+  descomprime, e os pacotes antigos abrem igual (`reabrir.mjs`).
+- **As réguas:** cinco tinham cada uma a sua cópia de leitor de ZIP, todas sem
+  compressão; viraram um leitor comum (`testes/_zip.mjs`). O `pacote.mjs`
+  confere que o publicado é bem menor que a fonte e sem comentário longo.
+
 ### Build 81 — não perder a gravação se o navegador cair (A14) *(02/12)*
 
 **O A14 já existia, quase todo.** O diagnóstico de 02/12 leu uma versão em
