@@ -1,0 +1,259 @@
+<title>Walkstamp: mock dos builds 84–88</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: protótipo do produto, para decidir
+   IDEA a própria ferramenta, já com as mudanças, cada tela marcada com o item do diagnóstico que muda
+   PICTURE as telas propostas, clicáveis: abrir → gravar (janelinha) → revisar → baixar
+   COLOUR as cores do Walkstamp (fundo #f7f8fa, tinta #15171c, índigo #3a3f9e), verde ok, vermelho só no Parar
+   TYPE system-ui, a mesma da ferramenta
+   LAYOUT plano de builds em cima; abaixo, abas das telas com a tela à esquerda e as notas à direita; no celular, empilha */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8fa,#121419);--panel:light-dark(#fff,#1a1d24);--ink:light-dark(#15171c,#e9ebf1);
+--muted:light-dark(#5c6473,#949bab);--line:light-dark(#e0e3ea,#282c36);--accent:light-dark(#3a3f9e,#737cf0);
+--accent-ink:light-dark(#fff,#121419);--soft:light-dark(#eceefb,#232744);--ok:light-dark(#1e7a35,#68c47d);
+--err:light-dark(#b32a3a,#ef8484);--stop:#e03131;--new:light-dark(#fff4c2,#4a3f12);--newl:light-dark(#d9b400,#c9a83a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:70ch}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+.plano{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.b{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+.b .n{font-weight:700;color:var(--accent)}
+.b ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.b .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:0 8px;margin-top:8px}
+.abas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.abas button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer;min-height:38px}
+.abas button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.palco{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.palco{grid-template-columns:minmax(0,1fr)}}
+.tela{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.marca{font-weight:700}
+.topo nav{display:flex;gap:14px;font-size:13.5px;color:var(--muted)}
+.etapas{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:9px 16px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13.5px}
+.et{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:20px;color:var(--muted)}
+.et i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:600}
+.et.on{color:var(--ink);background:var(--soft)}.et.on i{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.et.ok i{background:var(--ok);color:#fff;border-color:var(--ok)}
+.prox{margin-left:auto;color:var(--muted)}
+.corpo{padding:18px 16px 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.btn{font:inherit;font-size:15px;border-radius:8px;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:42px}
+.btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.g{font-size:17px;padding:14px 22px}
+.btn:focus-visible,.abas button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--muted);font-size:13.5px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:13px;background:var(--bg)}
+.chip a{color:var(--accent);cursor:pointer}
+.novo{position:relative;outline:2px dashed var(--newl);outline-offset:3px;border-radius:8px}
+.novo>.it{position:absolute;top:-11px;right:-6px;background:var(--new);color:var(--ink);border:1px solid var(--newl);font-size:11.5px;font-weight:700;border-radius:10px;padding:0 6px;line-height:18px;z-index:2}
+details.rec{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px;background:var(--panel)}
+details.rec summary{cursor:pointer;font-size:14px;list-style:none;display:flex;justify-content:space-between}
+details.rec summary::after{content:"▸";color:var(--muted)}
+details.rec[open] summary::after{content:"▾"}
+details.rec p{margin:8px 0 2px;font-size:13.5px;color:var(--muted)}
+.rev{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.shot{aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);background:var(--bg);position:relative;overflow:hidden}
+.shot .barra{height:14%;background:var(--soft)}
+.shot .lado{position:absolute;left:0;top:14%;bottom:0;width:18%;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.shot .camp{position:absolute;left:24%;height:7%;border-radius:4px;background:var(--line)}
+.shot .alvo{position:absolute;border:3px solid var(--err);border-radius:6px}
+.prog{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.prog b{display:block;height:100%;background:var(--ok);transition:width .25s}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.th{border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:5px;font-size:12px}
+.th .shot{aspect-ratio:16/10}
+.th label{display:flex;gap:5px;align-items:center;margin-top:4px}
+.th.fora{opacity:.45}
+.notas{position:sticky;top:12px}
+.notas .card{margin:0}
+.notas ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.notas li{margin-bottom:7px}
+.notas li b{color:var(--accent)}
+.hj{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:10px 0 0}
+.pip{display:inline-block;background:#1b1e26;color:#e9ebf1;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.25);padding:10px 12px;width:min(100%,470px);font-size:14px}
+.pip .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pip .r:last-child{margin-bottom:0}
+.pip button{font:inherit;font-size:13.5px;border-radius:7px;border:1px solid #3a3f4c;background:#262a35;color:#e9ebf1;min-height:40px;padding:0 11px;cursor:pointer}
+.pip .mk{background:#737cf0;color:#121419;border-color:#737cf0;font-weight:700;flex:1 1 auto}
+.pip .st{background:var(--stop);border-color:var(--stop);color:#fff;font-weight:700;margin-left:auto}
+.pip .er{border-color:#ef8484;color:#ffb3b3;background:transparent}
+.pip .est{display:flex;align-items:center;gap:7px;font-weight:600;font-variant-numeric:tabular-nums}
+.pip .dot{width:10px;height:10px;border-radius:50%;background:#ef4444}
+.pip.pausa .dot{background:#d8bd63}
+.pip .inf{color:#b5bccb;font-size:13px}
+.pip.mini{width:auto;padding:8px 10px}
+.pip.mini .r{margin:0;flex-wrap:nowrap}
+.dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.ok{color:var(--ok);font-weight:600}
+.aviso{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+.legenda{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 10px}
+.legenda span{display:inline-block;width:26px;height:14px;outline:2px dashed var(--newl);border-radius:4px;background:var(--new)}
+@media(prefers-reduced-motion:reduce){.prog b{transition:none}}
+</style>
+
+<div class="band"><div class="in">
+<h1>Os builds 84 a 88 do layout, em mock</h1>
+<p class="lead">São cinco builds, tirados das 28 melhorias da análise de 02/12, na ordem que ela recomenda: primeiro o que corrige estado e teclado, depois o caminho revisão → PDF. As telas abaixo são clicáveis. O tracejado amarelo marca o que muda, com o número do item da análise.</p>
+<div class="plano">
+ <div class="b"><span class="n">Build 84</span> · consertos rápidos
+  <ul><li>Teclado na anotação (1)</li><li>Revisão interrompida × concluída (2)</li><li>Abrir revisão já no quadro (3)</li><li>"Conferi — ir para baixar" (4)</li><li>"Apontar" vira "Novo passo com destaque" (6)</li><li>Capturadas × conferidas (16)</li><li>"Download iniciado" (27)</li></ul>
+  <span class="tag">Alto impacto · pequeno</span></div>
+ <div class="b"><span class="n">Build 85</span> · a revisão
+  <ul><li>Manter / Substituir / Descartar (7)</li><li>"Passo 3 · tela 2 de 3" (21)</li><li>Fim da revisão abre o PDF (9)</li><li>Imagens antes das ferramentas (8)</li><li>Descarte só como sugestão (5)</li><li>Miniatura: clicar abre, caixa inclui (20)</li></ul>
+  <span class="tag">Alto impacto · médio</span></div>
+ <div class="b"><span class="n">Build 86</span> · abertura e saída
+  <ul><li>"Grave os passos e baixe um PDF" (10)</li><li>Tipo de documento lembrado, troca visível (10, 17, 26)</li><li>Vídeo pronto e projeto como alternativas (10, 26)</li><li>Depois de gerar: baixar de novo, guardar projeto (12)</li><li>Gravar mais × começar outro (13)</li><li>Opções do PDF × outros formatos (15)</li></ul>
+  <span class="tag">Alto impacto · médio</span></div>
+ <div class="b"><span class="n">Build 87</span> · a janelinha
+  <ul><li>Mínima com pausa e estado escrito (11)</li><li>Com roteiro, sem perder o estado (25)</li><li>Ordem do teclado = ordem da tela (22)</li><li>Alvos maiores; Erro diferente de Parar (23)</li></ul>
+  <span class="tag">Alto/médio · médio</span></div>
+ <div class="b"><span class="n">Build 88</span> · acabamento
+  <ul><li>Textos antigos de etapas (14)</li><li>Anúncios para leitor de tela (18)</li><li>Seta e aria-expanded nos blocos (19)</li><li>Revisão mais larga em tela grande (24)</li><li>Links do topo em "Sobre e ajuda" (28)</li></ul>
+  <span class="tag">Médio/baixo</span></div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+<h2>As telas propostas</h2>
+<div class="legenda"><span></span> muda neste plano (número = item da análise)</div>
+<div class="abas" role="tablist">
+ <button role="tab" data-t="abrir" aria-selected="true">1 · Abrir</button>
+ <button role="tab" data-t="janela" aria-selected="false">2 · Janelinha</button>
+ <button role="tab" data-t="revisar" aria-selected="false">3 · Revisar</button>
+ <button role="tab" data-t="baixar" aria-selected="false">4 · Baixar</button>
+</div>
+<div class="palco">
+ <div class="tela">
+  <div class="topo"><span class="marca">Walkstamp</span><nav><span>Ajuda</span><span class="novo"><span class="it">28</span>Sobre</span><span>PT ▾</span></nav></div>
+  <div class="etapas" id="etapas"></div>
+  <div class="corpo" id="corpo"></div>
+ </div>
+ <aside class="notas"><div class="card" id="notas"></div></aside>
+</div>
+<p class="mut" style="margin-top:14px">Mock ilustrativo: as imagens das telas gravadas são desenhos de exemplo, e os textos são a proposta, ainda não implementada.</p>
+</div></div>
+
+<script>
+{
+const TOTAL=12;
+const st={aba:'abrir',tipo:'Passo a passo',mini:false,pausa:false,conf:0,revAberta:false,interrompida:false,gerado:false,fora:new Set([7])};
+const $=(s)=>document.querySelector(s);
+const N=(n)=>`<span class="it">${n}</span>`;
+const shot=(seed,alvo)=>{const y=[22,36,50,64].map((v,i)=>`<div class="camp" style="top:${v}%;width:${30+((seed*7+i*13)%40)}%"></div>`).join('');
+ return `<div class="shot"><div class="barra"></div><div class="lado"></div>${y}${alvo?`<div class="alvo" style="left:${22+seed*5%40}%;top:${34+seed*3%30}%;width:28%;height:14%"></div>`:''}</div>`};
+const passoDe=(i)=>{const g=[1,1,2,3,3,3,4,5,6,6,7,8];const p=g[i];const mesmos=g.filter(x=>x===p).length;const pos=g.slice(0,i+1).filter(x=>x===p).length;return {p,pos,mesmos}};
+
+function etapas(){
+ const on={abrir:1,janela:1,revisar:2,baixar:3}[st.aba];
+ const nomes=['Gravar','Revisar','Baixar'];
+ const prox={abrir:'Próximo: grave a tela',janela:'Gravando…',revisar:st.conf>=TOTAL?'Pronto para baixar':'Próximo: confira as telas',baixar:st.gerado?'PDF gerado':'Próximo: gere o PDF'}[st.aba];
+ $('#etapas').innerHTML=nomes.map((n,i)=>`<span class="et ${i+1===on?'on':''} ${i+1<on?'ok':''}"><i>${i+1<on?'✓':i+1}</i>${n}</span>`).join('')+`<span class="prox">${prox}</span>`;
+}
+
+const telas={
+abrir:()=>`
+ <div class="card">
+  <div class="novo" style="margin-bottom:14px">${N(10)}<h2 style="font-size:22px;margin:0">Grave os passos e baixe um PDF.</h2><div class="mut">Tudo é processado neste navegador.</div></div>
+  <div class="linha"><button class="btn p g" data-ir="janela">● Gravar a tela com a janelinha</button>
+   <span class="chip novo">${N(17)}Tipo de documento: <b>${st.tipo}</b> · <a data-troca>trocar</a></span></div>
+  <p class="mut" style="margin:12px 0 0">Escolha o que compartilhar, marque os passos na janelinha e pare para revisar.</p>
+  <details class="rec"><summary>Já tem roteiro? Colar passos</summary><p>Cada linha vira o título de um passo, na ordem.</p></details>
+  <details class="rec"><summary>Ajustes da gravação</summary><p>Voz, captura automática e tamanho da janelinha.</p></details>
+ </div>
+ <div class="linha novo" style="padding:4px 2px">${N(26)}<span class="mut">Ou:</span><button class="btn">Usar vídeo pronto</button><button class="btn">Abrir projeto Walkstamp</button></div>`,
+janela:()=>`
+ <div class="dupla">
+  <div><h3>Normal</h3>${pip(false)}</div>
+  <div><h3>Mínima</h3>${pip(true)}</div>
+ </div>
+ <div class="aviso">Clique em <b>Pausar</b> para ver o estado mudar nas duas. A mínima agora mostra o estado escrito e a pausa <b>(11)</b>.</div>
+ <p class="mut" style="margin-top:10px">Os atalhos M, P e E só funcionam com o foco na janelinha; o mock não promete atalho global.</p>`,
+revisar:()=>{
+ const i=Math.min(st.conf,TOTAL-1);const d=passoDe(i);
+ const ativa=st.revAberta&&st.conf<TOTAL;
+ return `
+ <div class="card">
+  <div class="linha" style="justify-content:space-between">
+   <div><b>8 passos · ${TOTAL} telas</b> <span class="mut">· sem transcrição</span></div>
+   <span class="novo mut">${N(16)}${st.conf} de ${TOTAL} telas conferidas</span>
+  </div>
+  <div class="prog" style="margin:10px 0 12px"><b style="width:${st.conf/TOTAL*100}%"></b></div>
+  ${st.interrompida&&!ativa?`<div class="aviso novo">${N(2)}Revisão interrompida: ${st.conf} de ${TOTAL} telas conferidas. <a style="color:var(--accent);cursor:pointer" data-abrir>Retomar</a></div>`:''}
+  ${st.conf>=TOTAL?`<div class="aviso novo">${N(9)}<span class="ok">Revisão concluída.</span> As ${TOTAL} telas foram conferidas. <button class="btn p" data-ir="baixar" style="margin-left:6px">Baixar o PDF</button></div>`:''}
+  ${!ativa&&st.conf<TOTAL?`<div class="linha" style="margin-top:10px"><button class="btn p novo" data-abrir>${N(3)}Revisar tela por tela</button><button class="btn" data-ir="baixar">Ir para baixar</button><button class="btn novo">${N(13)}Gravar mais passos</button></div>`:''}
+ </div>
+ ${ativa?`
+ <div class="card novo" id="revBox">${N(3)}
+  <div class="linha" style="justify-content:space-between;margin-bottom:8px"><b class="novo">${N(21)}Passo ${d.p} · tela ${d.pos} de ${d.mesmos}</b><span class="mut">${st.conf+1} de ${TOTAL}</span></div>
+  ${shot(i+1,i%3===0)}
+  <label class="mut" style="display:block;margin:10px 0 4px" for="nota">Anotação desta tela</label>
+  <textarea id="nota" rows="2" style="width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:7px;padding:8px;background:var(--panel);color:var(--ink)" placeholder="Digite à vontade: “p” e as setas não pulam mais de tela (1)"></textarea>
+  <div class="linha novo" style="margin-top:10px">${N(7)}<button class="btn p" data-manter>${st.conf===TOTAL-1?'Manter e concluir':'Manter e próxima'}</button><button class="btn">Substituir imagem</button><button class="btn" data-descartar>Descartar tela</button><button class="btn" data-sair style="margin-left:auto">Parar a revisão</button></div>
+ </div>`:''}
+ <h3 style="margin-top:14px">As telas</h3>
+ <div class="thumbs novo">${N(20)}${Array.from({length:TOTAL},(_,k)=>{const f=st.fora.has(k);return `<div class="th ${f?'fora':''}">${shot(k+1,k%3===0)}<label><input type="checkbox" ${f?'':'checked'} data-inc="${k}" aria-label="Incluir a tela ${k+1} no PDF"> Tela ${k+1}</label></div>`}).join('')}</div>
+ <details class="rec novo">${N(5)}<summary>Ver 3 sugestões de descarte</summary><p>Telas repetidas ou quase iguais, com o motivo de cada uma e a opção de desfazer. Nada é descartado sozinho.</p></details>
+ <details class="rec novo">${N(8)}<summary>Configuração do documento</summary><p>Como chamar cada item, configurações salvas, ações em lote.</p></details>`},
+baixar:()=>`
+ <div class="card">
+  ${st.gerado?`
+   <div class="novo" style="margin-bottom:12px">${N(27)}<b class="ok">PDF gerado: o download foi iniciado.</b><div class="mut">procedimento-pedido-de-compra.pdf · 2,1 MB · 14 páginas</div></div>
+   <div class="linha novo">${N(12)}<button class="btn">Baixar novamente</button><button class="btn p">Guardar projeto para editar depois</button></div>
+   <p class="mut" style="margin:10px 0 0">O projeto (.json) permite continuar a gravação e corrigir o documento depois.</p>`:`
+   <div class="linha"><button class="btn p g" data-gerar>Baixar PDF</button>
+    <label class="chip">Peso <select style="font:inherit;border:0;background:transparent;color:inherit"><option>completo</option><option>leve</option></select></label></div>
+   <details class="rec novo">${N(15)}<summary>Opções do PDF</summary><p>Índice no início · transcrição no fim · página de hashes.</p></details>
+   <details class="rec novo">${N(15)}<summary>Outros formatos</summary><p>Word, .zip com as imagens, pacote SCORM, texto para IA.</p></details>`}
+ </div>
+ ${st.gerado?`<details class="rec novo">${N(28)}<summary>Usar com uma IA</summary><p>Texto pronto para colar numa conversa.</p></details><p class="mut" style="margin-top:10px">Gostou? Conte para um colega. (discreto, depois de tudo)</p>`:''}`
+};
+
+function pip(mini){
+ const est=st.pausa?'Pausado':'Gravando';
+ if(mini) return `<div class="pip mini ${st.pausa?'pausa':''}"><div class="r"><span class="est novo">${N(11)}<span class="dot"></span>${est} · 03:12</span><button class="mk">Marcar</button><button data-pausa>${st.pausa?'Retomar':'Pausar'}</button><button class="st">Parar</button><button aria-label="Expandir">⤢</button></div></div>`;
+ return `<div class="pip ${st.pausa?'pausa':''}">
+  <div class="r"><span class="est"><span class="dot"></span>${est} · 03:12</span><button data-pausa>${st.pausa?'Retomar':'Pausar'}</button><button>🎙</button><button class="st">Parar</button><button aria-label="Reduzir">–</button></div>
+  <div class="r"><button class="mk">Marcar passo</button><button>+ Tela</button><button class="er novo">${N(23)}Marcar erro</button><button class="novo">${N(6)}Novo passo com destaque</button><button>Desfazer</button></div>
+  <div class="r inf novo">${N(25)}Passo 8 · 12 telas guardadas · última captura salva</div>
+ </div>`;
+}
+
+const NOTAS={
+abrir:{t:'Abrir',i:[[10,'A frase da abertura é o uso principal. Gravar vira o botão grande; vídeo pronto e projeto ficam como alternativas.'],[17,'"Cenário de uso" vira "Tipo de documento". O tipo vem já escolhido (o último usado; na primeira vez, Passo a passo), com a troca à vista.'],[26,'Quem volta na semana seguinte acha "Abrir projeto" sem procurar.'],[28,'Os links institucionais do topo ficam em "Sobre".']],
+ hj:'Hoje: a introdução fala em contexto para IA, a página pede o "Cenário" e a importação ocupa o mesmo espaço da gravação.'},
+janela:{t:'Janelinha',i:[[11,'A mínima mostra "Gravando" ou "Pausado" escrito, além do botão de pausa. Hoje ela só tem o ponto colorido.'],[6,'"Apontar" cria um passo novo e pausa para desenhar. O rótulo passa a dizer isso: "Novo passo com destaque".'],[23,'"Erro" vira contorno vermelho, não botão cheio: o vermelho cheio fica só no Parar. Os botões ficam maiores.'],[25,'A terceira fileira continua visível quando há roteiro.'],[22,'A ordem do Tab passa a ser a mesma da tela.']],
+ hj:'A estrutura de três fileiras se mantém: gravação em cima, captura no meio, contagem embaixo.'},
+revisar:{t:'Revisar',i:[[3,'"Revisar tela por tela" leva direto ao quadro de revisão, não ao topo do cartão.'],[7,'Numa gravação nova, os botões são "Manter e próxima", "Substituir imagem" e "Descartar tela". O vocabulário antigo fica para quando você atualiza um procedimento reaberto.'],[21,'"Passo 3 · tela 2 de 3": o título distingue passo de tela.'],[1,'Digitar na anotação não pula de tela nem cria passo.'],[2,'"Parar a revisão" diz "interrompida: 5 de 12", não "concluída".'],[16,'"Capturadas" e "conferidas" são contas diferentes.'],[9,'Na última tela, "Manter e concluir" leva ao PDF.'],[5,'A limpeza vira sugestão recolhida, com o motivo de cada uma.'],[8,'As ferramentas de organização descem para "Configuração do documento".'],[20,'Clicar na miniatura abre a imagem; incluir no PDF é a caixa de marcar.']],
+ hj:'Experimente: "Revisar tela por tela", conferir algumas telas e "Parar a revisão".'},
+baixar:{t:'Baixar',i:[[15,'As opções do PDF ficam separadas de "Outros formatos".'],[27,'A mensagem diz "o download foi iniciado". O navegador não confirma que o arquivo foi salvo, então não dizemos isso.'],[12,'Depois de gerar, vêm "Baixar novamente" e "Guardar projeto"; IA e divulgação ficam depois, discretas.']],
+ hj:'O PDF continua recomendado, e o peso completo/leve continua junto dele. Isso já existe desde o Build 78.'}
+};
+
+function pintar(){
+ document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===st.aba));
+ etapas();
+ $('#corpo').innerHTML=telas[st.aba]();
+ const n=NOTAS[st.aba];
+ $('#notas').innerHTML=`<h3>${n.t}: o que muda</h3><ol>${n.i.map(([k,t])=>`<li><b>(${k})</b> ${t}</li>`).join('')}</ol><p class="hj">${n.hj}</p>`;
+}
+document.addEventListener('click',(e)=>{
+ const t=e.target.closest('button,a,[data-inc]');if(!t)return;
+ if(t.matches('[role=tab]')){st.aba=t.dataset.t;return pintar()}
+ if(t.dataset.ir){st.aba=t.dataset.ir;return pintar()}
+ if(t.hasAttribute('data-troca')){st.tipo=st.tipo==='Passo a passo'?'Evidência de teste':'Passo a passo';return pintar()}
+ if(t.hasAttribute('data-pausa')){st.pausa=!st.pausa;return pintar()}
+ if(t.hasAttribute('data-abrir')){st.revAberta=true;st.interrompida=false;pintar();const r=$('#revBox');if(r){r.scrollIntoView({block:'nearest'});$('#nota')?.focus({preventScroll:true})}return}
+ if(t.hasAttribute('data-manter')||t.hasAttribute('data-descartar')){if(t.hasAttribute('data-descartar'))st.fora.add(st.conf);st.conf=Math.min(TOTAL,st.conf+1);if(st.conf>=TOTAL)st.revAberta=false;return pintar()}
+ if(t.hasAttribute('data-sair')){st.revAberta=false;st.interrompida=true;return pintar()}
+ if(t.hasAttribute('data-gerar')){st.gerado=true;return pintar()}
+ if(t.dataset.inc!==undefined){const k=+t.dataset.inc;t.checked?st.fora.delete(k):st.fora.add(k);t.closest('.th').classList.toggle('fora',!t.checked)}
+});
+pintar();
+}
+</script>
