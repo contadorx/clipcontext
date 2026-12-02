@@ -309,14 +309,6 @@ footer a:hover{color:var(--ink)}
 .saidas{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 6px}
 /* O resto dos formatos, a um clique. `summary` com aparencia de link porque e
    isso que ele e — nao um botao de acao, e sim "mostre o resto da lista". */
-.maisSaidas{margin-top:6px}
-.maisSaidas > summary{cursor:pointer;font-size:14px;color:var(--accent);
-      display:inline-block;padding:4px 0;list-style:none}
-.maisSaidas > summary::-webkit-details-marker{display:none}
-.maisSaidas > summary::before{content:"+ ";font-weight:600}
-.maisSaidas[open] > summary::before{content:"\2212 "}
-.maisSaidas > summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-.maisSaidas .saidas{margin-top:10px}
 .saida{display:inline-flex;align-items:center;gap:7px;background:var(--panel);
       border:1px solid var(--line);border-radius:999px;padding:8px 15px;
       font-size:14px;color:var(--ink);font-weight:520}
@@ -728,6 +720,68 @@ p.erro{border:1px solid var(--err);color:var(--err);background:transparent}
 .ladoCx li{margin-bottom:6px}
 @media (max-width:900px){ .secs{grid-template-columns:minmax(0,1fr)} .lado{position:static} }
 
-/* B92: o tour, depois dos atalhos. */
-.tourSec{padding:0 0 34px}
 .listaTopo a{color:var(--accent);font-size:14px;text-decoration:none}
+
+/* ======================================================================
+   B98 — MAIS PERTO DO MOCK (densidade e componentes no estilo Fiori)
+   O relato: "a mock estava diferente, mais próxima de Fiori". O que faltava:
+   a barra superior compacta, a letra de 14–15 px, a dobra como cartão branco
+   com a faixa de mensagem, e os cartões de "Novidades" e "Últimos guias".
+   ====================================================================== */
+body{font-size:15px;line-height:1.55}
+/* a barra superior: 52 px, marca menor, itens como abas */
+header .wrap{height:52px}
+.brand{font-size:19px;gap:9px}
+.brand img{width:28px;height:28px}
+nav{gap:4px}
+nav a{font-size:14px;padding:6px 10px;border-radius:6px;color:var(--ink)}
+nav a:hover{background:var(--soft);color:var(--accent)}
+nav a.navApoiar{color:var(--accent)}
+nav a.btnTop{padding:6px 14px;font-size:14px;line-height:22px;border-radius:8px;margin-left:6px}
+nav a.btnTop:hover{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:560px){ header .wrap{height:50px} .brand{font-size:17px} .brand img{width:26px;height:26px} }
+/* a dobra como cartão */
+.heroSec{padding:22px 0 8px}
+.heroSec .wrap{max-width:var(--maxTopo)}
+.heroSec .heroDuo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 28px;gap:28px;align-items:center}
+.heroSec h1{font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.heroSec .eyebrow{font-size:12px;letter-spacing:.04em;color:var(--accent);margin:0 0 8px}
+.heroSec .lead{font-size:15.5px;line-height:1.55;margin:0 0 16px;color:var(--muted)}
+.heroSec .lead b{color:var(--ink)}
+.heroSec .ctas{margin:0}
+.heroSec .btn{padding:9px 16px;font-size:14px;border-radius:8px}
+.heroSec .figDobra{max-width:300px;justify-self:end}
+.strip{margin:16px 0 0;padding:10px 12px;border-radius:8px;font-size:13.5px;line-height:1.45;
+       background:#e6f4ea;border:1px solid #9fd3b0;color:var(--ink)}
+.strip b{color:#256f3a}
+@media (prefers-color-scheme:dark){ .strip{background:#173222;border-color:#2f6b45} .strip b{color:#6fd08c} }
+/* atalhos e cartões dinâmicos */
+.lpSec{padding:6px 0 14px}
+.lpGrupo{font-size:14.5px;margin:18px 0 8px}
+.tile{min-height:118px}
+.tile b{font-size:14.5px}
+.tile span{font-size:13px}
+.dinSec{padding:6px 0 26px}
+.dinSec .wrap{max-width:var(--maxTopo)}
+.dyn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){ .dyn{grid-template-columns:minmax(0,1fr)} }
+.cardF{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cardF h2{font-size:16px;margin:0 0 6px}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lst li:last-child{border-bottom:0}
+.lst a{color:var(--accent);text-decoration:none}
+.lst em{font-style:normal;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.maisLink{margin:8px 0 0;font-size:13.5px}
+.maisLink a{color:var(--accent);text-decoration:none;font-weight:600}
+/* os casos de uso, mais compactos */
+#casos{padding:10px 0 30px}
+#casos h2{font-size:20px}
+/* o rodapé: mais baixo e mais discreto */
+footer{font-size:13.5px}
+.rodapeCols h3{font-size:12px}
+/* B98: sem as divisórias entre seções — os cartões já separam */
+.heroSec,.lpSec,.dinSec,#casos{border-bottom:0}
+/* os idiomas no topo, juntos */
+nav > span{gap:2px !important;padding-left:8px !important;margin-left:4px}
+nav > span a{padding:4px 6px;font-size:13px}

@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import FIGURAS from '@/src/figuras.json';
+import dadosBlogHome from '@/src/blog.json';
 import path from 'node:path';
 
 /* Tudo o que se lê daqui mora em `src/`, e o caminho é montado com esse prefixo
@@ -413,6 +414,21 @@ export function paginaHtml(pagina: string, lang: Lang): string {
        com a subida do texto e com o botão. Só o rótulo de acessibilidade. */
     t.figuraDobra = ((FIGURAS as Record<string, string>).dobra ?? '')
       .replace('__ALT__', String(t.dobraAlt ?? ''));
+    /* B98: os três guias mais recentes no idioma da página, para o cartão
+       "Últimos guias" da home. No WordPress o tema troca pela lista de lá. */
+    {
+      type V = { slug: string; titulo: string; corpo?: string };
+      const posts = ((dadosBlogHome as { posts: { publicado_em: string; versoes: Record<string, V> }[] }).posts || [])
+        .filter((p) => p.versoes && p.versoes[lang])
+        .sort((a, b) => (b.publicado_em || '').localeCompare(a.publicado_em || ''))
+        .slice(0, 3);
+      const base = String(t.blog || '/blog').replace(/\/$/, '');
+      t.ultimos = posts.map((p) => {
+        const v = p.versoes[lang];
+        const min = Math.max(1, Math.round(((v.corpo || '').split(/\s+/).length) / 200));
+        return `<li><a href="${base}/${v.slug}">${escapar(v.titulo)}</a><em>${min} min</em></li>`;
+      }).join('');
+    }
     bruto = ler('site/home.html');
   } else {
     const m = METAS[pagina]?.[lang];

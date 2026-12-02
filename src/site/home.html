@@ -85,7 +85,7 @@
              ficou inteira gratis, e o que sobrou daquele trabalho e o link. -->
         <p class="ctas"><a class="btn" href="{{app}}">{{cta}}</a>
         <a class="btn ghost" href="{{blog}}">{{cta2}}</a></p>
-        <p class="small muted" style="margin-top:16px">{{ctaSub}}</p>
+        <p class="strip" role="note"><b>✓ {{stripT}}</b> {{ctaSub}}</p>
       </div>
       {{figuraDobra}}
     </div>
@@ -126,18 +126,16 @@
   </div>
 </section>
 
-<!-- B92: o tour desceu para depois dos atalhos — a dobra leva, o vídeo mostra. -->
-<section class="tourSec">
+<!-- B98: os dois cartões do mock — o que mudou na ferramenta e os últimos
+     guias. No WordPress, a lista é trocada pelos artigos mais recentes de lá
+     (`data-ws-ultimos`), e um artigo novo aparece aqui sem tema novo. -->
+<section class="dinSec">
   <div class="wrap">
-    <figure class="tour">
-      <video poster="/demo/tour.{{demoLang}}.jpg" autoplay muted loop playsinline preload="metadata"
-             aria-label="{{tourAlt}}">
-        <source src="/demo/tour.{{demoLang}}.webm" type="video/webm">
-        <source src="/demo/tour.{{demoLang}}.mp4" type="video/mp4">
-        <img src="/demo/tour.{{demoLang}}.jpg" alt="{{tourAlt}}" style="width:100%">
-      </video>
-      <figcaption>{{tourCap}}</figcaption>
-    </figure>
+    <div class="dyn">
+      <div class="cardF"><h2>{{novH}}</h2><ul class="lst"><li>{{nov1}}</li><li>{{nov2}}</li><li>{{nov3}}</li></ul></div>
+      <div class="cardF"><h2>{{ultH}}</h2><ul class="lst" data-ws-ultimos>{{ultimos}}</ul>
+        <p class="maisLink"><a href="{{blog}}">{{ultTodos}} →</a></p></div>
+    </div>
   </div>
 </section>
 
@@ -145,29 +143,9 @@
 
 
 
-<!-- As saídas, como fichas.
 
-     Elas eram uma frase no meio de um parágrafo, e são a pergunta que mais
-     aparece: "sai em Word?". Quinze formatos escondidos em prosa é o mesmo que
-     nenhum. Aqui não há link em cada ficha de propósito — elas não são
-     navegação, são a resposta a uma pergunta. -->
-<section>
-  <div class="wrap">
-    <h2>{{saidasH}}</h2>
-    <p class="lead" style="margin-bottom:0">{{saidasP}}</p>
-    <!-- QUATRO NA FRENTE, E NAO TREZE.
-         Treze fichas logo na primeira rolagem faziam a pagina parecer um
-         CONVERSOR DE ARQUIVO, que e a categoria errada: quem decide comprar
-         quer saber se a entrega dele cabe, e nao quantos formatos existem. Os
-         quatro sao os da entrega de evidencia; o resto continua inteiro, a um
-         clique, para quem veio justamente conferir se o seu esta na lista. -->
-    {{tiraDestaque}}
-    <details class="maisSaidas">
-      <summary>{{saidasTodas}}</summary>
-      {{tiraResto}}
-    </details>
-  </div>
-</section>
+
+
 
 <!-- Os cinco cenários.
 
@@ -192,55 +170,13 @@
 
 
 
-<section id="como">
-  <div class="wrap">
-    <p class="eyebrow">{{howEyebrow}}</p>
-    <h2>{{howH}}</h2>
-    <!-- Os três passos abaixo explicam bem, e continuam. Mas a coisa é
-         ESPACIAL: uma tela entra de um lado e uma página sai do outro, e no
-         meio alguém joga fora o que não mudou. Um parágrafo conta isso; um
-         desenho mostra em meio segundo. -->
-    {{figuraFluxo}}
-    <ol class="steps">
-      <li><h3>{{step1H}}</h3><p>{{step1P}}</p></li>
-      <li><h3>{{step2H}}</h3><p>{{step2P}}</p></li>
-      <li><h3>{{step3H}}</h3><p>{{step3P}}</p></li>
-    </ol>
-  </div>
-</section>
 
 
 
-<section id="privacidade">
-  <div class="wrap">
-    <p class="eyebrow">{{privEyebrow}}</p>
-    <h2>{{privH}}</h2>
-    <p class="lead">{{privP}}</p>
-    <p class="small muted">{{privP2}} <a href="{{privacidade}}" style="color:var(--accent)">{{privLink}}</a>.</p>
-  </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <h2>{{faqH}}</h2>
-    <div class="faq">
-      <details open><summary>{{q1}}</summary><p>{{a1}}</p></details>
-      <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
-      <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
-      <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
-      <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
-      <details><summary>{{q6}}</summary><p>{{a6}}</p></details>
-      <details><summary>{{q7}}</summary><p>{{a7}}</p></details>
-      <!-- A DO JIRA, A UNICA QUE FICOU DAS SEIS COMERCIAIS.
-           As outras cinco eram sobre a conta, a planilha do roteiro de casos,
-           o cancelamento e a cobranca, e sairam com os planos no Build 71.
-           Esta continua porque nao depende de preco nenhum, e a resposta foi
-           conferida no codigo: nao ha integracao com Zephyr nem TestRail, so
-           o resumo para colar no Jira. -->
-      <details><summary>{{qc3}}</summary><p>{{ac3}}</p></details>
-    </div>
-  </div>
-</section>
+
+
+
 
 
 

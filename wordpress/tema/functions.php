@@ -619,3 +619,23 @@ add_action('wp_enqueue_scripts', function () {
     if (!get_query_var('ws_blog')) return;
     wp_enqueue_script('ws-blog', get_template_directory_uri() . '/js/blog.js', array(), wp_get_theme()->get('Version'), true);
 });
+
+/* ---- OS ÚLTIMOS GUIAS NA HOME (Build 98) ----
+ * A home vem do site com os três guias mais recentes do dia do build. Aqui a
+ * lista é trocada pelos três mais recentes do WordPress, no idioma da página:
+ * um artigo escrito no painel aparece na home sem tema novo. */
+function ws_ultimos_bloco($html) {
+    if (strpos($html, 'data-ws-ultimos') === false) return $html;
+    $L = ws_lang();
+    $q = get_posts(array('numberposts' => 12, 'post_status' => 'publish'));
+    $q = array_slice(array_values(array_filter($q, function ($p) use ($L) { return ws_lang_do_post($p) === $L; })), 0, 3);
+    if (!$q) return $html;
+    $li = '';
+    foreach ($q as $p) {
+        $li .= '<li><a href="' . esc_url(get_permalink($p)) . '">' . esc_html(get_the_title($p)) . '</a><em>' .
+               ws_minutos($p) . ' min</em></li>';
+    }
+    return preg_replace('#(<ul class="lst" data-ws-ultimos>).*?(</ul>)#s', '$1' . str_replace('$', '\$', $li) . '$2', $html, 1);
+}
+/* Os blocos que o tema completa nas páginas vindas do site. */
+function ws_blocos($html) { return ws_ultimos_bloco(ws_pix_bloco($html)); }

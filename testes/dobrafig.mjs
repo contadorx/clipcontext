@@ -174,13 +174,10 @@ console.log('\n[4] no escuro a figura acompanha, em vez de acender');
 console.log('\n[5] a figura somou ao vídeo do tour, não tomou o lugar dele');
 {
   await pg.goto(BASE + '/');
-  ok('o vídeo do tour continua na dobra', (await pg.locator('.tour video').count()) === 1);
-  const ordem = await pg.evaluate(() => {
-    const f = document.querySelector('.figDobra');
-    const v = document.querySelector('.tour');
-    return f.compareDocumentPosition(v) & Node.DOCUMENT_POSITION_FOLLOWING ? 'figura antes' : 'video antes';
-  });
-  ok('e vem depois da figura', ordem === 'figura antes', ordem);
+  /* B98: o tour saiu da home até ser regravado — o vídeo mostra a ferramenta
+     antiga ("Minha conta", o texto de antes). A figura fica sozinha na dobra. */
+  ok('o tour está fora da home até a regravação', (await pg.locator('.tour video').count()) === 0);
+  ok('e a figura continua na dobra', (await pg.locator('.heroDuo .figDobra').count()) === 1);
 }
 
 console.log('\n[6] no telefone o desenho cai depois do botão');

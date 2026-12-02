@@ -1051,7 +1051,7 @@
     padding-right:var(--padTopo);display:block}
   header.topo .wrap{padding-top:0;padding-bottom:0}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;
-    height:62px}
+    height:52px}   /* B98: a barra compacta do site */
   @media (max-width:560px){ .topbar{height:56px;gap:10px} }
   /* O menu do topo, com os mesmos números do site: 20 de vão, 14,5 de corpo. */
   .topoNav{display:flex;gap:16px;align-items:center}
@@ -1075,14 +1075,14 @@
      antes — do lado de um símbolo desse tamanho ele parecia legenda, e não
      marca. Duas telas do mesmo produto com a mesma marca em dois tamanhos é a
      diferença que ninguém sabe nomear e todo mundo sente. */
-  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);
-         font-weight:700;font-size:24px;letter-spacing:-.015em}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);
+         font-weight:700;font-size:19px;letter-spacing:-.015em}
   /* Símbolo E nome, como na home. O nome tinha saído porque aparecia três
      vezes na mesma tela — no símbolo, escrito ao lado, e como <h1>. A
      duplicação era o <h1>, que continua escondido da vista e presente para
      quem ouve a página. O nome ao lado do símbolo não é repetição: é a marca,
      e um símbolo sozinho não se lê. */
-  .brand svg{width:36px;height:36px;display:block;flex:none}
+  .brand svg{width:28px;height:28px;display:block;flex:none}
   .brand b{font-weight:700;color:var(--accent)}
   @media (max-width:560px){ .brand svg{width:32px;height:32px} .brand{font-size:21px} }
   @media (max-width:430px){ .brand svg{width:29px;height:29px} .brand{font-size:19px} }
@@ -9890,7 +9890,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-54';
+  const VERSAO = '2026.12.02-58';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

@@ -167,6 +167,27 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 98 — mais perto do mock *(02/12)*
+
+Relato: *"a mock estava diferente, mais próxima de Fiori"*. Comparados os
+prints do site no ar com o `mock-site-comunidade.html`:
+
+- **A barra superior compacta:** 52 px, marca menor (19 px, símbolo de 28),
+  itens de menu como abas com fundo azul-claro no hover, idiomas juntos. A
+  ferramenta acompanha (a régua `marca` cobra as medidas iguais).
+- **A densidade:** corpo de 15 px, títulos menores, atalhos mais baixos.
+- **A dobra como cartão branco**, com a faixa verde "Sem servidor, sem conta."
+  no lugar da frase solta.
+- **Depois dos atalhos, os dois cartões do mock:** "Novidades da ferramenta" e
+  "Últimos guias". No WordPress, a lista é trocada pelos três artigos mais
+  recentes de lá, no idioma da página (`data-ws-ultimos`).
+- **Saíram da home:** formatos, como funciona, privacidade, perguntas e o tour.
+  O tour volta quando for regravado: o vídeo atual mostra a ferramenta antiga.
+  Os casos de uso ficaram.
+- Sem as divisórias entre as seções. Tema 1.6.
+- **Réguas:** `dobrafig` e `tourvid` (o tour fora da home até a regravação; os
+  arquivos continuam publicados), `folha` (sobras de CSS).
+
 ### Build 97 — a lista de guias no ar *(02/12)*
 
 Pelos prints do site publicado: o tema novo entrou (home com atalhos, artigo

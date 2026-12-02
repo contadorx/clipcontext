@@ -61,12 +61,14 @@ console.log('\n[2] a lista de quem tem tour é DERIVADA do disco');
      JSON.stringify(ROTAS.demoLangs));
 }
 
-console.log('\n[3] cada home mostra o tour da própria língua');
+console.log('\n[3] o tour de cada língua continua publicado, fora da home');
 for (const L of ROTAS.idiomas) {
   const u = L === 'pt' ? '/?lang=pt' : '/' + L;
   const html = await (await fetch(BASE + u)).text();
+  /* B98: o tour saiu da home até ser regravado (mostra a ferramenta antiga).
+     Os arquivos continuam publicados; a home só não aponta mais para eles. */
   const achou = (html.match(/demo\/tour\.([a-z]{2})\.webm/) || [])[1];
-  ok(`${L}: aponta para tour.${L}.webm`, achou === L, `achou ${achou}`);
+  ok(`${L}: a home não aponta para o tour antigo`, !achou, `achou ${achou}`);
   const r = await fetch(BASE + `/demo/tour.${L}.webm`);
   ok(`${L}: e o arquivo responde`, r.status === 200, String(r.status));
 }

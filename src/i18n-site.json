@@ -11,7 +11,7 @@
   "lead": "Para quem testa, documenta e treina em projetos SAP. A janelinha fica por cima do sistema, cada clique em <b>Marcar</b> vira um passo com a <b>hora exata</b>, e o PDF sai pronto para anexar.",
   "cta": "Abrir a ferramenta",
   "cta2": "Ver guias por cenário",
-  "ctaSub": "Sem conta, sem instalação e sem servidor: o vídeo e as telas não saem do seu computador.",
+  "ctaSub": "Nada é instalado, e o vídeo e as telas não saem do seu computador.",
   "adH": "A segunda-feira de quem executa uma rodada",
   "adP": "Não é uma lista de recursos: é o mesmo trabalho, na mesma ordem, feito de dois jeitos.",
   "adAntes": "Hoje",
@@ -163,7 +163,14 @@
   "lpApoiarD": "Um Pix de qualquer valor mantém a ferramenta no ar",
   "lpSecD": "O que sai da sua máquina, e o que não temos",
   "lpCompD": "O que cada alternativa faz, inclusive onde ela ganha",
-  "lpPrivD": "Sem conta e sem servidor de processamento"
+  "lpPrivD": "Sem conta e sem servidor de processamento",
+  "novH": "Novidades da ferramenta",
+  "nov1": "Cada tela diz se está no documento, sugerida para sair ou fora",
+  "nov2": "O resumo mostra quantas telas já foram conferidas",
+  "nov3": "A janelinha mínima ganhou o botão de pausar",
+  "ultH": "Últimos guias",
+  "ultTodos": "Todos os guias e artigos",
+  "stripT": "Sem servidor, sem conta."
  },
  "en": {
   "htmlLang": "en",
@@ -177,7 +184,7 @@
   "lead": "For people who test, document and train on SAP projects. The mini window sits on top of the system, each click on <b>Mark</b> becomes a step with the <b>exact time</b>, and the PDF comes out ready to attach.",
   "cta": "Open the tool",
   "cta2": "See guides by scenario",
-  "ctaSub": "No account, no install and no server: the video and the screens never leave your computer.",
+  "ctaSub": "Nothing to install, and the video and the screens never leave your computer.",
   "adH": "The Monday of someone running a round of cases",
   "adP": "This is not a feature list: it is the same work, in the same order, done two ways.",
   "adAntes": "Today",
@@ -329,7 +336,14 @@
   "lpApoiarD": "A Pix transfer of any amount keeps the tool running",
   "lpSecD": "What leaves your machine, and what we do not have",
   "lpCompD": "What each alternative does, including where it wins",
-  "lpPrivD": "No account and no processing server"
+  "lpPrivD": "No account and no processing server",
+  "novH": "What is new in the tool",
+  "nov1": "Each screen says whether it is in the document, suggested for removal or out",
+  "nov2": "The summary shows how many screens have been checked",
+  "nov3": "The smallest mini window now has a pause button",
+  "ultH": "Latest guides",
+  "ultTodos": "All guides and articles",
+  "stripT": "No server, no account."
  },
  "es": {
   "htmlLang": "es",
@@ -343,7 +357,7 @@
   "lead": "Para quien prueba, documenta y capacita en proyectos SAP. La ventanita queda sobre el sistema, cada clic en <b>Marcar</b> se vuelve un paso con la <b>hora exacta</b>, y el PDF sale listo para adjuntar.",
   "cta": "Abrir la herramienta",
   "cta2": "Ver guías por escenario",
-  "ctaSub": "Sin cuenta, sin instalación y sin servidor: el vídeo y las pantallas no salen de tu ordenador.",
+  "ctaSub": "No se instala nada, y el vídeo y las pantallas no salen de tu ordenador.",
   "adH": "El lunes de quien ejecuta una ronda de casos",
   "adP": "No es una lista de funciones: es el mismo trabajo, en el mismo orden, hecho de dos maneras.",
   "adAntes": "Hoy",
@@ -495,7 +509,14 @@
   "lpApoiarD": "Un Pix de cualquier valor mantiene la herramienta en línea",
   "lpSecD": "Lo que sale de tu equipo, y lo que no tenemos",
   "lpCompD": "Lo que hace cada alternativa, incluso dónde gana",
-  "lpPrivD": "Sin cuenta y sin servidor de procesamiento"
+  "lpPrivD": "Sin cuenta y sin servidor de procesamiento",
+  "novH": "Novedades de la herramienta",
+  "nov1": "Cada pantalla dice si está en el documento, sugerida para salir o fuera",
+  "nov2": "El resumen muestra cuántas pantallas ya se revisaron",
+  "nov3": "La ventanita mínima ganó el botón de pausa",
+  "ultH": "Últimas guías",
+  "ultTodos": "Todas las guías y artículos",
+  "stripT": "Sin servidor, sin cuenta."
  },
  "de": {
   "htmlLang": "de",
@@ -509,7 +530,7 @@
   "lead": "Für alle, die in SAP-Projekten testen, dokumentieren und schulen. Das Mini-Fenster liegt über dem System, jeder Klick auf <b>Markieren</b> wird ein Schritt mit der <b>genauen Uhrzeit</b>, und das PDF ist fertig zum Anhängen.",
   "cta": "Tool öffnen",
   "cta2": "Leitfäden nach Szenario",
-  "ctaSub": "Kein Konto, keine Installation, kein Server: Video und Bildschirme verlassen Ihren Computer nicht.",
+  "ctaSub": "Nichts wird installiert, und Video und Bildschirme verlassen Ihren Computer nicht.",
   "adH": "Der Montag einer Person, die eine Runde Fälle abarbeitet",
   "adP": "Keine Funktionsliste: dieselbe Arbeit, in derselben Reihenfolge, auf zwei Arten erledigt.",
   "adAntes": "Heute",
@@ -661,7 +682,14 @@
   "lpApoiarD": "Eine Pix-Überweisung beliebiger Höhe hält das Tool am Laufen",
   "lpSecD": "Was Ihren Rechner verlässt, und was wir nicht haben",
   "lpCompD": "Was jede Alternative kann, auch wo sie gewinnt",
-  "lpPrivD": "Kein Konto und kein Verarbeitungsserver"
+  "lpPrivD": "Kein Konto und kein Verarbeitungsserver",
+  "novH": "Neu im Tool",
+  "nov1": "Jeder Bildschirm zeigt, ob er im Dokument ist, zum Entfernen vorgeschlagen oder draußen",
+  "nov2": "Die Übersicht zeigt, wie viele Bildschirme schon geprüft sind",
+  "nov3": "Das kleinste Mini-Fenster hat jetzt eine Pause-Taste",
+  "ultH": "Neueste Leitfäden",
+  "ultTodos": "Alle Leitfäden und Artikel",
+  "stripT": "Kein Server, kein Konto."
  },
  "fr": {
   "htmlLang": "fr",
@@ -675,7 +703,7 @@
   "lead": "Pour ceux qui testent, documentent et forment sur des projets SAP. La mini-fenêtre reste au-dessus du système, chaque clic sur <b>Marquer</b> devient une étape avec l’<b>heure exacte</b>, et le PDF sort prêt à joindre.",
   "cta": "Ouvrir l’outil",
   "cta2": "Voir les guides par scénario",
-  "ctaSub": "Sans compte, sans installation et sans serveur : la vidéo et les écrans ne quittent pas votre ordinateur.",
+  "ctaSub": "Rien à installer, et la vidéo et les écrans ne quittent pas votre ordinateur.",
   "adH": "Le lundi de celui qui exécute une série de cas",
   "adP": "Ce n’est pas une liste de fonctions : c’est le même travail, dans le même ordre, fait de deux façons.",
   "adAntes": "Aujourd’hui",
@@ -827,6 +855,13 @@
   "lpApoiarD": "Un Pix de n’importe quel montant garde l’outil en ligne",
   "lpSecD": "Ce qui sort de votre poste, et ce que nous n’avons pas",
   "lpCompD": "Ce que fait chaque alternative, y compris là où elle gagne",
-  "lpPrivD": "Sans compte et sans serveur de traitement"
+  "lpPrivD": "Sans compte et sans serveur de traitement",
+  "novH": "Nouveautés de l’outil",
+  "nov1": "Chaque écran indique s’il est dans le document, suggéré pour sortir ou retiré",
+  "nov2": "Le résumé montre combien d’écrans ont été vérifiés",
+  "nov3": "La plus petite mini-fenêtre a maintenant un bouton pause",
+  "ultH": "Derniers guides",
+  "ultTodos": "Tous les guides et articles",
+  "stripT": "Sans serveur, sans compte."
  }
 }
