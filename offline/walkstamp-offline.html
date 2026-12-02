@@ -256,9 +256,9 @@
   .caminhos .via h3{margin:8px 0 4px;font-size:16.5px}
   .caminhos .via > p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
   .caminhos .vtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
-      text-transform:uppercase;color:color-mix(in srgb,var(--accent) 72%,var(--ink));
-      background:color-mix(in srgb,var(--accent) 10%,transparent);
+      text-transform:uppercase;color:#0854a0;background:#eaf1fb;
       border-radius:99px;padding:3px 9px}
+  @media (prefers-color-scheme:dark){ .caminhos .vtag:not(.alt){color:#8fc8ff;background:#1c2a3a} }
   .caminhos .vtag.alt{color:var(--muted);background:var(--panel);border:1px solid var(--line)}
   /* O cartão do "não dá para gravar aqui". Ele NÃO leva a borda de destaque do
      `#viaRec`: destacar o caminho que não existe é apontar para a parede. */
@@ -9890,7 +9890,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.02-53';
+  const VERSAO = '2026.12.02-54';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

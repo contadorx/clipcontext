@@ -118,6 +118,8 @@ function varrer(dir, ext) {
 const fontes = [
   ...EMISSORES.map((f) => path.join(RAIZ_WS, f)).filter((f) => fs.existsSync(f)),
   ...PASTAS_EMISSORAS.flatMap((d) => varrer(path.join(RAIZ_WS, d), ['.ts', '.tsx'])),
+  /* B91–94: o tema do WordPress monta a lista do blog, o artigo e o Pix. */
+  ...varrer(path.join(RAIZ_WS, 'wordpress/tema'), ['.php', '.js']),
 ];
 const emissor = fontes.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 const naoUsadas = [...definidas].filter((c) =>
