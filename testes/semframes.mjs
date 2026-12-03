@@ -57,7 +57,7 @@ async function gravar({ quebrarAssinatura, telaParada }){
   await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
   await pg.waitForTimeout(6000);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 40000 });
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 40000 });
   await pg.waitForTimeout(500);
   const n = await pg.locator('#thumbs figure').count();
   const msg = await pg.locator('#recMsg').textContent();
@@ -80,7 +80,7 @@ console.log('\n[B] tela realmente parada: zero é legítimo, mas explicado');
   /* O botão Diagnóstico saiu da tela na revisão de UX: ele virou o ANEXO de um
      recado, no rodapé. O caminho de uma pessoa com problema agora é este —
      abrir "avisar um problema" e ver o relatório antes de mandar. */
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;

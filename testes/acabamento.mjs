@@ -67,7 +67,7 @@ await pg.locator('#rec').click();
 await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
 await pg.waitForTimeout(2500);
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
   null, { timeout: 60000 });
 /* Três segundos DEPOIS de tudo terminar. O defeito não é a barra aparecer —
    é ela sobreviver ao fim do trabalho. */

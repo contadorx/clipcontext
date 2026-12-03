@@ -162,7 +162,7 @@ const durantePeso = await pg.evaluate((TETO) => {
 }, TETO_APP);
 
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                          null, { timeout: 90000 });
 await pg.waitForTimeout(1500);
 
@@ -213,7 +213,7 @@ if (heapAntes != null) {
    sai no relatório que a pessoa manda quando algo dá errado. Sem isto, a próxima
    investigação recomeça com adjetivo. */
 {
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => /fim ---/.test(
     (document.getElementById('fbDiagOut') || {}).textContent || ''), null, { timeout: 180000 });
   const rel = await pg.locator('#fbDiagOut').textContent();

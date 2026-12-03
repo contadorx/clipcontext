@@ -138,7 +138,7 @@ const ctx = await br.newContext({ viewport: { width: 1250, height: 980 },
 {
   const velha = await paginaGravando(ctx, 4);
   await velha.pg.locator('#recStop').click();
-  await velha.pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await velha.pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                                  null, { timeout: 60000 });
   await velha.pg.waitForTimeout(1500);
   await velha.pg.close();
@@ -180,7 +180,7 @@ let quadros = 0;
   await pg.locator('#recMark').click();
   await pg.waitForTimeout(400);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   await pg.locator('#thumbs figure input.nota').first().fill('o total veio errado aqui');
@@ -280,7 +280,7 @@ console.log('\n[3] quando um documento sai, o espelho vai embora sozinho');
 {
   const { pg, erros } = await paginaGravando(ctx, 5);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   ok('durante o trabalho ele existe', (await noDisco(pg)).length === 1);
@@ -308,7 +308,7 @@ console.log('\n[4] uma linha quebrada no fim do índice não leva o resto junto'
 {
   const { pg, erros } = await paginaGravando(ctx, 6);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1800);
   /* O travamento de verdade: o processo morre no meio de uma escrita e o índice
@@ -362,7 +362,7 @@ console.log('\n[5] o que sobrou de desligar: jogar fora, e a escolha antiga resp
 {
   const { pg, erros } = await paginaGravando(ctx, 5);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   ok('havia algo guardado', (await noDisco(pg)).length === 1);
@@ -395,7 +395,7 @@ console.log('\n[5] o que sobrou de desligar: jogar fora, e a escolha antiga resp
   await p2.waitForSelector('#recStop:visible', { timeout: 40000 });
   await p2.waitForTimeout(5000);
   await p2.locator('#recStop').click();
-  await p2.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await p2.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await p2.waitForTimeout(1200);
   /* O NÚMERO QUE IMPORTA: zero. Um só significaria que tirar a caixa religou o
@@ -458,7 +458,7 @@ console.log('\n[6] quando o disco recusa, ela FICA SABENDO');
      que este projeto persegue; aqui ela é cobrada no número de telas. */
   await pg.waitForTimeout(5000);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(800);
   ok('e a gravação saiu inteira apesar do disco ter recusado',
@@ -477,7 +477,7 @@ console.log('\n[7] sem OPFS nenhum, gravar continua igual');
                                    permissions: ['microphone'] });
   const { pg, erros } = await paginaGravando(c2, 5, true);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1200);
   const n = await pg.locator('#thumbs figure').count();
@@ -501,7 +501,7 @@ console.log('\n[B81] a continuação espelha o documento inteiro; o PDF apaga o 
                                    permissions: ['microphone'], acceptDownloads: true });
   const { pg, erros } = await paginaGravando(c3, 3);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   const n1 = await pg.evaluate(() => (window.__quadros() || []).length);
   for (const d of await noDisco(pg)) await pg.evaluate(async (id) => {
@@ -523,7 +523,7 @@ console.log('\n[B81] a continuação espelha o documento inteiro; o PDF apaga o 
   ok('a continuação espelha o documento inteiro', n2 > n1 && imagens >= n2 - 1 && imagens <= n2,
      `${imagens} imagens no disco para ${n2} quadros (${n1} de antes)`);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   ok('depois de parar, o espelho continua lá', (await noDisco(pg)).length === 1);
   const jspdf = fs.readFileSync(`${RAIZ_WS}/vendor/jspdf.umd.min.js`, 'utf8');

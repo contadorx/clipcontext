@@ -35,20 +35,19 @@ try {
   ok('sem a etiqueta "COMECE POR AQUI"', !e.tag);
   ok('sem o parágrafo longo do arquivo', !e.arqP);
 
-  console.log('\n[2] as duas ajudas no canto');
+  console.log('\n[2] a ajuda no canto (B125: um "?" só, como na mock)');
   const a = await pg.evaluate(() => {
-    const kb = document.getElementById('abaKb'), av = document.getElementById('avisar');
-    const r1 = kb.getBoundingClientRect(), r2 = av.getBoundingClientRect();
-    const main = document.querySelector('main.wrap').getBoundingClientRect();
-    return { duas: !!kb && !!av, embaixo: r1.bottom > innerHeight - 80 && r2.bottom > innerHeight - 80,
-             redondas: getComputedStyle(kb).borderRadius === '50%' && getComputedStyle(av).borderRadius === '50%',
-             foraDoConteudo: r1.left >= main.right - 4 || r1.top > innerHeight - 90,
-             nomes: [kb.textContent.trim(), av.textContent.trim()] };
+    const b = document.getElementById('ajudaBtn'), r = b.getBoundingClientRect();
+    return { embaixo: r.bottom > innerHeight - 80 && r.right > innerWidth - 80, redondo: getComputedStyle(b).borderRadius === '50%',
+             fechado: document.getElementById('ajudaMenu').hidden };
   });
-  ok('continuam duas', a.duas);
-  ok('no canto de baixo', a.embaixo, JSON.stringify(a));
-  ok('redondas, sem aba vertical', a.redondas);
-  ok('com nome para o leitor de tela', a.nomes.every((n) => n.length > 3), a.nomes.join(' | '));
+  ok('um botão redondo no canto de baixo', a.embaixo && a.redondo, JSON.stringify(a));
+  ok('com o menu fechado', a.fechado);
+  await pg.locator('#ajudaBtn').click(); await pg.waitForTimeout(150);
+  const nomes = await pg.evaluate(() => ['abaKb', 'avisar'].map((id) => { const e = document.getElementById(id); return e.offsetParent ? e.textContent.trim() : ''; }));
+  ok('que abre as duas perguntas, com nome', nomes.every((n) => n.length > 3), nomes.join(' | '));
+  await pg.keyboard.press('Escape');
+  ok('e fecha com Esc', await pg.locator('#ajudaMenu').isHidden());
   ok('sem erro de JS', erros.length === 0, erros[0]);
 } finally { await br.close(); srv.close(); }
 console.log(falhas ? `\n${falhas} falha(s)` : '\nEntrada limpa e ajudas no canto (Build 120): tudo passou.');

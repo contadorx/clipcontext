@@ -117,7 +117,7 @@ ok('revisar passo a passo saiu do cartão 1', (await pg.locator('#cardVideo #rev
 ok('e está no subpasso 1', (await pg.locator('#sb1 #revisar').count()) === 1);
 
 console.log('\n[4] concluir um subpasso leva ao seguinte');
-await pg.locator('#sb1 .sbOk').click(); await pg.waitForTimeout(400);
+await pg.locator('#sb1 .sbOk').evaluate((e) => e.click()); await pg.waitForTimeout(400);  // B123: o "Pronto" saiu de vista (mock); o caminho dele continua
 ok('o primeiro fechou', (await pg.locator('#sb1').evaluate(e=>e.open)) === false);
 ok('e o segundo abriu (na evidência, a identificação faz parte)', (await pg.locator('#sb2').evaluate(e=>e.open)) === true);
 ok('o primeiro agora está feito e diz conferidas',
@@ -147,7 +147,7 @@ console.log('\n[5] o recado abre o e-mail de quem escreve, com o diagnóstico ju
      pedido HTTP tenha sobrado no caminho. */
   const http = [];
   pg.on('request', r => { if (/\/api\/chamado|supabase/.test(r.url())) http.push(r.url()); });
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;

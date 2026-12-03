@@ -1,7 +1,8 @@
 /* OS CARTÕES AGRUPADOS POR PASSO (Build 124, mock de 03/12).
  *
- *   [1] um título por passo ("Passo N · k telas") acima do primeiro cartão
- *       dele, e o cartão não repete o "Passo N";
+ *   [1] passo com mais de uma tela ganha um título ("Passo N · k telas") acima
+ *       do primeiro cartão, e os cartões dele não repetem o nome; passo de uma
+ *       tela só leva o nome no próprio cartão;
  *   [2] as ações são ícones no canto superior direito da imagem: editar,
  *       juntar ao passo anterior, mover e descartar; aparecem com o mouse e
  *       com o foco;
@@ -35,21 +36,19 @@ try {
   await abrir(pg);
 
   console.log('[1] o título do passo');
+  /* Na amostra, cada passo tem uma tela: o nome do passo fica no cartão, sem
+     um título ocupando uma linha inteira para um cartão só. */
   const c = await pg.evaluate(() => ({
-    cabs: [...document.querySelectorAll('#thumbs .passoCab')].map((p) => p.textContent.trim()),
-    mantidos: [...document.querySelectorAll('#thumbs figure:not(.off)')].length,
-    primeiro: document.querySelector('#thumbs').firstElementChild.className,
-    passoNoCartao: [...document.querySelectorAll('#thumbs figcaption .passo')].filter((e) => e.offsetParent).length }));
-  ok('um título por passo, antes do primeiro cartão', c.cabs.length >= 1 && c.primeiro === 'passoCab', JSON.stringify(c.cabs.slice(0, 3)));
-  ok('"Passo 1 · 1 tela"', /^Passo 1\s+1 tela$/.test(c.cabs[0] || ''), c.cabs[0]);
-  ok('o cartão não repete o passo', c.passoNoCartao === 0, String(c.passoNoCartao));
-
+    cabs: document.querySelectorAll('#thumbs .passoCab').length,
+    passoNoCartao: [...document.querySelectorAll('#thumbs figure:not(.off) figcaption .passo')].filter((e) => e.offsetParent).map((e) => e.textContent.trim()) }));
+  ok('passo de uma tela: sem título solto', c.cabs === 0, String(c.cabs));
+  ok('e o nome do passo no cartão', c.passoNoCartao[0] === 'Passo 1', JSON.stringify(c.passoNoCartao.slice(0, 2)));
   console.log('\n[2] as ações no canto da imagem');
   const f2 = pg.locator('#thumbs figure').nth(1);
   await f2.hover(); await pg.waitForTimeout(250);
   const pos = await f2.evaluate((f) => {
     const a = f.querySelector('.acoes').getBoundingClientRect(), im = f.querySelector('.toque').getBoundingClientRect();
-    return { dentro: a.top >= im.top && a.bottom <= im.bottom && a.right <= im.right + 1, direita: a.left > im.left + im.width / 2,
+    return { dentro: a.top >= im.top && a.bottom <= im.bottom && a.right <= im.right + 1, direita: im.right - a.right < 14,
              op: getComputedStyle(f.querySelector('.acoes')).opacity,
              quais: [...f.querySelectorAll('.acoes button')].filter((b) => b.offsetParent).map((b) => b.className.split(' ')[0]) };
   });
@@ -61,14 +60,14 @@ try {
   ok('o primeiro cartão não oferece juntar', await pg.locator('#thumbs figure').first().locator('.junta').isHidden());
 
   console.log('\n[3] juntar e descartar');
-  const antes = await pg.locator('#thumbs .passoCab').count();
   await f2.hover(); await f2.locator('.junta').click(); await pg.waitForTimeout(300);
-  const depois = await pg.locator('#thumbs .passoCab').count();
-  ok('juntar tira um título', depois === antes - 1, `${antes} → ${depois}`);
-  ok('e o primeiro passo passa a ter 2 telas', /2 telas/.test(await pg.locator('#thumbs .passoCab').first().textContent()));
+  const cab = await pg.evaluate(() => { const p = document.querySelector('#thumbs .passoCab'); return p ? { txt: p.textContent.trim(), antes: p.nextElementSibling === document.querySelector('#thumbs figure') } : null; });
+  ok('juntar cria o título "Passo 1 · 2 telas"', cab && /^Passo 1\s+2 telas$/.test(cab.txt), cab && cab.txt);
+  ok('acima do primeiro cartão do passo', cab && cab.antes);
+  ok('e os cartões do passo não repetem o nome', await pg.evaluate(() => [...document.querySelectorAll('#thumbs figure')].slice(0, 2).every((f) => !f.querySelector('figcaption .passo').offsetParent)));
   const f2b = pg.locator('#thumbs figure').nth(1);
   await f2b.hover(); await f2b.locator('.junta').click(); await pg.waitForTimeout(300);
-  ok('e separar devolve', (await pg.locator('#thumbs .passoCab').count()) === antes);
+  ok('e separar devolve', (await pg.locator('#thumbs .passoCab').count()) === 0);
   const f3 = pg.locator('#thumbs figure').nth(2);
   await f3.hover(); await f3.locator('.fora').click(); await pg.waitForTimeout(300);
   ok('o ícone de descartar tira a tela', await pg.locator('#thumbs figure').nth(2).evaluate((f) => f.classList.contains('off')));

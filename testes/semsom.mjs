@@ -52,7 +52,7 @@ async function cenario({superficie='monitor', comSomTela=true, modeloQuebra=fals
     mic: parseFloat(document.getElementById('vuMic').style.width)||0,
     sys: parseFloat(document.getElementById('vuSys').style.width)||0 }));
   await pg.click('#recStop');
-  await pg.waitForFunction(()=>document.getElementById('rec').offsetParent!==null,null,{timeout:30000});
+  await pg.waitForFunction(()=>(document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),null,{timeout:30000});
   await pg.waitForTimeout(600);
   const fim = await pg.locator('#recMsg').textContent();
   await pg.close();
@@ -113,7 +113,7 @@ console.log('\n[S2] modelo quebrado: a gravação segue, e os medidores vivem se
   ok('e o do microfone continua vivo, porque o som está sendo gravado',
      vu.mic > 0, `mic ${vu.mic}%`);
   await pg.click('#recStop');
-  await pg.waitForFunction(()=>document.getElementById('rec').offsetParent!==null,null,{timeout:30000});
+  await pg.waitForFunction(()=>(document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),null,{timeout:30000});
   ok('sem erro de JS', erros.length===0, erros.join(' | ').slice(0,140));
   await pg.close();
 }

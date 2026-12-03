@@ -56,7 +56,7 @@ for (const [rot, espera, semTr, semImagem] of [['parar em 200 ms', 200, false, f
       null, { timeout: 20000 }).catch(() => {});
     await pg.waitForTimeout(espera);
     await pg.click('#recStop');
-    await pg.waitForFunction(()=>document.getElementById('rec').offsetParent!==null,null,{timeout:25000});
+    await pg.waitForFunction(()=>(document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),null,{timeout:25000});
   }
   await pg.waitForTimeout(700);
   const e = await pg.evaluate(()=>({
@@ -69,7 +69,7 @@ for (const [rot, espera, semTr, semImagem] of [['parar em 200 ms', 200, false, f
     frCorpo: document.getElementById('framesCorpo').hasAttribute('inert'),
     hintTr: document.getElementById('hintTr').textContent.slice(0,60),
     tr: document.getElementById('tr').value.length,
-    recOk: !document.getElementById('rec').disabled && document.getElementById('rec').offsetParent!==null,
+    recOk: !document.getElementById('rec').disabled && (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
   }));
   console.log('\n=== ' + rot);
   if (semImagem) {

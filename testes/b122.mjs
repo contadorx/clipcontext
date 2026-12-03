@@ -12,7 +12,8 @@
  *   [5] sem material, não há cartão vazio da etapa 2 nem "Recomeçar";
  *   [6] no celular, nada passa da largura.
  */
-import { chromium } from './_navegador.mjs';
+/* Playwright direto: o `_navegador.mjs` abre justamente o que esta régua cobra fechado. */
+import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs';
 import { RAIZ_WS, CHROME_WS } from './_caminhos.mjs';
 const html = fs.readFileSync(`${RAIZ_WS}/public/app.html`, 'utf8');

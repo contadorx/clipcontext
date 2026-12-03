@@ -141,7 +141,7 @@ console.log('\n[4] a janelinha tem volta');
 
 console.log('\n[5] parando, tudo volta ao normal');
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 60000 });
 await pg.waitForTimeout(1200);
 {
   ok('houve quadros, apesar do espelho escondido',

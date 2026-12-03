@@ -81,7 +81,7 @@ async function gravar(pg, ritmo, roteiro, segundos) {
   await pg.waitForTimeout(passo);
   const n = await pg.evaluate(() => window.__qtdFrames || 0);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   return await pg.locator('#thumbs figure').count();
@@ -149,7 +149,7 @@ console.log('\n[3] tela que NUNCA para não termina com zero quadros');
   await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
   await pg.waitForTimeout(60000);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   const n = await pg.locator('#thumbs figure').count();

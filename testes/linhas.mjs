@@ -70,7 +70,7 @@ console.log('\n[L2] runtime barrado com várias linhas: cai para uma e FUNCIONA'
   await pg.waitForFunction(()=>document.getElementById('recStop').offsetParent!==null,null,{timeout:30000});
   await pg.waitForTimeout(2500);
   await pg.click('#recStop');
-  await pg.waitForFunction(()=>document.getElementById('rec').offsetParent!==null,null,{timeout:30000});
+  await pg.waitForFunction(()=>(document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),null,{timeout:30000});
   await pg.waitForTimeout(600);
   const msg = await pg.locator('#recMsg').textContent();
   ok('a gravação aconteceu', /Pronto:/.test(msg), msg.slice(0,70));
@@ -122,7 +122,7 @@ console.log('\n[L3] modelo irrecuperável: a gravação CONTINUA, e o recado apa
      }));
   await pg.waitForTimeout(4000);
   await pg.click('#recStop');
-  await pg.waitForFunction(()=>document.getElementById('rec').offsetParent!==null,null,{timeout:60000});
+  await pg.waitForFunction(()=>(document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),null,{timeout:60000});
   ok('e no fim há quadros guardados, que é o que a gravação salvou',
      (await pg.locator('#thumbs figure').count()) >= 1,
      String(await pg.locator('#thumbs figure').count()));

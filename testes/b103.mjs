@@ -31,7 +31,7 @@ try {
   const itens = () => pg.evaluate(() => [...document.querySelectorAll('#agLista li')].map((l) => l.querySelector('span') ? l.querySelector('span').textContent : l.textContent));
 
   console.log('[1] a caixa lista o que falta');
-  ok('a caixa aparece no bloco de gerar', await pg.locator('#sb4 #antesGerar').isVisible());
+  ok('a caixa aparece no painel do baixar (B125: painel próprio, acima)', await pg.locator('#ladoBaixar #antesGerar').isVisible());
   let it = await itens();
   ok('com os passos sem anotação contados', it.some((x) => /Passos sem anotação: 3/.test(x)), it.join(' | '));
 

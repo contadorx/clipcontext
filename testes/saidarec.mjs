@@ -109,7 +109,7 @@ console.log('\n[2] os outros formatos ficam recolhidos, não removidos');
   const r = await rec();
   ok('a gaveta nasce fechada', r.aberta === false);
   ok('e se anuncia como fechada para o teclado', r.expandido === 'false', r.expandido);
-  ok('o rótulo oferece ver todos', /todos os formatos/i.test(r.rotuloGaveta), r.rotuloGaveta);
+  ok('o rótulo oferece ver todos', /todos os formatos|mais formatos/i.test(r.rotuloGaveta), r.rotuloGaveta);
   /* Recolher é diferente de remover, e a diferença é este botão. */
   ok('o PowerPoint continua existindo', await pg.locator('#pptx').count() === 1);
   ok('mas não está à vista', !(await pg.locator('#pptx').isVisible()));

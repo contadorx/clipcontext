@@ -74,7 +74,7 @@ await pg.waitForTimeout(2500);
 await pg.locator('#recMark').click();
 await pg.waitForTimeout(3000);
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 60000 });
 await pg.waitForTimeout(800);
 
 console.log('\n[2] a mensagem de fim não parece um erro');

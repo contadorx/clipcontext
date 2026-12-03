@@ -101,7 +101,7 @@ await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
   ok('e a gravação começou', await pg.locator('#recStop').isVisible());
 }
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 40000 });
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 40000 });
 await pg.waitForTimeout(500);
 
 console.log('\n[3] escolhendo o cenário à mão, ele manda');
@@ -123,7 +123,7 @@ await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
      (await pg.locator('#modelo').inputValue()) === 'evidencia');
 }
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
   null, { timeout: 60000 });
 await pg.waitForTimeout(800);
 

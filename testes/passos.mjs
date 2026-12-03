@@ -139,7 +139,7 @@ console.log('\n[P3] ordem das permissões: microfone ANTES da tela');
      quer a gravação de verdade, então espera a contagem passar. */
   await pg.waitForTimeout(2600);
   await pg.click('#recStop');
-  await pg.waitForFunction(()=>document.getElementById('rec').offsetParent!==null,null,{timeout:25000});
+  await pg.waitForFunction(()=>(document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),null,{timeout:25000});
   await pg.waitForTimeout(500);
   const msg = await pg.locator('#recMsg').textContent();
   /* A frase do fim encurtou de propósito: "nenhum vídeo foi guardado" saiu da

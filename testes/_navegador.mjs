@@ -48,6 +48,10 @@ function abrirPaineis(){
        das telas) só aparece pelo "Transcrever a fala" do resumo da etapa 1.
        Mesmo argumento dos painéis: a régua dirige controles que moram lá. */
     document.body.classList.add('verFala');
+    /* B122: na entrada, a escolha da transcrição, os ajustes da gravação e o
+       Drive abrem pelos links ("Trocar", "Também:"). Mesmo argumento. */
+    document.body.classList.add('verDrive');
+    const cv = document.getElementById('cardVideo'); if (cv) cv.classList.add('verTr', 'verAjustes');
     const cx = document.getElementById('saidasTodas');
     const bt = document.getElementById('recTodos');
     if (cx && bt && cx.classList.contains('hide')) bt.click();

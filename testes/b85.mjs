@@ -42,14 +42,14 @@ try {
     return { depois: !!(g && o && (g.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)),
              dentro: !!(o && o.contains(document.getElementById('unNome'))),
              fechado: !!(o && !o.open),
-             loteJunto: !!(r && r.contains(document.getElementById('dedup')) && r.open &&
+             loteJunto: !!(r && r.contains(document.getElementById('dedup')) &&
                (rev.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING) &&
                (r.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING)) };
   });
   ok('a configuração do documento vem depois da grade', ordem.depois);
   ok('com o nome da unidade dentro dele', ordem.dentro);
   ok('e nasce recolhida', ordem.fechado);
-  ok('o lote fica aberto entre o conferir e a grade (B111)', ordem.loteJunto);
+  ok('o lote fica no Organizar, entre o conferir e a grade (B111; B123: menu da barra)', ordem.loteJunto);
   ok('a grade aparece sem rolar dentro do bloco', await pg.locator('#thumbs figure').first().isVisible());
 
   console.log('\n[2] a limpeza vem antes da revisão (B99)');

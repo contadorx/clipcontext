@@ -84,7 +84,9 @@ console.log('[1] todo controle tem nome, e o nome não é só o placeholder');
   console.log(`     ${r.quantos} controles visíveis`);
   ok('nenhum controle sem nome acessível', r.ruins.length === 0, r.ruins.slice(0, 6).join(' | '));
   /* Se a página não carregou, zero controles passam por vacuidade. */
-  ok('e a régua olhou a ferramenta inteira', r.quantos >= 50, String(r.quantos));
+  /* B122: a entrada da mock mostra menos controles de saída (a escolha da
+     transcrição, os ajustes e o cartão da fala só abrem quando pedidos). */
+  ok('e a régua olhou a ferramenta inteira', r.quantos >= 35, String(r.quantos));
 }
 
 console.log('\n[2] toda parada da tabulação tem marca de foco');
@@ -186,7 +188,7 @@ console.log('\n[4] o diálogo modal prende o foco — ou não é modal');
      tabulações: quem usa teclado saía para a página de trás com ele aberto.
      Dizer o falso a um leitor de tela é pior que não dizer nada — ele para de
      anunciar o que está atrás justamente porque acreditou. */
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForTimeout(500);
   const aberto = await pg.evaluate(() => !document.getElementById('fbModal').classList.contains('hide'));
   ok('o diálogo do recado abre', aberto);
@@ -223,7 +225,7 @@ console.log('\n[4] o diálogo modal prende o foco — ou não é modal');
     sobrouInerte: document.querySelectorAll('[data-inerte-modal]').length,
   }));
   ok('Escape fecha o diálogo', depois.fechado === true);
-  ok('e o foco volta para quem o abriu', depois.voltou === 'avisar', depois.voltou);
+  ok('e o foco volta para quem o abriu (o "?" do menu, B125)', depois.voltou === 'avisar' || depois.voltou === 'ajudaBtn', depois.voltou);
   /* Um `inert` esquecido deixa metade da página morta para o teclado, e o
      sintoma aparece três telas depois. */
   ok('e nada fica inerte para trás', depois.sobrouInerte === 0, String(depois.sobrouInerte));

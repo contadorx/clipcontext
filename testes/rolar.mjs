@@ -108,7 +108,7 @@ console.log('[1] rolar uma lista e parar tem que virar quadro');
 
   const mascarou = await pg.evaluate(() => (window.__motivos || {}).mascaradas | 0);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   const n = await pg.locator('#thumbs figure').count();
@@ -315,7 +315,7 @@ console.log('\n[5] uma página de vídeo não pode terminar com um quadro só');
   }
   await pg.waitForTimeout(9000);
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1500);
   const n = await pg.locator('#thumbs figure').count();

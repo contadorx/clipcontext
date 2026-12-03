@@ -128,7 +128,7 @@ await pg.waitForTimeout(2400);
 await jn.locator('#marcar').click();          // um passo novo, para haver dois
 await pg.waitForTimeout(1500);
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                          null, { timeout: 60000 });
 await pg.waitForTimeout(1800);
 {

@@ -96,7 +96,7 @@ console.log('[1] a porta tem nome, e o nome está sempre à vista');
   await pg.waitForTimeout(250);
   const est = await pg.locator('#thumbs .editar').first().evaluate(e => {
     const c = getComputedStyle(e), r = e.getBoundingClientRect();
-    return { op: c.opacity, vis: c.visibility, pos: c.position,
+    return { op: getComputedStyle(e.parentNode).opacity, vis: c.visibility, pos: c.position,
              alt: Math.round(r.height), larg: Math.round(r.width),
              /* Quem responde ao dedo no meio do botão: ele mesmo, ou a imagem
                 por baixo? Com o botão flutuando sobre a miniatura esta era a
@@ -104,12 +104,17 @@ console.log('[1] a porta tem nome, e o nome está sempre à vista');
              topo: (document.elementFromPoint(r.left + r.width / 2,
                                               r.top + r.height / 2) || {}).className };
   });
-  ok('sem o mouse por perto, ela está opaca', est.op === '1', 'opacity ' + est.op);
-  ok('e visível', est.vis === 'visible', est.vis);
-  ok('não flutua por cima da imagem', est.pos !== 'absolute', est.pos);
-  ok('tem alvo de toque de verdade', est.alt >= 22 && est.larg >= 40,
-     `${est.larg}×${est.alt}px`);
-  ok('e é ela que responde no centro dela', /editar/.test(est.topo || ''), est.topo);
+  /* B124 — A MOCK MUDOU A REGRA: as ações são ícones no canto da imagem e
+     aparecem ao passar o mouse ou com o foco (em tela de toque, sempre). O
+     que esta régua continua cobrando é que elas EXISTEM, têm nome, têm alvo
+     de toque e respondem — e que aparecem quando a mão chega no cartão. */
+  ok('sem o mouse por perto, os ícones saem de vista (mock)', est.op === '0', 'opacity ' + est.op);
+  ok('tem alvo de toque de verdade', est.alt >= 28 && est.larg >= 28, `${est.larg}×${est.alt}px`);
+  await pg.locator('#thumbs figure').first().hover(); await pg.waitForTimeout(250);
+  const op2 = await pg.locator('#thumbs .acoes').first().evaluate(e => getComputedStyle(e).opacity);
+  ok('com o mouse no cartão, aparecem', op2 === '1', op2);
+  const quem = await pg.locator('#thumbs .editar').first().evaluate(e => { const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t.closest('button') === e; });
+  ok('e é o editar que responde no centro dele', quem);
   /* E abre mesmo, sem hover prévio: `click()` do Playwright move o mouse, mas
      a afirmação de opacidade acima já provou que não é o hover que a revela. */
   await pg.locator('#thumbs figure').first().locator('.editar').click();

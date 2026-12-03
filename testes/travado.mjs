@@ -102,7 +102,7 @@ await pg.waitForTimeout(2500);
 
 console.log('\n[3] parou: tudo destrava sozinho');
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
   null, { timeout: 60000 });
 await pg.waitForTimeout(1200);
 {

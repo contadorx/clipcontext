@@ -28,6 +28,8 @@ let falhas = 0;
 const ok = (n, c, extra) => { console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (extra ? '  → ' + extra : '')); if (!c) falhas++; };
 
 const alcancavel = async (pg, id) => {
+  /* B125: o recado mora no menu do "?": abre-se o menu primeiro. */
+  await pg.evaluate((sel) => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden && m.contains(document.getElementById(sel))) document.getElementById('ajudaBtn').click(); }, id);
   // o probe usa elementFromPoint, que só enxerga o que está na janela
   await pg.locator('#' + id).scrollIntoViewIfNeeded();
   await pg.waitForTimeout(120);
@@ -132,7 +134,7 @@ const { pg, ctx, erros } = await pagina();
   /* O botão Diagnóstico saiu da tela na revisão de UX: ele virou o ANEXO de um
      recado, no rodapé. O caminho de uma pessoa com problema agora é este —
      abrir "avisar um problema" e ver o relatório antes de mandar. */
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;
@@ -179,14 +181,14 @@ console.log('\n[C] durante e depois de uma gravação');
   ok('alcançável durante a gravação', d.ok, d.motivo);
 
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 40000 });
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 40000 });
   await pg.waitForTimeout(600);
   d = await alcancavel(pg, 'avisar');
   ok('alcançável depois de parar', d.ok, d.motivo);
   /* O botão Diagnóstico saiu da tela na revisão de UX: ele virou o ANEXO de um
      recado, no rodapé. O caminho de uma pessoa com problema agora é este —
      abrir "avisar um problema" e ver o relatório antes de mandar. */
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;

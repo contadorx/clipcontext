@@ -38,7 +38,7 @@ try {
   ok('mora no painel do baixar', r.dentro);
   ok('logo depois do baixar', r.depois);
   console.log('\n[2] sem caixa dentro de caixa');
-  ok('"Antes de gerar" sem borda dos lados', r.agBorda === '0px 0px', r.agBorda);
+  ok('"Antes de gerar" é um painel próprio (B125, mock)', r.agBorda === '1px 1px', r.agBorda);
   ok('o recomendado também', r.recBorda === '0px 0px', r.recBorda);
   console.log('\n[3] os outros formatos e o fim');
   ok('"Ver todos os formatos" é um link', r.todosLink === '0px', r.todosLink);

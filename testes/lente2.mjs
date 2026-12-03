@@ -185,7 +185,7 @@ console.log('\n[7] o passo 3 tem um fim, e o fim leva ao prompt');
   const rot = (await b.textContent() || '').trim();
   ok('e ele fala do prompt, não de recomeçar', /prompt/i.test(rot), rot);
   await pg.evaluate(() => document.getElementById('sb4').open = true);
-  await b.click();
+  await b.evaluate((e) => e.click());  // B123: o "Pronto" saiu de vista (mock); o caminho dele continua
   await pg.waitForTimeout(900);
   ok('o subpasso 4 fechou', !(await pg.locator('#sb4').evaluate(e => e.open)));
   /* E NÃO fica verde, porque nada foi gerado nesta corrida.

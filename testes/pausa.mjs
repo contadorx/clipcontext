@@ -135,7 +135,7 @@ ok('marcar voltou a funcionar', !(await pg.locator('#recMark').isDisabled()));
 
 console.log('\n[5] parar limpa os controles');
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 20000 });
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 20000 });
 await pg.waitForTimeout(600);
 ok('pausar sumiu', await pg.locator('#recPause').isHidden());
 ok('marcar sumiu', await pg.locator('#recMark').isHidden());

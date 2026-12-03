@@ -81,7 +81,7 @@ console.log('[1] gravando com um modelo que repete a mesma frase');
 await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
 await pg.waitForTimeout(26000);            // mais de uma janela de ASR
 await pg.locator('#recStop').click();
-await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null, null, { timeout: 60000 });
+await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null), null, { timeout: 60000 });
 await pg.waitForTimeout(500);
 
 const vtt = await pg.locator('#tr').inputValue();

@@ -37,6 +37,8 @@ const ok = (n, c, e) => { console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (
 /* O mesmo probe do `tapado.mjs`: `elementFromPoint` no centro do elemento. Um
    botão que existe e está coberto é um botão que não existe. */
 const alcancavel = (pg, id) => pg.evaluate((sel) => {
+  /* B125: o recado e o manual moram no menu do "?": abre-se o menu primeiro. */
+  const m = document.getElementById('ajudaMenu'); if (m && m.hidden && m.contains(document.getElementById(sel))) document.getElementById('ajudaBtn').click();
   const b = document.getElementById(sel);
   if (!b) return { ok: false, motivo: 'ausente' };
   const r = b.getBoundingClientRect();
@@ -77,7 +79,7 @@ for (const [larg, alt, nome] of [[1400, 900, 'tela larga'], [1000, 900, 'tela es
   ok('e não cobre controle nenhum da tela', conflito.length === 0, conflito.join(' | '));
 
   console.log(`[2·${nome}] o recado continua sendo o mesmo caminho de antes`);
-  await pg.locator('#avisar').click();
+  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForTimeout(400);
   ok('o modal abriu', await pg.locator('#fbModal').isVisible());
   const tipos = await pg.locator('#fbTipos .fbTipo').allTextContents();

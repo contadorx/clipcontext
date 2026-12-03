@@ -117,7 +117,7 @@ console.log('\n[2] gravando: o limite é lido a cada quadro, e bater nele FALA')
   ok('e ela avisa que voltou a guardar', /voltei a guardar|aumentado/i.test(msg2), msg2.slice(0, 120));
 
   await pg.locator('#recStop').click();
-  await pg.waitForFunction(() => document.getElementById('rec').offsetParent !== null,
+  await pg.waitForFunction(() => (document.getElementById('rec').offsetParent !== null || document.getElementById('entradaResumo').offsetParent !== null),
                            null, { timeout: 60000 });
   await pg.waitForTimeout(1200);
   const n = await pg.locator('#thumbs figure').count();
