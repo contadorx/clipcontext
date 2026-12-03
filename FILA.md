@@ -167,6 +167,29 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 108 — o caso de teste a partir da gravação *(03/12)*
+
+Novo formato em "Dados": **"Caso de teste (.csv)"**, com uma linha por
+**passo** (não por tela), nas colunas que Cloud ALM, Jira/Xray e planilhas de
+QA importam: passo, ação, resultado esperado, resultado obtido, status,
+telas e hora.
+
+- **Ação:** o título do passo.
+- **Resultado esperado:** vem do roteiro. Uma linha do roteiro agora aceita o
+  esperado depois de uma tabulação (colado do Excel), de " => " ou de " | ".
+  Uma planilha de casos aberta como roteiro traz a 2ª coluna como esperado. O
+  título do passo continua sendo só a ação.
+- **Resultado obtido:** as anotações das outras telas do passo, com a do erro
+  primeiro.
+- **Status:**
+  - Falhou: só onde a pessoa marcou erro;
+  - A conferir: sugestão de erro ainda não confirmada;
+  - Passou: o resto.
+
+O arquivo sai como `<nome>.caso.csv`, com a mesma guarda de fórmula da
+planilha. O roteiro guardado na sessão passou a ser o texto colado inteiro,
+com o esperado. Régua: `b108.mjs` (nova, porta 8710).
+
 ### Bateria final dos Builds 106–107 *(03/12)*
 
 162 ok, 3 pulados (falta a gravação longa), 1 vermelho, de régua:
