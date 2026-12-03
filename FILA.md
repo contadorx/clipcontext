@@ -167,6 +167,24 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 104 — o erro do Fiori e a tarja do usuário *(03/12)*
+
+O Fiori não tem barra de status: o erro aparece num diálogo no centro (o
+fundo escurece) ou em vermelho (borda de campo, ícone, texto).
+
+- **"Parece erro".** A cada tela guardada (gravando ou extraindo de vídeo), a
+  ferramenta mede quanto vermelho de erro ela tem e se apareceu um diálogo
+  (bordas escurecidas em relação à tela anterior, com a caixa clara no centro).
+  Diálogo com vermelho, ou vermelho que aumentou em relação à tela anterior,
+  viram a sugestão "Parece erro · marcar?" na miniatura e no "Antes de gerar".
+  Um botão vermelho que já estava lá (ex.: "Rejeitar") não dispara de novo nas
+  telas seguintes. Só sugere: marcada como erro, a sugestão some.
+- **"Tarjar o canto do usuário (Fiori) em todas as telas"**, no bloco de
+  ferramentas: o avatar e o nome de quem está logado ficam no canto superior
+  direito da barra do Fiori.
+- **Régua:** `b104.mjs` (nova, porta 8706), com diálogo, campo vermelho e botão
+  vermelho persistente simulados.
+
 ### Build 103 — a revisão antes de gerar *(03/12)*
 
 Uma caixa "Antes de gerar" no bloco de gerar, acima do PDF recomendado, lista

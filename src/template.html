@@ -478,6 +478,7 @@
       white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .thumbs .estadoSelo.dentro{background:#e3f4e8;color:#156b33;border:1px solid #9fd3b0}
   .thumbs .estadoSelo.sugestao{background:#fff4cc;color:#7a5800;border:1px solid #e2b93b}
+  .thumbs .estadoSelo.sugErro{background:#fde7e9;color:#a51c30;border:1px solid #e9a0aa}
   .thumbs .estadoSelo.fora{background:var(--err);color:#fff;border:1px solid var(--err)}
   @media (prefers-color-scheme:dark){
     .thumbs .estadoSelo.dentro{background:#173a24;color:#8fdca8;border-color:#2f6b45}
@@ -2498,6 +2499,9 @@
         <button class="ghost sm" id="mute" data-i18n="dropQuiet"></button>
         <button class="ghost sm" id="allOn" data-i18n="keepAll"></button>
         <button class="ghost sm hide" id="soMarcados" data-i18n="keepMarked"></button>
+        <!-- B104: o avatar e o nome de quem está logado ficam no canto superior
+             direito da barra do Fiori, em todas as telas. -->
+        <button class="ghost sm" id="tarjarCanto" data-i18n="tarjarCantoBtn"></button>
       </div>
     </div>
 
@@ -3868,7 +3872,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Todos os quadros têm fala no trecho correspondente.',
       quietAudio:'Analisando o áudio para achar os trechos sem fala…',
       quietNone:'Não há transcrição nem áudio utilizável para identificar silêncio.',
-      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
       clickHint:'Clique na imagem para descartar ou trazer de volta. O campo abaixo dela é a sua anotação daquele passo.',
       stepN:'Passo {0}', notaPh:'anotação do passo',
       dropDupN:'Descartar repetidos ({0})',
@@ -4510,7 +4514,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Every frame has speech in its interval.',
       quietAudio:'Analysing the audio to find the silent stretches…',
       quietNone:'There is no transcript and no usable audio to detect silence.',
-      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
+      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
       clickHint:'Click the image to discard it or bring it back. The field below it is your note for that step.',
       stepN:'Step {0}', notaPh:'note for this step',
       dropDupN:'Discard duplicates ({0})',
@@ -5146,7 +5150,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Todos los fotogramas tienen habla en su tramo.',
       quietAudio:'Analizando el audio para encontrar los tramos en silencio…',
       quietNone:'No hay transcripción ni audio utilizable para detectar el silencio.',
-      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
       clickHint:'Haz clic en la imagen para descartarla o recuperarla. El campo de abajo es tu anotación de ese paso.',
       stepN:'Paso {0}', notaPh:'anotación del paso',
       dropDupN:'Descartar repetidos ({0})',
@@ -5780,7 +5784,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Alle Screenshots haben Sprache im zugehörigen Abschnitt.',
       quietAudio:'Der Ton wird analysiert, um die Abschnitte ohne Sprache zu finden…',
       quietNone:'Es gibt weder eine Transkription noch verwertbaren Ton, um Stille zu erkennen.',
-      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
+      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
       clickHint:'Klicken Sie auf das Bild, um es zu verwerfen oder zurückzuholen. Das Feld darunter ist Ihre Notiz zu diesem Schritt.',
       stepN:'Schritt {0}', notaPh:'Notiz zum Schritt',
       dropDupN:'Wiederholungen verwerfen ({0})',
@@ -6420,7 +6424,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Toutes les captures ont de la parole dans le segment correspondant.',
       quietAudio:'Analyse de l’audio pour repérer les passages sans parole…',
       quietNone:'Il n’y a ni transcription ni audio exploitable pour repérer les silences.',
-      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
+      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
       clickHint:'Cliquez sur l’image pour l’écarter ou la remettre. Le champ en dessous est votre note pour cette étape.',
       stepN:'Étape {0}', notaPh:'note de l’étape',
       dropDupN:'Écarter les doublons ({0})',
@@ -13158,6 +13162,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
         if (r) frames[frames.length - 1].marcas = [Object.assign({ tipo: 'ret', auto: true }, r)];
       }
       if (sig && (marcado || !sigDoPassoAnterior)) sigDoPassoAnterior = sig;
+      analisarErro(frames[frames.length - 1]);   // B104
       /* E vai para o disco. Depois do `push`, nunca antes: a lista é a verdade,
          e o espelho é o que a segue — nunca o contrário. */
       espelharQuadro(frames[frames.length - 1], frames.length);
@@ -17204,6 +17209,51 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      morta esperando a primeira captura de quem clica rápido. */
   function larguraNativa(){ return video.videoWidth || 900; }
 
+  /* B104 — O QUE O FIORI MOSTRA QUANDO DÁ ERRO. Ele não tem barra de status:
+     o erro aparece num diálogo no centro (o fundo escurece) ou em vermelho
+     (a borda do campo, o ícone, o texto). Aqui se mede, a cada tela guardada,
+     quanto vermelho de erro ela tem; a comparação com a tela anterior decide
+     se vale sugerir "parece erro". Só sugere: quem marca é a pessoa. */
+  const corCv = document.createElement('canvas'); corCv.width = 160; corCv.height = 90;
+  const corX = corCv.getContext('2d', { willReadFrequently: true });
+  function vermelhoDaTela(){
+    corX.drawImage(video, 0, 0, 160, 90);
+    const d = corX.getImageData(0, 0, 160, 90).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (r > 140 && g < 75 && b < 75 && r - g > 90) n++;
+    }
+    return n / (160 * 90);
+  }
+  function dialogoNaTela(antes, agora){
+    if (!antes || !agora || antes.length !== agora.length) return false;
+    let bA = 0, bB = 0, nb = 0, cA = 0, cB = 0, nc = 0;
+    for (let i = 0, c = 0; i + 2 < antes.length; i += 3, c++) {
+      const x = c % 32, y = (c / 32) | 0;
+      const la = (antes[i] + antes[i + 1] + antes[i + 2]) / 3, lb = (agora[i] + agora[i + 1] + agora[i + 2]) / 3;
+      if (x < 4 || x > 27 || y < 3 || y > 14) { bA += la; bB += lb; nb++; }
+      else if (x >= 11 && x <= 20 && y >= 6 && y <= 11) { cA += la; cB += lb; nc++; }
+    }
+    if (!nb || !nc || bA / nb < 60) return false;
+    const rb = bB / bA, rc = cB / Math.max(1, cA);
+    return rb > 0.3 && rb < 0.8 && rc > 0.85;
+  }
+  function sugerirErro(f, ant){
+    if (!f || f.tipo === 'defeito') return;
+    const v = f.vermelho || 0, va = ant ? (ant.vermelho || 0) : 0;
+    if (ant && dialogoNaTela(ant.sig, f.sig) && v > 0.0004) f.sugErro = 'dialogo';
+    else if (v - va > 0.0012) f.sugErro = 'vermelho';
+  }
+  function analisarErro(f){
+    try {
+      const i = frames.indexOf(f);
+      let ant = null;
+      for (let k = i - 1; k >= 0; k--) if (frames[k].keep) { ant = frames[k]; break; }
+      f.vermelho = vermelhoDaTela();
+      sugerirErro(f, ant);
+    } catch (e) {}
+  }
   function snap(w, q){
     const c = document.createElement('canvas');
     /* `w` nulo quer dizer: a largura da fonte, seja ela qual for. */
@@ -17563,6 +17613,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       };
       const guardar = a => {
         frames.push({ t: a.t, img: snap(px, q), keep: true, sig: a.sig });
+        analisarErro(frames[frames.length - 1]);   // B104
         kept++;
         mostrarParcial();
       };
@@ -17603,6 +17654,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
         await seek(times[i]);
         await new Promise(r => requestAnimationFrame(r));
         frames.push({ t: video.currentTime, img: snap(px, q), keep: true, sig: signature() });
+        analisarErro(frames[frames.length - 1]);   // B104
         mostrarParcial();
         $('bar').style.width = ((i+1)/times.length*100) + '%';
         $('status').textContent = tr('extracting', i+1, times.length) + eta(i+1, times.length);
@@ -17773,10 +17825,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       if (!f.keep) fig.className = 'off';
       {
         const sug = f.keep ? motivoSug(f) : '';
+        const pErro = f.keep && f.sugErro && f.tipo !== 'defeito';   // B104
         const selo = document.createElement('span');
-        selo.className = 'estadoSelo ' + (!f.keep ? 'fora' : sug ? 'sugestao' : 'dentro');
+        selo.className = 'estadoSelo ' + (!f.keep ? 'fora' : pErro ? 'sugErro' : sug ? 'sugestao' : 'dentro');
         selo.textContent = !f.keep ? (f.motivoFora ? t('seloForaPor', f.motivoFora) : t('seloFora'))
-                         : sug ? t('seloSugestao', sug) : t('seloDentro');
+                         : pErro ? t('seloErro') : sug ? t('seloSugestao', sug) : t('seloDentro');
         selo.setAttribute('aria-hidden', 'true');
         if (sug) fig.classList.add('sugerida');
         fig.appendChild(selo);
@@ -18508,6 +18561,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     if (querNota && semNota) itens.push({ txt: t('agSemNota', semNota), ir: () => { const b = $('revisar'); if (b) b.click(); } });
     const errSem = kept.filter(f => f.tipo === 'defeito' && !(f.nota || '').trim()).length;
     if (errSem) itens.push({ txt: t('agErroSemNota', errSem), ir: () => { const b = $('revisar'); if (b) b.click(); } });
+    const pErros = kept.filter(f => f.sugErro && f.tipo !== 'defeito');
+    if (pErros.length) itens.push({ txt: t('agErroSug', pErros.length), ir: () => abrirLente(frames.indexOf(pErros[0])) });
     let sens = 0; try { sens = alvosSensiveis().total || 0; } catch (e) {}
     if (sens) itens.push({ txt: t('agSens', sens), ir: () => irPara('sensAviso', true) });
     let fax = 0; try { fax = planoDaFaxina().todos.length; } catch (e) {}
@@ -22168,6 +22223,18 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      por uma ação em lote. Ele continua podendo ser descartado com um clique na
      própria miniatura — fixar protege do automático, não da pessoa. Uma trava
      que a própria dona não consegue abrir é uma armadilha, não uma proteção. */
+  if ($('tarjarCanto')) $('tarjarCanto').onclick = () => {
+    const R0 = { x: 0.86, y: 0, w: 0.14, h: 0.07 };
+    let n = 0;
+    frames.filter(f => f.keep).forEach(f => {
+      f.tarjas = f.tarjas || [];
+      if (!f.tarjas.some(t2 => Math.abs(t2.x - R0.x) < .004 && Math.abs(t2.y - R0.y) < .004)) {
+        f.tarjas.push(Object.assign({}, R0)); f.tarjado = null; f.hash = null; n++;
+      }
+    });
+    render();
+    if ($('movMsg')) $('movMsg').textContent = t('tarjarCantoFeito', n);
+  };
   $('soMarcados').onclick = () => {
     const n = frames.filter(f => f.manual).length;
     if (!n) return;
