@@ -147,11 +147,11 @@ console.log('\n[6] a home apresenta os cinco');
   const pg = await ctx.newPage();
   await pg.goto('http://localhost:8921/');
   await pg.waitForTimeout(300);
-  ok('a seção existe', (await pg.locator('#casos').count()) === 1);
-  ok('com cinco cartões', (await pg.locator('.caso').count()) === 5);
-  const hrefs = await pg.locator('.caso').evaluateAll(a => a.map(x => x.getAttribute('href')));
-  ok('e cada um aponta para a sua página', hrefs.every(h => h && h.length > 4) && new Set(hrefs).size === 5,
-     hrefs.join(' '));
+  /* B101: os cinco cenários viraram atalhos (tiles) na home, como no mock. */
+  const hrefs = await pg.locator('#atalhos a.tile').evaluateAll(a => a.map(x => x.getAttribute('href')));
+  const casos = ['evidencia-de-teste', 'instrucao-de-trabalho', 'ata-de-reuniao', 'teste-de-usabilidade', 'contexto-para-ia'];
+  const achados = casos.filter(c => hrefs.some(h => (h || '').includes(c)));
+  ok('os cinco cenários estão nos atalhos', achados.length === 5, achados.join(' '));
   await pg.close();
 }
 

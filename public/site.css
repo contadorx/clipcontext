@@ -785,3 +785,22 @@ footer{font-size:13.5px}
 /* os idiomas no topo, juntos */
 nav > span{gap:2px !important;padding-left:8px !important;margin-left:4px}
 nav > span a{padding:4px 6px;font-size:13px}
+
+/* ======================================================================
+   B101 — O SITE COMO O MOCK: menu à esquerda, faixa na dobra, rodapé em linha
+   ====================================================================== */
+/* o menu colado na marca; o botão e os idiomas à direita (como numa shell bar) */
+header .wrap{justify-content:flex-start;gap:18px}
+header nav{flex:1 1 auto}
+header nav a.btnTop{margin-left:auto}
+/* a dobra: texto à esquerda, a faixa de mensagem à direita */
+.heroSec .heroDuo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+.stripLado{margin:0;align-self:center;padding:14px 16px;font-size:14px}
+@media (max-width:820px){ .heroSec .heroDuo{grid-template-columns:minmax(0,1fr)} }
+/* o rodapé em linha: grupos lado a lado, discretos */
+footer{padding:18px 0 22px}
+.rodapeCols{display:flex !important;flex-wrap:wrap;gap:6px 26px;align-items:baseline}
+.rodapeCols > div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.rodapeCols h3{display:none}
+.rodapeCols a{display:inline !important;margin:0 !important;font-size:13px}
+.rodapeFim{margin-top:12px !important;padding-top:10px !important;font-size:12.5px}

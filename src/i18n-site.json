@@ -170,7 +170,9 @@
   "nov3": "A janelinha mínima ganhou o botão de pausar",
   "ultH": "Últimos guias",
   "ultTodos": "Todos os guias e artigos",
-  "stripT": "Sem servidor, sem conta."
+  "stripT": "Sem servidor, sem conta.",
+  "lpUxD": "Tarefas, falas e o caminho de quem testou",
+  "lpIaD": "O documento que se entrega a uma IA"
  },
  "en": {
   "htmlLang": "en",
@@ -343,7 +345,9 @@
   "nov3": "The smallest mini window now has a pause button",
   "ultH": "Latest guides",
   "ultTodos": "All guides and articles",
-  "stripT": "No server, no account."
+  "stripT": "No server, no account.",
+  "lpUxD": "Tasks, quotes and the path each participant took",
+  "lpIaD": "The document you hand to an AI"
  },
  "es": {
   "htmlLang": "es",
@@ -516,7 +520,9 @@
   "nov3": "La ventanita mínima ganó el botón de pausa",
   "ultH": "Últimas guías",
   "ultTodos": "Todas las guías y artículos",
-  "stripT": "Sin servidor, sin cuenta."
+  "stripT": "Sin servidor, sin cuenta.",
+  "lpUxD": "Tareas, frases y el camino de cada participante",
+  "lpIaD": "El documento que se entrega a una IA"
  },
  "de": {
   "htmlLang": "de",
@@ -689,7 +695,9 @@
   "nov3": "Das kleinste Mini-Fenster hat jetzt eine Pause-Taste",
   "ultH": "Neueste Leitfäden",
   "ultTodos": "Alle Leitfäden und Artikel",
-  "stripT": "Kein Server, kein Konto."
+  "stripT": "Kein Server, kein Konto.",
+  "lpUxD": "Aufgaben, Zitate und der Weg jeder Testperson",
+  "lpIaD": "Das Dokument, das man einer KI gibt"
  },
  "fr": {
   "htmlLang": "fr",
@@ -862,6 +870,8 @@
   "nov3": "La plus petite mini-fenêtre a maintenant un bouton pause",
   "ultH": "Derniers guides",
   "ultTodos": "Tous les guides et articles",
-  "stripT": "Sans serveur, sans compte."
+  "stripT": "Sans serveur, sans compte.",
+  "lpUxD": "Tâches, propos et le parcours de chaque participant",
+  "lpIaD": "Le document qu’on remet à une IA"
  }
 }

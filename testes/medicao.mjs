@@ -219,9 +219,10 @@ console.log('\n[M6] a manchete nova, nos três idiomas');
     /* B92: o site virou da comunidade, e a manchete diz o uso principal —
        gravar os passos e entregar a evidência em PDF. Continuam cobrados os
        3.600 quadros e os casos de uso, que seguem na página. */
-    '/':   ['Grave os passos da tela', 'evidência em PDF', 'projetos SAP', '3.600', 'Evidência de teste', 'Contexto para IA'],
-    '/en': ['Record the steps on screen', 'evidence as a PDF', 'SAP projects', '3,600', 'Test evidence', 'Context for AI'],
-    '/es': ['Graba los pasos de la pantalla', 'evidencia en PDF', 'proyectos SAP', '3.600', 'Evidencia de prueba', 'Contexto para IA'],
+    /* B101: os casos viraram atalhos; os 3.600 quadros ficaram nas páginas dos casos. */
+    '/':   ['Grave os passos da tela', 'evidência em PDF', 'projetos SAP', 'Evidência de teste', 'Contexto para IA'],
+    '/en': ['Record the steps on screen', 'evidence as a PDF', 'SAP projects', 'Test evidence', 'Context for AI'],
+    '/es': ['Graba los pasos de la pantalla', 'evidencia en PDF', 'proyectos SAP', 'Evidencia de prueba', 'Contexto para IA'],
   };
   for (const [rota, termos] of Object.entries(esperado)) {
     const ctx = await br.newContext(); const pg = await ctx.newPage();

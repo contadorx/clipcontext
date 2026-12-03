@@ -167,6 +167,23 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 101 — o site como o mock *(03/12)*
+
+Relato: com o Build 98 no ar, *"o site também"* não parecia o mock.
+
+- **O menu colado na marca**, à esquerda; "Abrir a ferramenta" e os idiomas à
+  direita, como numa shell bar.
+- **A dobra:** texto à esquerda e, à direita, a faixa "Sem servidor, sem
+  conta" — a ilustração saiu da home (continua em `src/figuras.json`).
+- **Os cinco cenários viraram atalhos** em "Aprender" (entraram teste de
+  usabilidade e contexto para IA); a seção separada dos casos saiu.
+- **O rodapé em linhas**, sem os títulos de coluna, com a linha de
+  independência embaixo.
+- **Réguas:** `dobrafig` refeita para a dobra nova; `cenarios` cobra os cinco
+  nos atalhos; `medicao`, `figuras` e `vitrine` sem o que saiu da home
+  (a figura do fluxo e a tira de formatos; as provas dos formatos continuam
+  cobradas). Tema 1.7.
+
 ### Build 100 — a ferramenta no visual Fiori *(02/12)*
 
 Relato: *"a ferramenta não parece o mock"*, respondido como "os dois": a

@@ -67,9 +67,10 @@ console.log('\n[5] cada ficha de saída na home existe como botão na ferramenta
      VTT e SRT não têm botão próprio: viajam DENTRO do .zip, como `legenda.vtt`
      e `legenda.srt`. O formato continua existindo, e é isso que a home promete. */
   const saidas = feats.grupos.find((g) => g.id === 'saidas').itens;
+  /* B98: as fichas saíram da home (o launchpad do mock). O que continua
+     cobrado é o catálogo: toda saída declara a prova, e a prova existe. */
   const fichas = await pg.locator('.saidas .saida').count();
-  ok('a home mostra uma ficha para cada saída do catálogo',
-     fichas === saidas.length, `${fichas} na página × ${saidas.length} no catálogo`);
+  ok('a home não guarda fichas soltas', fichas === 0, `${fichas} na página`);
   const semProva = saidas.filter((i) => !String(i.prova || '').trim());
   ok('toda saída do catálogo declara a sua prova', semProva.length === 0,
      semProva.map((i) => i.selo).join(', '));

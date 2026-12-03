@@ -83,31 +83,15 @@ console.log('\n[4] ela é acessível e não pesa');
   ok('sem imagem externa nenhuma', src === 0, String(src));
 }
 
-console.log('\n[5] a home mostra o fluxo, e não só conta');
+console.log('\n[5] a figura do fluxo saiu da home, e continua guardada');
 {
-  /* A coisa é ESPACIAL: uma tela entra de um lado, uma página sai do outro, e
-     no meio alguém joga fora o que não mudou. Três parágrafos contam isso; um
-     desenho mostra em meio segundo. */
-  const desenhos = new Set(), legendas = new Set();
-  for (const L of idiomas) {
-    /* `?lang=` e não só o caminho: a home em português é `/`, e `/` tem a
-       detecção de idioma — num navegador em inglês ela redireciona para `/en`
-       antes de o teste ler qualquer coisa, e a legenda inglesa aparecia duas
-       vezes. A sigla na URL é o sinal explícito que manda em tudo. */
-    await pg.goto(SITE + (pre(L) || '') + '/?lang=' + L, { waitUntil: 'domcontentloaded' });
-    await pg.waitForTimeout(250);
-    ok(`${L}: a figura do fluxo está lá`, (await pg.locator('.figFluxo svg').count()) === 1);
-    desenhos.add(await pg.locator('.figFluxo svg').evaluate(
-      (e) => e.innerHTML.replace(/<title[^>]*>.*?<\/title>/, '')));
-    legendas.add((await pg.locator('.figFluxo figcaption').innerText()).trim());
-  }
-  ok('um desenho só para os cinco', desenhos.size === 1, String(desenhos.size));
-  ok('e cinco legendas', legendas.size === 5, String(legendas.size));
-  /* O quadro descartado é o argumento inteiro do desenho: sem ele seriam três
-     retângulos e uma seta. */
-  await pg.goto(SITE + '/', { waitUntil: 'domcontentloaded' });
-  ok('o desenho tem o quadro DESCARTADO, que é o argumento dele',
-     await pg.locator('.figFluxo svg [opacity=".45"]').count() > 0);
+  /* B98–101: a home virou o launchpad do mock da comunidade, e o "como
+     funciona" com a figura do fluxo saiu dela. A figura continua em
+     `src/figuras.json`, pronta para voltar. */
+  await pg.goto(SITE + '/?lang=pt', { waitUntil: 'domcontentloaded' });
+  ok('a home não mostra mais a figura do fluxo', (await pg.locator('.figFluxo svg').count()) === 0);
+  const fig = JSON.parse(fs.readFileSync(`${RAIZ_WS}/src/figuras.json`, 'utf8'));
+  ok('e ela continua guardada, com o quadro descartado', /opacity="\.45"/.test(fig.fluxo || ''));
 }
 
 /* [5b] saiu no Build 71: a figura da "rodada" paga morava na página de
@@ -127,25 +111,11 @@ console.log('\n[6] a home diz o que SAI');
   ok('e toda saída tem selo — sem isso a tira encolhe em silêncio',
      saidas.every((i) => i.selo), saidas.filter((i) => !i.selo).map((i) => i.pt).join(' | '));
 
-  /* A tira inteira morava também na página de preços, nos cinco idiomas; a
-     página saiu no Build 71, e a home é a única que a mostra. */
-  /* A HOME É DUAS METADES, e a soma tem de fechar com o catálogo: quatro em
-     destaque e o resto na gaveta. Elas eram a sexta e a sétima cópia à mão. */
+  /* B98: a tira de formatos saiu da home (o mock da comunidade não a tem). O
+     catálogo continua sendo a fonte, e cada formato continua com a prova no
+     `app.html` (vitrine.mjs). Aqui se cobra só que a home não ficou com metade. */
   await pg.goto(SITE + '/', { waitUntil: 'domcontentloaded' });
-  const emCima = await pg.locator('.saidas .saida').count()
-                 - await pg.locator('details.maisSaidas .saida').count();
-  const naGaveta = await pg.locator('details.maisSaidas .saida').count();
-  ok(`a home mostra ${saidas.filter((i) => i.destaque).length} em cima`,
-     emCima === saidas.filter((i) => i.destaque).length, String(emCima));
-  ok('e o resto na gaveta, sem perder nenhuma',
-     emCima + naGaveta === saidas.length, `${emCima} + ${naGaveta}`);
-  /* Nomes de formato não se traduzem — é a mesma tira nos cinco. */
-  await pg.goto(SITE + '/de', { waitUntil: 'domcontentloaded' });
-  await pg.evaluate(() => document.querySelectorAll('details.maisSaidas').forEach((d) => { d.open = true; }));
-  const t = await pg.locator('.saidas').first().innerText() + ' ' +
-            (await pg.locator('details.maisSaidas').innerText().catch(() => ''));
-  ok('com PDF, Word, slides, SCORM e o JSON que traz o documento de volta',
-     ['PDF','DOCX','PPTX','SCORM','JSON'].every((x) => t.includes(x)), t.replace(/\n/g,' ').slice(0,70));
+  ok('a home não guarda pedaço da tira antiga', (await pg.locator('.saidas .saida').count()) === 0);
 }
 
 console.log('\n[7] o comparativo virou gráfico');
