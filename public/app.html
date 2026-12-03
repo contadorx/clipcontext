@@ -1282,6 +1282,53 @@
   @media (max-width:720px){ .revBarra button[data-k]::after{display:none} .revBarra #revSair{flex-basis:100%;margin:0} }
   /* Revisando, a revisão ocupa a largura toda: o painel do baixar sai de cena até ela acabar. */
   @media (min-width:1200px){ body.revendo.comTelas main.wrap > #prevCard{grid-column:1 / -1} body.revendo.comTelas main.wrap > #ladoBaixar{display:none} }
+
+  /* ===== B118 — O CONFERIR E AS MINIATURAS COMO NA MOCK (03/12) =====
+     Relato: "o aplicativo não ficou igual à mock". As miniaturas viram
+     cartões maiores, com o passo como título discreto, a hora numa linha, a
+     anotação sublinhada e as ações aparecendo ao passar o mouse (sempre à
+     vista em tela de toque). O conferir perde a caixa dentro da caixa: o
+     painel cinza do resumo e a caixa de organizar viram faixas do mesmo
+     cartão, e as letrinhas "a/b/c" saem (o assistente no alto já numera). */
+  .thumbs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .thumbs figure{border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .12s}
+  .thumbs figure:hover{border-color:var(--accent)}
+  .thumbs figure.sugerida{border:1px solid #e9730c;box-shadow:0 0 0 1px #e9730c}
+  .thumbs figure.off{border:1px dashed var(--line)}
+  .thumbs figure.juntoAoAnterior{border-left:3px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+  .thumbs .toque img,.thumbs .toque canvas{aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
+  .thumbs .estadoSelo{left:8px;right:auto;top:8px;font-size:11px;border-radius:10px;padding:2px 8px}
+  .thumbs figcaption{font-family:inherit;font-size:12px;line-height:1.35;text-align:left;padding:8px 10px 0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+  .thumbs figcaption .passo{display:inline;font-size:13px;font-weight:700;color:var(--ink)}
+  .thumbs figcaption .rel{color:var(--muted);font-family:inherit}
+  .thumbs figcaption .fala{flex-basis:100%}
+  .thumbs .nota{border:0;border-bottom:1px solid var(--line);margin:4px 10px 10px;width:calc(100% - 20px);padding:5px 0;background:transparent;font-size:13.5px}
+  .thumbs .nota:focus-visible{outline:0;border-bottom-color:var(--accent)}
+  /* As ações ficam SEMPRE à vista, dentro do cartão (régua cartao.mjs: um
+     "Editar" que só aparece com o mouse é um "Editar" que ninguém descobre). */
+  .thumbs .acoes{padding:0 10px 10px;margin:0;gap:6px;justify-content:flex-start}
+  .thumbs .acoes button{height:28px;border-radius:7px;background:var(--panel)}
+  .thumbs .editar{flex:1;padding:0 10px;font-size:12.5px}
+  .thumbs .mover{width:28px;height:28px}
+  .thumbs .fixoTag{right:auto;left:8px;top:34px}
+  /* as letrinhas dos subpassos e o painel dentro do painel */
+  #cardVideo .sbN,#prevCard .sbN,#cardBaixar .sbN{display:none}
+  #prevCard details.sub{border:0;background:transparent;margin:0}
+  #prevCard details.sub > summary{padding-left:0;padding-right:0}
+  .resumoRev{border:0;background:transparent;padding:4px 0 12px;margin:0 0 6px;border-bottom:1px solid var(--line);border-radius:0}
+  .resumoRev .resumoTit{font-size:17px}
+  #orgRed{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:6px 0 12px;margin:0}
+  #orgRed > summary{font-size:13px;color:var(--muted)}
+  .row.placar{display:none}
+  /* um título só ("Conferir as telas"), sem a contagem repetida e sem os
+     números 1/2 nos botões: a barra de ações já é a ordem. */
+  #sb1 > summary .sbEst{display:none}
+  .resumoRev .resumoTit{display:none}
+  .resumoRev .resumoProg{display:none}
+  .resumoRev .passoN{display:none}
+  .resumoRev .progBarra{max-width:none;margin:0 0 12px}
+  #passoLimpar,#resumoAcoes{margin-top:8px !important}
+  .thumbs figcaption .passo,.thumbs figcaption .rel{font-family:inherit}
 </style>
 </head>
 <body>
@@ -9703,7 +9750,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-35';
+  const VERSAO = '2026.12.03-39';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

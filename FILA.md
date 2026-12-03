@@ -167,6 +167,28 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 118 — o conferir e as miniaturas como na mock *(03/12)*
+
+Relato: "o aplicativo não ficou igual à mock". Comparei tela a tela e dividi
+o que faltava em quatro builds (118 a 121).
+
+Neste, o conferir:
+- **Miniaturas** viram cartões de 210 px ou mais, com borda leve e a imagem
+  em 16:10. Na legenda, o passo vem como título curto e a hora em letra de
+  texto, não mais em letra de máquina. O selo de estado fica à esquerda, e a
+  anotação fica sublinhada.
+- **Ações:** "‹ Editar ›" continua **sempre à vista** dentro do cartão. A mock
+  as punha só ao passar o mouse, mas a régua `cartao.mjs` guarda uma decisão
+  anterior: um Editar escondido é um Editar que ninguém descobre. A decisão
+  venceu a mock.
+- **Sem caixa dentro de caixa:** o resumo e o organizar viram faixas do mesmo
+  cartão, sem borda própria. Saem as letrinhas a/b/c, o título "Seu material
+  está pronto", a contagem repetida, os números 1/2 nos botões e o placar
+  (mantidos, descartados, PDF), que repetia os números do alto. Tudo
+  continua no DOM, para as réguas que leem o texto.
+
+Régua: `b118.mjs` (nova, porta 8718).
+
 ### Bateria final dos Builds 115–117 *(03/12)*
 
 167 ok, 3 pulados (falta a gravação longa) e 4 vermelhos.
