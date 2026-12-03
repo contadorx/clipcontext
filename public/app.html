@@ -2502,6 +2502,8 @@
         <!-- B104: o avatar e o nome de quem está logado ficam no canto superior
              direito da barra do Fiori, em todas as telas. -->
         <button class="ghost sm" id="tarjarCanto" data-i18n="tarjarCantoBtn"></button>
+        <!-- B106: telas seguidas do mesmo app (pela barra do Fiori) viram um passo. -->
+        <button class="ghost sm" id="agruparApp" data-i18n="agruparBtn"></button>
       </div>
     </div>
 
@@ -3872,7 +3874,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Todos os quadros têm fala no trecho correspondente.',
       quietAudio:'Analisando o áudio para achar os trechos sem fala…',
       quietNone:'Não há transcrição nem áudio utilizável para identificar silêncio.',
-      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', ocrTitulos:'{0} passos ganharam o nome do app (da barra do Fiori) como título — dá para editar.', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', ocrTitulos:'{0} passos ganharam o nome do app (da barra do Fiori) como título — dá para editar.', agRotFalta:'Passos do roteiro sem tela gravada: {0} (ex.: “{1}”)', agRotFora:'Passos gravados que não estão no roteiro: {0}', agruparBtn:'Juntar telas seguidas do mesmo app num passo', agruparFeito:'Telas juntadas ao passo anterior (mesmo app): {0}.', agruparSemOcr:'Leia o texto das telas primeiro: é ele que diz o nome do app.', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
       clickHint:'Clique na imagem para descartar ou trazer de volta. O campo abaixo dela é a sua anotação daquele passo.',
       stepN:'Passo {0}', notaPh:'anotação do passo',
       dropDupN:'Descartar repetidos ({0})',
@@ -4514,7 +4516,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Every frame has speech in its interval.',
       quietAudio:'Analysing the audio to find the silent stretches…',
       quietNone:'There is no transcript and no usable audio to detect silence.',
-      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', ocrTitulos:'{0} steps got the app name (from the Fiori bar) as their title — you can edit it.', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
+      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', ocrTitulos:'{0} steps got the app name (from the Fiori bar) as their title — you can edit it.', agRotFalta:'Script steps with no recorded screen: {0} (e.g. “{1}”)', agRotFora:'Recorded steps that are not in the script: {0}', agruparBtn:'Join consecutive screens of the same app into one step', agruparFeito:'Screens joined to the previous step (same app): {0}.', agruparSemOcr:'Read the text on the screens first: that is what tells the app name.', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
       clickHint:'Click the image to discard it or bring it back. The field below it is your note for that step.',
       stepN:'Step {0}', notaPh:'note for this step',
       dropDupN:'Discard duplicates ({0})',
@@ -5150,7 +5152,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Todos los fotogramas tienen habla en su tramo.',
       quietAudio:'Analizando el audio para encontrar los tramos en silencio…',
       quietNone:'No hay transcripción ni audio utilizable para detectar el silencio.',
-      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', ocrTitulos:'{0} pasos recibieron el nombre de la app (de la barra de Fiori) como título — se puede editar.', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', ocrTitulos:'{0} pasos recibieron el nombre de la app (de la barra de Fiori) como título — se puede editar.', agRotFalta:'Pasos del guion sin pantalla grabada: {0} (ej.: “{1}”)', agRotFora:'Pasos grabados que no están en el guion: {0}', agruparBtn:'Juntar pantallas seguidas de la misma app en un paso', agruparFeito:'Pantallas unidas al paso anterior (misma app): {0}.', agruparSemOcr:'Lee primero el texto de las pantallas: es lo que dice el nombre de la app.', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
       clickHint:'Haz clic en la imagen para descartarla o recuperarla. El campo de abajo es tu anotación de ese paso.',
       stepN:'Paso {0}', notaPh:'anotación del paso',
       dropDupN:'Descartar repetidos ({0})',
@@ -5784,7 +5786,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Alle Screenshots haben Sprache im zugehörigen Abschnitt.',
       quietAudio:'Der Ton wird analysiert, um die Abschnitte ohne Sprache zu finden…',
       quietNone:'Es gibt weder eine Transkription noch verwertbaren Ton, um Stille zu erkennen.',
-      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', ocrTitulos:'{0} Schritte haben den App-Namen (aus der Fiori-Leiste) als Überschrift bekommen — bearbeitbar.', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
+      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', ocrTitulos:'{0} Schritte haben den App-Namen (aus der Fiori-Leiste) als Überschrift bekommen — bearbeitbar.', agRotFalta:'Drehbuch-Schritte ohne aufgenommenen Bildschirm: {0} (z. B. „{1}“)', agRotFora:'Aufgenommene Schritte, die nicht im Drehbuch stehen: {0}', agruparBtn:'Aufeinanderfolgende Bildschirme derselben App zu einem Schritt zusammenfassen', agruparFeito:'Dem vorigen Schritt zugeordnete Bildschirme (gleiche App): {0}.', agruparSemOcr:'Lesen Sie zuerst den Text der Bildschirme: er nennt den App-Namen.', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
       clickHint:'Klicken Sie auf das Bild, um es zu verwerfen oder zurückzuholen. Das Feld darunter ist Ihre Notiz zu diesem Schritt.',
       stepN:'Schritt {0}', notaPh:'Notiz zum Schritt',
       dropDupN:'Wiederholungen verwerfen ({0})',
@@ -6424,7 +6426,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       quiet0:'Toutes les captures ont de la parole dans le segment correspondant.',
       quietAudio:'Analyse de l’audio pour repérer les passages sans parole…',
       quietNone:'Il n’y a ni transcription ni audio exploitable pour repérer les silences.',
-      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', ocrTitulos:'{0} étapes ont reçu le nom de l’app (de la barre Fiori) comme titre — modifiable.', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
+      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', ocrTitulos:'{0} étapes ont reçu le nom de l’app (de la barre Fiori) comme titre — modifiable.', agRotFalta:'Étapes du script sans écran enregistré : {0} (ex. « {1} »)', agRotFora:'Étapes enregistrées absentes du script : {0}', agruparBtn:'Regrouper les écrans consécutifs d’une même app en une étape', agruparFeito:'Écrans rattachés à l’étape précédente (même app) : {0}.', agruparSemOcr:'Lisez d’abord le texte des écrans : c’est lui qui donne le nom de l’app.', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
       clickHint:'Cliquez sur l’image pour l’écarter ou la remettre. Le champ en dessous est votre note pour cette étape.',
       stepN:'Étape {0}', notaPh:'note de l’étape',
       dropDupN:'Écarter les doublons ({0})',
@@ -9563,7 +9565,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-9';
+  const VERSAO = '2026.12.03-11';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -18563,6 +18565,17 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     if (querNota && semNota) itens.push({ txt: t('agSemNota', semNota), ir: () => { const b = $('revisar'); if (b) b.click(); } });
     const errSem = kept.filter(f => f.tipo === 'defeito' && !(f.nota || '').trim()).length;
     if (errSem) itens.push({ txt: t('agErroSemNota', errSem), ir: () => { const b = $('revisar'); if (b) b.click(); } });
+    /* B106 — ROTEIRO × GRAVAÇÃO. Com roteiro colado, o que ficou sem tela e o
+       que foi gravado fora dele. Compara pelo título (o roteiro é o título). */
+    if (typeof roteiro !== 'undefined' && roteiro.length) {
+      const norm = x => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const titulos = new Set(passos.map(p => norm(p.quadros[0].nota)));
+      const falta = roteiro.filter(r => !titulos.has(norm(r)));
+      if (falta.length) itens.push({ txt: t('agRotFalta', falta.length, falta[0]), ir: () => irPara('thumbs', true) });
+      const doRot = new Set(roteiro.map(norm));
+      const fora = passos.filter(p => { const n2 = norm(p.quadros[0].nota); return n2 && !doRot.has(n2); }).length;
+      if (fora) itens.push({ txt: t('agRotFora', fora), ir: () => irPara('thumbs', true) });
+    }
     const pErros = kept.filter(f => f.sugErro && f.tipo !== 'defeito');
     if (pErros.length) itens.push({ txt: t('agErroSug', pErros.length), ir: () => abrirLente(frames.indexOf(pErros[0])) });
     let sens = 0; try { sens = alvosSensiveis().total || 0; } catch (e) {}
@@ -22253,6 +22266,24 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      por uma ação em lote. Ele continua podendo ser descartado com um clique na
      própria miniatura — fixar protege do automático, não da pessoa. Uma trava
      que a própria dona não consegue abrir é uma armadilha, não uma proteção. */
+  if ($('agruparApp')) $('agruparApp').onclick = () => {
+    const kept = frames.filter(f => f.keep);
+    if (!kept.some(f => f.palavras && f.palavras.length)) {
+      if ($('movMsg')) $('movMsg').textContent = t('agruparSemOcr'); return;
+    }
+    let n = 0, ant = '';
+    kept.forEach((f, i) => {
+      const tt = tituloDaTela(f);
+      /* Só junta quem não tem anotação própria: um título escrito é a pessoa
+         dizendo que ali começa um passo. */
+      if (i > 0 && tt && tt === ant && !f.junto && !((f.nota || '').trim() && !f.notaAuto)) {
+        f.junto = true; if (f.notaAuto) { f.nota = ''; f.notaAuto = false; } n++;
+      }
+      if (tt) ant = tt;
+    });
+    render();
+    if ($('movMsg')) $('movMsg').textContent = t('agruparFeito', n);
+  };
   if ($('tarjarCanto')) $('tarjarCanto').onclick = () => {
     const R0 = { x: 0.86, y: 0, w: 0.14, h: 0.07 };
     let n = 0;

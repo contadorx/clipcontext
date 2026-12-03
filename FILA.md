@@ -167,6 +167,21 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 106 — roteiro × gravação e telas do mesmo app *(03/12)*
+
+Com um roteiro colado, o "Antes de gerar" agora diz quais passos do roteiro
+ficaram **sem tela gravada** (com o primeiro como exemplo) e quantos passos
+gravados **não estão no roteiro**. A comparação é pelo título, ignorando
+maiúsculas e espaços, porque é o roteiro que dá o título ao passo. Sem
+roteiro, nenhum desses avisos aparece.
+
+Em "Organizar o conjunto", um botão novo, **"Juntar telas seguidas do mesmo
+app num passo"**, usa o nome do app lido na barra do Fiori (Build 105). Telas
+seguidas com o mesmo nome viram um passo só. A tela que tem anotação escrita
+pela pessoa continua começando um passo, e o título automático repetido sai
+da tela que foi juntada. Antes de o texto das telas ser lido, o botão explica
+que falta essa leitura. Régua: `b106.mjs` (nova, porta 8708).
+
 ### Bateria final dos Builds 102–105 *(03/12)*
 
 159 ok, 3 pulados (falta a gravação longa), 2 vermelhos, os dois de régua:
