@@ -1,0 +1,389 @@
+<title>Walkstamp mock Fiori</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a community site styled like an SAP Fiori launchpad, still warm
+   IDEA the Fiori launchpad + object page, with the product drawn inside it
+   PICTURE hero: a Fiori app window with the Walkstamp control bar floating over it and a PDF step peeking out; blog covers drawn as screen captures
+   COLOUR ground #f5f6f7, ink #1d2d3e, Fiori blue #0a6ed1 leading, soft #eaf1fb, green #107e3e for "pronto", donation rose #c0399f
+   TYPE system sans (no 72 font: style only, no trademark)
+   LAYOUT laptop: shell bar, hero split text/picture 45/55, launchpad tiles in groups, guides with covers; phone: stacked, picture under title */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f7,#12171c);--panel:light-dark(#ffffff,#1b232b);--ink:light-dark(#1d2d3e,#e6edf3);--muted:light-dark(#556b82,#9fb0c0);
+--line:light-dark(#d9dde2,#2c3843);--accent:light-dark(#0a6ed1,#4db1ff);--accentInk:light-dark(#0854a0,#8fd0ff);--soft:light-dark(#eaf1fb,#16324d);
+--ok:light-dark(#107e3e,#5ed38e);--rose:light-dark(#b3317f,#f08ccc);--roseSoft:light-dark(#fbeef6,#3a1d30);--shell:light-dark(#ffffff,#1b232b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.mockbar{background:#1d2d3e;color:#fff;font-size:13px}
+.mockbar .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.seg{display:flex;border:1px solid #5b7189;border-radius:8px;overflow:hidden}
+.seg a{color:#fff;padding:6px 14px;font-weight:600}.seg a[aria-current]{background:#0a6ed1}.seg a:hover{text-decoration:none;background:#2f4b66}
+.mockbar p{margin:0;color:#c6d3df;flex:1 1 300px}
+.shell{background:var(--shell);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.shell .in{display:flex;align-items:center;gap:22px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:19px}.brand:hover{text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#3b5bdb,#0a6ed1);display:grid;place-items:center}
+.brand small{font-weight:600;font-size:11px;color:var(--accentInk);background:var(--soft);border-radius:10px;padding:1px 8px}
+.nav{display:flex;gap:18px;font-size:14px}.nav a{color:var(--ink)}.nav a.on{color:var(--accent);box-shadow:inset 0 -3px var(--accent);padding-bottom:14px;margin-bottom:-17px}
+.shell .dir{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}.lng{color:var(--muted)}.lng b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--accent)}.btn.sm{padding:5px 12px;font-size:13px}
+.btn.rose{background:var(--rose);border-color:var(--rose)}
+.view{display:none}.view.on{display:block}
+section{padding-block:clamp(24px,3.5vw,44px)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px}
+h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600;color:var(--ok);background:light-dark(#e9f5ee,#173325);border-radius:12px;padding:3px 10px}
+.lead{font-size:17px;color:var(--muted);max-width:56ch;margin:0 0 20px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--panel),var(--bg));border-bottom:1px solid var(--line)}
+.heroG{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column}.facts b{font-size:20px}.facts span{font-size:13px;color:var(--muted)}
+.fig{position:relative;aspect-ratio:16/11}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+/* launchpad */
+.grp{font-size:15px;font-weight:700;margin:26px 0 10px;display:flex;gap:10px;align-items:baseline}.grp span{font-weight:400;font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;min-height:150px;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 1px 2px rgba(29,45,62,.06)}
+.tile:hover{text-decoration:none;border-color:var(--accent)}
+.tile b{font-size:15px;line-height:1.25}.tile span{font-size:13px;color:var(--muted);margin-top:4px}
+.tile .ft{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding-top:10px}
+.tile .ft svg{width:28px;height:28px;color:var(--accent)}.tile .kpi{font-size:22px;font-weight:300;color:var(--accent)}
+.tile.main{background:var(--accent);border-color:var(--accent);color:#fff}.tile.main span,.tile.main .kpi{color:#dbeeff}.tile.main .ft svg{color:#fff}
+.tile.wide{grid-column:span 2}
+/* guides */
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.cov{display:block;aspect-ratio:16/9;background:var(--soft)}.cov svg{width:100%;height:100%;display:block}
+.card div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}.card b{font-size:15px;line-height:1.3}
+.meta{font-size:12.5px;color:var(--muted);margin-top:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.news{list-style:none;margin:0;padding:0}.news li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:10px}.news li:first-child{border-top:0}
+.news i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-top:7px}
+.give{background:var(--roseSoft);border:1px solid color-mix(in srgb,var(--rose) 30%,transparent);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.give h3{margin:0 0 4px;font-size:18px}.give p{margin:0;color:var(--muted);font-size:14px}
+.qr{width:76px;height:76px;background:#fff;border-radius:8px;padding:6px}
+footer{border-top:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--muted)}
+footer .in{padding-block:18px;display:flex;flex-wrap:wrap;gap:8px 20px}footer p{flex-basis:100%;margin:6px 0 0}
+/* blog list */
+.phead{background:var(--panel);border-bottom:1px solid var(--line)}.phead .in{padding-block:18px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0}
+.phead h1{font-size:clamp(26px,3vw,34px);margin:6px 0 4px}.phead .sub{margin:0 0 14px;color:var(--muted)}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}
+.search{flex:1 1 240px;max-width:360px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.chip{border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-size:13px;color:var(--ink);background:var(--panel);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accentInk);font-weight:600}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);margin-bottom:16px}
+.feat:hover{text-decoration:none;border-color:var(--accent)}.feat .cov{aspect-ratio:auto;min-height:240px}
+.feat div{padding:22px 24px;display:flex;flex-direction:column;gap:10px}.feat .pill{align-self:flex-start}.feat h2{font-size:24px;line-height:1.2;margin:0}.feat p{margin:0;color:var(--muted)}
+.rows{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.row{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:16px;padding:14px 16px;border-top:1px solid var(--line);color:var(--ink);align-items:center}
+.row:first-child{border-top:0}.row:hover{background:var(--soft);text-decoration:none}
+.row .cov{border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.row b{font-size:16px;line-height:1.3;display:block;margin-bottom:4px}.row p{margin:0 0 8px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;border-radius:10px;padding:1px 9px;background:var(--soft);color:var(--accentInk)}
+.side{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+/* article */
+.ahead{background:var(--panel);border-bottom:1px solid var(--line)}.ahead .in{padding-block:18px 22px}
+.ahead .hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center;margin-top:6px}
+.ahead h1{max-width:22ch;margin:4px 0 10px}.ahead .lead{max-width:62ch;margin-bottom:16px}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:13.5px;color:var(--muted)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--accent);font-weight:700}
+.byline .who{display:flex;gap:10px;align-items:center;color:var(--ink)}.byline .who small{display:block;color:var(--muted)}
+.byline .act{margin-left:auto;display:flex;gap:8px}
+.hcov{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--soft)}.hcov svg{width:100%;height:100%;display:block}
+.abody{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.post{max-width:68ch;font-size:17px;line-height:1.7}.post h2{font-size:24px;margin:34px 0 10px}.post blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.aside{position:sticky;top:68px;display:flex;flex-direction:column;gap:14px}
+.toc{font-size:14px;list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}.toc li a{display:block;padding:5px 12px;color:var(--muted);margin-left:-2px;border-left:2px solid transparent}
+.toc li a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.mini h3{font-size:14px;margin:0 0 8px}.mini p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.rel{list-style:none;margin:0;padding:0}.rel li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.rel li:first-child{border-top:0}
+.rel .cov{border-radius:6px;overflow:hidden}
+.heart{font-size:13px;display:flex;gap:6px;align-items:center;color:var(--rose)}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0;font-size:14px}
+.note{max-width:1240px;margin:0 auto 18px;font-size:13px}
+.note div{border:1px dashed var(--accent);background:var(--soft);border-radius:10px;padding:10px 14px;color:var(--ink)}
+.note b{color:var(--accentInk)}
+@media(max-width:980px){.ahead .hg{grid-template-columns:1fr}.heroG{grid-template-columns:1fr}.split{grid-template-columns:1fr}.abody{grid-template-columns:1fr}.aside{position:static}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav{display:none}.feat{grid-template-columns:1fr}.feat .cov{min-height:0;aspect-ratio:16/9}.row{grid-template-columns:96px minmax(0,1fr)}.side{grid-column:2;text-align:left}.give{grid-template-columns:1fr}.qr{display:none}.tile.wide{grid-column:auto}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.shell .dir .lng{display:none}.row p{display:none}}
+</style>
+
+<div class="mockbar"><div class="in">
+  <nav class="seg" aria-label="Tela da mock"><a href="#home" data-v="home">Home</a><a href="#blog" data-v="blog">Lista do blog</a><a href="#artigo" data-v="artigo">Artigo</a></nav>
+  <p>Mock: textos reais do site e de um artigo publicado. As capas estão desenhadas aqui; no site, entra a imagem de capa de cada post.</p>
+</div></div>
+
+<header class="shell"><div class="in">
+  <a class="brand" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><rect x="2" y="2" width="12" height="8" rx="1.5"/><rect x="5" y="11.5" width="6" height="1.6" rx=".8"/></svg></i>Walkstamp <small>comunidade</small></a>
+  <nav class="nav"><a href="#home" data-n="home">Ferramenta</a><a href="#blog" data-n="blog">Guias e artigos</a><a href="#home">Ajuda</a><a href="#home">Apoiar</a></nav>
+  <div class="dir"><span class="lng"><b>PT</b> · EN · ES · DE · FR</span><a class="btn sm" href="#home">Abrir a ferramenta</a></div>
+</div></header>
+
+<!-- ============ HOME ============ -->
+<main class="view" id="v-home">
+<section class="hero"><div class="in heroG">
+  <div>
+    <span class="pill">● Ferramenta gratuita, feita pela comunidade</span>
+    <h1>Grave os passos da tela. Entregue a evidência em PDF.</h1>
+    <p class="lead">Para quem testa, documenta e treina em projetos SAP. A janelinha fica por cima do sistema, e cada clique em <b>Marcar</b> vira um passo com a hora exata.</p>
+    <div class="ctas"><a class="btn" href="#home">Abrir a ferramenta</a><a class="btn ghost" href="#blog">Ver guias por cenário</a></div>
+    <div class="facts"><div><b>Grátis</b><span>sem plano, sem conta</span></div><div><b>No navegador</b><span>o vídeo não sai do computador</span></div><div><b>5 idiomas</b><span>PT · EN · ES · DE · FR</span></div></div>
+  </div>
+  <div class="fig" aria-label="Ilustração: um app Fiori com a janelinha do Walkstamp por cima, e o PDF com o passo marcado"><svg id="heroSvg" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet"></svg></div>
+</div></section>
+
+<section><div class="in">
+  <div class="note"><div><b>O que muda:</b> os atalhos viram blocos de launchpad do Fiori (ícone, título, subtítulo, número no rodapé) e a ilustração volta à dobra, desenhando o produto de verdade em vez de um ícone.</div></div>
+  <p class="grp">Ferramenta <span>gravar, conferir e entregar</span></p>
+  <div class="tiles" id="t1"></div>
+  <p class="grp">Aprender <span>guias por cenário</span></p>
+  <div class="tiles" id="t2"></div>
+  <p class="grp">Comunidade <span>apoio e transparência</span></p>
+  <div class="tiles" id="t3"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in split">
+  <div><h2>Últimos guias</h2><div class="cards" id="ult"></div></div>
+  <div class="panel"><h2>Novidades da ferramenta</h2><ul class="news">
+    <li><i></i>Organizar os quadros fica junto do conferir: reduza os passos antes de revisar</li>
+    <li><i></i>Caso de teste em .csv, com o resultado esperado do roteiro</li>
+    <li><i></i>Diga “Marcar” ou “Deu erro” durante a gravação</li>
+    <li><i></i>Cortar a borda vazia de todas as telas</li></ul>
+    <p class="meta" style="margin:10px 0 0"><a href="#home">Todas as novidades →</a></p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in"><div class="give">
+  <svg class="qr" viewBox="0 0 21 21" id="qr1"></svg>
+  <div><h3>Apoie o projeto</h3><p>Um Pix de qualquer valor mantém a ferramenta no ar, gratuita e sem anúncios.</p></div>
+  <a class="btn rose" href="#home">Apoiar com Pix</a>
+</div></div></section>
+</main>
+
+<!-- ============ LISTA DO BLOG ============ -->
+<main class="view" id="v-blog">
+<div class="phead"><div class="in">
+  <p class="crumb"><a href="#home">Início</a> › Guias e artigos</p>
+  <h1>Guias e artigos</h1>
+  <p class="sub">Testes, auditoria, treinamento e reforma tributária, escritos por quem está no projeto.</p>
+  <div class="fbar">
+    <input class="search" type="search" id="busca" placeholder="Buscar nos guias" aria-label="Buscar nos guias">
+    <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <span class="count" id="conta"></span>
+  </div>
+</div></div>
+<section><div class="in">
+  <div class="note"><div><b>O que muda:</b> a lista continua sendo uma lista (busca, filtro, contagem), mas cada linha leva a capa do post. O mais recente abre em destaque, maior.</div></div>
+  <a class="feat" id="feat" href="#artigo"></a>
+  <div class="rows" id="rows"></div>
+</div></section>
+</main>
+
+<!-- ============ ARTIGO ============ -->
+<main class="view" id="v-artigo">
+<div class="ahead"><div class="in">
+  <p class="crumb"><a href="#home">Início</a> › <a href="#blog">Guias e artigos</a> › Evidência</p>
+  <div class="hg"><div>
+  <h1>O que o print perde: hora, ambiente, sequência e integridade</h1>
+  <p class="lead">Colar print no documento é rápido e quase sempre suficiente. O problema aparece meses depois, quando alguém pede a prova.</p>
+  <div class="byline">
+    <span class="who"><span class="av">W</span><span>Comunidade Walkstamp<small>19 de agosto de 2026 · 7 min de leitura</small></span></span>
+    <span class="tags"><span class="tag">evidência</span><span class="tag">qa</span><span class="tag">auditoria</span></span>
+  </div>
+  <p class="act" style="display:flex;gap:8px;margin:16px 0 0"><a class="btn ghost sm" href="#artigo">Also in English</a><a class="btn ghost sm" href="#artigo">Compartilhar</a></p>
+  </div>
+  <div class="hcov" id="capaArt"></div></div>
+</div></div>
+<section><div class="in">
+  <div class="note"><div><b>O que muda:</b> o começo vira cabeçalho de artigo (título, resumo, autor, data, leitura, tags) com a capa ao lado, no lugar da grade de atributos com botões. O menu lateral fica estreito e fixo: índice, um convite curto e os relacionados. A doação sai do menu e vira uma faixa inteira no fim do texto, onde cabe o QR do Pix.</div></div>
+  <div class="abody">
+    <article class="post">
+      <p>Semana passada eu perguntei a um key user, no meio do primeiro ciclo de testes de uma implantação de S/4HANA, como o time dele guardava a evidência do que estava sendo testado. A resposta foi tranquila:</p>
+      <blockquote>“Usamos IA para deixar todos os documentos de cenário prontos. São cerca de 800. É só tirar o print da tela e colocar na etapa correspondente.”</blockquote>
+      <p>Ele está certo. E é por isso que esse assunto é mais difícil do que parece. Rapidez e prova são coisas diferentes, e o print é rápido justamente porque não carrega quase nada junto.</p>
+      <h2 id="s1">Um print responde duas perguntas</h2>
+      <p>Numa evidência de teste, seis coisas precisam ficar respondidas sem depender da memória de ninguém: o que foi executado, onde, por quem, quando, como, e o que apareceu na tela. Um print colado no passo certo responde duas: <b>o quê</b> e <b>o que apareceu</b>.</p>
+      <h2 id="s2">Falta 1: a hora de relógio</h2>
+      <p>Um print não tem hora dentro dele. O arquivo tem data de criação, que some assim que a imagem é colada num documento, copiada para outro ou reenviada por e-mail. Sem hora, a resposta vira reconstrução.</p>
+      <h2 id="s3">Falta 2: o ambiente</h2>
+      <p>Essa é a primeira pergunta que um auditor faz: <b>isso é de qual ambiente?</b> Uma tela de QAS e uma de produção são visualmente idênticas na maioria dos sistemas.</p>
+      <div class="share"><b>Compartilhar:</b><a href="#artigo">LinkedIn</a><a href="#artigo">WhatsApp</a><a href="#artigo">E-mail</a><a href="#artigo">Copiar link</a></div>
+      <div class="give">
+        <svg class="qr" viewBox="0 0 21 21" id="qr2"></svg>
+        <div><h3>Este guia foi útil?</h3><p>O Walkstamp é gratuito e feito pela comunidade. Um Pix de qualquer valor mantém a ferramenta e os guias no ar.</p></div>
+        <a class="btn rose" href="#artigo">Apoiar com Pix</a>
+      </div>
+    </article>
+    <aside class="aside">
+      <div><p class="grp" style="margin:0 0 8px">Nesta página</p>
+        <ul class="toc"><li><a class="on" href="#s1">Um print responde duas perguntas</a></li><li><a href="#s2">Falta 1: a hora de relógio</a></li><li><a href="#s3">Falta 2: o ambiente</a></li><li><a href="#s3">Falta 3: a sequência</a></li><li><a href="#s3">Falta 4: a integridade</a></li></ul></div>
+      <div class="mini"><h3>Grave a evidência com hora</h3><p>Cada passo sai com a hora exata e o hash da imagem.</p><a class="btn sm" href="#home">Abrir a ferramenta</a></div>
+      <div class="mini"><h3>Relacionados</h3><ul class="rel" id="rel"></ul></div>
+      <a class="heart" href="#artigo">♥ Apoiar o projeto</a>
+    </aside>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <a href="#home">Ferramenta</a><a href="#blog">Guias e artigos</a><a href="#home">Ajuda</a><a href="#home">Apoiar</a><a href="#home">Segurança</a><a href="#home">Privacidade</a><a href="#home">Termos</a>
+  <p>Projeto independente da comunidade, sem vínculo com a SAP SE. SAP, S/4HANA e Fiori são marcas da SAP SE.</p>
+</div></footer>
+
+<script>
+{
+const POSTS = [
+  { t: 'Três horas montando massa, oito minutos testando', r: 'A maioria dos casos de teste em projeto de ERP é roteiro, não cenário. Roteiro é instrução; cenário é condição.', tg: ['qa','evidência','sap'], d: '28 ago', m: 6, c: 0 },
+  { t: '"Passou, mas tem uma coisa estranha aqui"', r: 'O roteiro pergunta se passou. O key user sabe responder se está certo. São perguntas diferentes.', tg: ['qa','evidência','sap'], d: '29 ago', m: 5, c: 1 },
+  { t: 'O defeito que ninguém consegue reproduzir', r: 'O relato descreve o resultado. A reprodução exige a entrada. É por isso que metade dos chamados volta.', tg: ['qa'], d: '28 ago', m: 6, c: 2 },
+  { t: 'SolMan até 2027, Cloud ALM depois. E a evidência do teste, fica onde?', r: 'A migração resolve orquestração, rastreabilidade e interface. Ela não resolve quem produz a prova.', tg: ['evidência','qa','sap'], d: '22 ago', m: 8, c: 3 },
+  { t: 'O motor novo no chassi velho: por que a IA ainda não aparece na produtividade', r: 'A fábrica levou quarenta anos para aproveitar o motor elétrico. O atraso não foi do motor.', tg: ['ia'], d: '21 ago', m: 9, c: 4 },
+  { t: 'O filtro que não chegou: testar IBS e CBS sem rede', r: 'A nota continua sendo autorizada mesmo com o cálculo errado. "Passou na Sefaz" não é critério de aceite.', tg: ['evidência','qa','sap'], d: '20 ago', m: 7, c: 5 },
+  { t: 'O que o print perde: hora, ambiente, sequência e integridade', r: 'Colar print no documento é rápido e quase sempre suficiente. O problema aparece meses depois.', tg: ['evidência','qa','auditoria'], d: '19 ago', m: 7, c: 6 },
+  { t: 'A evidência que o auditor aceita, e a que ele devolve', r: 'Seis perguntas que separam uma prova de teste de um punhado de prints.', tg: ['auditoria','evidência'], d: '18 ago', m: 8, c: 7 }
+];
+const HUES = ['#0a6ed1','#107e3e','#c35500','#5d36ff','#1d2d3e','#bb0000','#0a6ed1','#7b4fb8'];
+/* A capa: uma tela capturada, desenhada. Cada post tem a sua cor e um detalhe
+   (tabela, erro, gráfico) para as linhas não ficarem iguais. */
+function capa(i, mode){
+  const h = HUES[i % HUES.length], k = i % 4;
+  let body = '';
+  if (k === 0) for (let r = 0; r < 5; r++) body += `<rect x="40" y="${78+r*22}" width="240" height="14" rx="3" fill="${r===2?h:'#d9dde2'}" opacity="${r===2?.35:1}"/>`;
+  if (k === 1) body = `<rect x="40" y="80" width="240" height="96" rx="6" fill="#fff" stroke="#bb0000" stroke-width="2"/><circle cx="64" cy="104" r="10" fill="#bb0000"/><rect x="84" y="98" width="150" height="10" rx="3" fill="#bb0000" opacity=".6"/><rect x="60" y="130" width="200" height="8" rx="3" fill="#d9dde2"/><rect x="60" y="146" width="160" height="8" rx="3" fill="#d9dde2"/>`;
+  if (k === 2) for (let b = 0; b < 7; b++) { const hh = 20 + ((b*37+i*11)%70); body += `<rect x="${48+b*32}" y="${180-hh}" width="20" height="${hh}" rx="3" fill="${b===4?h:'#c7d3df'}"/>`; }
+  if (k === 3) body = `<circle cx="110" cy="130" r="44" fill="none" stroke="#d9dde2" stroke-width="18"/><circle cx="110" cy="130" r="44" fill="none" stroke="${h}" stroke-width="18" stroke-dasharray="190 400" transform="rotate(-90 110 130)"/><rect x="180" y="100" width="100" height="10" rx="3" fill="#c7d3df"/><rect x="180" y="120" width="80" height="10" rx="3" fill="#c7d3df"/><rect x="180" y="140" width="90" height="10" rx="3" fill="${h}" opacity=".5"/>`;
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="320" height="180" fill="${h}" opacity=".12"/><rect x="24" y="20" width="272" height="180" rx="8" fill="#fff"/>
+    <rect x="24" y="20" width="272" height="26" rx="8" fill="#fff"/><rect x="24" y="44" width="272" height="1" fill="#d9dde2"/>
+    <rect x="34" y="28" width="12" height="10" rx="2" fill="${h}"/><rect x="54" y="30" width="70" height="6" rx="3" fill="#1d2d3e" opacity=".7"/>
+    <circle cx="282" cy="33" r="6" fill="#d9dde2"/><rect x="40" y="54" width="120" height="10" rx="3" fill="#1d2d3e" opacity=".75"/>${body}
+    <rect x="${180 - (i%3)*20}" y="${60 + (i%2)*30}" width="70" height="26" rx="4" fill="none" stroke="#e9730c" stroke-width="2.5"/>
+    <circle cx="${180 - (i%3)*20}" cy="${60 + (i%2)*30}" r="9" fill="#e9730c"/><text x="${180 - (i%3)*20}" y="${64 + (i%2)*30}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">${(i%5)+1}</text></svg>`;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tagsH = tg => `<span class="tags">${tg.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</span>`;
+
+/* ---- ícones dos blocos (traço simples, estilo Fiori, desenhados aqui) ---- */
+const IC = {
+  play:'<path d="M8 5v14l11-7z" fill="currentColor"/>', check:'<path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+  list:'<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.2"/>', hash:'<path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17" stroke="currentColor" stroke-width="2"/>',
+  link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1" fill="none" stroke="currentColor" stroke-width="2"/>',
+  book:'<path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6" fill="none" stroke="currentColor" stroke-width="2"/>', help:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"/>',
+  rec:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>', pen:'<path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>', ai:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/>',
+  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/>', lock:'<rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>',
+  cmp:'<path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2"/>', shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2"/>'
+};
+const tile = (x) => `<a class="tile${x.c ? ' ' + x.c : ''}" href="#home"><b>${esc(x.t)}</b><span>${esc(x.s)}</span><span class="ft"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x.i]}</svg>${x.k ? `<span class="kpi">${esc(x.k)}</span>` : ''}</span></a>`;
+document.getElementById('t1').innerHTML = [
+  { t:'Abrir a ferramenta', s:'Janelinha por cima do sistema, um passo por clique', i:'play', c:'main wide', k:'Grátis' },
+  { t:'Evidência de teste', s:'Hora de relógio, caso e resultado em cada passo', i:'check' },
+  { t:'Instrução de trabalho', s:'O passo a passo, com a anotação como título', i:'list' },
+  { t:'Conferir evidência', s:'Confira o SHA-256 das imagens do .zip ou do .json', i:'hash' },
+  { t:'Link para o seu sistema de teste', s:'Abre a ferramenta com o caso já preenchido', i:'link' }].map(tile).join('');
+document.getElementById('t2').innerHTML = [
+  { t:'Guias e artigos', s:'Testes, auditoria, treinamento e reforma tributária', i:'book', k: String(POSTS.length) },
+  { t:'Ajuda', s:'Respostas curtas, da primeira gravação ao PDF', i:'help' },
+  { t:'Substituto do Steps Recorder', s:'Para quem usava o gravador de passos do Windows', i:'rec' },
+  { t:'Ata de reunião', s:'Decisões e falas de uma reunião gravada', i:'pen' },
+  { t:'Teste de usabilidade', s:'Tarefas, falas e o caminho de quem testou', i:'eye' },
+  { t:'Contexto para IA', s:'O documento que se entrega a uma IA', i:'ai' }].map(tile).join('');
+document.getElementById('t3').innerHTML = [
+  { t:'Apoiar o projeto', s:'Um Pix de qualquer valor mantém a ferramenta no ar', i:'heart' },
+  { t:'Segurança', s:'O que sai da sua máquina, e o que não temos', i:'shield' },
+  { t:'Comparativo', s:'O que cada alternativa faz, inclusive onde ela ganha', i:'cmp' },
+  { t:'Privacidade', s:'Sem conta e sem servidor de processamento', i:'lock' }].map(tile).join('');
+
+document.getElementById('ult').innerHTML = POSTS.slice(0, 3).map(p =>
+  `<a class="card" href="#artigo"><span class="cov">${capa(p.c)}</span><div><b>${esc(p.t)}</b>${tagsH(p.tg)}<span class="meta">${p.d} · ${p.m} min</span></div></a>`).join('');
+
+/* ---- lista do blog, com filtro e busca de verdade ---- */
+const TAGS = ['todos','evidência','qa','sap','auditoria','ia'];
+let filtro = 'todos', busca = '';
+document.getElementById('chips').innerHTML = TAGS.map(x => `<button class="chip" data-t="${x}" aria-pressed="${x==='todos'}">${x === 'todos' ? 'Todos' : esc(x)}</button>`).join('');
+function pintarLista(){
+  const q = busca.toLowerCase();
+  const vis = POSTS.filter(p => (filtro === 'todos' || p.tg.includes(filtro)) && (!q || (p.t + ' ' + p.r).toLowerCase().includes(q)));
+  const f = vis[0];
+  const feat = document.getElementById('feat');
+  feat.hidden = !f;
+  if (f) feat.innerHTML = `<span class="cov">${capa(f.c)}</span><div><span class="pill">Mais recente</span><h2>${esc(f.t)}</h2><p>${esc(f.r)}</p>${tagsH(f.tg)}<span class="meta">${f.d} de 2026 · ${f.m} min de leitura</span></div>`;
+  document.getElementById('rows').innerHTML = vis.slice(1).map(p =>
+    `<a class="row" href="#artigo"><span class="cov">${capa(p.c)}</span><span><b>${esc(p.t)}</b><p>${esc(p.r)}</p>${tagsH(p.tg)}</span><span class="side">${p.d}<br>${p.m} min</span></a>`).join('')
+    || (f ? '' : '<p style="padding:16px;margin:0">Nenhum guia com esse filtro.</p>');
+  document.getElementById('conta').textContent = vis.length + (vis.length === 1 ? ' artigo' : ' artigos');
+}
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filtro = b.dataset.t;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  pintarLista();
+});
+document.getElementById('busca').addEventListener('input', e => { busca = e.target.value; pintarLista(); });
+pintarLista();
+
+document.getElementById('capaArt').innerHTML = capa(6);
+document.getElementById('rel').innerHTML = [7, 3, 0].map(i => POSTS[i]).map(p =>
+  `<li><span class="cov">${capa(p.c)}</span><a href="#artigo">${esc(p.t)}</a></li>`).join('');
+
+/* ---- QR do Pix (padrão ilustrativo, não é uma chave) ---- */
+function qr(id){
+  let s = 7, out = '<rect width="21" height="21" fill="#fff"/>';
+  const fin = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#1d2d3e"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#1d2d3e"/>`;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+    s = s * 16807 % 2147483647; if (s % 3 === 0) out += `<rect x="${x}" y="${y}" width="1" height="1" fill="#1d2d3e"/>`;
+  }
+  document.getElementById(id).innerHTML = out + fin(0, 0) + fin(14, 0) + fin(0, 14);
+}
+qr('qr1'); qr('qr2');
+
+/* ---- a ilustração da dobra: um app Fiori, a janelinha e o passo no PDF ---- */
+document.getElementById('heroSvg').innerHTML = `
+  <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eaf1fb"/><stop offset="1" stop-color="#d6e6f8"/></linearGradient></defs>
+  <rect x="10" y="20" width="520" height="360" rx="14" fill="url(#g1)"/>
+  <rect x="30" y="40" width="480" height="320" rx="10" fill="#fff" stroke="#d9dde2"/>
+  <rect x="30" y="40" width="480" height="40" rx="10" fill="#fff"/><rect x="30" y="79" width="480" height="1" fill="#d9dde2"/>
+  <rect x="44" y="51" width="22" height="18" rx="3" fill="#0a6ed1"/><rect x="76" y="56" width="120" height="8" rx="4" fill="#1d2d3e" opacity=".8"/>
+  <circle cx="488" cy="60" r="10" fill="#eaf1fb"/><text x="488" y="64" font-size="10" text-anchor="middle" fill="#0a6ed1" font-family="sans-serif" font-weight="700">LP</text>
+  <text x="48" y="108" font-size="16" font-weight="700" fill="#1d2d3e" font-family="sans-serif">Gerenciar pedidos de compra</text>
+  <rect x="48" y="122" width="110" height="26" rx="6" fill="#f5f6f7" stroke="#d9dde2"/><rect x="166" y="122" width="110" height="26" rx="6" fill="#f5f6f7" stroke="#d9dde2"/>
+  <rect x="404" y="122" width="88" height="26" rx="6" fill="#0a6ed1"/><text x="448" y="139" font-size="11" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="600">Criar</text>
+  ${[0,1,2,3,4].map(r => `<rect x="48" y="${164+r*32}" width="444" height="30" fill="${r===2?'#eaf1fb':'#fff'}"/><rect x="48" y="${193+r*32}" width="444" height="1" fill="#eef1f4"/>
+    <rect x="60" y="${175+r*32}" width="80" height="8" rx="4" fill="#556b82" opacity=".55"/><rect x="170" y="${175+r*32}" width="120" height="8" rx="4" fill="#556b82" opacity=".35"/>
+    <rect x="330" y="${173+r*32}" width="58" height="12" rx="6" fill="${r===1?'#fde7e9':'#e9f5ee'}"/><rect x="430" y="${175+r*32}" width="48" height="8" rx="4" fill="#1d2d3e" opacity=".5"/>`).join('')}
+  <rect x="44" y="225" width="452" height="34" rx="5" fill="none" stroke="#e9730c" stroke-width="3"/>
+  <circle cx="44" cy="225" r="12" fill="#e9730c"/><text x="44" y="230" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">3</text>
+  <g transform="translate(250 312)">
+    <rect width="250" height="44" rx="22" fill="#1d2d3e"/><circle cx="24" cy="22" r="7" fill="#e0372d"/>
+    <text x="40" y="27" font-size="13" fill="#fff" font-family="sans-serif" font-weight="600">02:14</text>
+    <rect x="86" y="9" width="72" height="26" rx="13" fill="#0a6ed1"/><text x="122" y="26" font-size="12" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">Marcar</text>
+    <rect x="164" y="9" width="44" height="26" rx="13" fill="#3a4d61"/><text x="186" y="26" font-size="12" text-anchor="middle" fill="#fff" font-family="sans-serif">Erro</text>
+    <rect x="214" y="13" width="6" height="18" rx="2" fill="#fff"/><rect x="224" y="13" width="6" height="18" rx="2" fill="#fff"/></g>
+  <g transform="translate(470 150) rotate(4)">
+    <rect width="158" height="210" rx="8" fill="#fff" stroke="#d9dde2"/><rect x="0" y="0" width="158" height="6" rx="3" fill="#107e3e"/>
+    <text x="14" y="30" font-size="12" font-weight="700" fill="#1d2d3e" font-family="sans-serif">Passo 3</text>
+    <text x="14" y="46" font-size="10.5" fill="#556b82" font-family="sans-serif">14:32:05 · QAS 100</text>
+    <rect x="14" y="56" width="130" height="74" rx="4" fill="#eaf1fb"/><rect x="22" y="84" width="114" height="16" rx="3" fill="none" stroke="#e9730c" stroke-width="2"/>
+    <rect x="14" y="142" width="120" height="7" rx="3" fill="#c7d3df"/><rect x="14" y="156" width="96" height="7" rx="3" fill="#c7d3df"/>
+    <text x="14" y="190" font-size="9.5" fill="#107e3e" font-family="sans-serif" font-weight="700">✓ SHA-256 conferido</text></g>`;
+
+/* ---- as três telas da mock, pelo endereço (#home, #blog, #artigo) ---- */
+function mostrar(){
+  const v = (location.hash || '#home').slice(1);
+  const alvo = ['home','blog','artigo'].includes(v) ? v : (['s1','s2','s3'].includes(v) ? 'artigo' : 'home');
+  document.querySelectorAll('.view').forEach(m => m.classList.toggle('on', m.id === 'v-' + alvo));
+  document.querySelectorAll('.seg a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === alvo));
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.n === (alvo === 'artigo' ? 'blog' : alvo)));
+  if (['home','blog','artigo'].includes(v)) window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostrar); mostrar();
+}
+</script>
