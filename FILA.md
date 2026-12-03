@@ -185,6 +185,11 @@ faz:
 
 Régua: `b130.mjs` (nova, porta 8729).
 
+Ajuste do mesmo dia: pedido o link direto para a opção. Testado no Chrome 158:
+um link `chrome://` numa página não abre (nem na mesma aba, nem em aba nova,
+nem por código) — trava do próprio Chrome. O passo 1 passou a dizer as teclas:
+"Clique em Copiar o endereço e aperte Cmd+L, Cmd+V e Enter".
+
 ### Build 129 — só as telas que eu marcar *(03/12)*
 
 Pedido: "dar opção somente de telas marcadas no início, e na revisão, que fica

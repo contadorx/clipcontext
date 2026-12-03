@@ -40,7 +40,7 @@ try {
   await mac.locator('#pipMacCopiar').click(); await mac.waitForTimeout(200);
   const cop = await mac.evaluate(() => navigator.clipboard.readText()).catch(() => '');
   ok('"Copiar o endereço" copia de verdade', cop === 'chrome://flags/#exclude-pip-from-screen-capture', cop);
-  ok('e diz que copiou', /Copiado/.test(await mac.locator('#pipMacMsg').textContent()));
+  ok('e diz que copiou, com as teclas', /Copiado.*Cmd\+L, Cmd\+V e Enter/.test(await mac.locator('#pipMacMsg').textContent()));
   ok('os passos dizem Enabled e Relaunch', /Enabled/.test(await mac.locator('#pipMac').textContent()) && /Relaunch/.test(await mac.locator('#pipMac').textContent()));
   await mac.locator('#pipMacFeito').click(); await mac.waitForTimeout(150);
   ok('"Já liguei" tira o aviso', await mac.locator('#pipMac').isHidden());
