@@ -26,6 +26,7 @@ const srv = http.createServer((q, r) => {
   let arq = null;
   if (u === '/') { r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return r.end(html); }
   if (u === '/js/blog.js') arq = path.join(RAIZ_WS, 'wordpress/tema/js/blog.js');
+  else if (u === '/tema/style.css') arq = path.join(RAIZ_WS, 'wordpress/tema/style.css');
   else arq = path.join(RAIZ_WS, 'public', u);
   if (!arq.startsWith(RAIZ_WS) || !fs.existsSync(arq)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq)] || 'application/octet-stream' }); r.end(fs.readFileSync(arq));

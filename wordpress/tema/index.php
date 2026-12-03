@@ -90,46 +90,70 @@ if (is_singular('page')) {
             return '<h2' . $attrs . '>' . $m[2] . '</h2>';
         }, $corpo);
         $app = home_url('/app/' . ($en ? '?lang=en' : ''));
+        // ---- B114: o artigo como artigo (mock Fiori aprovado em 03/12) ----
+        // O começo deixa de ser uma ficha de atributos com botões: é o
+        // cabeçalho de um texto — trilha, título, resumo, quem escreve, data,
+        // leitura e temas —, com a capa AO LADO. A lateral fica estreita e fixa:
+        // índice, um convite curto e os relacionados com miniatura. A doação sai
+        // da lateral (onde não cabia) e vira uma faixa inteira no fim do texto,
+        // com o QR do Pix quando a chave está configurada.
+        $q2 = $en ? array('On this page', 'Was this guide useful?', 'Walkstamp is free and made by the community. A contribution of any amount keeps the tool and the guides online.',
+                          'Support the project', 'Share', 'Walkstamp community', 'min read', 'Also in Portuguese', 'Record the evidence with the time',
+                          'Each step comes out with the exact time and the image hash.')
+                    : array('Nesta página', 'Este guia foi útil?', 'O Walkstamp é gratuito e feito pela comunidade. Um Pix de qualquer valor mantém a ferramenta e os guias no ar.',
+                          'Apoiar com Pix', 'Compartilhar', 'Comunidade Walkstamp', 'min de leitura', 'Also in English', 'Grave a evidência com hora',
+                          'Cada passo sai com a hora exata e o hash da imagem.');
+        $ap = home_url($en ? '/en/support' : '/apoiar');
         echo '<div class="wrap artigo">';
-        echo '<div class="oph"><p class="crumb"><a href="' . esc_url(home_url($en ? '/en' : '/')) . '">' . esc_html($r[0]) . '</a> › <a href="' .
-             esc_url(ws_blog_url($L)) . '">' . esc_html($r[1]) . '</a></p>';
-        echo '<h1>' . esc_html(get_the_title()) . '</h1><div class="attrs">';
-        if ($tags) {
-            echo '<div><span>' . esc_html($r[2]) . '</span>';
-            foreach ($tags as $t) echo '<a href="' . esc_url(get_term_link($t)) . '" class="tagChip">' . esc_html($t->name) . '</a> ';
-            echo '</div>';
-        }
-        echo '<div><span>' . esc_html($r[3]) . '</span>' . ws_minutos($p) . ' ' . esc_html($r[13]) . '</div>';
-        echo '<div><span>' . esc_html($r[4]) . '</span>' . ws_data($p) . '</div>';
-        if ($par) echo '<div><span>' . ($en ? 'Also in' : 'Também em') . '</span><a href="' . esc_url($par) . '">' . ($en ? 'Português' : 'English') . '</a></div>';
-        echo '</div><p class="acts"><a class="btn" href="' . esc_url($app) . '">' . esc_html($r[5]) . '</a> <a class="btn ghost" href="' .
-             esc_url(ws_blog_url($L)) . '">' . esc_html($r[6]) . '</a></p></div>';
-        if (count($secoes) >= 2) {
-            echo '<nav class="anchor" aria-label="' . esc_attr($r[12]) . '">';
-            foreach ($secoes as $sx) echo '<a href="#' . esc_attr($sx[0]) . '">' . esc_html($sx[1]) . '</a>';
-            echo '</nav>';
-        }
-        echo '<div class="secs"><article class="post">';
+        echo '<div class="aCab"><p class="crumb"><a href="' . esc_url(home_url($en ? '/en' : '/')) . '">' . esc_html($r[0]) . '</a> › <a href="' .
+             esc_url(ws_blog_url($L)) . '">' . esc_html($r[1]) . '</a>' . ($tags ? ' › <a href="' . esc_url(get_term_link($tags[0])) . '">' . esc_html($tags[0]->name) . '</a>' : '') . '</p>';
+        echo '<div class="aCabG' . ($capa ? '' : ' semCapa') . '"><div class="aCabTx"><h1>' . esc_html(get_the_title()) . '</h1>';
         if ($p->post_excerpt) echo '<p class="lead">' . esc_html($p->post_excerpt) . '</p>';
-        if ($capa) echo '<img class="postCapa" src="' . esc_url($capa) . '" alt="">';
+        echo '<div class="aByline"><span class="aQuem"><span class="aAv" aria-hidden="true">W</span><span>' . esc_html($q2[5]) .
+             '<small>' . ws_data($p) . ' · ' . ws_minutos($p) . ' ' . esc_html($q2[6]) . '</small></span></span>';
+        if ($tags) {
+            echo '<span class="aTags" aria-label="' . esc_attr($r[2]) . '">';
+            foreach ($tags as $t) echo '<a href="' . esc_url(get_term_link($t)) . '" class="tagChip">' . esc_html($t->name) . '</a>';
+            echo '</span>';
+        }
+        echo '</div><p class="acts">';
+        if ($par) echo '<a class="btn ghost sm" href="' . esc_url($par) . '" hreflang="' . ($en ? 'pt-BR' : 'en') . '">' . esc_html($q2[7]) . '</a> ';
+        echo '<a class="btn ghost sm" href="#partilhar">' . esc_html($q2[4]) . '</a></p></div>';
+        if ($capa) echo '<img class="aCapa" src="' . esc_url($capa) . '" alt="">';
+        echo '</div></div>';
+        echo '<div class="secs"><article class="post">';
         echo '<div class="postCorpo">' . $corpo . '</div>';
-        echo strtr(ws_txt('partilhar'), array(
+        echo '<div id="partilhar">' . strtr(ws_txt('partilhar'), array(
             '%URLENC%' => rawurlencode($url), '%URL%' => esc_url($url),
             '%TITULOENC%' => rawurlencode(get_the_title()),
-        ));
+        )) . '</div>';
+        $pix = function_exists('ws_pix_dados') ? ws_pix_dados() : null;
+        echo '<div class="apoioFaixa aApoio"' . ($pix ? ' data-pix="' . esc_attr($pix['codigo']) . '"' : '') . '>';
+        echo $pix ? '<div class="pixQr" role="img" aria-label="' . esc_attr($en ? 'Pix QR code' : 'QR Code do Pix') . '"></div>'
+                  : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></svg>';
+        echo '<div><h2>' . esc_html($q2[1]) . '</h2><p>' . esc_html($q2[2]) . '</p></div>';
+        echo '<a class="btn btnApoio" href="' . esc_url($ap) . '">' . esc_html($q2[3]) . '</a></div>';
         echo '</article><aside class="lado">';
-        echo '<div class="ladoCx"><h2>' . esc_html($r[7]) . '</h2><p>' . esc_html($r[8]) . '</p><a class="btn" href="' . esc_url($app) . '">' . esc_html($r[5]) . '</a></div>';
+        if (count($secoes) >= 2) {
+            echo '<nav class="aIndice" aria-label="' . esc_attr($q2[0]) . '"><p class="aIndTit">' . esc_html($q2[0]) . '</p><ul>';
+            foreach ($secoes as $sx) echo '<li><a href="#' . esc_attr($sx[0]) . '">' . esc_html($sx[1]) . '</a></li>';
+            echo '</ul></nav>';
+        }
+        echo '<div class="ladoCx"><h2>' . esc_html($q2[8]) . '</h2><p>' . esc_html($q2[9]) . '</p><a class="btn sm" href="' . esc_url($app) . '">' . esc_html($r[5]) . '</a></div>';
         $rel = $tags ? get_posts(array('tag_id' => $tags[0]->term_id, 'post__not_in' => array($p->ID), 'numberposts' => 4,
                                        'meta_query' => array(array('key' => '_ws_lang', 'value' => $L)))) : array();
         if (!$rel && $tags) $rel = get_posts(array('tag_id' => $tags[0]->term_id, 'post__not_in' => array($p->ID), 'numberposts' => 4));
         $rel = array_values(array_filter($rel, function ($q) use ($L) { return ws_lang_do_post($q) === $L; }));
         if ($rel) {
-            echo '<div class="ladoCx"><h2>' . esc_html($r[9]) . '</h2><ul>';
-            foreach (array_slice($rel, 0, 3) as $q) echo '<li><a href="' . esc_url(get_permalink($q)) . '">' . esc_html(get_the_title($q)) . '</a> <span class="muted">' . ws_minutos($q) . ' ' . esc_html($r[13]) . '</span></li>';
+            echo '<div class="ladoCx"><h2>' . esc_html($r[9]) . '</h2><ul class="aRel">';
+            foreach (array_slice($rel, 0, 3) as $q) {
+                $c2 = ws_capa($q);
+                echo '<li><span class="aRelCapa">' . ($c2 ? '<img src="' . esc_url($c2) . '" alt="" loading="lazy">' : '') . '</span><a href="' .
+                     esc_url(get_permalink($q)) . '">' . esc_html(get_the_title($q)) . '</a></li>';
+            }
             echo '</ul></div>';
         }
-        $ap = home_url($en ? '/en/support' : '/apoiar');
-        echo '<div class="ladoCx"><h2>' . esc_html($r[10]) . '</h2><p>' . esc_html($r[11]) . '</p><a href="' . esc_url($ap) . '">' . esc_html($r[10]) . ' →</a></div>';
+        echo '<a class="aCoracao" href="' . esc_url($ap) . '">♥ ' . esc_html($r[10]) . '</a>';
         echo '</aside></div></div>';
         echo '</div></section></main>';
     }

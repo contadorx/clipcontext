@@ -167,6 +167,39 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 114 — o artigo como artigo *(03/12)*
+
+O relato: "a parte inicial fica esquisita, e no menu lateral não cabe a
+chamada de doação". No tema do WordPress:
+- **O começo** deixa de ser uma ficha de atributos com botões. Vira o
+  cabeçalho de um texto: trilha (com o primeiro tema), título, resumo, quem
+  escreve ("Comunidade Walkstamp"), data, leitura e temas. Abaixo, "Também em"
+  (quando há a outra língua) e "Compartilhar", que leva aos botões do fim. A
+  **capa fica ao lado do título**; no telefone, acima dele. O resumo não se
+  repete mais no corpo, e a barra horizontal de seções saiu.
+- **A lateral** fica estreita (270 px) e fixa durante a rolagem:
+  - "Nesta página", o índice das seções, com a seção que está na tela marcada
+    pelo `js/artigo.js` novo;
+  - o convite para a ferramenta;
+  - os relacionados com miniatura;
+  - só um link "♥ Apoiar o projeto".
+- **A doação** sai da lateral e vira uma faixa inteira no fim do texto,
+  "Este guia foi útil?", depois do compartilhar. Quando a chave Pix está
+  configurada no tema, a faixa traz o **QR do Pix**, desenhado pelo mesmo
+  `pix.js` da página de apoio. Sem a chave, aparece um coração. O botão leva à
+  página de apoio.
+- **Estilo:**
+  - Os temas (`.tagChip`) ganharam estilo; eles nunca tiveram nenhum.
+  - O `nav a{white-space:nowrap}` do menu fazia o índice estourar a largura no
+    telefone; o índice agora quebra a linha.
+  - As regras da ficha antiga (`.oph`, `.attrs`, `.anchor`) saíram da folha.
+- Tema **1.8**.
+
+Régua: `b114.mjs` (nova, porta 8714), com o arnês `_wptema.php`, que agora
+carrega também o `style.css` do tema e simula a chave Pix com `WS_PIX=1`.
+Ela cobre o cabeçalho, a capa ao lado e acima, a lateral, a faixa com e sem
+Pix, o índice que acompanha a leitura, o telefone e o inglês.
+
 ### Build 113 — a lista do blog com a capa *(03/12)*
 
 No tema do WordPress, a lista de guias deixou de ser uma tabela. Continua

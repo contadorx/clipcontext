@@ -33,8 +33,14 @@ $FILA = $MODO === 'post' ? array_values(array_filter($POSTS, function ($p) use (
 $ATUAL = null;
 
 function ws_lang() { global $LANG; return $LANG; }
-function wp_head() { echo '<link rel="stylesheet" href="/site.css">'; }
-function wp_footer() { echo '<script src="/js/blog.js"></script>'; }
+function wp_head() { echo '<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/tema/style.css">'; }
+function wp_footer() {
+    global $MODO;
+    if ($MODO === 'lista') echo '<script src="/js/blog.js"></script>';
+    else { echo '<script src="/js/artigo.js"></script>'; if (ws_pix_dados()) echo '<script src="/js/qrcode.js"></script><script src="/js/pix.js"></script>'; }
+}
+/* O Pix só existe com a chave configurada; WS_PIX=1 simula a chave. */
+function ws_pix_dados() { return getenv('WS_PIX') ? array('chave' => 'teste@exemplo.com', 'nome' => 'WALKSTAMP', 'cidade' => 'SAO PAULO', 'codigo' => '00020126360014BR.GOV.BCB.PIX0114teste@exemplo.com5204000053039865802BR5909WALKSTAMP6009SAO PAULO62070503***6304ABCD') : null; }
 function ws_cabecalho() { echo '<header><div class="wrap"><a class="brand" href="/">Walkstamp</a></div></header>'; }
 function ws_rodape() { echo '<footer><div class="wrap">rodapé</div></footer>'; }
 function is_singular($t = null) { global $MODO; return $MODO === 'post' && ($t === null || $t === 'post'); }
