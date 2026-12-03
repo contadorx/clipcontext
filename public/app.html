@@ -9575,7 +9575,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-20';
+  const VERSAO = '2026.12.03-22';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -10747,20 +10747,23 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        telas dentro de uma fita de 44px seria o desenho errado de uma pergunta
        que ninguém faz. O gesto é o `marcar` de sempre: mesma captura, mesmo
        título do roteiro, mesma contagem. */
-    const antes = frames.length;
-    if (marcarAgora) await marcarAgora();   // B102: a captura espera a tela parar
+    /* B110: o quadro vem de `marcarAgora`, e não da conta da lista. Durante a
+       espera da tela parar (B102), a captura automática — ou a forçada de quem
+       acabou de voltar de uma edição — pode guardar OUTRA tela, e a conta
+       "antes + 1" falhava: o Destacar não abria nada. */
+    const capturado = marcarAgora ? await marcarAgora() : null;
     /* SE A CAPTURA NÃO VEIO, NÃO SE ABRE NADA. `capturar` devolve falso quando
        a imagem não pôde ser lida — e abrir o editor sobre o quadro anterior
        seria deixar a pessoa marcando uma tela que ela não pediu, achando que
        marcou a que estava vendo. Contar a lista é a única resposta honesta:
        perguntar "tem quadro?" diria sim, e o quadro seria o velho. */
-    if (frames.length !== antes + 1) {
+    if (!capturado || !frames.includes(capturado)) {
       pipAviso = t('edSemQuadro'); pipAvisoDe = 'marcar';
       pipAvisoAte = performance.now() + 3000;
       controle('gravando', { seg: liveAgora(), frames: frames.length });
       return;
     }
-    pipEditando = frames[antes];
+    pipEditando = capturado;
     /* QUEM JÁ ESTAVA PAUSADO CONTINUA PAUSADO ao fechar. `alternarPausa` é um
        alternador, e chamá-lo nos dois cantos despausaria quem tinha pausado de
        propósito antes de abrir o editor. */
@@ -13278,7 +13281,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
            que silêncio: ela parece confirmação. */
         anotApontar(frames[frames.length - 1]);
         controle('gravando', { seg: agora(), frames: frames.length });
+        /* Devolve O quadro capturado: quem abre o editor precisa dele, e
+           contar a lista não serve — a captura automática pode ter entrado
+           durante a espera da tela parar (B110). */
+        return novo;
       }
+      return null;
     };
     /* Mais uma tela DESTE passo. Ela não puxa título do roteiro: o título é do
        passo e já foi escrito na primeira tela. A caixa passa a comentar a tela

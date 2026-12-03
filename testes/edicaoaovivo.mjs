@@ -567,10 +567,17 @@ console.log('\n[3c] o tamanho que a pessoa der ao editor fica para a próxima');
   });
   ok('o tamanho foi guardado ao fechar', guardado === `${ESCOLHIDO.w}x${ESCOLHIDO.h}`, String(guardado));
 
-  await fita().locator('#anotar').click();
-  /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
-  await pg.waitForTimeout(1200);
+  {
+    /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor.
+       Espera o PEDIDO de abertura chegar, e não um tempo fixo: com a máquina
+       carregada, 1,2 s não bastava. */
+    const antes = await pg.evaluate(() => (window.__pipPedidos || []).length);
+    await fita().locator('#anotar').click();
+    // o pedido do EDITOR: a fita reaberta pelo salvar também pede, e é menor
+    await pg.waitForFunction((n) => { const p = window.__pipPedidos || [];
+      return p.length > n && p[p.length - 1].height > 200; }, antes, { timeout: 15000 }).catch(() => {});
+    await pg.waitForTimeout(600);
+  }
   const p2 = await pg.evaluate(() => window.__pipPedidos);
   const ed2 = p2[p2.length - 1];
   ok('e a próxima abertura usa esse tamanho, e não o padrão',
@@ -586,10 +593,17 @@ console.log('\n[3c] o tamanho que a pessoa der ao editor fica para a próxima');
   await pg.waitForTimeout(200);
   await fita().locator('#edSalvar').click();
   await pg.waitForTimeout(2200);
-  await fita().locator('#anotar').click();
-  /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
-  await pg.waitForTimeout(1200);
+  {
+    /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor.
+       Espera o PEDIDO de abertura chegar, e não um tempo fixo: com a máquina
+       carregada, 1,2 s não bastava. */
+    const antes = await pg.evaluate(() => (window.__pipPedidos || []).length);
+    await fita().locator('#anotar').click();
+    // o pedido do EDITOR: a fita reaberta pelo salvar também pede, e é menor
+    await pg.waitForFunction((n) => { const p = window.__pipPedidos || [];
+      return p.length > n && p[p.length - 1].height > 200; }, antes, { timeout: 15000 }).catch(() => {});
+    await pg.waitForTimeout(600);
+  }
   const p3 = await pg.evaluate(() => window.__pipPedidos);
   const ed3 = p3[p3.length - 1];
   ok('um tamanho absurdo guardado não deixa o editor inútil',
@@ -627,7 +641,7 @@ console.log('\n[3d] se o navegador der menos do que foi pedido, a janela avisa')
   await pg.evaluate(() => { window.__pipEncolhe = 0.6; });
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(1500);
   const av = fita().locator('#edTam');
   ok('devolvendo menos, o aviso aparece', await av.isVisible());
@@ -661,7 +675,7 @@ console.log('\n[3e] se o caminho do salvar estourar, a janela diz — e não fic
   await pg.evaluate(() => { window.__pipSemId = 'edDesfazer'; });
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(600);
 
   const av = fita().locator('#edTam');
@@ -687,7 +701,7 @@ console.log('\n[3e] se o caminho do salvar estourar, a janela diz — e não fic
   await pg.evaluate(() => { window.__pipSemId = ''; });
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(1500);
   ok('e desfeita a sabotagem o editor volta inteiro',
      await fita().locator('#edSalvar').count() === 1 &&
@@ -782,7 +796,7 @@ console.log('\n[3g] recusado o tamanho, ele tenta menor — e a fita nunca some'
   });
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(2000);
   ok('o editor abriu mesmo assim', await fita().locator('#edImg').count() === 1);
   const ops = await pg.evaluate(() => window.__pipOpcoes);
@@ -799,7 +813,7 @@ console.log('\n[3g] recusado o tamanho, ele tenta menor — e a fita nunca some'
   await pg.evaluate(() => { window.__pipTeto = { w: 10, h: 10 }; });
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(2500);
   await pg.evaluate(() => { window.__pipTeto = null; });
   ok('não abrindo de jeito nenhum, o erro fica guardado',
@@ -825,7 +839,7 @@ console.log('\n[3g] recusado o tamanho, ele tenta menor — e a fita nunca some'
   ok('e ela volta', await fita().locator('#anotar').count() === 1);
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(1800);
   ok('e o editor volta a abrir normalmente', await fita().locator('#edImg').count() === 1);
 }
@@ -946,7 +960,7 @@ console.log('\n[6a] fechar no Esc não engole o que estava escrito');
   const antes = await quantos();
   await fita().locator('#anotar').click();
   /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
-  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await fita().locator('#edImg').waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
   await pg.waitForTimeout(900);
   ok('o editor abriu de novo', await fita().locator('#edImg').count() === 1);
   const i2 = antes;

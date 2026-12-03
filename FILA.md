@@ -167,6 +167,21 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 110 (conserto) — o Destacar que às vezes não abria o editor *(03/12)*
+
+Achado pela bateria: com a máquina carregada, `edicaoaovivo` ficava vermelha
+sempre no mesmo ponto. **Era defeito do produto, introduzido no Build 102.**
+O Destacar contava as telas, esperava a tela parar (até 1,5 s) e conferia se
+tinha entrado exatamente uma. Se a captura automática guardasse outra tela
+durante a espera, a conta não batia e o editor não abria. Isso acontece com
+frequência logo depois de "Salvar e voltar", porque a gravação retoma
+capturando. Para quem usa: apertar Destacar e nada acontecer.
+
+Agora `marcarAgora` devolve o quadro que ele mesmo capturou, e o editor abre
+sobre esse quadro. A régua também passou a esperar o editor aparecer, e não um
+tempo fixo: em [3c], ela espera o pedido de abertura do editor. Passou 3 vezes
+seguidas, sozinha.
+
 ### Build 110 — os comandos ditos na gravação *(03/12)*
 
 A ideia original era agir na hora em que a pessoa fala. Não dá, porque a
