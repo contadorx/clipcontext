@@ -106,24 +106,18 @@ await pg.waitForFunction(() => document.querySelectorAll('#thumbs figure').lengt
 
 console.log('\n[2] os outros formatos ficam recolhidos, não removidos');
 {
-  const r = await rec();
-  ok('a gaveta nasce fechada', r.aberta === false);
-  ok('e se anuncia como fechada para o teclado', r.expandido === 'false', r.expandido);
-  ok('o rótulo oferece ver todos', /todos os formatos|mais formatos/i.test(r.rotuloGaveta), r.rotuloGaveta);
-  /* Recolher é diferente de remover, e a diferença é este botão. */
+  /* B127: a gaveta virou dois blocos que abrem, "Opções do PDF" e "Outros
+     formatos", cada um dizendo no título o que tem dentro. */
+  const fechado = await pg.evaluate(() => ({ outros: document.getElementById('opOutros').open, pdf: document.getElementById('opPdf').open }));
+  ok('"Outros formatos" nasce fechado', fechado.outros === false);
+  ok('e diz no título o que tem dentro', /Word/.test(await pg.locator('#opOutros > summary').textContent()));
   ok('o PowerPoint continua existindo', await pg.locator('#pptx').count() === 1);
   ok('mas não está à vista', !(await pg.locator('#pptx').isVisible()));
-  /* Não se pergunta o tamanho do papel a quem ainda não escolheu PDF. */
   ok('o papel também não está à vista', !(await pg.locator('#papel').isVisible()));
-
-  await pg.locator('#recTodos').click();
-  await pg.waitForTimeout(200);
-  const r2 = await rec();
-  ok('um clique abre', r2.aberta === true);
-  ok('o PowerPoint aparece', await pg.locator('#pptx').isVisible());
-  ok('e o papel também', await pg.locator('#papel').isVisible());
-  ok('o rótulo passa a oferecer recolher', /recolher|menos formatos/i.test(r2.rotuloGaveta), r2.rotuloGaveta);
-  ok('e o teclado sabe que abriu', r2.expandido === 'true', r2.expandido);
+  await pg.locator('#opOutros > summary').click(); await pg.waitForTimeout(200);
+  ok('um clique abre, e o PowerPoint aparece', await pg.locator('#pptx').isVisible());
+  await pg.locator('#opPdf > summary').click(); await pg.waitForTimeout(200);
+  ok('e o papel mora em "Opções do PDF"', await pg.locator('#papel').isVisible());
 }
 
 console.log('\n[3] o botão recomendado aciona o que já existe');
@@ -151,14 +145,15 @@ console.log('\n[4] a gaveta lembra de quem a abriu');
      Recarregada, a página não tem material e o cartão volta a ser `inert`; o
      clique aqui é programático de propósito, porque o que se está medindo é a
      MEMÓRIA e não o gesto — o gesto já foi medido em [2]. */
+  const aberto = () => pg.evaluate(() => document.getElementById('opOutros').open);   // B127
   await pg.reload();
   await pg.waitForTimeout(500);
-  ok('depois de recarregar, continua aberta', (await rec()).aberta === true);
-  await pg.evaluate(() => document.getElementById('recTodos').click());
+  ok('depois de recarregar, continua aberta', await aberto() === true);
+  await pg.evaluate(() => { document.getElementById('opOutros').open = false; });
   await pg.waitForTimeout(150);
   await pg.reload();
   await pg.waitForTimeout(500);
-  ok('e fechada continua fechada', (await rec()).aberta === false);
+  ok('e fechada continua fechada', await aberto() === false);
 }
 
 ok('sem erro de página', erros.length === 0, erros[0]);

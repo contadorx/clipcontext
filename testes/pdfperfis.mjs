@@ -54,7 +54,8 @@ try {
   console.log('[1] no Passo a passo, o PDF é o recomendado');
   const rec = await pg.evaluate(() => ({
     alvo: document.getElementById('recPrim').dataset.alvo,
-    opcoesJunto: !!document.querySelector('#recCx #pdfOpcoes'),
+    /* B127: o peso fica ao lado do botão; o resto, em "Opções do PDF" */
+    opcoesJunto: !!document.querySelector('#recCx #pesoRec #pdfPeso') && !!document.querySelector('#opPdf #pdfOpcoes'),
   }));
   ok('a saída recomendada é o PDF', rec.alvo === 'go', rec.alvo);
   ok('com as escolhas de peso e extensão junto dela', rec.opcoesJunto);

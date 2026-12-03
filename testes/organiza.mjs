@@ -226,7 +226,7 @@ for (const L of ['pt', 'en', 'es', 'de', 'fr']) {
     .filter(e => !e.textContent.trim()).map(e => e.getAttribute('data-i18n')));
   ok(`${L}: nenhum rótulo em branco`, vazios.length === 0, vazios.slice(0, 6).join(' '));
   const outro = await p2.locator('#modelo option[value="outro"]').textContent();
-  ok(`${L}: "Outro" traduzido`, (outro || '').trim().length > 4, outro);
+  ok(`${L}: "Outro" traduzido`, (outro || '').trim().length >= 4, outro);   // B122: "Outro"/"Otro" curtos, para caber na fileira
   await p2.close();
 }
 

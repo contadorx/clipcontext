@@ -8386,6 +8386,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     $('recPrim').onclick = proxy;
     $('recSeg').onclick  = proxy;
   }
+  /* B127: os dois blocos do baixar lembram se a pessoa os deixou abertos
+     (o mesmo argumento da gaveta: quem abriu uma vez é quem mexe sempre). */
+  ['opOutros', 'opPdf'].forEach((id) => {
+    const d = $(id); if (!d) return;
+    const k = SAIDAS_CHAVE + '.' + id;
+    try { if (localStorage.getItem(k) === '1') d.open = true; } catch (e) {}
+    d.addEventListener('toggle', () => { try { d.open ? localStorage.setItem(k, '1') : localStorage.removeItem(k); } catch (e) {} });
+  });
   if ($('recTodos')) {
     $('recTodos').onclick = () => abrirSaidas($('saidasTodas').classList.contains('hide'));
     /* Quem abriu uma vez quase sempre é quem mexe sempre — o mesmo argumento da

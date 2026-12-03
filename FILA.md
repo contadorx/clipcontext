@@ -167,6 +167,64 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 122–128 *(03/12)*
+
+176 ok, 3 pulados (falta a gravação longa e o `PLANO-TIME.md`), 5 vermelhos na
+primeira passada, todos de régua que cobrava o desenho anterior (`ux`,
+`organiza`, `saidarec`, `pdfperfis`, `b117`); corrigidos e conferidos um a um.
+De produto, a bateria achou um defeito: com telas na mesa, a entrada recolhida
+escondia o aviso da gravação que ficou para trás (`espelho`). Corrigido.
+
+### Build 128 — o texto parado na janelinha *(03/12)*
+
+Relato: "a janelinha fica com o texto se mexendo, coloca um formato fixo,
+talvez duas linhas". O texto do meio (o passo do roteiro, a contagem, o
+retorno do último gesto) ocupa uma caixa de **duas linhas fixas**, que estica
+entre o relógio e os botões e termina em reticências; o relógio tem largura de
+algarismos fixa. Trocar o texto ou a hora não move nenhum botão. Régua:
+`b128.mjs` (porta 8726); `roteirojanela` compara o meio da caixa com o relógio.
+
+### Build 127 — o baixar com mais opções à mão *(03/12)*
+
+Pedido a partir da mock antiga: "Gerar PDF" com o **Peso** ao lado; "Opções do
+PDF ▸" (índice, transcrição no fim, layout, papel, classificação — o título diz
+o que está valendo) e "Outros formatos ▸" (Word, .zip, SCORM, texto para IA e
+o resto). Os dois lembram se ficaram abertos. Régua: `b127.mjs` (porta 8727);
+`saidarec`, `pdfperfis` e `ux` cobram o desenho novo.
+
+### Build 126 — a revisão com o lado cheio e a barra fixa *(03/12)*
+
+A anotação virou caixa de várias linhas (Enter quebra a linha, Ctrl+Enter
+mantém e avança); ao lado da imagem, hora, tempo no vídeo e fala; a barra das
+ações fica presa no rodapé da janela durante a revisão, com "Tela N de M · K
+conferidas". Régua: `b126.mjs` (porta 8725).
+
+### Build 125 — o painel de baixar e a ajuda como na mock *(03/12)*
+
+Três painéis no lado: "Antes de gerar", "Baixar" e o prompt. A ajuda virou um
+"?" só, que abre "Base de conhecimento" e "Falar com a gente"; quem fecha o
+recado volta para o "?".
+
+### Build 124 — os cartões agrupados por passo *(03/12)*
+
+Passo com mais de uma tela ganha um título ("Passo 3 · 2 telas"); passo de uma
+tela leva o nome no próprio cartão. As ações viram ícones no canto da imagem
+(editar, juntar ao passo anterior, mover, descartar), que aparecem com o mouse
+ou o foco e ficam sempre à vista em tela de toque. No celular, duas colunas.
+Régua: `b124.mjs` (porta 8724); `cartao.mjs` cobra a regra nova.
+
+### Build 123 — o conferir como na mock *(03/12)*
+
+A etapa 1 concluída vira uma linha (tipo, arquivo, telas, fala) com "Continuar
+a gravação", "Transcrever a fala" e "Trocar vídeo"; o cartão da fala só aparece
+pedido. O conferir tem um título, os números e **uma** barra: Aplicar limpeza
+(N), Conferir, Descartar sem fala, Juntar mesmo app e **Organizar ▾**, que abre
+Reduzir, Acrescentar e Documento logo abaixo, sem cobrir a grade. Fala e
+identificação ficam recolhidas abaixo da grade. Régua: `b123.mjs` (porta 8723).
+
+O ambiente de teste (`_navegador.mjs`) passou a abrir o que a mock recolhe, e
+as réguas aceitam o resumo da etapa 1 como o fim de uma gravação.
+
 ### Build 122 — a entrada como na mock *(03/12)*
 
 Relato: "novamente o app não está organizado como a mock". Desta vez a mock

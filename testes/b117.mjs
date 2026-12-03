@@ -50,7 +50,7 @@ try {
              fora: getComputedStyle(document.getElementById('revFora')).color };
   });
   ok('"Manter e próxima" à direita, "Parar" à esquerda', b.igualDir && b.sairEsq, JSON.stringify(b));
-  ok('a barra gruda no rodapé', b.posicao === 'sticky');
+  ok('a barra gruda no rodapé (B126: presa na janela)', b.posicao === 'sticky' || b.posicao === 'fixed', b.posicao);
   ok('o foco começa no principal', b.foco === 'revIgual', b.foco);
   ok('descartar em vermelho', /rgb\((1[5-9]\d|2\d\d), 0, 0\)/.test(b.fora), b.fora);
   await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(200);

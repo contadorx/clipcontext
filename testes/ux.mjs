@@ -92,13 +92,13 @@ await pg.waitForTimeout(500);
    fazer, escondida como sub-item de "Revisão" atrás de outros três blocos, era
    o defeito de numeração mais caro da ferramenta. Ele virou a etapa 3. */
 ok('são três, e gerar saiu daqui', (await pg.locator('#prevCard details.sub').count()) === 3);
-ok('gerar virou a etapa 3', (await pg.locator('#cardBaixar details.sub').count()) === 1);
+ok('gerar virou a etapa 3', (await pg.locator('#cardBaixar details.sub:not(.opBaixar)').count()) === 1);
 /* Abertos por padrão: fechar a fileira de saídas atrás de três cliques
    cobraria de quem já conhece a ferramenta o preço da orientação de quem não
    conhece. O que se ganha aqui é saber onde se está, não esconder. */
 ok('todos nascem abertos', (await pg.locator('#prevCard details.sub[open]').count()) === 3,
    String(await pg.locator('#prevCard details.sub[open]').count()));
-ok('e o de gerar também', (await pg.locator('#cardBaixar details.sub[open]').count()) === 1);
+ok('e o de gerar também', (await pg.locator('#cardBaixar details.sub[open]:not(.opBaixar)').count()) === 1);
 ok('o primeiro diz quantas telas foram capturadas', /3 telas capturadas/.test(await pg.locator('#sbEst1').textContent()),
    await pg.locator('#sbEst1').textContent());
 /* B84: capturar não é conferir. O verde do subpasso 1 só vem com a revisão
