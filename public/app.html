@@ -9703,7 +9703,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-32';
+  const VERSAO = '2026.12.03-35';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -17944,9 +17944,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     }
     [...cx.children].forEach(b => {
       const o = [...sel.options].find(x => x.value === b.dataset.v);
-      b.textContent = o ? o.textContent : b.dataset.v;
+      const tx = o ? o.textContent : b.dataset.v;
+      if (b.textContent !== tx) b.textContent = tx;
       const on = sel.value === b.dataset.v;
-      b.setAttribute('aria-checked', String(on)); b.tabIndex = on || (!sel.value && b === cx.firstChild) ? 0 : -1;
+      if (b.getAttribute('aria-checked') !== String(on)) b.setAttribute('aria-checked', String(on));
+      const ti = on || (!sel.value && b === cx.firstChild) ? 0 : -1;
+      if (b.tabIndex !== ti) b.tabIndex = ti;
     });
   }
   if ($('tipoChips')) $('tipoChips').addEventListener('keydown', e => {
@@ -17971,13 +17974,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     res.classList.toggle('hide', !pode);
     if (!pode) return;
     const sel = $('modelo'); const op = sel && sel.selectedOptions[0];
-    $('entResTipo').textContent = (op && sel.value) ? op.textContent : t('entResSemTipo');
+    const pon = (id, v) => { const e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+    pon('entResTipo', (op && sel.value) ? op.textContent : t('entResSemTipo'));
     let dur = ''; try { const d = duracaoTotal(); if (d > 0) dur = fmt(d); } catch (e) {}
     let falas = 0; try { falas = parseTranscript($('tr').value).cues.length; } catch (e) {}
-    $('entResDados').textContent = [fileName || t('entResGravacao'), dur, t('entResTelas', frames.length),
-      falas ? t('entResFalas', falas) : t('entResSemFala')].filter(Boolean).join(' · ');
+    pon('entResDados', [fileName || t('entResGravacao'), dur, t('entResTelas', frames.length),
+      falas ? t('entResFalas', falas) : t('entResSemFala')].filter(Boolean).join(' · '));
     const b = $('entradaMostrar');
-    b.textContent = t(recolhe ? 'entResMostrar' : 'entResRecolher');
+    pon('entradaMostrar', t(recolhe ? 'entResMostrar' : 'entResRecolher'));
     b.setAttribute('aria-expanded', String(!recolhe));
   }
   if ($('entradaMostrar')) $('entradaMostrar').onclick = () => { entradaAberta = !entradaAberta; pintarEntrada(); };
@@ -22501,13 +22505,17 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     const K = [['', frames.length, t('kTelas')], ['kOk', kept.length - sug, t('kDentro')], ['kSug', sug, t('kSug')],
                ['', fora, t('kFora')], ['', t('kDe', conf, kept.length), t('kConf')]];
     const escK = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    cx.innerHTML = K.map(k => `<div class="${k[0]}"><b>${escK(k[1])}</b><span>${escK(k[2])}</span></div>`).join('');
+    const hK = K.map(k => `<div class="${k[0]}"><b>${escK(k[1])}</b><span>${escK(k[2])}</span></div>`).join('');
+    /* Só reescreve quando mudou: quem chama roda a cada 0,7 s, e trocar os nós
+       à toa deixa a tela "instável" para quem a mede (e para o leitor de tela). */
+    if (cx.innerHTML !== hK) cx.innerHTML = hK;
     const f = $('filtroTelas'), g = $('thumbs'); if (!f || !g) return;
     f.classList.toggle('hide', !frames.length);
     f.setAttribute('aria-label', t('fTelasAria'));
     const F = [['', t('fTodas'), frames.length], ['dentro', t('fDentro'), kept.length - sug], ['sugestao', t('fSug'), sug], ['fora', t('fFora'), fora]];
     if (filtroTelas && !F.find(x => x[0] === filtroTelas && x[2] > 0)) filtroTelas = '';
-    f.innerHTML = F.map(x => `<button type="button" data-f="${x[0]}" aria-pressed="${filtroTelas === x[0]}">${escK(x[1])} · ${x[2]}</button>`).join('');
+    const hF = F.map(x => `<button type="button" data-f="${x[0]}" aria-pressed="${filtroTelas === x[0]}">${escK(x[1])} · ${x[2]}</button>`).join('');
+    if (f.innerHTML !== hF) f.innerHTML = hF;
     if (filtroTelas) g.dataset.filtro = filtroTelas; else delete g.dataset.filtro;
   }
   if ($('filtroTelas')) $('filtroTelas').addEventListener('click', e => {

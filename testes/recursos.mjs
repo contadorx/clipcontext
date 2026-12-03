@@ -255,6 +255,8 @@ console.log('\n[5] e o aviso do OCR some depois que o leitor já veio');
      ensina a não ler o que está ao lado dos botões. O `Tesseract` é fingido:
      o de verdade vem de um CDN, e esta régua não fala com a rede. */
   const { ctx, pg } = await abrir();
+  /* B115: o aviso mora no conferir, que só aparece com material. */
+  await pg.setInputFiles('#file', '/tmp/amostra.webm'); await pg.waitForTimeout(1500);
   const antes = await pg.locator('#ocrCusto').isVisible();
   await pg.evaluate(() => {
     window.Tesseract = { fingido: true };

@@ -16,6 +16,8 @@ const erros = []; pg.on('pageerror', e=>erros.push(e.message));
 await pg.route('**/jspdf**', r=>r.fulfill({status:200,headers:{'content-type':'text/javascript'},body:jspdf}));
 await pg.goto('http://localhost:8924/app.html?lang=pt');
 await pg.waitForTimeout(400);
+/* B115: sem material, o cartão de baixar não aparece; com um vídeo, sim. */
+await pg.setInputFiles('#file', '/tmp/amostra.webm'); await pg.waitForTimeout(1500);
 
 console.log('[1] o botão só existe onde faz sentido');
 ok('escondido no contexto para IA', await pg.locator('#scorm').isHidden());

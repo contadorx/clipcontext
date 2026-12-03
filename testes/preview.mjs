@@ -83,6 +83,9 @@ for (const chave of Object.keys(PAL)) {
       document.getElementById('driveRow').classList.remove('hide');
       document.getElementById('recOpts').classList.remove('hide');
       document.getElementById('prevCard').classList.remove('hide');
+      /* B115: sem material o cartão não aparece; esta régua pinta um material
+         de mentira, então o mostra à força. */
+      const st = document.createElement('style'); st.textContent = '#prevCard{display:block !important}'; document.head.appendChild(st);
       document.getElementById('status').innerHTML = '<span class="ok">8 frames extraídos.</span> Revise abaixo antes de gerar.';
       const t = document.getElementById('thumbs');
       const cor = ['#5b6b7a','#7a5b6b','#6b7a5b','#4a5a6a','#6a4a5a','#5a6a4a'];

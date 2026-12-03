@@ -167,6 +167,21 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 115–117 *(03/12)*
+
+167 ok, 3 pulados (falta a gravação longa) e 4 vermelhos.
+- **Um era defeito meu, e foi consertado.** Os números do conferir e o resumo
+  da entrada eram reescritos a cada 0,7 s mesmo sem mudar nada. A captura de
+  tela da `preview.mjs` nunca achava o elemento estável, e um leitor de tela
+  também sofreria com isso. Agora só reescrevem quando o conteúdo muda.
+- **Três eram réguas** (`scorm`, `offlineb`, `recursos`) que conferiam
+  botões do baixar e do conferir antes de haver vídeo. Desde o Build 115 esses
+  cartões não aparecem nesse momento, então as réguas passaram a abrir a
+  amostra antes. A `preview.mjs` mostra o cartão à força, porque pinta um
+  material de mentira.
+
+Rodadas de novo, as quatro passaram. Pacote: app 2026.12.03-35.
+
 ### Build 117 — a revisão com a imagem grande *(03/12)*
 
 Do `mock-app-fiori.html`:

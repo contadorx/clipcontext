@@ -160,6 +160,8 @@ console.log('\n[5] e a versão da WEB continua com tudo — o corte é do pacote
   await new Promise((r) => srv.listen(8866, r));
   await pg2.goto('http://localhost:8866/app.html');
   await pg2.waitForTimeout(1500);
+  /* B115: o botão de ler a tela mora no conferir, que só aparece com material. */
+  await pg2.setInputFiles('#file', '/tmp/amostra.webm').catch(() => {}); await pg2.waitForTimeout(1500);
   ok('  servida por http, a escolha de transcrever está de pé',
      await pg2.locator('#recTr').isVisible().catch(() => false));
   ok('  e o botão de ler o texto da imagem também',
