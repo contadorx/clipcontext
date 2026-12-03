@@ -54,6 +54,7 @@ h2{font-size:20px;margin:0 0 12px}
 .dica button{margin-left:auto;background:none;border:0;color:#6fb6ff;font:600 12px inherit;cursor:pointer;padding:0;white-space:nowrap}
 .jan.mini{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 10px}
 .jan.mini .ac.pri{flex:none;width:auto;height:28px;padding:0 10px}
+.jan.mini .ic.dest{border:1px solid #3d5672;background:#26394d;width:30px;height:28px}
 /* a ATUAL, desenhada como é hoje (a partir do CSS do app), para comparar */
 .atual{position:absolute;background:#15171c;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:372px;font:600 13px/1 sans-serif;color:#cfd3dc;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .atual span,.atual i{display:inline-flex;align-items:center;justify-content:center;height:32px;border-radius:7px;border:1px solid #3a3f4b;padding:0 10px;font-style:normal}
@@ -84,7 +85,7 @@ td:first-child{font-weight:600;width:22%}
 
 <section><div class="in">
   <h1>A janelinha: menor, mais clara para quem chega</h1>
-  <p class="lead">Ela fica por cima do sistema que está sendo gravado, então cada pixel dela é trabalho escondido. Hoje ela ocupa <b>372×129 px</b>. A proposta tem <b>330×82 px</b>, cerca de 44% menos área, e ganha uma linha de dica só na primeira gravação. A mínima cai de 216×44 para 178×42.</p>
+  <p class="lead">Ela fica por cima do sistema que está sendo gravado, então cada pixel dela é trabalho escondido. Hoje ela ocupa <b>372×129 px</b>. A proposta tem <b>330×82 px</b>, cerca de 44% menos área, e ganha uma linha de dica só na primeira gravação. A mínima fica em 214×42, um pouco menor que hoje (216×44), e ganha o Destacar.</p>
   <div class="tog" role="group" aria-label="Mostrar no palco">
     <button data-v="atual" aria-pressed="false">Como é hoje</button>
     <button data-v="padrao" aria-pressed="true">Proposta</button>
@@ -107,8 +108,8 @@ td:first-child{font-weight:600;width:22%}
     <div class="card"><h3>Primeira gravação</h3><div class="med">330 × 127</div>
       <p>Uma linha de dica <b>explica o botão sob o mouse</b>. Sem mouse, mostra o próximo gesto. Some com "Entendi" e não volta.</p>
       <div class="demo"><div id="d2"></div></div></div>
-    <div class="card"><h3>Mínima</h3><div class="med">178 × 42</div>
-      <p>Para quem já conhece: o ponto (está gravando), Marcar, Parar e voltar ao tamanho padrão. Os nomes aparecem ao passar o mouse.</p>
+    <div class="card"><h3>Mínima</h3><div class="med">214 × 42</div>
+      <p>Para quem já conhece: o ponto (está gravando), Marcar com o nome, Destacar, Parar e voltar ao tamanho padrão. Os nomes aparecem ao passar o mouse.</p>
       <div class="demo"><div id="d3"></div></div></div>
   </div>
   <p class="lead" style="margin-top:10px;font-size:13.5px">Os botões funcionam: passe o mouse para ver a dica, clique em Marcar para ver o retorno, e clique duas vezes em Parar para parar.</p>
@@ -125,7 +126,7 @@ td:first-child{font-weight:600;width:22%}
       <tr><td>Sem retorno claro do que aconteceu</td><td>Depois de "Marcar", a confirmação fica na terceira linha, pequena. A pessoa marca duas vezes para ter certeza.</td><td>A primeira linha vira <b>"✓ Passo 4 marcado · Desfazer"</b> por 2,5 s, e depois volta ao contexto.</td><td><span class="tag medio">médio</span></td></tr>
       <tr><td>Cores fora do app (lilás e vermelho sobre quase preto)</td><td>A janelinha parece de outro produto, e o lilás não diz "principal".</td><td>Casca escura do Fiori (#1d2d3e) e o azul do app no principal. Vermelho só no ponto de gravando e no Parar.</td><td><span class="tag baixo">baixo</span></td></tr>
       <tr><td>Microfone e pausa como botões grandes na primeira fila</td><td>Ocupam a melhor posição para gestos raros.</td><td>Viram ícones pequenos à direita, com estado visível: o microfone riscado quando fechado, e o ponto amarelo e "Pausada" quando pausada.</td><td><span class="tag baixo">baixo</span></td></tr>
-      <tr><td>A mínima só com desenhos (marcar, destacar, pausar, parar)</td><td>Boa para quem já conhece; para quem chega, são quatro ícones sem nome.</td><td>Fica só com o essencial: gravando, Marcar (com o nome), Parar e voltar ao padrão. Destacar e pausa ficam no padrão.</td><td><span class="tag baixo">baixo</span></td></tr>
+      <tr><td>A mínima só com desenhos (marcar, destacar, pausar, parar)</td><td>Boa para quem já conhece; para quem chega, são quatro ícones sem nome.</td><td>Fica com o essencial: gravando, Marcar (com o nome), Destacar, Parar e voltar ao padrão. A pausa fica no padrão.</td><td><span class="tag baixo">baixo</span></td></tr>
     </tbody>
   </table></div>
   <p class="lead" style="margin-top:12px;font-size:14px">O que <b>não muda</b>: o tamanho continua medido pelo produto antes de abrir, e não por <code>resizeTo</code>. Os nomes completos continuam nos rótulos de acessibilidade. O "Destacar" continua capturando e pausando para editar a tela.</p>
@@ -169,7 +170,7 @@ function janela(modo){
     el.classList.toggle('pausada', st.pausada);
     const parar = `<button class="ic parar${st.conf ? ' conf' : ''}" data-a="parar" aria-label="Parar a gravação" title="Parar a gravação">${st.conf ? 'Parar?' : ICO.parar}</button>`;
     if (modo === 'mini') {
-      el.innerHTML = `<span class="dot" title="Gravando"></span><button class="ac pri" data-a="marcar" title="Marcar um passo novo">${ICO.marcar}Marcar</button>${parar}<button class="ic" data-a="maior" aria-label="Janela padrão" title="Janela padrão">${ICO.maior}</button>`;
+      el.innerHTML = `<span class="dot" title="Gravando"></span><button class="ac pri" data-a="marcar" title="Marcar um passo novo">${ICO.marcar}Marcar</button><button class="ic dest" data-a="dest" aria-label="Destacar: capturar e pausar para marcar" title="Destacar: capturar e pausar para marcar">${ICO.dest}</button>${parar}<button class="ic" data-a="maior" aria-label="Janela padrão" title="Janela padrão">${ICO.maior}</button>`;
       return;
     }
     el.style.width = '330px';
@@ -246,11 +247,11 @@ function mostrar(v){
     const l = document.createElement('div'); l.className = 'lbl'; l.textContent = 'Hoje: 372 × 129 px'; l.style.left = (1366 - 372 - 12) + 'px'; l.style.top = '192px'; esc.appendChild(l);
   } else {
     const j = janela(v === 'primeira' ? 'primeira' : v === 'mini' ? 'mini' : 'padrao');
-    const w = v === 'mini' ? 180 : 330;
+    const w = v === 'mini' ? 214 : 330;
     j.style.left = (1366 - w - 12) + 'px'; j.style.top = '56px';
     esc.appendChild(j);
     const l = document.createElement('div'); l.className = 'lbl';
-    l.textContent = v === 'mini' ? 'Mínima: 178 × 42 px' : v === 'primeira' ? 'Primeira vez: 330 × 127 px' : 'Proposta: 330 × 82 px';
+    l.textContent = v === 'mini' ? 'Mínima: 214 × 42 px' : v === 'primeira' ? 'Primeira vez: 330 × 127 px' : 'Proposta: 330 × 82 px';
     l.style.left = (1366 - w - 12) + 'px'; l.style.top = (v === 'mini' ? 106 : v === 'primeira' ? 191 : 146) + 'px'; esc.appendChild(l);
   }
   document.querySelectorAll('.tog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
