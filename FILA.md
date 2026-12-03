@@ -167,6 +167,24 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 130 — a janelinha fora das telas, no Mac *(03/12)*
+
+Pergunta: "dá para habilitar a opção no app?". Não: página nenhuma liga opção
+do Chrome nem abre endereço `chrome://` (nem como link). O que a ferramenta
+faz:
+
+- **No Mac**, no cartão de gravar, uma linha recolhida: "No Mac: para a
+  janelinha não aparecer nas telas, ligue uma opção do Chrome (uma vez só) ▸".
+  Aberta, mostra o endereço com **Copiar o endereço** e os passos (colar →
+  Enabled → Relaunch), e **"Já liguei — não mostrar mais"**.
+- **No Windows** não aparece nada: lá o Chrome já tira a janelinha sozinho. No
+  Linux também não, porque o recurso não existe lá.
+- Em **Ajustes da gravação**, em qualquer sistema: se outra aba compartilhar a
+  mesma tela ao mesmo tempo (apresentando no Meet), o Chrome volta a mostrar a
+  janelinha.
+
+Régua: `b130.mjs` (nova, porta 8729).
+
 ### Build 129 — só as telas que eu marcar *(03/12)*
 
 Pedido: "dar opção somente de telas marcadas no início, e na revisão, que fica
