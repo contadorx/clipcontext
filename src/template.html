@@ -2307,6 +2307,70 @@
         <button class="ghost hide" id="resumoMais" data-i18n="resumoMaisBtn"></button>
       </div>
     </div>
+    <!-- B111 — ORGANIZAR JUNTO DE CONFERIR. O pedido: "coloque organizar os
+         quadros junto com as opções de conferir os 16 passos, assim podem ser
+         reduzidos os passos". Reduzir e acrescentar moram logo abaixo do resumo,
+         abertos, ANTES da grade: primeiro diminui o monte, depois confere o que
+         sobrou. Fora do resumo de propósito: o resumo some quando todas as
+         telas estão fora, e o "Manter todos" é justamente a volta disso. -->
+    <details class="org orgRed" id="orgRed" open>
+      <summary data-i18n="orgRedTit"></summary>
+    <p class="status" data-i18n="orgComo" style="margin:0 0 12px;max-width:620px"></p>
+
+    <div class="grupoOrg">
+      <p class="grupoTit"><b data-i18n="orgReduzirH"></b>
+        <span class="status" data-i18n="orgReduzirP"></span></p>
+      <div class="row">
+        <button class="ghost sm" id="dedup" data-i18n="dropDup"></button>
+        <button class="ghost sm" id="mute" data-i18n="dropQuiet"></button>
+        <button class="ghost sm" id="allOn" data-i18n="keepAll"></button>
+        <button class="ghost sm hide" id="soMarcados" data-i18n="keepMarked"></button>
+        <!-- B104: o avatar e o nome de quem está logado ficam no canto superior
+             direito da barra do Fiori, em todas as telas. -->
+        <button class="ghost sm" id="tarjarCanto" data-i18n="tarjarCantoBtn"></button>
+        <!-- B106: telas seguidas do mesmo app (pela barra do Fiori) viram um passo. -->
+        <button class="ghost sm" id="agruparApp" data-i18n="agruparBtn"></button>
+        <!-- B109: corta a borda vazia comum a todas as telas (a faixa preta da
+             gravação de uma janela, a margem lisa do monitor largo). -->
+        <button class="ghost sm" id="cortarBorda" data-i18n="cortarBordaBtn"></button>
+      </div>
+    </div>
+
+    <div class="grupoOrg">
+      <p class="grupoTit"><b data-i18n="orgJuntarH"></b></p>
+      <div class="row">
+        <button class="ghost sm" id="addTela" data-i18n="addTelaBtn"></button>
+        <input type="file" id="addArq" accept="image/*" class="hide">
+        <button class="ghost sm" id="ocr" data-i18n="ocrBtn"></button>
+        <button class="ghost sm hide" id="ocrStop" data-i18n="stopBtn"></button>
+        <button class="ghost sm" id="falaNota" data-i18n="falaNota"></button>
+        <!-- B110: "marcar", "novo passo" e "erro" ditos numa frase própria viram
+             o mesmo que os botões da janelinha, na tela daquele instante. -->
+        <button class="ghost sm" id="vozCmd" data-i18n="vozCmdBtn"></button>
+      </div>
+      <!-- B109: tema escuro derruba a leitura do texto; dizer ANTES do clique. -->
+      <p class="note hide" id="ocrEscuro" data-i18n="ocrEscuro" role="status"></p>
+      <!-- ---- O CUSTO DO OCR, DITO ANTES DO CLIQUE ----
+
+           Este é o terceiro dos quatro recursos que dependem de algo que pode
+           não estar aí — e o conserto dele NÃO é sondar antes, como o clipe e o
+           WebGPU fazem. Aqui a pergunta "o leitor carrega?" É o download: não
+           existe sondagem barata, e tentar sondar seria pagar o custo que a
+           sondagem existiria para anunciar.
+
+           Então o conserto é o do Build 38: dizer antes, no lugar onde se
+           clica. A pessoa descobria a espera depois do clique, na mensagem de
+           "procurando…", que é indistinguível de um botão lento.
+
+           SEM NÚMERO, e é de propósito. O tamanho do leitor não está declarado
+           em lugar nenhum do projeto, e a rede desta máquina não alcança o CDN
+           para medir. Escrever "~10 MB" aqui seria um chute vestido de medição
+           — exatamente o defeito que o Build 33 tirou da calculadora de preços.
+           Quando alguém medir, o número entra; até lá, a frase diz o que é
+           certo: que baixa, que é uma vez só, e que depois fica guardado. -->
+      <p class="note" id="ocrCusto" data-i18n="ocrCusto" style="margin:8px 0 0"></p>
+    </div>
+    </details>
     <!-- Revisar quadro a quadro mora aqui, e não no cartão do vídeo: é o que se
          faz COM os quadros que já estão na tela, não uma forma de trazê-los.
          E fica DEPOIS das ações soltas, não no meio delas: é a operação
@@ -2488,62 +2552,6 @@
          DIMINUIR o monte, depois ACRESCENTAR o que falta. E conferir tela por
          tela desceu para junto da grade, com a contagem no próprio botão —
          ninguém entra numa fila de dezoito sem saber que são dezoito. -->
-    <p class="subTit" data-i18n="orgTit"></p>
-    <p class="status" data-i18n="orgComo" style="margin:0 0 12px;max-width:620px"></p>
-
-    <div class="grupoOrg">
-      <p class="grupoTit"><b data-i18n="orgReduzirH"></b>
-        <span class="status" data-i18n="orgReduzirP"></span></p>
-      <div class="row">
-        <button class="ghost sm" id="dedup" data-i18n="dropDup"></button>
-        <button class="ghost sm" id="mute" data-i18n="dropQuiet"></button>
-        <button class="ghost sm" id="allOn" data-i18n="keepAll"></button>
-        <button class="ghost sm hide" id="soMarcados" data-i18n="keepMarked"></button>
-        <!-- B104: o avatar e o nome de quem está logado ficam no canto superior
-             direito da barra do Fiori, em todas as telas. -->
-        <button class="ghost sm" id="tarjarCanto" data-i18n="tarjarCantoBtn"></button>
-        <!-- B106: telas seguidas do mesmo app (pela barra do Fiori) viram um passo. -->
-        <button class="ghost sm" id="agruparApp" data-i18n="agruparBtn"></button>
-        <!-- B109: corta a borda vazia comum a todas as telas (a faixa preta da
-             gravação de uma janela, a margem lisa do monitor largo). -->
-        <button class="ghost sm" id="cortarBorda" data-i18n="cortarBordaBtn"></button>
-      </div>
-    </div>
-
-    <div class="grupoOrg">
-      <p class="grupoTit"><b data-i18n="orgJuntarH"></b></p>
-      <div class="row">
-        <button class="ghost sm" id="addTela" data-i18n="addTelaBtn"></button>
-        <input type="file" id="addArq" accept="image/*" class="hide">
-        <button class="ghost sm" id="ocr" data-i18n="ocrBtn"></button>
-        <button class="ghost sm hide" id="ocrStop" data-i18n="stopBtn"></button>
-        <button class="ghost sm" id="falaNota" data-i18n="falaNota"></button>
-        <!-- B110: "marcar", "novo passo" e "erro" ditos numa frase própria viram
-             o mesmo que os botões da janelinha, na tela daquele instante. -->
-        <button class="ghost sm" id="vozCmd" data-i18n="vozCmdBtn"></button>
-      </div>
-      <!-- B109: tema escuro derruba a leitura do texto; dizer ANTES do clique. -->
-      <p class="note hide" id="ocrEscuro" data-i18n="ocrEscuro" role="status"></p>
-      <!-- ---- O CUSTO DO OCR, DITO ANTES DO CLIQUE ----
-
-           Este é o terceiro dos quatro recursos que dependem de algo que pode
-           não estar aí — e o conserto dele NÃO é sondar antes, como o clipe e o
-           WebGPU fazem. Aqui a pergunta "o leitor carrega?" É o download: não
-           existe sondagem barata, e tentar sondar seria pagar o custo que a
-           sondagem existiria para anunciar.
-
-           Então o conserto é o do Build 38: dizer antes, no lugar onde se
-           clica. A pessoa descobria a espera depois do clique, na mensagem de
-           "procurando…", que é indistinguível de um botão lento.
-
-           SEM NÚMERO, e é de propósito. O tamanho do leitor não está declarado
-           em lugar nenhum do projeto, e a rede desta máquina não alcança o CDN
-           para medir. Escrever "~10 MB" aqui seria um chute vestido de medição
-           — exatamente o defeito que o Build 33 tirou da calculadora de preços.
-           Quando alguém medir, o número entra; até lá, a frase diz o que é
-           certo: que baixa, que é uma vez só, e que depois fica guardado. -->
-      <p class="note" id="ocrCusto" data-i18n="ocrCusto" style="margin:8px 0 0"></p>
-    </div>
     </details>
       <div class="row sbFim"><button class="ghost sm sbOk" data-sb="1" data-i18n="sbOk1"></button></div>
       </div>
@@ -4043,7 +4051,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       cenAssumido:'Nenhum cenário escolhido — usei “Outro (documento genérico)”. Dá para trocar depois, na etapa 1.',
       cenFalta:'Escolha primeiro o cenário de uso, ali em cima. Ele decide o formato do documento inteiro.',
       cenPorQue:'O cenário decide o cabeçalho, a hora de relógio, o nome de cada passo e o prompt. Escolha antes de gravar.',
-      mOutro:'Outro (documento genérico)', recomendado:'recomendado', unPh:'passo, tela, momento…', orgCxTit:'Organizar o conjunto e configurar o documento', orgTit:'Organize os quadros', orgComo:'Clique numa imagem para descartar ou trazer de volta; o campo abaixo dela é a sua anotação. Os botões fazem isso em lote, e a revisão passa por todos, um a um.', mIa:'Contexto para IA', mEv:'Evidência de teste', mTut:'Passo a passo', mAta:'Ata de reunião',
+      mOutro:'Outro (documento genérico)', recomendado:'recomendado', unPh:'passo, tela, momento…', orgRedTit:'Organizar os quadros: reduzir os passos antes de conferir', orgCxTit:'Configurar o documento', orgComo:'Clique numa imagem para descartar ou trazer de volta; o campo abaixo dela é a sua anotação. Os botões fazem isso em lote, e a revisão passa por todos, um a um.', mIa:'Contexto para IA', mEv:'Evidência de teste', mTut:'Passo a passo', mAta:'Ata de reunião',
       mOutroH:'O formato neutro: sequência de quadros com a fala de cada trecho, sem cabeçalho de ofício nenhum. É o que serve quando o seu caso não é nenhum dos cinco acima — e é honesto sobre isso.', mIaH:'Sequência com a fala de cada trecho, para o modelo entender o vídeo inteiro. É o documento genérico.',
       mEvH:'Um passo por bloco, com a hora de relógio e a sua anotação acima da imagem. Preencha os dados da evidência mais abaixo.',
       mTutH:'Um passo por bloco, com a sua anotação como título e a fala como descrição. Sem hora de relógio.',
@@ -4679,7 +4687,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       cenAssumido:'No use case chosen — I used “Other (generic document)”. You can change it later, in step 1.',
       cenFalta:'Choose what this recording is for, up above. It decides the format of the whole document.',
       cenPorQue:'The scenario decides the header, the wall-clock time, what each step is called and the prompt. Choose before recording.',
-      mOutro:'Other (generic document)', recomendado:'recommended', unPh:'step, screen, moment…', orgCxTit:'Organise the set and set up the document', orgTit:'Organise the frames', orgComo:'Click an image to discard it or bring it back; the field under it is your note. The buttons do that in bulk, and the review walks through every one of them.', mIa:'Context for AI', mEv:'Test evidence', mTut:'Step-by-step guide', mAta:'Meeting minutes',
+      mOutro:'Other (generic document)', recomendado:'recommended', unPh:'step, screen, moment…', orgRedTit:'Organise the frames: cut down the steps before checking', orgCxTit:'Set up the document', orgComo:'Click an image to discard it or bring it back; the field under it is your note. The buttons do that in bulk, and the review walks through every one of them.', mIa:'Context for AI', mEv:'Test evidence', mTut:'Step-by-step guide', mAta:'Meeting minutes',
       mOutroH:'The neutral format: a sequence of frames with the speech from each stretch, with no professional header of any kind. It is what fits when your case is none of the five above — and it is honest about that.', mIaH:'A sequence with the speech for each interval, so the model understands the whole video. This is the general-purpose document.',
       mEvH:'One step per block, with the clock time and your note above the image. Fill in the evidence details further down.',
       mTutH:'One step per block, with your note as the heading and the speech as the description. No clock times.',
@@ -5314,7 +5322,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       cenAssumido:'Ningún escenario elegido — usé “Otro (documento genérico)”. Puedes cambiarlo después, en la etapa 1.',
       cenFalta:'Elige primero el escenario de uso, ahí arriba. Decide el formato de todo el documento.',
       cenPorQue:'El escenario decide el encabezado, la hora de reloj, el nombre de cada paso y el prompt. Elige antes de grabar.',
-      mOutro:'Otro (documento genérico)', recomendado:'recomendado', unPh:'paso, pantalla, momento…', orgCxTit:'Organizar el conjunto y configurar el documento', orgTit:'Organiza los fotogramas', orgComo:'Haz clic en una imagen para descartarla o recuperarla; el campo de abajo es tu anotación. Los botones lo hacen en lote, y la revisión pasa por todos, uno a uno.', mIa:'Contexto para IA', mEv:'Evidencia de prueba', mTut:'Paso a paso', mAta:'Acta de reunión',
+      mOutro:'Otro (documento genérico)', recomendado:'recomendado', unPh:'paso, pantalla, momento…', orgRedTit:'Organizar los fotogramas: reducir los pasos antes de revisar', orgCxTit:'Configurar el documento', orgComo:'Haz clic en una imagen para descartarla o recuperarla; el campo de abajo es tu anotación. Los botones lo hacen en lote, y la revisión pasa por todos, uno a uno.', mIa:'Contexto para IA', mEv:'Evidencia de prueba', mTut:'Paso a paso', mAta:'Acta de reunión',
       mOutroH:'El formato neutro: secuencia de fotogramas con el habla de cada tramo, sin encabezado de ningún oficio. Es lo que sirve cuando tu caso no es ninguno de los cinco de arriba — y lo dice con franqueza.', mIaH:'Secuencia con el habla de cada tramo, para que el modelo entienda el vídeo entero. Es el documento genérico.',
       mEvH:'Un paso por bloque, con la hora de reloj y tu anotación encima de la imagen. Rellena los datos de la evidencia más abajo.',
       mTutH:'Un paso por bloque, con tu anotación como título y el habla como descripción. Sin hora de reloj.',
@@ -5954,7 +5962,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       cenAssumido:'Kein Anwendungsfall gewählt — ich habe „Sonstiges (generisches Dokument)“ genommen. Änderbar später, in Schritt 1.',
       cenFalta:'Wählen Sie zuerst oben das Einsatzszenario. Es bestimmt das Format des gesamten Dokuments.',
       cenPorQue:'Das Szenario bestimmt die Kopfzeile, die Uhrzeit, die Bezeichnung jedes Schritts und den Prompt. Wählen Sie vor der Aufnahme.',
-      mOutro:'Anderes (allgemeines Dokument)', recomendado:'empfohlen', unPh:'Schritt, Bildschirm, Moment…', orgCxTit:'Gesamtheit ordnen und Dokument einrichten', orgTit:'Bilder ordnen', orgComo:'Klicken Sie auf ein Bild, um es zu verwerfen oder zurückzuholen; das Feld darunter ist Ihre Notiz. Die Schaltflächen tun das für viele auf einmal, und die Prüfung geht jedes einzelne durch.', mIa:'Kontext für KI', mEv:'Testnachweis', mTut:'Schritt-für-Schritt-Anleitung', mAta:'Besprechungsprotokoll',
+      mOutro:'Anderes (allgemeines Dokument)', recomendado:'empfohlen', unPh:'Schritt, Bildschirm, Moment…', orgRedTit:'Bilder ordnen: Schritte vor dem Prüfen reduzieren', orgCxTit:'Dokument einrichten', orgComo:'Klicken Sie auf ein Bild, um es zu verwerfen oder zurückzuholen; das Feld darunter ist Ihre Notiz. Die Schaltflächen tun das für viele auf einmal, und die Prüfung geht jedes einzelne durch.', mIa:'Kontext für KI', mEv:'Testnachweis', mTut:'Schritt-für-Schritt-Anleitung', mAta:'Besprechungsprotokoll',
       mOutroH:'Das neutrale Format: eine Folge von Bildern mit der Sprache des jeweiligen Abschnitts, ohne Kopfzeile irgendeines Fachs. Es passt, wenn Ihr Fall keiner der fünf oben ist — und sagt das auch so.', mIaH:'Eine Abfolge mit dem Gesprochenen zu jedem Abschnitt, damit das Modell das gesamte Video versteht. Das ist das allgemeine Dokument.',
       mEvH:'Ein Schritt je Block, mit der Uhrzeit und Ihrer Notiz über dem Bild. Die Daten des Nachweises füllen Sie weiter unten aus.',
       mTutH:'Ein Schritt je Block, mit Ihrer Notiz als Überschrift und dem Gesprochenen als Beschreibung. Ohne Uhrzeit.',
@@ -6594,7 +6602,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       cenAssumido:'Aucun cas d’usage choisi — j’ai pris « Autre (document générique) ». Modifiable ensuite, à l’étape 1.',
       cenFalta:'Choisissez d’abord le cas d’usage, ci-dessus. Il décide du format de tout le document.',
       cenPorQue:'Le cas d’usage décide de l’en-tête, de l’heure d’horloge, du nom de chaque étape et du prompt. Choisissez avant d’enregistrer.',
-      mOutro:'Autre (document générique)', recomendado:'recommandé', unPh:'étape, écran, moment…', orgCxTit:'Organiser l’ensemble et configurer le document', orgTit:'Organisez les images', orgComo:'Cliquez sur une image pour l’écarter ou la récupérer ; le champ en dessous est votre note. Les boutons le font en lot, et la vérification les passe toutes, une par une.', mIa:'Contexte pour l’IA', mEv:'Preuve de test', mTut:'Mode opératoire', mAta:'Compte rendu de réunion',
+      mOutro:'Autre (document générique)', recomendado:'recommandé', unPh:'étape, écran, moment…', orgRedTit:'Organiser les images : réduire les étapes avant de vérifier', orgCxTit:'Configurer le document', orgComo:'Cliquez sur une image pour l’écarter ou la récupérer ; le champ en dessous est votre note. Les boutons le font en lot, et la vérification les passe toutes, une par une.', mIa:'Contexte pour l’IA', mEv:'Preuve de test', mTut:'Mode opératoire', mAta:'Compte rendu de réunion',
       mOutroH:'Le format neutre : une suite d’images avec la parole de chaque passage, sans en-tête d’aucun métier. C’est ce qui convient quand votre cas n’est aucun des cinq ci-dessus — et il le dit franchement.', mIaH:'Séquence avec la parole de chaque segment, pour que le modèle comprenne toute la vidéo. C’est le document générique.',
       mEvH:'Une étape par bloc, avec l’heure d’horloge et votre note au-dessus de l’image. Remplissez les données de la preuve plus bas.',
       mTutH:'Une étape par bloc, avec votre note comme titre et la parole comme description. Sans heure d’horloge.',

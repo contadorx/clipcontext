@@ -106,7 +106,7 @@ console.log('\n[4] no passo 3, o resultado vem DEPOIS da ação');
      O que se afirma continua sendo relação de posição, e não pixel: as ações
      de lote antes do placar (resultado depois da ação), e o conferir COLADO na
      grade, que é o pedido inteiro em uma linha. */
-  const iTit  = fonte.indexOf('data-i18n="orgTit"');
+  const iTit  = fonte.indexOf('data-i18n="orgRedTit"');
   const iRed  = fonte.indexOf('data-i18n="orgReduzirH"');
   const iAcao = fonte.indexOf('id="dedup"');
   const iPlac = fonte.indexOf('id="nKeep"');
@@ -116,9 +116,15 @@ console.log('\n[4] no passo 3, o resultado vem DEPOIS da ação');
   /* B85 (8): a ordem mudou de novo, pela análise de layout de 02/12 — as
      IMAGENS antes das ferramentas. As ações de lote e a configuração do
      documento desceram para depois da grade, num bloco recolhido. */
+  /* B111: de novo, por pedido — "coloque organizar os quadros junto com as
+     opções de conferir". Reduzir e acrescentar sobem para logo depois do
+     resumo (onde está o "Conferir os N"), abertos, antes da grade; a
+     configuração do documento continua recolhida depois dela. */
+  const iRedCx = fonte.indexOf('id="orgRed"');
   const iOrg = fonte.indexOf('id="orgCx"');
-  ok('as ações de lote ficam depois da grade, no bloco recolhido',
-     iGrade < iOrg && iOrg < iTit && iOrg < iAcao, `${iGrade} < ${iOrg} < ${iAcao}`);
+  ok('as ações de lote ficam junto do conferir, antes da grade',
+     iRev < iRedCx && iRedCx < iAcao && iAcao < iGrade, `${iRev} < ${iRedCx} < ${iAcao} < ${iGrade}`);
+  ok('e a configuração do documento fica depois da grade', iGrade < iOrg && iOrg > iAcao);
   /* B90: o botão de revisar mora no RESUMO, ao lado de "Ir para baixar" — o
      resumo do mock. O bloco próprio dele acima da grade, com um gêmeo no
      resumo, saiu: um botão só, onde a pessoa olha. */

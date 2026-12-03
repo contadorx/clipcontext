@@ -1,7 +1,7 @@
 /* A REVISÃO (Build 85, análise de layout de 02/12).
  *
- *   [1] (8)  as imagens vêm antes das ferramentas: lote e configuração moram
- *            depois da grade, num bloco recolhido;
+ *   [1] (8)  a configuração do documento mora depois da grade, recolhida; o
+ *            lote (B111) fica aberto junto do conferir, antes da grade;
  *   [2] (5, B99) a limpeza vem antes da revisão; com sugestões, é o destaque;
  *   [3] (7)  numa gravação nova, os botões são manter / substituir / descartar;
  *   [4] (21) num passo com várias telas, o título diz "Passo N · tela X de Y";
@@ -36,13 +36,20 @@ try {
   const ordem = await pg.evaluate(() => {
     const pos = (id) => { const e = document.getElementById(id); return e ? e.compareDocumentPosition.bind(e) : null; };
     const g = document.getElementById('thumbs'), o = document.getElementById('orgCx');
+    /* B111: o lote (reduzir, acrescentar) subiu para junto do conferir, a
+       pedido; a configuração do documento continua depois da grade. */
+    const r = document.getElementById('orgRed'), rev = document.getElementById('revisar');
     return { depois: !!(g && o && (g.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING)),
-             dentro: !!(o && o.contains(document.getElementById('dedup')) && o.contains(document.getElementById('unNome'))),
-             fechado: !!(o && !o.open) };
+             dentro: !!(o && o.contains(document.getElementById('unNome'))),
+             fechado: !!(o && !o.open),
+             loteJunto: !!(r && r.contains(document.getElementById('dedup')) && r.open &&
+               (rev.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+               (r.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING)) };
   });
-  ok('o bloco de ferramentas vem depois da grade', ordem.depois);
-  ok('com o lote e a configuração dentro dele', ordem.dentro);
-  ok('e nasce recolhido', ordem.fechado);
+  ok('a configuração do documento vem depois da grade', ordem.depois);
+  ok('com o nome da unidade dentro dele', ordem.dentro);
+  ok('e nasce recolhida', ordem.fechado);
+  ok('o lote fica aberto entre o conferir e a grade (B111)', ordem.loteJunto);
   ok('a grade aparece sem rolar dentro do bloco', await pg.locator('#thumbs figure').first().isVisible());
 
   console.log('\n[2] a limpeza vem antes da revisão (B99)');

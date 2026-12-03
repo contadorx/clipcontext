@@ -167,6 +167,23 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 111 — organizar os quadros junto do conferir *(03/12)*
+
+O pedido: "coloque organizar os quadros junto com as opções de conferir os
+16 passos, assim podem ser reduzidos os passos". O bloco de reduzir e
+acrescentar saiu do recolhido no fim da página e foi para logo abaixo do
+resumo, aberto, antes da grade. Ele traz "Descartar repetidos", "Manter
+todos", "Juntar telas do mesmo app", "Cortar a borda vazia", "Ler o texto",
+"Usar a fala" e "Comandos ditos". O título é "Organizar os quadros: reduzir
+os passos antes de conferir".
+- Fica **fora** do cartão do resumo de propósito: o resumo some quando todas
+  as telas estão fora, e "Manter todos" é justamente a volta disso.
+- O bloco recolhido depois da grade virou só **"Configurar o documento"**
+  (nome da unidade e modelos).
+- A chave `orgTit`, sem uso, saiu.
+
+Réguas atualizadas: `organiza.mjs` e `b85.mjs`.
+
 ### Bateria final dos Builds 108–110 *(03/12)*
 
 166 ok, 3 pulados (falta a gravação longa), **nenhum vermelho**: o conserto
