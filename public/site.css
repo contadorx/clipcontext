@@ -679,18 +679,7 @@ p.erro{border:1px solid var(--err);color:var(--err);background:transparent}
 .chipf{font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;
       padding:3px 11px;text-decoration:none}
 .chipf[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
-.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tbl th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:600;padding:9px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
-.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
-.tbl tr:last-child td{border-bottom:0}
-.tbl .t{font-weight:600;text-decoration:none;color:var(--accent)}
-.tbl .d{color:var(--muted);font-size:13.5px;margin-top:2px}
-.tbl .num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .vazio{padding:20px;text-align:center;color:var(--muted)}
-@media (max-width:640px){
-  .tbl thead{display:none} .tbl tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
-  .tbl td{border:0;padding:3px 12px} .tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12.5px}
-}
 
 /* ---- B94: O ARTIGO COMO PÁGINA DE DETALHE ----
    Cabeçalho com trilha, título, atributos e ações; barra de seções; texto à
@@ -878,3 +867,38 @@ footer{padding:18px 0 22px}
 .fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
 @media (max-width:520px){ .fatos dt{font-size:15.5px} .fatos dd{font-size:12px} }
 @media (min-width:600px){ .tiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))} }
+
+/* ===== B113 — A LISTA DO BLOG COM A CAPA =====
+   Uma lista (busca, tema, contagem), cada linha com a capa do post; o primeiro
+   visível abre em destaque. A tabela antiga (.tbl) saiu com ela. */
+.bLista{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:12px;overflow:hidden}
+.bRow{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;align-items:center}
+.bRow:hover{background:var(--soft)}
+.bRow[hidden]{display:none}
+.bCapa{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.bCapa img{display:block;width:100%;height:100%;object-fit:cover}
+.bTx{display:flex;flex-direction:column;gap:4px}
+.bTx .t{font-size:16px;line-height:1.3;color:var(--ink)}
+.bTx .d{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bTag{font-size:12px;border-radius:10px;padding:1px 9px;background:var(--soft);color:var(--accent)}
+.bLado{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.bNovo{display:none;align-self:flex-start;font-size:12.5px;font-weight:600;color:#107e3e;background:#e9f5ee;border-radius:12px;padding:2px 10px;margin-bottom:4px}
+.bRow.bDest{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0;order:-1}
+.bRow.bDest .bCapa{aspect-ratio:auto;min-height:240px;border:0;border-radius:0}
+.bRow.bDest .bTx{padding:22px 24px}
+.bRow.bDest .bNovo{display:inline-block}
+.bRow.bDest .t{font-size:22px;line-height:1.2}
+.bRow.bDest .d{-webkit-line-clamp:4}
+.bRow.bDest .bLado{display:none}
+@media (prefers-color-scheme:dark){ .bNovo{background:#173325;color:#5ed38e} }
+@media (max-width:760px){
+  .bRow{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .bLado{grid-column:2;text-align:left}
+  .bRow.bDest{grid-template-columns:minmax(0,1fr)}
+  .bRow.bDest .bCapa{min-height:0;aspect-ratio:16/9}
+  .bRow.bDest .bTx{padding:16px}
+}
+@media (max-width:520px){ .bTx .d{display:none} .bRow.bDest .bTx .d{display:-webkit-box} }
+.bMeta{display:none;font-size:13px;color:var(--muted);margin-top:6px}
+.bRow.bDest .bMeta{display:block}

@@ -8,13 +8,16 @@
   var limpar = document.getElementById('fLimpar'), conta = document.getElementById('blogConta');
   var vazio = document.getElementById('blogVazio'), form = document.getElementById('blogFiltro');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chips .chipf'));
-  var linhas = Array.prototype.slice.call(tab.tBodies[0].rows);
+  /* B113: as linhas são cartões (.bRow) com capa; o primeiro visível é o destaque. */
+  var linhas = Array.prototype.slice.call(tab.querySelectorAll('.bRow'));
   function aplicar() {
     var q = (busca.value || '').trim().toLowerCase(), t = tema.value, n = 0;
     linhas.forEach(function (tr) {
       var temas = (tr.getAttribute('data-temas') || '').split('|');
       var ok = (!q || (tr.getAttribute('data-busca') || '').indexOf(q) >= 0) && (!t || temas.indexOf(t) >= 0);
-      tr.hidden = !ok; if (ok) n++;
+      tr.hidden = !ok;
+      tr.classList.toggle('bDest', ok && n === 0);
+      if (ok) n++;
     });
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-tema') === t)); });
     if (conta) conta.textContent = '(' + n + ')';

@@ -167,6 +167,27 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 113 — a lista do blog com a capa *(03/12)*
+
+No tema do WordPress, a lista de guias deixou de ser uma tabela. Continua
+sendo uma lista, com busca, tema, filtros rápidos e contagem, mas cada linha
+leva a **capa do post** (168 px no computador, 96 px no telefone), o título,
+o resumo em duas linhas, as tags, a data e o tempo de leitura.
+- O **mais recente abre em destaque**: capa grande à esquerda, "Mais recente",
+  título maior, resumo mais longo, data e leitura.
+- Depois de um filtro, o `js/blog.js` passa o destaque para o primeiro guia
+  que sobra.
+- As regras da tabela antiga (`.tbl`) saíram da folha, apontadas pelo
+  `folha.mjs`.
+
+**Régua nova com o HTML de verdade:** `testes/_wptema.php` é um arnês que
+define as funções do WordPress que o `index.php` chama, com os posts do
+`conteudo.json` que o `gerar.py` monta, e inclui o modelo. A régua `b113.mjs`
+(porta 8713) mede o que o tema escreve DE VERDADE: capa em cada linha, um
+destaque só e no mais recente, filtro, contagem, vazio e telefone. O arnês não
+prova as consultas do banco nem os plugins; isso continua sendo a conferência
+no ar.
+
 ### Build 112 — a home mais Fiori, sem perder o visual *(03/12)*
 
 Do mock `mock-home-blog-fiori.html`, aprovado em 03/12:

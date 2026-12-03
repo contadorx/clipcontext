@@ -166,19 +166,27 @@ if (is_singular('page')) {
         foreach ($todas as $nome => $u) echo '<a class="chipf" href="' . esc_url($u) . '" data-tema="' . esc_attr($nome) . '">' . esc_html($nome) . '</a>';
         echo '</div>';
     }
-    echo '<div class="tabRola"><table class="tbl" id="blogTab"><thead><tr><th>' . esc_html($r[6]) . '</th><th>' . esc_html($r[7]) .
-         '</th><th>' . esc_html($r[8]) . '</th><th>' . esc_html($r[9]) . '</th></tr></thead><tbody>';
+    // B113 (mock Fiori aprovado em 03/12): a lista continua lista — busca, tema,
+    // contagem —, mas cada linha leva a CAPA do post, e o primeiro visível abre
+    // em destaque, maior. O destaque é só uma classe: o js/blog.js a passa para
+    // o primeiro que sobra depois de um filtro.
+    echo '<div class="bLista" id="blogTab">';
+    $i = 0;
     foreach ($linhas as $l) {
         list($p, $nomes) = $l;
         $busca = mb_strtolower(get_the_title($p) . ' ' . $p->post_excerpt . ' ' . implode(' ', $nomes));
-        echo '<tr data-temas="' . esc_attr(implode('|', $nomes)) . '" data-busca="' . esc_attr($busca) . '">';
-        echo '<td><a class="t" href="' . esc_url(get_permalink($p)) . '">' . esc_html(get_the_title($p)) . '</a>';
-        echo '<div class="d">' . esc_html($p->post_excerpt) . '</div></td>';
-        echo '<td data-l="' . esc_attr($r[7]) . '">' . esc_html(implode(', ', $nomes)) . '</td>';
-        echo '<td data-l="' . esc_attr($r[8]) . '" class="num">' . ws_minutos($p) . ' ' . esc_html($r[11]) . '</td>';
-        echo '<td data-l="' . esc_attr($r[9]) . '" class="num">' . ws_data($p) . '</td></tr>';
+        $capa = ws_capa($p);
+        echo '<a class="bRow' . ($i === 0 ? ' bDest' : '') . '" href="' . esc_url(get_permalink($p)) . '" data-temas="' .
+             esc_attr(implode('|', $nomes)) . '" data-busca="' . esc_attr($busca) . '">';
+        echo '<span class="bCapa">' . ($capa ? '<img src="' . esc_url($capa) . '" alt="" loading="' . ($i === 0 ? 'eager' : 'lazy') . '">' : '') . '</span>';
+        echo '<span class="bTx"><span class="bNovo">' . esc_html($en ? 'Latest' : 'Mais recente') . '</span><b class="t">' . esc_html(get_the_title($p)) . '</b>';
+        echo '<span class="d">' . esc_html($p->post_excerpt) . '</span>';
+        if ($nomes) { echo '<span class="bTags">'; foreach ($nomes as $n) echo '<span class="bTag">' . esc_html($n) . '</span>'; echo '</span>'; }
+        echo '<span class="bMeta">' . ws_data($p) . ' · ' . ws_minutos($p) . ' ' . esc_html($r[11]) . '</span>';
+        echo '</span><span class="bLado">' . ws_data($p) . '<br>' . ws_minutos($p) . ' ' . esc_html($r[11]) . '</span></a>';
+        $i++;
     }
-    echo '</tbody></table></div><p class="vazio" id="blogVazio" hidden>' . esc_html($r[10]) . '</p>';
+    echo '</div><p class="vazio" id="blogVazio" hidden>' . esc_html($r[10]) . '</p>';
     echo '</div></section></main>';
 
 } elseif (is_tag()) {
