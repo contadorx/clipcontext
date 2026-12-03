@@ -27,7 +27,8 @@ try {
     const g = c.getContext('2d');
     let fundo = '#ffffff', caixas = [], anima = null, i = 0;
     const pintar = () => {
-      g.fillStyle = anima ? (i++ % 2 ? '#c03030' : '#3050c0') : fundo; g.fillRect(0, 0, 1280, 720);
+      // animação sem período: duas amostras nunca caem na mesma cor por acaso
+      g.fillStyle = anima ? `hsl(${(i++ * 47) % 360},70%,${35 + (i * 13) % 30}%)` : fundo; g.fillRect(0, 0, 1280, 720);
       if (!anima) caixas.forEach((b) => { g.fillStyle = b.cor; g.fillRect(b.x * 1280, b.y * 720, b.w * 1280, b.h * 720); });
     };
     setInterval(pintar, 60);

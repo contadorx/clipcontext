@@ -118,20 +118,13 @@ console.log('\n[6] a página de preços e a conta saíram, e os endereços levam
   }
 }
 
-console.log('\n[7] o vídeo da home carrega em todo idioma');
+console.log('\n[7] o tour de cada idioma continua publicado');
 {
-  /* O tour foi gravado em pt, en e es. Alemão e francês entraram no site e não
-     no estúdio — e um `<video>` apontando para um arquivo que não existe não é
-     "vídeo faltando": é uma caixa preta vazia no alto da home, que é a primeira
-     coisa que a pessoa vê. Cai no inglês até serem gravados. */
+  /* B98: o tour saiu da home até ser regravado (mostra a ferramenta antiga).
+     Os arquivos continuam publicados, um por idioma, para a volta dele. */
   for (const L of idiomas) {
-    await pg.goto(SITE + (pre(L) || '') + '/?lang=' + L, { waitUntil: 'domcontentloaded' });
-    const fontes = await pg.locator('figure.tour source').evaluateAll(
-      (ss) => ss.map((s2) => s2.getAttribute('src')));
-    const poster = await pg.locator('figure.tour video').getAttribute('poster');
-    const alvos = [...fontes, poster].filter(Boolean);
     const ruins = [];
-    for (const u of alvos) {
+    for (const u of [`/demo/tour.${L}.webm`, `/demo/tour.${L}.jpg`]) {
       const r = await fetch(SITE + u).catch(() => null);
       if (!r || r.status !== 200) ruins.push(`${u}=${r ? r.status : 'x'}`);
     }

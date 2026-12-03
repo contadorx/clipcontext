@@ -13218,7 +13218,9 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
         let b; try { b = signature(); } catch (e) { return; }
         const d = diff(a, b, null); a = b;
         const quieta = d >= 0 && ultimaMedida.mudadas === 0 && ultimaMedida.media < 2;
-        if (quieta) { if (++quietas >= (performance.now() - t0 < 200 ? 1 : 2)) return; } else quietas = 0;
+        /* Duas amostras quietas seguidas, sempre: uma só pode cair, por
+           acaso, na mesma fase de uma animação que se repete. */
+        if (quieta) { if (++quietas >= 2) return; } else quietas = 0;
       }
     };
     marcarAgora = async () => {

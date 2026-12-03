@@ -55,7 +55,7 @@ try {
       await jn.locator('#marcar').click(); await pg.waitForTimeout(900);
       const conf = (await jn.locator('#txt').textContent()) || '';
       await jn.locator('#marcar').click(); await pg.waitForTimeout(900);
-      await jn.locator('#maisTela').click(); await pg.waitForTimeout(3000);   // a confirmação expira
+      await jn.locator('#maisTela').click(); await pg.waitForTimeout(4200);   // B102: até 1,5 s esperando a tela parar + 2,2 s da confirmação
       const texto = (await jn.locator('#txt').textContent()) || '';
       const doc = await pg.evaluate(() => {
         const q = (window.__quadros() || []).filter((f) => f.keep);

@@ -167,6 +167,22 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 102–105 *(03/12)*
+
+159 ok, 3 pulados (falta a gravação longa), 2 vermelhos, os dois de régua:
+
+- `cinco.mjs` ainda procurava o tour na home (saiu no Build 98): agora cobra
+  que o vídeo e o pôster de cada idioma continuam publicados.
+- `b102.mjs`: a animação simulada alternava DUAS cores, e com a máquina
+  carregada duas amostras podiam cair na mesma — a espera achava que a tela
+  tinha parado. A régua passou a animar sem período, e o produto passou a
+  exigir SEMPRE duas amostras quietas seguidas (antes bastava uma quando a
+  primeira comparação já vinha quieta): o mesmo acaso podia acontecer com uma
+  animação de verdade. Custo: cerca de 300 ms a mais em cada "Marcar" com a
+  tela parada.
+- `pipestado.mjs` espera a confirmação da janelinha expirar contando a espera
+  da tela (até 1,5 s) mais a confirmação (2,2 s).
+
 ### Build 105 — o título do passo pela barra do Fiori *(03/12)*
 
 No Fiori não há código de transação: o nome do app fica na barra superior,
