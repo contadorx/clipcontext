@@ -167,6 +167,16 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 105 — o título do passo pela barra do Fiori *(03/12)*
+
+No Fiori não há código de transação: o nome do app fica na barra superior,
+sempre no mesmo lugar e com letra grande. Depois que "Ler o texto das telas"
+roda, cada passo SEM anotação ganha esse nome como título sugerido —
+"Gerenciar pedidos de compra" —, editável no campo da miniatura. A marca (à
+esquerda) e o canto do usuário (à direita) ficam de fora, e o que a pessoa já
+escreveu nunca é tocado. Régua: `b105.mjs` (nova, porta 8707), com as palavras
+do reconhecimento simuladas.
+
 ### Build 104 — o erro do Fiori e a tarja do usuário *(03/12)*
 
 O Fiori não tem barra de status: o erro aparece num diálogo no centro (o
