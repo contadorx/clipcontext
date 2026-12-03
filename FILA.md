@@ -167,6 +167,12 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 118–121 *(03/12)*
+
+175 ok, 3 pulados (falta a gravação longa e o `PLANO-TIME.md`), nenhum vermelho.
+Pacote da ferramenta: versão 2026.12.03-51. Tema e raiz não mudaram desde o
+Build 114.
+
 ### Build 121 — a janelinha aprovada *(03/12)*
 
 Do `mock-janelinha.html`, aprovado em 03/12, com o Destacar na mínima:
