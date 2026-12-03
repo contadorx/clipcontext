@@ -167,6 +167,21 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 132 — a faixa de apoio proporcional *(03/12)*
+
+Relato, com foto da home no ar: "ficou feio, desproporcional, quebrado". A
+causa: o visual do Build 131 foi para o `style.css` do tema, que as páginas do
+site **não carregam** (elas usam só o `/site.css` da raiz). O QR saiu do tamanho
+natural e o botão com a cara padrão do navegador.
+
+Agora a faixa da home e a do fim do artigo são a mesma: o coração; o texto com
+**Apoiar com Pix** e **Pix copia e cola** lado a lado, da mesma altura; e o QR
+de 104 px numa moldura branca à direita, com "Aponte a câmera do app do
+banco". No celular, o QR (84 px) fica ao lado do texto e os botões embaixo.
+Todo o visual mora no `site.css`; o `style.css` do tema voltou a ser só o
+cabeçalho. Tema 1.10. A régua `b131.mjs` passou a medir a proporção (QR até
+110 px, botões lado a lado, faixa baixa, nada passando da largura no celular).
+
 ### Build 131 — o Pix à mão, sem navegar *(03/12)*
 
 Pedido: "coloca o QR code do Pix na home e em outras áreas, como artigos e no

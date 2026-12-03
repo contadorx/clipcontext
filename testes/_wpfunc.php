@@ -33,7 +33,9 @@ function is_admin() { return false; }
 $_SERVER['REQUEST_URI'] = $LANG === 'en' ? '/en/' : '/';
 include __DIR__ . '/../wordpress/tema/functions.php';
 foreach ($GANCHOS['rest_api_init'] ?? array() as $f) if (is_callable($f)) $f();
-$mini = ws_pixmini_bloco('<div class="apoioFaixa"><div class="pixMini" data-ws-pixmini></div></div>');
+/* B132: a faixa da home como sai do site (src/site/home.html) */
+$faixaHome = preg_match('#<div class="apoioFaixa apoioHome">.*?\n    </div>#s', file_get_contents(__DIR__ . '/../src/site/home.html'), $mm) ? $mm[0] : '';
+$mini = ws_pixmini_bloco($faixaHome);
 $cb = $ROTAS['walkstamp/v1/pix']['callback'] ?? null;
 $r = $cb ? $cb() : null;
 if ($r instanceof WP_REST_Response) $r = array('status' => $r->status, 'data' => $r->data);

@@ -20,8 +20,9 @@ const php = (...a) => JSON.parse(execFileSync('php', [`${RAIZ_WS}/testes/_wpfunc
 
 console.log('[1] a faixa da home');
 const com = php('com', 'pt'), sem = php('sem', 'pt'), en = php('com', 'en');
-ok('com chave: QR e "Pix copia e cola"', /class="pixMini" data-pix="000201/.test(com.mini) && /class="pixQr"/.test(com.mini) && /Pix copia e cola/.test(com.mini));
-ok('sem chave: o marcador some', !/pixMini/.test(sem.mini), sem.mini);
+ok('com chave: a faixa ganha o código, o QR e "Pix copia e cola"', /class="apoioFaixa apoioHome" data-pix="000201/.test(com.mini) && /class="pixQr"/.test(com.mini) && /Pix copia e cola/.test(com.mini) && /Aponte a câmera/.test(com.mini));
+ok('o "copia e cola" fica ao lado de "Apoiar com Pix"', /class="apoioAcoes"><a class="btn btnApoio"[^>]*>[^<]*<\/a><button type="button" class="pixCopiar"/.test(com.mini));
+ok('sem chave: os marcadores somem', !/pixMini|pixCopiaSlot|data-pix/.test(sem.mini), sem.mini.slice(0, 120));
 ok('em inglês, "Pix copy and paste"', /Pix copy and paste/.test(en.mini));
 
 console.log('\n[2] o endereço do app');
@@ -30,11 +31,12 @@ ok('sem chave: 404', sem.rest.status === 404);
 
 console.log('\n[3] o fim do artigo');
 const art = execFileSync('php', [`${RAIZ_WS}/testes/_wptema.php`, `${RAIZ_WS}/dist/wordpress/tema/walkstamp/conteudo.json`, 'post', 'cenario-nao-e-roteiro', 'pt'], { encoding: 'utf8', env: { ...process.env, WS_PIX: '1' } });
-const faixa = (art.match(/<div class="apoioFaixa aApoio"[\s\S]*?<\/a><\/div>/) || [''])[0];
+const faixa = (art.match(/<div class="apoioFaixa apoioHome aApoio"[\s\S]*?class="pixLeg"[\s\S]*?<\/span><\/div><\/div>/) || [''])[0];   // B132: o mesmo desenho da home
 ok('QR e "Pix copia e cola" juntos na faixa do fim', /data-pix=/.test(faixa) && /pixQr/.test(faixa) && /pixCopiar/.test(faixa));
 
 const srv = http.createServer((q, r) => {
   const u = q.url;
+  if (u.startsWith('/site.css')) { r.writeHead(200, { 'Content-Type': 'text/css' }); return r.end(fs.readFileSync(`${RAIZ_WS}/public/site.css`)); }
   if (u.startsWith('/js/')) { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end(fs.readFileSync(`${RAIZ_WS}/wordpress/tema${u.split('?')[0]}`)); }
   if (u.startsWith('/?rest_route=/walkstamp/v1/pix')) {
     if (process.env.SEM) { r.writeHead(404); return r.end('{}'); }
@@ -43,7 +45,7 @@ const srv = http.createServer((q, r) => {
   }
   if (u.startsWith('/pagina')) {
     r.writeHead(200, { 'Content-Type': 'text/html' });
-    return r.end(`<!doctype html><meta charset=utf-8><body>${com.mini}${faixa}<script src="/js/qrcode.js"></script><script src="/js/pix.js"></script>`);
+    return r.end(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><link rel=stylesheet href="/site.css"><body><main class="wrap" style="max-width:1180px;margin:0 auto;padding:16px">${com.mini}${faixa}</main><script src="/js/qrcode.js"></script><script src="/js/pix.js"></script>`);
   }
   r.writeHead(200, { 'Content-Type': 'text/html' }); r.end(fs.readFileSync(`${RAIZ_WS}/public/app.html`, 'utf8'));
 });
@@ -55,6 +57,18 @@ try {
   const pg = await c1.newPage();
   await pg.goto('http://localhost:8730/pagina'); await pg.waitForTimeout(300);
   ok('os dois QR desenhados (home e artigo)', (await pg.locator('[data-pix] .pixQr svg').count()) === 2);
+  /* B132: a faixa da home proporcional — QR pequeno, botões lado a lado, uma fileira só */
+  const fx = await pg.evaluate(() => { const f = document.querySelector('.apoioHome'), q = f.querySelector('.pixQr').getBoundingClientRect(),
+    a = f.querySelector('.btnApoio').getBoundingClientRect(), b = f.querySelector('.pixCopiar').getBoundingClientRect();
+    return { qr: Math.round(q.width), alt: Math.round(f.getBoundingClientRect().height), lado: Math.abs((a.top + a.height / 2) - (b.top + b.height / 2)) < 4 && Math.abs(a.height - b.height) < 3 && b.left > a.left,
+             qrDir: q.left > b.right, fundoBt: getComputedStyle(f.querySelector('.pixCopiar')).backgroundColor }; });
+  ok('o QR pequeno (até 110 px), à direita dos botões', fx.qr <= 110 && fx.qrDir, JSON.stringify(fx));
+  ok('"Apoiar com Pix" e "Pix copia e cola" lado a lado, da mesma altura', fx.lado);
+  ok('a faixa baixa (até 190 px)', fx.alt <= 190, String(fx.alt));
+  await pg.setViewportSize({ width: 390, height: 800 }); await pg.waitForTimeout(150);
+  const cel = await pg.evaluate(() => ({ larg: document.documentElement.scrollWidth, qr: Math.round(document.querySelector('.apoioHome .pixQr').getBoundingClientRect().width) }));
+  ok('no celular, nada passa da largura e o QR encolhe', cel.larg <= 390 && cel.qr <= 90, JSON.stringify(cel));
+  await pg.setViewportSize({ width: 1280, height: 800 });
   await pg.locator('.aApoio .pixCopiar').click(); await pg.waitForTimeout(150);
   const codArt = await pg.locator('.aApoio').getAttribute('data-pix');
   ok('o copiar do artigo copia o código DELE', (await pg.evaluate(() => navigator.clipboard.readText())) === codArt);

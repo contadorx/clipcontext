@@ -651,22 +651,27 @@ function ws_ultimos_bloco($html) {
     return preg_replace('#(<div class="guiaCards" data-ws-ultimos>).*?(</div>)#s', '$1' . str_replace('$', '\$', $li) . '$2', $html, 1);
 }
 /* Os blocos que o tema completa nas páginas vindas do site. */
-/* ---- B131: O PIX À MÃO, SEM NAVEGAR ATÉ "APOIAR" ----
- * A faixa de apoio da home traz `<div class="pixMini" data-ws-pixmini></div>`;
- * aqui ela vira o QR e o "Pix copia e cola". Sem chave configurada, o marcador
- * some e a faixa fica como era (só o botão para a página Apoiar). */
-function ws_pix_mini($d, $en) {
-    return '<div class="pixMini" data-pix="' . esc_attr($d['codigo']) . '">'
-        . '<div class="pixQr" role="img" aria-label="' . esc_attr($en ? 'Pix QR code' : 'QR Code do Pix') . '"></div>'
-        . '<button type="button" class="pixCopiar" data-ok="' . esc_attr($en ? 'Copied — paste it in your bank app.' : 'Copiado — cole no app do banco.') . '">'
-        . esc_html($en ? 'Pix copy and paste' : 'Pix copia e cola') . '</button>'
-        . '<span class="pixMsg status" role="status"></span></div>';
-}
+/* ---- B131/B132: O PIX À MÃO, SEM NAVEGAR ATÉ "APOIAR" ----
+ * A faixa de apoio da home (`<div class="apoioFaixa apoioHome">`) traz dois
+ * marcadores: `data-ws-pixmini` (vira o QR com a legenda) e `data-ws-pixcopia`
+ * (vira o botão "Pix copia e cola", ao lado de "Apoiar com Pix"). A própria
+ * faixa ganha o `data-pix`, e o js/pix.js cuida do resto. Sem chave
+ * configurada, os marcadores somem e a faixa fica como era. O visual mora no
+ * /site.css da raiz — o style.css do tema não é carregado nas páginas. */
 function ws_pixmini_bloco($html) {
-    if (strpos($html, 'data-ws-pixmini') === false) return $html;
+    if (strpos($html, 'data-ws-pixmini') === false && strpos($html, 'data-ws-pixcopia') === false) return $html;
     $d = ws_pix_dados();
-    $troca = $d ? ws_pix_mini($d, ws_lang() === 'en') : '';
-    return str_replace('<div class="pixMini" data-ws-pixmini></div>', $troca, $html);
+    $en = ws_lang() === 'en';
+    $qr = $copia = '';
+    if ($d) {
+        $html = str_replace('<div class="apoioFaixa apoioHome">', '<div class="apoioFaixa apoioHome" data-pix="' . esc_attr($d['codigo']) . '">', $html);
+        $qr = '<div class="pixMini"><div class="pixQr" role="img" aria-label="' . esc_attr($en ? 'Pix QR code' : 'QR Code do Pix') . '"></div>'
+            . '<span class="pixLeg">' . esc_html($en ? 'Point your bank app camera' : 'Aponte a câmera do app do banco') . '</span></div>';
+        $copia = '<button type="button" class="pixCopiar" data-ok="' . esc_attr($en ? 'Copied — paste it in your bank app.' : 'Copiado — cole no app do banco.') . '">'
+            . esc_html($en ? 'Pix copy and paste' : 'Pix copia e cola') . '</button><span class="pixMsg" role="status"></span>';
+    }
+    $html = str_replace('<div class="pixMini" data-ws-pixmini></div>', $qr, $html);
+    return str_replace('<span class="pixCopiaSlot" data-ws-pixcopia></span>', $copia, $html);
 }
 /* O app (em /app/, o mesmo domínio) busca o Pix aqui. É o mesmo dado que a
  * página Apoiar já mostra a qualquer visitante: nada de privado sai daqui. */

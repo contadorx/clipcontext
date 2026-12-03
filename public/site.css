@@ -938,6 +938,29 @@ footer{padding:18px 0 22px}
 .tagChip{display:inline-block;font-size:12px;border-radius:10px;padding:1px 9px;background:var(--soft);color:var(--accent);text-decoration:none}
 .tagChip:hover{text-decoration:underline}
 
-/* B131: o QR do Pix na faixa de apoio (o tema preenche; fora do WordPress fica vazio) */
-.apoioFaixa .pixMini:empty{display:none}
-@media (max-width:640px){ .apoioFaixa .pixMini{justify-self:start;align-items:flex-start} }
+/* ===== B132 — A FAIXA DE APOIO COM O PIX À MÃO (relato de 03/12: "ficou feio,
+   desproporcional, quebrado") =====
+   Três colunas: o coração, o texto com os dois botões lado a lado ("Apoiar com
+   Pix" e "Pix copia e cola") e o QR pequeno numa moldura branca, com a
+   legenda. No celular, o QR fica ao lado do texto, menor. */
+.apoioHome{grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;padding:20px 24px}
+.apoioHome .apoioTx h2{margin:0 0 2px}
+.apoioAcoes{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px 10px;margin-top:12px}
+.apoioAcoes .pixMsg{align-self:center}
+.apoioAcoes .btnApoio{margin:0;display:inline-flex;align-items:center}
+.apoioAcoes .pixCopiar{display:inline-flex;align-items:center}
+.pixCopiar{font:inherit;font-size:14px;font-weight:600;line-height:1.2;padding:9px 14px;border-radius:8px;border:1px solid #b3317f;background:#fff;color:#b3317f;cursor:pointer}
+.pixCopiar:hover{background:#fbeef6}
+.apoioFaixa .pixMsg{font-size:13px;color:var(--muted)}
+.pixMini{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pixMini .pixQr{width:104px;height:104px;background:#fff;border:1px solid #efc6de;border-radius:10px;padding:7px;box-sizing:border-box}
+.pixMini .pixQr svg{width:100%;height:100%;display:block}
+.pixMini .pixLeg{font-size:11.5px;line-height:1.3;color:var(--muted);max-width:118px;text-align:center}
+.pixMini:empty,.pixCopiaSlot:empty{display:none}
+.apoioHome.aApoio .pixQr{display:block;width:104px;height:104px;padding:7px;border:1px solid #efc6de;border-radius:10px}
+@media (prefers-color-scheme:dark){ .pixCopiar{background:transparent;color:#f08ccc;border-color:#f08ccc} .pixCopiar:hover{background:#4a2440} }
+@media (max-width:640px){
+  .apoioHome{grid-template-columns:minmax(0,1fr) auto;padding:16px}
+  .apoioHome .pixMini .pixQr,.apoioHome.aApoio .pixQr{width:84px;height:84px;padding:5px}
+  .apoioHome .pixMini .pixLeg{display:none}
+}

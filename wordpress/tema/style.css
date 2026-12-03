@@ -2,17 +2,9 @@
 Theme Name: Walkstamp
 Theme URI: https://walkstamp.com
 Description: O site do Walkstamp, em português e inglês, com o visual de sempre. Ao ativar, cria as páginas e os posts a partir do conteudo.json. O estilo de verdade está em /site.css, na raiz do site (vem no walkstamp-raiz.zip).
-Version: 1.9
+Version: 1.10
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: walkstamp
 */
 
-/* ===== B131 — o Pix à mão: QR e "copia e cola" na home e no fim do artigo ===== */
-.pixMini{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
-.pixMini .pixQr,.aApoio .pixQr{width:112px;height:112px;background:#fff;padding:6px;border-radius:8px;border:1px solid var(--line,#d9dde2)}
-.pixMini .pixQr svg,.aApoio .pixQr svg{width:100%;height:100%;display:block}
-.pixMini .pixCopiar,.aApoio .pixCopiar{font:inherit;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:5px 10px;cursor:pointer}
-.pixMini .pixMsg,.aApoio .pixMsg{font-size:12px;min-height:1em;text-align:center}
-.aApoio .pixLinha{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-@media (max-width:600px){ .apoioFaixa .pixMini{order:3;flex-basis:100%} }
