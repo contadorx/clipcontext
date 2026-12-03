@@ -1,0 +1,261 @@
+<title>Janelinha mock</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a review of a small control bar, with the proposal working
+   IDEA the control window floating over a real-looking Fiori screen, at true size, so its cost is visible
+   PICTURE a drawn Fiori list report (1366×768 scaled) with the current and the proposed windows on top
+   COLOUR ground #f5f6f7, ink #1d2d3e, Fiori blue #0a6ed1; window shell #1d2d3e (Fiori dark shell), red only for stop
+   TYPE system sans
+   LAYOUT laptop: verdict + stage (picture) on top, the three states side by side, the table below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f7,#12171c);--panel:light-dark(#fff,#1b232b);--ink:light-dark(#1d2d3e,#e6edf3);--muted:light-dark(#556b82,#9fb0c0);--line:light-dark(#d9dde2,#2c3843);--accent:light-dark(#0a6ed1,#4db1ff);--soft:light-dark(#eaf1fb,#16324d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+section{padding-block:26px}
+h1{font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:20px;margin:0 0 12px}
+.lead{color:var(--muted);max-width:70ch;margin:0}
+/* palco: uma tela Fiori desenhada, com a janelinha por cima, em escala */
+.palco{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1366/768;margin-top:18px}
+.palco svg.fundo{position:absolute;inset:0;width:100%;height:100%}
+.escala{position:absolute;top:0;left:0;width:1366px;height:768px;transform-origin:0 0}
+.lbl{position:absolute;font:600 12px/1 sans-serif;background:#1d2d3e;color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tog button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tog button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+/* ---- a janelinha PROPOSTA ---- */
+.jan{position:absolute;font:13px/1.2 -apple-system,"Segoe UI",system-ui,sans-serif;color:#e9eef4;background:#1d2d3e;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid #31475e}
+.jan .l1{display:flex;align-items:center;gap:8px;padding:7px 8px 5px 10px}
+.jan .dot{width:9px;height:9px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 3px rgba(255,90,79,.25);flex:none;animation:pis 1.6s ease-in-out infinite}
+.jan.pausada .dot{background:#f2c037;box-shadow:0 0 0 3px rgba(242,192,55,.25);animation:none}
+@keyframes pis{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.jan .dot{animation:none}}
+.jan .rel{font:700 13px ui-monospace,Menlo,monospace;flex:none}
+.jan .ctx{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#aebdcc}
+.jan .ctx b{color:#fff;font-weight:600}
+.jan .ok{color:#7ee2a8}
+.ic{width:26px;height:26px;border-radius:6px;border:0;background:transparent;color:#cbd6e1;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.ic:hover{background:#2b4057;color:#fff}
+.ic svg{width:15px;height:15px}
+.ic.parar{color:#ff8a80}
+.ic.parar.conf{width:auto;padding:0 9px;background:#c62828;color:#fff;font-weight:700;font-size:12px}
+.jan .l2{display:flex;gap:6px;padding:2px 8px 8px}
+.ac{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;height:32px;border-radius:7px;border:1px solid #3d5672;background:#26394d;color:#e9eef4;font:600 12.5px/1 inherit;cursor:pointer;white-space:nowrap;padding:0 6px}
+.ac:hover,.ac:focus-visible{border-color:#6fb6ff;outline:0}
+.ac svg{width:14px;height:14px;flex:none}
+.ac.pri{flex:1.5 1 auto;background:#0a6ed1;border-color:#0a6ed1;color:#fff}
+.ac.pri:hover{background:#0c7ae8}
+.ac.err{color:#ffb4ab}
+.dica{border-top:1px solid #31475e;padding:7px 10px 8px;font-size:12px;color:#c6d3df;display:flex;gap:8px;align-items:flex-start}
+.dica span{flex:1}
+.dica button{flex:none}
+.dica b{color:#fff}
+.dica button{margin-left:auto;background:none;border:0;color:#6fb6ff;font:600 12px inherit;cursor:pointer;padding:0;white-space:nowrap}
+.jan.mini{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 10px}
+.jan.mini .ac.pri{flex:none;width:auto;height:28px;padding:0 10px}
+/* a ATUAL, desenhada como é hoje (a partir do CSS do app), para comparar */
+.atual{position:absolute;background:#15171c;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:372px;font:600 13px/1 sans-serif;color:#cfd3dc;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.atual span,.atual i{display:inline-flex;align-items:center;justify-content:center;height:32px;border-radius:7px;border:1px solid #3a3f4b;padding:0 10px;font-style:normal}
+.atual .p{background:#e0372d;border-color:#e0372d;color:#fff}
+.atual .m{background:#7b86f5;border-color:#7b86f5;color:#15171c}
+.atual .e{color:#f19a8f;border-color:#a8544a}
+.atual .t{font:700 15px ui-monospace,monospace;border:0;padding:0 4px}
+.atual .v{width:28px;padding:0}
+.atual small{flex-basis:100%;font-weight:400;color:#8d93a0;padding:2px 4px}
+/* avaliação */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card .med{font:700 22px/1.1 inherit;color:var(--accent);margin:2px 0 6px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.demo{position:relative;height:160px;overflow:visible;background:repeating-linear-gradient(45deg,#eef2f7 0 12px,#f6f8fb 12px 24px);border-radius:10px;margin:12px 0 8px;display:grid;place-items:center}
+.demo .jan{position:relative}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-size:12.5px;color:var(--muted);border-top:0}
+td:first-child{font-weight:600;width:22%}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px}
+.tag.alto{background:#fde7e9;color:#a1001a}.tag.medio{background:#fff3e6;color:#8a4600}.tag.baixo{background:#e9f5ee;color:#0b6b33}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}td:first-child{width:auto}}
+</style>
+
+<section><div class="in">
+  <h1>A janelinha: menor, mais clara para quem chega</h1>
+  <p class="lead">Ela fica por cima do sistema que está sendo gravado, então cada pixel dela é trabalho escondido. Hoje ela ocupa <b>372×129 px</b>. A proposta tem <b>330×82 px</b>, cerca de 44% menos área, e ganha uma linha de dica só na primeira gravação. A mínima cai de 216×44 para 178×42.</p>
+  <div class="tog" role="group" aria-label="Mostrar no palco">
+    <button data-v="atual" aria-pressed="false">Como é hoje</button>
+    <button data-v="padrao" aria-pressed="true">Proposta</button>
+    <button data-v="primeira" aria-pressed="false">Proposta, primeira gravação</button>
+    <button data-v="mini" aria-pressed="false">Proposta, mínima</button>
+  </div>
+  <div class="palco" id="palco" aria-label="Tela do SAP Fiori com a janelinha por cima, em escala">
+    <svg class="fundo" viewBox="0 0 1366 768" preserveAspectRatio="none" aria-hidden="true" id="fundo"></svg>
+    <div class="escala" id="escala"></div>
+  </div>
+  <p class="lead" style="margin-top:8px;font-size:13px">Tela de 1366×768 em escala. O sistema desenhado é um "Gerenciar pedidos de compra" do Fiori. A janelinha fica no canto superior direito, onde o navegador a abre.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <h2>Os três estados da proposta</h2>
+  <div class="grid3">
+    <div class="card"><h3>Padrão</h3><div class="med">330 × 82</div>
+      <p>Duas linhas. Em cima, quem grava sabe <b>onde está</b> (passo do roteiro ou contagem) e o que acabou de acontecer. Embaixo, os gestos, com <b>Marcar</b> como o maior e em azul.</p>
+      <div class="demo"><div id="d1"></div></div></div>
+    <div class="card"><h3>Primeira gravação</h3><div class="med">330 × 127</div>
+      <p>Uma linha de dica <b>explica o botão sob o mouse</b>. Sem mouse, mostra o próximo gesto. Some com "Entendi" e não volta.</p>
+      <div class="demo"><div id="d2"></div></div></div>
+    <div class="card"><h3>Mínima</h3><div class="med">178 × 42</div>
+      <p>Para quem já conhece: o ponto (está gravando), Marcar, Parar e voltar ao tamanho padrão. Os nomes aparecem ao passar o mouse.</p>
+      <div class="demo"><div id="d3"></div></div></div>
+  </div>
+  <p class="lead" style="margin-top:10px;font-size:13.5px">Os botões funcionam: passe o mouse para ver a dica, clique em Marcar para ver o retorno, e clique duas vezes em Parar para parar.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <h2>Avaliação da janelinha atual</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>O que vi</th><th>Por que pesa</th><th>Proposta</th><th>Peso</th></tr></thead>
+    <tbody>
+      <tr><td>Parar é o botão mais forte (vermelho cheio, no topo)</td><td>O olho e o mouse vão primeiro para ele. Um clique errado encerra a gravação no meio do teste.</td><td>Parar vira ícone discreto e pede <b>confirmação no próprio botão</b> ("Parar?" por 3 s). Marcar passa a ser o mais forte.</td><td><span class="tag alto">alto</span></td></tr>
+      <tr><td>Quatro gestos de captura com o mesmo peso (Marcar, + Tela, Erro, Destacar)</td><td>Quem não conhece não sabe a diferença entre "Marcar" e "+ Tela", nem que "Destacar" pausa a gravação.</td><td>Marcar maior e azul. Os outros com ícone e nome curto, e uma <b>dica em uma linha</b> na primeira gravação que explica o botão sob o mouse.</td><td><span class="tag alto">alto</span></td></tr>
+      <tr><td>Três fileiras: relógio, gestos e contagem</td><td>129 px de altura cobrem a barra de ações do Fiori, justamente onde ficam os botões que estão sendo testados.</td><td>Duas fileiras: o contexto sobe para a primeira, ao lado do relógio. <b>82 px</b> de altura.</td><td><span class="tag medio">médio</span></td></tr>
+      <tr><td>Sem retorno claro do que aconteceu</td><td>Depois de "Marcar", a confirmação fica na terceira linha, pequena. A pessoa marca duas vezes para ter certeza.</td><td>A primeira linha vira <b>"✓ Passo 4 marcado · Desfazer"</b> por 2,5 s, e depois volta ao contexto.</td><td><span class="tag medio">médio</span></td></tr>
+      <tr><td>Cores fora do app (lilás e vermelho sobre quase preto)</td><td>A janelinha parece de outro produto, e o lilás não diz "principal".</td><td>Casca escura do Fiori (#1d2d3e) e o azul do app no principal. Vermelho só no ponto de gravando e no Parar.</td><td><span class="tag baixo">baixo</span></td></tr>
+      <tr><td>Microfone e pausa como botões grandes na primeira fila</td><td>Ocupam a melhor posição para gestos raros.</td><td>Viram ícones pequenos à direita, com estado visível: o microfone riscado quando fechado, e o ponto amarelo e "Pausada" quando pausada.</td><td><span class="tag baixo">baixo</span></td></tr>
+      <tr><td>A mínima só com desenhos (marcar, destacar, pausar, parar)</td><td>Boa para quem já conhece; para quem chega, são quatro ícones sem nome.</td><td>Fica só com o essencial: gravando, Marcar (com o nome), Parar e voltar ao padrão. Destacar e pausa ficam no padrão.</td><td><span class="tag baixo">baixo</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin-top:12px;font-size:14px">O que <b>não muda</b>: o tamanho continua medido pelo produto antes de abrir, e não por <code>resizeTo</code>. Os nomes completos continuam nos rótulos de acessibilidade. O "Destacar" continua capturando e pausando para editar a tela.</p>
+</div></section>
+
+<script>
+{
+const ICO = {
+  marcar: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>',
+  tela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v9"/></svg>',
+  erro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+  dest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M14 14l5 5"/></svg>',
+  pausa: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  parar: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  menor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
+  maior: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+};
+const DICAS = {
+  '': 'Faça a ação no sistema e clique em <b>Marcar</b> para guardar a tela como um passo.',
+  marcar: '<b>Marcar</b>: guarda esta tela como um passo novo, com a hora exata.',
+  tela: '<b>+ Tela</b>: junta mais uma tela ao passo atual, sem abrir outro.',
+  erro: '<b>Erro</b>: guarda esta tela marcada como erro encontrado.',
+  dest: '<b>Destacar</b>: guarda a tela e pausa, para você marcar com caixa, seta ou caneta.',
+  pausa: '<b>Pausar</b>: para de guardar telas até você voltar.',
+  mic: '<b>Microfone</b>: fecha ou abre o seu microfone na transcrição.',
+  parar: '<b>Parar</b>: encerra a gravação. Pede confirmação.',
+  menor: '<b>Mínima</b>: deixa só gravando, Marcar e Parar.'
+};
+function janela(modo){
+  const el = document.createElement('div');
+  el.className = 'jan' + (modo === 'mini' ? ' mini' : '');
+  const st = { passo: 3, pausada: false, conf: null, fb: null, dica: modo === 'primeira' };
+  function ctx(){
+    if (st.fb) return `<span class="ok">✓ ${st.fb}</span> · <a href="#" data-a="desfazer" style="color:#6fb6ff">Desfazer</a>`;
+    if (st.pausada) return '<b style="color:#f2c037">Pausada</b> · nada é guardado';
+    return `<b>Passo ${st.passo}/8</b> · Aprovar o pedido`;
+  }
+  function pinta(){
+    el.classList.toggle('pausada', st.pausada);
+    const parar = `<button class="ic parar${st.conf ? ' conf' : ''}" data-a="parar" aria-label="Parar a gravação" title="Parar a gravação">${st.conf ? 'Parar?' : ICO.parar}</button>`;
+    if (modo === 'mini') {
+      el.innerHTML = `<span class="dot" title="Gravando"></span><button class="ac pri" data-a="marcar" title="Marcar um passo novo">${ICO.marcar}Marcar</button>${parar}<button class="ic" data-a="maior" aria-label="Janela padrão" title="Janela padrão">${ICO.maior}</button>`;
+      return;
+    }
+    el.style.width = '330px';
+    el.innerHTML = `<div class="l1"><span class="dot"></span><span class="rel">02:14</span><span class="ctx">${ctx()}</span>
+      <button class="ic" data-a="pausa" aria-label="${st.pausada ? 'Continuar' : 'Pausar'}" title="${st.pausada ? 'Continuar' : 'Pausar'}">${st.pausada ? ICO.play : ICO.pausa}</button>
+      <button class="ic" data-a="mic" aria-label="Fechar meu microfone" title="Fechar meu microfone">${ICO.mic}</button>${parar}
+      <button class="ic" data-a="menor" aria-label="Janela mínima" title="Janela mínima">${ICO.menor}</button></div>
+      <div class="l2"><button class="ac pri" data-a="marcar" title="Marcar um passo novo">${ICO.marcar}Marcar</button>
+      <button class="ac" data-a="tela" title="Mais uma tela no mesmo passo">+ Tela</button>
+      <button class="ac err" data-a="erro" title="Marcar erro nesta tela">${ICO.erro}Erro</button>
+      <button class="ac" data-a="dest" title="Capturar e destacar">${ICO.dest}Destacar</button></div>
+      ${st.dica ? `<div class="dica"><span id="dt">${DICAS['']}</span><button data-a="entendi">Entendi</button></div>` : ''}`;
+  }
+  let tFb = 0, tConf = 0;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; e.preventDefault();
+    const a = b.dataset.a;
+    if (a === 'marcar' || a === 'tela' || a === 'erro' || a === 'dest') {
+      if (st.pausada) return;
+      if (a === 'marcar') st.passo = Math.min(8, st.passo + 1);
+      st.fb = a === 'marcar' ? `Passo ${st.passo} marcado` : a === 'tela' ? `Tela juntada ao passo ${st.passo}` : a === 'erro' ? 'Erro marcado nesta tela' : 'Capturada: destaque e volte';
+      clearTimeout(tFb); tFb = setTimeout(() => { st.fb = null; pinta(); }, 2500);
+    } else if (a === 'desfazer') { if (st.passo > 3) st.passo--; st.fb = null; }
+    else if (a === 'pausa') st.pausada = !st.pausada;
+    else if (a === 'parar') {
+      if (st.conf) { st.conf = null; st.fb = 'Gravação encerrada (simulação)'; clearTimeout(tFb); tFb = setTimeout(() => { st.fb = null; pinta(); }, 2500); }
+      else { st.conf = 1; clearTimeout(tConf); tConf = setTimeout(() => { st.conf = null; pinta(); }, 3000); }
+    } else if (a === 'entendi') st.dica = false;
+    pinta();
+  });
+  el.addEventListener('mouseover', e => {
+    const b = e.target.closest('[data-a]'); const dt = el.querySelector('#dt'); if (!dt) return;
+    dt.innerHTML = DICAS[b && DICAS[b.dataset.a] ? b.dataset.a : ''] || DICAS[''];
+  });
+  pinta();
+  return el;
+}
+document.getElementById('d1').replaceWith(janela('padrao'));
+document.getElementById('d2').replaceWith(janela('primeira'));
+document.getElementById('d3').replaceWith(janela('mini'));
+
+/* ---- o palco ---- */
+const fundo = document.getElementById('fundo');
+let linhas = '';
+for (let r = 0; r < 12; r++) {
+  const y = 236 + r * 40;
+  linhas += `<rect x="40" y="${y}" width="1286" height="40" fill="${r % 2 ? '#fff' : '#fafbfc'}"/>
+    <rect x="60" y="${y + 15}" width="${90 + (r * 37) % 60}" height="10" rx="5" fill="#8a9bb0" opacity=".5"/>
+    <rect x="260" y="${y + 15}" width="${160 + (r * 53) % 90}" height="10" rx="5" fill="#8a9bb0" opacity=".35"/>
+    <rect x="620" y="${y + 13}" width="70" height="14" rx="7" fill="${r === 4 ? '#fde7e9' : '#e9f5ee'}"/>
+    <rect x="820" y="${y + 15}" width="90" height="10" rx="5" fill="#8a9bb0" opacity=".35"/>
+    <rect x="1150" y="${y + 15}" width="80" height="10" rx="5" fill="#1d2d3e" opacity=".5"/>`;
+}
+fundo.innerHTML = `<rect width="1366" height="768" fill="#f5f6f7"/><rect width="1366" height="44" fill="#fff"/><rect y="44" width="1366" height="1" fill="#d9dde2"/>
+  <rect x="16" y="12" width="40" height="20" rx="3" fill="#0a6ed1"/><rect x="72" y="17" width="180" height="10" rx="5" fill="#1d2d3e" opacity=".75"/>
+  <circle cx="1338" cy="22" r="13" fill="#eaf1fb"/>
+  <rect x="40" y="70" width="1286" height="120" rx="8" fill="#fff" stroke="#d9dde2"/>
+  <rect x="60" y="92" width="320" height="16" rx="8" fill="#1d2d3e" opacity=".8"/>
+  <rect x="60" y="126" width="180" height="32" rx="6" fill="#f5f6f7" stroke="#d9dde2"/><rect x="256" y="126" width="180" height="32" rx="6" fill="#f5f6f7" stroke="#d9dde2"/>
+  <rect x="452" y="126" width="180" height="32" rx="6" fill="#f5f6f7" stroke="#d9dde2"/><rect x="660" y="126" width="80" height="32" rx="6" fill="#0a6ed1"/>
+  <rect x="40" y="200" width="1286" height="36" fill="#fff" stroke="#d9dde2"/>
+  <rect x="1040" y="206" width="76" height="24" rx="5" fill="#fff" stroke="#0a6ed1"/><rect x="1124" y="206" width="90" height="24" rx="5" fill="#fff" stroke="#0a6ed1"/><rect x="1222" y="206" width="90" height="24" rx="5" fill="#0a6ed1"/>
+  ${linhas}`;
+const esc = document.getElementById('escala'), palco = document.getElementById('palco');
+const ajustar = () => { esc.style.transform = `scale(${palco.clientWidth / 1366})`; };
+new ResizeObserver(ajustar).observe(palco); ajustar();
+function mostrar(v){
+  esc.innerHTML = '';
+  if (v === 'atual') {
+    const a = document.createElement('div'); a.className = 'atual'; a.style.right = '12px'; a.style.top = '56px'; a.style.left = 'auto';
+    a.style.position = 'absolute'; a.style.left = (1366 - 372 - 12) + 'px';
+    a.innerHTML = '<span class="t">● 02:14</span><span class="v">❚❚</span><span class="v">🎙</span><span class="p">■ Parar</span><span class="v" style="margin-left:auto">⤡</span><span class="m">◉ Marcar</span><span>⧉ + Tela</span><span class="e">Erro</span><span>Destacar</span><span class="v"></span><small>14 quadros · 3 marcados</small>';
+    esc.appendChild(a);
+    const l = document.createElement('div'); l.className = 'lbl'; l.textContent = 'Hoje: 372 × 129 px'; l.style.left = (1366 - 372 - 12) + 'px'; l.style.top = '192px'; esc.appendChild(l);
+  } else {
+    const j = janela(v === 'primeira' ? 'primeira' : v === 'mini' ? 'mini' : 'padrao');
+    const w = v === 'mini' ? 180 : 330;
+    j.style.left = (1366 - w - 12) + 'px'; j.style.top = '56px';
+    esc.appendChild(j);
+    const l = document.createElement('div'); l.className = 'lbl';
+    l.textContent = v === 'mini' ? 'Mínima: 178 × 42 px' : v === 'primeira' ? 'Primeira vez: 330 × 127 px' : 'Proposta: 330 × 82 px';
+    l.style.left = (1366 - w - 12) + 'px'; l.style.top = (v === 'mini' ? 106 : v === 'primeira' ? 191 : 146) + 'px'; esc.appendChild(l);
+  }
+  document.querySelectorAll('.tog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+}
+document.querySelector('.tog').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrar(b.dataset.v); });
+mostrar('padrao');
+}
+</script>
