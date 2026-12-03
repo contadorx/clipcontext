@@ -170,6 +170,13 @@
   .passoN{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
     background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;flex:none}
   #passoLimpar.semPasso .passoN{display:none}
+  .antesGerar{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--panel));
+    border-radius:10px;padding:10px 14px;margin:0 0 12px}
+  .antesGerar.agTudoCerto{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 7%,var(--panel))}
+  .agTit{margin:0 0 4px;font-weight:700;font-size:14px}
+  .agLista{margin:0;padding:0;list-style:none}
+  .agLista li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:13.5px}
+  .agLista li.agOk{color:var(--ok);font-weight:600}
   .resumoProg{margin:10px 0 6px;font-size:14px;color:var(--muted)}
   .progBarra{height:6px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px}
   .progBarra i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
@@ -2895,6 +2902,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          Os outros não somem: ficam a um clique, com o estado lembrado.
          Recolher capacidade é diferente de remover capacidade, e a diferença é
          justamente esse botão. -->
+    <!-- B103 — ANTES DE GERAR. O que costuma voltar da revisão de quem recebe o
+         documento, dito aqui, ao lado do botão: passo sem anotação, erro sem
+         descrição, dado sensível sem tarja, tela que a limpeza ainda sugere
+         tirar, identificação vazia. Só avisa; gerar continua liberado. -->
+    <div class="antesGerar hide" id="antesGerar" role="status" aria-live="polite">
+      <p class="agTit" id="agTit"></p>
+      <ul class="agLista" id="agLista"></ul>
+    </div>
     <div class="saidaRec hide" id="recCx">
       <span class="saidaTit" id="recTit"></span>
       <p class="recPor" id="recPor"></p>
@@ -4305,7 +4320,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       sbE3u:'1 campo preenchido',
       sbE2:'{0} trechos com tempo', sbE2t:'texto colado, sem marcação de tempo', sbE2v:'sem transcrição',
       sbE1:'{0} telas capturadas', sbE1c:'{0} telas conferidas', sbOk1b:'Conferi — ir para baixar', sbE1v:'nenhum quadro ainda',
-      sbOk1:'Pronto — ir para a fala', sbOk2:'Pronto — ir para a identificação', sbOk3:'Pronto — ir para gerar', sbOk4:'Pronto — ir para o prompt',
+      sbOk1:'Pronto — ir para a fala', sbOk2:'Pronto — ir para a identificação', sbOk3:'Pronto — ir para gerar', agH:'Antes de gerar', agOk:'Tudo certo para gerar o documento.', agSemNota:'Passos sem anotação: {0}', agErroSemNota:'Erros marcados sem descrição: {0}', agSens:'Dados sensíveis sem tarja: {0}', agFaxina:'Telas que a limpeza ainda sugere tirar: {0}', agEvId:'A identificação da evidência está vazia (caso, sistema, quem executou).', agVer:'Ver', sbOk4:'Pronto — ir para o prompt',
       sb1H:'Conferir os quadros', sb2H:'Revisar a fala', sb3H:'Identificar o documento', sb4H:'Gerar',
       clipeBotaoOn:'Clipe de {0} s ligado', clipeBotaoCam:' · com webcam',
       clipeModalTit:'Clipe e webcam', clipeBotaoOff:'Clipe do momento: desligado', clipeBotaoNao:'Clipe do momento: este navegador não grava',
@@ -4941,7 +4956,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       sbE3u:'1 field filled',
       sbE2:'{0} time-stamped cues', sbE2t:'pasted text, no timing', sbE2v:'no transcript',
       sbE1:'{0} screens captured', sbE1c:'{0} screens checked', sbOk1b:'Checked — go to download', sbE1v:'no frames yet',
-      sbOk1:'Done — go to the speech', sbOk2:'Done — go to identification', sbOk3:'Done — go to generate', sbOk4:'Done — go to the prompt',
+      sbOk1:'Done — go to the speech', sbOk2:'Done — go to identification', sbOk3:'Done — go to generate', agH:'Before you generate', agOk:'All set to generate the document.', agSemNota:'Steps without a note: {0}', agErroSemNota:'Marked errors without a description: {0}', agSens:'Sensitive data not redacted: {0}', agFaxina:'Screens the clean-up still suggests removing: {0}', agEvId:'The evidence identification is empty (case, system, who ran it).', agVer:'Show', sbOk4:'Done — go to the prompt',
       sb1H:'Check the frames', sb2H:'Review the speech', sb3H:'Identify the document', sb4H:'Generate',
       clipeBotaoOn:'{0} s clip on', clipeBotaoCam:' · with webcam',
       clipeModalTit:'Clip and webcam', clipeBotaoOff:'Moment clip: off', clipeBotaoNao:'Moment clip: this browser cannot record it',
@@ -5577,7 +5592,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       sbE3u:'1 campo rellenado',
       sbE2:'{0} tramos con tiempo', sbE2t:'texto pegado, sin marcas de tiempo', sbE2v:'sin transcripción',
       sbE1:'{0} pantallas capturadas', sbE1c:'{0} pantallas revisadas', sbOk1b:'Revisado — ir a descargar', sbE1v:'todavía sin fotogramas',
-      sbOk1:'Listo — ir al habla', sbOk2:'Listo — ir a la identificación', sbOk3:'Listo — ir a generar', sbOk4:'Listo — ir al prompt',
+      sbOk1:'Listo — ir al habla', sbOk2:'Listo — ir a la identificación', sbOk3:'Listo — ir a generar', agH:'Antes de generar', agOk:'Todo listo para generar el documento.', agSemNota:'Pasos sin anotación: {0}', agErroSemNota:'Errores marcados sin descripción: {0}', agSens:'Datos sensibles sin tapar: {0}', agFaxina:'Pantallas que la limpieza aún sugiere quitar: {0}', agEvId:'La identificación de la evidencia está vacía (caso, sistema, quién ejecutó).', agVer:'Ver', sbOk4:'Listo — ir al prompt',
       sb1H:'Revisar los fotogramas', sb2H:'Revisar el habla', sb3H:'Identificar el documento', sb4H:'Generar',
       clipeBotaoOn:'Clip de {0} s activado', clipeBotaoCam:' · con webcam',
       clipeModalTit:'Clip y webcam', clipeBotaoOff:'Clip del momento: apagado', clipeBotaoNao:'Clip del momento: este navegador no lo graba',
@@ -6217,7 +6232,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       sbE3u:'1 Feld ausgefüllt',
       sbE2:'{0} Abschnitte mit Zeitmarke', sbE2t:'eingefügter Text, ohne Zeitmarken', sbE2v:'keine Transkription',
       sbE1:'{0} Bildschirme aufgenommen', sbE1c:'{0} Bildschirme geprüft', sbOk1b:'Geprüft — weiter zum Herunterladen', sbE1v:'noch keine Screenshots',
-      sbOk1:'Fertig — weiter zur Transkription', sbOk2:'Fertig — weiter zur Identifikation', sbOk3:'Fertig — weiter zum Erzeugen', sbOk4:'Fertig — weiter zum Prompt',
+      sbOk1:'Fertig — weiter zur Transkription', sbOk2:'Fertig — weiter zur Identifikation', sbOk3:'Fertig — weiter zum Erzeugen', agH:'Vor dem Erzeugen', agOk:'Alles bereit, um das Dokument zu erzeugen.', agSemNota:'Schritte ohne Notiz: {0}', agErroSemNota:'Markierte Fehler ohne Beschreibung: {0}', agSens:'Sensible Daten ohne Schwärzung: {0}', agFaxina:'Bildschirme, die die Bereinigung noch entfernen würde: {0}', agEvId:'Die Identifikation des Nachweises ist leer (Testfall, System, wer ausgeführt hat).', agVer:'Zeigen', sbOk4:'Fertig — weiter zum Prompt',
       sb1H:'Screenshots prüfen', sb2H:'Transkription prüfen', sb3H:'Dokument identifizieren', sb4H:'Erzeugen',
       clipeBotaoOn:'Clip von {0} s aktiv', clipeBotaoCam:' · mit Webcam',
       clipeModalTit:'Clip und Webcam', clipeBotaoOff:'Clip zum Moment: aus', clipeBotaoNao:'Clip zum Moment: dieser Browser nimmt ihn nicht auf',
@@ -6857,7 +6872,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       sbE3u:'1 champ rempli',
       sbE2:'{0} segments horodatés', sbE2t:'texte collé, sans marquage temporel', sbE2v:'sans transcription',
       sbE1:'{0} écrans capturés', sbE1c:'{0} écrans vérifiés', sbOk1b:'Vérifié — passer au téléchargement', sbE1v:'aucune capture pour l’instant',
-      sbOk1:'Terminé — passer à la parole', sbOk2:'Terminé — passer à l’identification', sbOk3:'Terminé — passer à la génération', sbOk4:'Terminé — passer au prompt',
+      sbOk1:'Terminé — passer à la parole', sbOk2:'Terminé — passer à l’identification', sbOk3:'Terminé — passer à la génération', agH:'Avant de générer', agOk:'Tout est prêt pour générer le document.', agSemNota:'Étapes sans note : {0}', agErroSemNota:'Erreurs marquées sans description : {0}', agSens:'Données sensibles non masquées : {0}', agFaxina:'Écrans que le nettoyage suggère encore de retirer : {0}', agEvId:'L’identification de la preuve est vide (cas, système, qui a exécuté).', agVer:'Voir', sbOk4:'Terminé — passer au prompt',
       sb1H:'Vérifier les captures', sb2H:'Réviser la parole', sb3H:'Identifier le document', sb4H:'Générer',
       clipeBotaoOn:'Clip de {0} s activé', clipeBotaoCam:' · avec webcam',
       clipeModalTit:'Clip et webcam', clipeBotaoOff:'Clip du moment : désactivé', clipeBotaoNao:'Clip du moment : ce navigateur ne l’enregistre pas',
@@ -9941,7 +9956,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-3';
+  const VERSAO = '2026.12.03-5';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -18868,8 +18883,43 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
        entre a conferência e o PDF. Nos cenários com identificação (evidência,
        sessão de usabilidade) ela faz parte do documento, e o caminho antigo
        continua. */
+    try { pintarAntesDeGerar(); } catch (e) {}
     const ok1 = document.querySelector('.sbOk[data-sb="1"]');
     if (ok1) ok1.textContent = t(sbOk1Direto() ? 'sbOk1b' : 'sbOk1');
+  }
+  /* B103 — A REVISÃO ANTES DE GERAR. Cada item conta o que falta e leva até
+     onde se resolve. Nada aqui bloqueia o botão de gerar. */
+  function pintarAntesDeGerar(){
+    const cx = $('antesGerar'); if (!cx) return;
+    const kept = frames.filter(f => f.keep);
+    if (!kept.length || liveOn) { cx.classList.add('hide'); return; }
+    const itens = [];
+    let passos = []; try { passos = listaDePassos(); } catch (e) {}
+    const m = (typeof MODELOS !== 'undefined' && $('modelo')) ? (MODELOS[$('modelo').value] || {}) : {};
+    const querNota = ['tutorial', 'evidencia', 'usabilidade'].includes($('modelo') ? $('modelo').value : '');
+    const semNota = passos.filter(p => !(p.quadros[0].nota || '').trim()).length;
+    if (querNota && semNota) itens.push({ txt: t('agSemNota', semNota), ir: () => { const b = $('revisar'); if (b) b.click(); } });
+    const errSem = kept.filter(f => f.tipo === 'defeito' && !(f.nota || '').trim()).length;
+    if (errSem) itens.push({ txt: t('agErroSemNota', errSem), ir: () => { const b = $('revisar'); if (b) b.click(); } });
+    let sens = 0; try { sens = alvosSensiveis().total || 0; } catch (e) {}
+    if (sens) itens.push({ txt: t('agSens', sens), ir: () => irPara('sensAviso', true) });
+    let fax = 0; try { fax = planoDaFaxina().todos.length; } catch (e) {}
+    if (fax) itens.push({ txt: t('agFaxina', fax), ir: () => irPara('passoLimpar', true) });
+    let ev = null; try { ev = (typeof evDados === 'function') ? evDados() : null; } catch (e) {}
+    // vazia = caso, sistema e quem executou em branco (o ambiente vem preenchido por padrão)
+    if (m.ev && ev && !(ev.caso || ev.sistema || ev.quem)) itens.push({ txt: t('agEvId'), ir: () => { const d = $('sb3'); if (d) d.open = true; irPara('sb3', true); } });
+    $('agTit').textContent = t('agH');
+    const ul = $('agLista'); ul.innerHTML = '';
+    if (!itens.length) {
+      const li = document.createElement('li'); li.className = 'agOk'; li.textContent = t('agOk'); ul.appendChild(li);
+    } else itens.forEach(it => {
+      const li = document.createElement('li');
+      const sp = document.createElement('span'); sp.textContent = it.txt; li.appendChild(sp);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost sm'; b.textContent = t('agVer');
+      b.onclick = it.ir; li.appendChild(b); ul.appendChild(li);
+    });
+    cx.classList.toggle('agTudoCerto', !itens.length);
+    cx.classList.remove('hide');
   }
   function sbOk1Direto(){
     const m = (typeof MODELOS !== 'undefined' && $('modelo')) ? MODELOS[$('modelo').value] : null;

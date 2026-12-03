@@ -167,6 +167,23 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 103 — a revisão antes de gerar *(03/12)*
+
+Uma caixa "Antes de gerar" no bloco de gerar, acima do PDF recomendado, lista
+o que costuma voltar da revisão de quem recebe o documento, com a contagem e
+um "Ver" que leva aonde se resolve:
+
+- passos sem anotação (passo a passo, evidência, usabilidade) → a revisão;
+- erros marcados sem descrição → a revisão;
+- dados sensíveis sem tarja → o aviso de dados sensíveis;
+- telas que a limpeza ainda sugere tirar → o passo 1 do resumo;
+- identificação da evidência vazia (caso, sistema e quem executou em branco)
+  → o bloco de identificação.
+
+Sem nada pendente, a caixa fica verde: "Tudo certo para gerar o documento."
+Ela só avisa; o botão de gerar continua liberado. Régua: `b103.mjs` (nova,
+porta 8705).
+
 ### Build 102 — esperar a tela parar e destacar o que mudou *(03/12)*
 
 Primeiro pacote de inteligência, pensado para o Fiori (o pessoal usa o Fiori,
