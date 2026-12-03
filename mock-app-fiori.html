@@ -1,0 +1,360 @@
+<title>Walkstamp app mock</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: the tool itself, as an SAP Fiori app would lay it out
+   IDEA a Fiori wizard + object page: the step you are on is big, finished steps collapse into one line, the download lives in a side panel that never scrolls away
+   PICTURE the screens themselves (drawn captures of a purchasing portal) at a readable size
+   COLOUR ground #f5f6f7, ink #1d2d3e, Fiori blue #0a6ed1, positive #107e3e, critical #e9730c, negative #bb0000
+   TYPE system sans
+   LAYOUT laptop: shell, sticky stepper, main column + 320px side panel; phone: one column, side panel becomes a bottom bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f7,#12171c);--panel:light-dark(#fff,#1b232b);--ink:light-dark(#1d2d3e,#e6edf3);--muted:light-dark(#556b82,#9fb0c0);
+--line:light-dark(#d9dde2,#2c3843);--accent:light-dark(#0a6ed1,#4db1ff);--accentInk:light-dark(#0854a0,#8fd0ff);--soft:light-dark(#eaf1fb,#16324d);
+--ok:light-dark(#107e3e,#5ed38e);--okSoft:light-dark(#e9f5ee,#173325);--warn:light-dark(#b85a00,#ffb366);--warnSoft:light-dark(#fff3e6,#3a2a16);--bad:light-dark(#bb0000,#ff8080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;cursor:pointer}
+.in{max-width:1240px;margin:0 auto;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.mockbar{background:#1d2d3e;color:#fff;font-size:13px}.mockbar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:9px}
+.seg{display:flex;border:1px solid #5b7189;border-radius:8px;overflow:hidden}.seg a{color:#fff;padding:5px 13px;font-weight:600}.seg a[aria-current]{background:#0a6ed1}
+.mockbar p{margin:0;color:#c6d3df;flex:1 1 280px}
+.shell{background:var(--panel);border-bottom:1px solid var(--line)}.shell .in{display:flex;align-items:center;gap:20px;height:48px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--ink)}
+.brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3b5bdb,#0a6ed1);display:grid;place-items:center}
+.shell .dir{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--muted)}
+/* stepper */
+.wiz{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.wiz .in{display:flex;align-items:center;gap:14px;height:56px}
+.st{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;white-space:nowrap}
+.st b{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px}
+.st.on{color:var(--ink)}.st.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+.st.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.ln{flex:1;height:2px;background:var(--line);max-width:160px}.ln.ok{background:var(--ok)}
+.wiz .nx{margin-left:auto;font-size:13px;color:var(--muted)}.wiz .nx b{color:var(--ink)}
+.view{display:none}.view.on{display:block}
+main{padding-block:20px 40px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.gh{background:var(--panel);color:var(--accent)}.btn.tx{border-color:transparent;background:none;color:var(--accent)}
+.btn.neg{background:var(--panel);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn svg{width:16px;height:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.note{border:1px dashed var(--accent);background:var(--soft);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}.note b{color:var(--accentInk)}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:16px;margin:0}
+.sub{color:var(--muted);margin:0}
+/* entrada */
+.tipo{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.tipo button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:6px 14px;font-weight:600}
+.tipo button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accentInk)}
+.duas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.esc{padding:22px;display:flex;flex-direction:column;gap:12px}
+.esc.rec{border-top:4px solid var(--accent)}
+.esc h2{font-size:18px}
+.esc .big{font-size:16px;padding:11px 20px;align-self:flex-start}
+.linha{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:10px 12px;border-radius:8px;background:var(--bg)}
+.linha b{color:var(--ink)}.linha a{margin-left:auto}
+.drop{border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:26px 16px;color:var(--muted);flex:1}
+.drop svg{width:40px;height:40px;color:var(--accent)}.drop b{display:block;color:var(--ink);font-size:15px;margin:6px 0 2px}
+.mais{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:13.5px;color:var(--muted)}.mais a{font-weight:600}
+/* resumo da etapa concluída */
+.feito{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;margin-bottom:16px}
+.feito .ic{width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.feito .dados{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px}.feito .dados span{color:var(--muted)}.feito .dados b{color:var(--ink)}
+.feito .ac{margin-left:auto;display:flex;gap:6px}
+/* conferir */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.cab{padding:16px 18px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0 10px}
+.kpi b{display:block;font-size:24px;font-weight:300;line-height:1.1}.kpi span{font-size:12.5px;color:var(--muted)}
+.kpi.ok b{color:var(--ok)}.kpi.wa b{color:var(--warn)}
+.prog{height:6px;background:var(--bg);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.tb .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.menu{position:relative}
+.menu > div{position:absolute;top:110%;left:0;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(29,45,62,.15);padding:6px;min-width:300px}
+.menu > div p{margin:6px 10px 2px;font-size:11.5px;color:var(--muted);font-weight:700}
+.menu > div button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:6px}
+.menu > div button:hover{background:var(--soft)}
+.filt{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 12px 12px}
+.filt button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:3px 12px;font-size:13px}
+.filt button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accentInk);font-weight:600}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:16px}
+.passo{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:6px 0 -6px;font-weight:700}
+.passo span{font-weight:400;color:var(--muted);font-size:13px}
+.tela{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.tela.sug{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
+.tela.fora{opacity:.55}
+.tela .img{aspect-ratio:16/10;display:block;background:var(--bg);position:relative;cursor:pointer}
+.tela .img svg{width:100%;height:100%;display:block}
+.selo{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--okSoft);color:var(--ok)}
+.tela.sug .selo{background:var(--warnSoft);color:var(--warn)}.tela.fora .selo{background:var(--bg);color:var(--muted)}
+.hov{position:absolute;right:8px;top:8px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.tela:hover .hov,.tela:focus-within .hov{opacity:1}
+.hov button{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center}
+.hov svg{width:15px;height:15px}
+.tela .tx{padding:8px 10px 10px}
+.tela .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.tela input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;padding:4px 0;margin-top:2px}
+.tela input:focus{outline:none;border-bottom-color:var(--accent)}
+/* painel lateral: baixar */
+.side{position:sticky;top:72px;display:flex;flex-direction:column;gap:12px}
+.side .panel{padding:16px}
+.chk{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px}
+.chk li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.chk li:first-child{border-top:0}
+.chk i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;margin-top:1px}
+.chk .w i{background:var(--warnSoft);color:var(--warn)}.chk .o i{background:var(--okSoft);color:var(--ok)}
+.chk a{margin-left:auto;font-size:12.5px;font-weight:600;white-space:nowrap}
+.sel{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.sel label{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.gerar{display:grid;grid-template-columns:1fr auto;gap:8px}
+.gerar .btn{justify-content:center}
+.side small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.side .outros{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* revisão */
+.rev{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.rev .quadro{padding:14px}
+.rev .quadro .img{aspect-ratio:16/10;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.rev .quadro svg{width:100%;height:100%;display:block}
+.rev .dir{padding:16px;display:flex;flex-direction:column;gap:12px}
+.rev textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.rev .info{font-size:13px;color:var(--muted);display:grid;grid-template-columns:auto 1fr;gap:2px 12px}.rev .info b{color:var(--ink);font-weight:600}
+.fita{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scroll-snap-type:x mandatory}
+.fita button{flex:none;width:110px;border:2px solid transparent;border-radius:8px;padding:0;background:none;scroll-snap-align:start;position:relative}
+.fita button[aria-current]{border-color:var(--accent)}
+.fita svg{width:100%;display:block;border-radius:6px}
+.fita button.okd::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;display:grid;place-items:center}
+.rodape{position:sticky;bottom:0;z-index:4;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(29,45,62,.08);margin-top:16px}
+.rodape .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:10px}
+.rodape .pos{font-weight:600}.rodape .pos span{color:var(--muted);font-weight:400}
+.rodape .dirB{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+kbd{font:600 11px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted);margin-left:4px}
+.btn kbd{color:inherit;border-color:currentColor;opacity:.75}
+.ajuda{position:fixed;right:16px;bottom:16px;z-index:6;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:20px;font-weight:700;box-shadow:0 6px 18px rgba(10,110,209,.35)}
+@media(max-width:980px){.lay,.rev{grid-template-columns:minmax(0,1fr)}.side{position:static}.duas{grid-template-columns:minmax(0,1fr)}.wiz .nx{display:none}}
+@media(max-width:600px){.st span{display:none}.feito .ac{margin-left:0}.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi b{font-size:20px}.hov{opacity:1}.shell .dir span{display:none}}
+</style>
+
+<div class="mockbar"><div class="in">
+  <nav class="seg" aria-label="Tela da mock"><a href="#entrada" data-v="entrada">1 · Entrada</a><a href="#conferir" data-v="conferir">2 · Conferir e baixar</a><a href="#revisao" data-v="revisao">Revisão</a></nav>
+  <p>Mock do app. Telas desenhadas a partir da amostra do teste (Portal de Compras). Os botões mudam de estado; nada é gravado.</p>
+</div></div>
+
+<header class="shell"><div class="in">
+  <a class="brand" href="#entrada"><i><svg width="14" height="14" viewBox="0 0 16 16" fill="#fff"><rect x="2" y="2" width="12" height="8" rx="1.5"/><rect x="5" y="11.5" width="6" height="1.6" rx=".8"/></svg></i>Walkstamp</a>
+  <div class="dir"><span>Guias e artigos</span><span>Ajuda</span><span>Apoiar</span><b>PT</b></div>
+</div></header>
+
+<div class="wiz"><div class="in" id="wiz"></div></div>
+
+<!-- ============ ENTRADA ============ -->
+<main class="view" id="v-entrada"><div class="in">
+  <div class="note"><b>O que muda:</b> a entrada cabe numa tela. O tipo de documento vira uma fileira de botões. Gravar e usar um arquivo ficam lado a lado, e a transcrição vira uma linha com "Trocar". Roteiro, Google Drive e abrir projeto viram links logo abaixo. As etapas 2 e 3 não aparecem como cartões cinza vazios: o assistente no alto já diz o que vem.</div>
+  <h1>Grave os passos da tela e baixe um PDF</h1>
+  <p class="sub">Tudo roda no seu navegador: nada sai do seu computador.</p>
+  <div class="tipo" role="group" aria-label="Tipo de documento" id="tipo"></div>
+  <div class="duas">
+    <section class="panel esc rec">
+      <h2>Gravar a tela agora</h2>
+      <p class="sub">Você faz o percurso e fala o que está fazendo. A janelinha fica por cima do sistema; cada <b>Marcar</b> vira um passo com a hora exata.</p>
+      <button class="btn big"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg>Gravar a tela</button>
+      <div class="linha"><span>🎙</span><span><b>Transcrever enquanto grava</b> · modelo de ~206 MB, baixado uma vez</span><a href="#entrada">Trocar</a></div>
+      <div class="linha"><span>≡</span><span><b>Roteiro:</b> nenhum. Cole os passos e cada Marcar ganha o título</span><a href="#entrada">Colar</a></div>
+    </section>
+    <section class="panel esc">
+      <h2>Usar um arquivo</h2>
+      <label class="drop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Arraste o vídeo aqui</b>ou clique para escolher · MP4, WebM, MOV</span></label>
+      <div class="linha"><span>▶</span><span>Sem vídeo à mão? <b>Use o de exemplo</b> (50 s, cinco telas)</span><a href="#conferir">Usar</a></div>
+    </section>
+  </div>
+  <div class="mais"><span>Também:</span><a href="#entrada">Abrir do Google Drive</a><a href="#entrada">Abrir projeto Walkstamp (.json ou .zip)</a><a href="#entrada">Usar transcrição do Meet, Zoom ou Teams</a><a href="#entrada">Ajustes da gravação</a></div>
+</div></main>
+
+<!-- ============ CONFERIR + BAIXAR ============ -->
+<main class="view" id="v-conferir"><div class="in">
+  <div class="note"><b>O que muda:</b> a etapa 1 concluída vira uma linha de resumo; antes, o vídeo e a entrada inteira ficavam acima de tudo. O conferir é um cabeçalho com números, uma barra de ações e filtros, sem caixa dentro de caixa. As ações de organizar ficam na barra: reduzir aparece direto, o resto vai para "Organizar ▾". As telas ficam agrupadas por passo, maiores, com as ações aparecendo ao passar o mouse. O <b>baixar</b> mora no painel da direita, sempre à vista, com o "Antes de gerar" virando uma lista de conferência.</div>
+  <div class="panel feito">
+    <span class="ic">✓</span>
+    <div class="dados"><b>Evidência de teste</b><span>amostra.webm</span><span>0:10 · 1280×720</span><span>8 telas capturadas</span><span>sem transcrição</span></div>
+    <div class="ac"><button class="btn gh sm">Continuar a gravação</button><button class="btn tx sm">Trocar vídeo</button></div>
+  </div>
+  <div class="lay">
+    <div>
+      <section class="panel">
+        <div class="cab">
+          <h2>Conferir as telas</h2>
+          <div class="kpis" id="kpis"></div>
+          <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+        </div>
+        <div class="tb">
+          <button class="btn" id="limpar">Aplicar limpeza (3)</button>
+          <button class="btn gh" onclick="location.hash='revisao'">Conferir tela por tela</button>
+          <span class="sep"></span>
+          <button class="btn gh sm">Descartar sem fala</button>
+          <button class="btn gh sm">Juntar mesmo app</button>
+          <div class="menu"><button class="btn gh sm" id="orgBtn" aria-expanded="false">Organizar ▾</button>
+            <div hidden id="orgMenu">
+              <p>Reduzir</p><button>Manter todos</button><button>Cortar a borda vazia de todas as telas</button><button>Tarjar o canto do usuário (Fiori)</button>
+              <p>Acrescentar</p><button>Anexar uma tela</button><button>Ler o texto das telas</button><button>Usar a fala como anotação</button><button>Aplicar comandos ditos</button>
+              <p>Documento</p><button>Nome de cada quadro, modelos…</button>
+            </div></div>
+        </div>
+        <div class="filt" role="group" aria-label="Mostrar" id="filt"></div>
+      </section>
+      <div class="grade" id="grade"></div>
+    </div>
+    <aside class="side">
+      <section class="panel">
+        <h2>Antes de gerar</h2>
+        <ul class="chk">
+          <li class="w"><i>!</i><span>8 passos sem anotação</span><a href="#revisao">Ver</a></li>
+          <li class="w"><i>!</i><span id="chkLimpa">3 telas sugeridas para sair</span><a href="#conferir" id="chkLimpaA">Limpar</a></li>
+          <li class="w"><i>!</i><span>Identificação vazia (caso, sistema, quem executou)</span><a href="#conferir">Preencher</a></li>
+          <li class="o"><i>✓</i><span>Nenhum dado sensível à vista</span></li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Baixar</h2>
+        <div class="sel"><label><input type="checkbox" checked> Índice no início</label><label><input type="checkbox" checked> Transcrição completa no fim</label><label><input type="checkbox"> PDF leve (imagens comprimidas)</label></div>
+        <div class="gerar"><button class="btn">Gerar PDF</button><button class="btn gh">Word</button></div>
+        <div class="outros"><button class="btn tx sm">Caso de teste (.csv)</button><button class="btn tx sm">Projeto (.json)</button><button class="btn tx sm">Mais formatos ▾</button></div>
+        <small>Recomendado para evidência: PDF. Abre igual em qualquer tela e na impressão.</small>
+      </section>
+      <section class="panel"><h2>Prompt para a IA</h2><small style="margin:6px 0 10px">Anexe o PDF e cole este texto: ele explica ao modelo como o documento está organizado.</small><button class="btn gh sm">Copiar o prompt</button></section>
+    </aside>
+  </div>
+</div></main>
+
+<!-- ============ REVISÃO ============ -->
+<main class="view" id="v-revisao"><div class="in">
+  <div class="note"><b>O que muda:</b> a imagem fica grande, com a anotação e os dados ao lado. As ações saem da coluna de cinco botões iguais e vão para uma barra fixa no rodapé: "Manter e próxima" à direita, como no Fiori; "Descartar" em vermelho; atalhos de teclado visíveis. Uma fita de miniaturas mostra onde você está e o que já foi conferido.</div>
+  <div class="rev">
+    <section class="panel quadro"><div class="img" id="revImg"></div><div class="fita" id="fita" aria-label="Telas"></div></section>
+    <section class="panel dir">
+      <h2 id="revTit">Passo 1</h2>
+      <label for="revNota" class="sub">Anotação deste passo</label>
+      <textarea id="revNota" placeholder="Ex.: Abrir o pedido 4500012345 e conferir o fornecedor"></textarea>
+      <div class="info"><span>Hora</span><b id="revHora">13:41:23</b><span>No vídeo</span><b id="revT">00:00</b><span>Fala</span><b>sem transcrição</b></div>
+      <button class="btn gh" style="white-space:normal;justify-content:center">Editar a imagem: tarja, destaque, seta</button>
+    </section>
+  </div>
+</div>
+<div class="rodape"><div class="in">
+  <span class="pos" id="revPos">Tela 1 <span>de 8 · 0 conferidas</span></span>
+  <button class="btn tx" onclick="location.hash='conferir'">Parar a revisão <kbd>Esc</kbd></button>
+  <div class="dirB">
+    <button class="btn neg" id="revFora">Descartar <kbd>D</kbd></button>
+    <button class="btn gh">Substituir imagem</button>
+    <button class="btn gh" id="revAnt">← Anterior</button>
+    <button class="btn" id="revProx">Manter e próxima <kbd>Enter</kbd></button>
+  </div>
+</div></div>
+</main>
+
+<button class="ajuda" aria-label="Ajuda e contato">?</button>
+
+<script>
+{
+/* Telas de exemplo: o Portal de Compras da amostra dos testes. */
+const TELAS = [
+  { tit: 'Pedidos', cor: '#eef2f7', linhas: ['Pedido 4500012345', 'Fornecedor: ACME Industrial', 'Status: em aprovação'], barra: 120, est: 'ok', t: '00:00', h: '13:41:23', p: 1 },
+  { tit: 'Pedidos', cor: '#eef2f7', linhas: ['Pedido 4500012345', 'Fornecedor: ACME Industrial', 'Status: em aprovação'], barra: 120, est: 'sug', mot: 'repetida', t: '00:01', h: '13:41:24', p: 1 },
+  { tit: 'Aprovação', cor: '#dcefe4', linhas: ['Aprovador: L. Pereira', 'Centro de custo: 1200', 'Valor: 18.450,00'], barra: 90, est: 'ok', t: '00:03', h: '13:41:25', p: 2 },
+  { tit: 'Notas fiscais', cor: '#fde9d9', linhas: ['Nota fiscal 998877', 'Quantidade recebida: 48', ''], barra: 220, est: 'ok', t: '00:04', h: '13:41:26', p: 3 },
+  { tit: 'Notas fiscais', cor: '#fde9d9', linhas: ['Nota fiscal 998877', 'Quantidade recebida: 48', ''], barra: 220, est: 'sug', mot: 'repetida', t: '00:05', h: '13:41:28', p: 3 },
+  { tit: 'Fornecedores', cor: '#e6e6f7', linhas: ['Fornecedor 7781', 'Vencimento: 2026-09-09', 'Bloqueio: não'], barra: 150, est: 'ok', t: '00:06', h: '13:41:29', p: 4 },
+  { tit: 'Relatório', cor: '#fbf3d9', linhas: ['Período: agosto', 'Pedidos: 128', 'Média de aprovação: 2,4 dias'], barra: 110, est: 'ok', t: '00:08', h: '13:41:30', p: 5 },
+  { tit: 'Relatório', cor: '#fbf3d9', linhas: ['Período: agosto', 'Pedidos: 128', 'Média de aprovação: 2,4 dias'], barra: 110, est: 'sug', mot: 'repetida', t: '00:09', h: '13:41:31', p: 5 }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tela = (x, ajuste) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid ${ajuste || 'slice'}" aria-hidden="true">
+  <rect width="320" height="200" fill="${x.cor}"/><rect width="320" height="26" fill="#1d2d5a"/>
+  <text x="12" y="17" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">Portal de Compras — ${esc(x.tit)}</text>
+  ${x.linhas.map((l, i) => `<text x="20" y="${52 + i * 16}" font-size="9" fill="#33475b" font-family="sans-serif">${esc(l)}</text>`).join('')}
+  <rect x="20" y="120" width="${x.barra}" height="18" fill="#f06a28"/></svg>`;
+
+/* ---- o assistente ---- */
+function wiz(et){
+  const st = [['Entrada'],['Conferir'],['Baixar']];
+  document.getElementById('wiz').innerHTML = st.map((s, i) => {
+    const c = i < et ? 'ok' : i === et ? 'on' : '';
+    return (i ? `<span class="ln ${i <= et ? 'ok' : ''}"></span>` : '') + `<span class="st ${c}"><b>${i < et ? '✓' : i + 1}</b><span>${s[0]}</span></span>`;
+  }).join('') + `<span class="nx"><b>Próxima ação:</b> ${et === 0 ? 'escolha o tipo e grave a tela ou abra um vídeo' : 'confira as telas; o PDF está no painel à direita'}</span>`;
+}
+
+/* ---- entrada ---- */
+const TIPOS = ['Evidência de teste', 'Passo a passo', 'Ata de reunião', 'Teste de usabilidade', 'Contexto para IA', 'Outro'];
+document.getElementById('tipo').innerHTML = TIPOS.map((t, i) => `<button aria-pressed="${i === 0}">${t}</button>`).join('');
+document.getElementById('tipo').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#tipo button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+});
+
+/* ---- conferir ---- */
+let filtro = 'todas', limpo = false, conferidas = 0;
+function pintarConferir(){
+  const vis = TELAS.map((x, i) => ({ ...x, i, est: limpo && x.est === 'sug' ? 'fora' : x.est }));
+  const no = vis.filter(x => x.est === 'ok').length, sug = vis.filter(x => x.est === 'sug').length, fora = vis.filter(x => x.est === 'fora').length;
+  document.getElementById('kpis').innerHTML =
+    `<div class="kpi"><b>${TELAS.length}</b><span>telas</span></div><div class="kpi ok"><b>${no}</b><span>no documento</span></div>` +
+    `<div class="kpi wa"><b>${sug}</b><span>sugeridas para sair</span></div><div class="kpi"><b>${fora}</b><span>fora</span></div>` +
+    `<div class="kpi"><b>${conferidas} de ${no + sug}</b><span>conferidas</span></div>`;
+  document.getElementById('progBar').style.width = Math.round(100 * conferidas / Math.max(1, no + sug)) + '%';
+  const F = [['todas', 'Todas', TELAS.length], ['ok', 'No documento', no], ['sug', 'Sugeridas', sug], ['fora', 'Fora', fora]];
+  document.getElementById('filt').innerHTML = F.map(f => `<button data-f="${f[0]}" aria-pressed="${filtro === f[0]}">${f[1]} · ${f[2]}</button>`).join('');
+  const lim = document.getElementById('limpar');
+  lim.textContent = limpo ? 'Desfazer a limpeza' : 'Aplicar limpeza (3)';
+  lim.className = limpo ? 'btn gh' : 'btn';
+  document.getElementById('chkLimpa').textContent = limpo ? 'Limpeza aplicada: 3 telas fora' : '3 telas sugeridas para sair';
+  document.getElementById('chkLimpa').parentNode.className = limpo ? 'o' : 'w';
+  document.getElementById('chkLimpa').parentNode.querySelector('i').textContent = limpo ? '✓' : '!';
+  document.getElementById('chkLimpaA').hidden = limpo;
+  let html = '', ultimo = 0;
+  vis.filter(x => filtro === 'todas' || x.est === filtro).forEach(x => {
+    if (x.p !== ultimo) { const n = vis.filter(y => y.p === x.p).length; html += `<p class="passo">Passo ${x.p} <span>${n > 1 ? n + ' telas' : '1 tela'}</span></p>`; ultimo = x.p; }
+    const selo = x.est === 'ok' ? '✓ no documento' : x.est === 'sug' ? 'Sugestão: tirar (' + x.mot + ')' : 'Fora (' + x.mot + ')';
+    html += `<article class="tela ${x.est === 'ok' ? '' : x.est}"><span class="img" role="button" tabindex="0" aria-label="${x.est === 'fora' ? 'Trazer de volta' : 'Descartar'} — passo ${x.p}, ${x.h}">${tela(x)}<span class="selo">${selo}</span></span>
+      <span class="hov"><button title="Editar a imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button title="Juntar ao passo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h12M8 12l4-4M8 12l4 4M4 4v16"/></svg></button><button title="${x.est === 'fora' ? 'Trazer de volta' : 'Descartar'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></span>
+      <div class="tx"><div class="meta"><span>${x.t} no vídeo</span><span>${x.h}</span></div><input aria-label="Anotação do passo ${x.p}" placeholder="anotação do passo"></div></article>`;
+  });
+  document.getElementById('grade').innerHTML = html || '<p class="sub">Nenhuma tela com esse filtro.</p>';
+}
+document.getElementById('filt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; pintarConferir(); });
+document.getElementById('limpar').addEventListener('click', () => { limpo = !limpo; pintarConferir(); });
+document.getElementById('chkLimpaA').addEventListener('click', e => { e.preventDefault(); limpo = true; pintarConferir(); });
+const ob = document.getElementById('orgBtn'), om = document.getElementById('orgMenu');
+ob.addEventListener('click', () => { om.hidden = !om.hidden; ob.setAttribute('aria-expanded', String(!om.hidden)); });
+document.addEventListener('click', e => { if (!e.target.closest('.menu')) { om.hidden = true; ob.setAttribute('aria-expanded', 'false'); } });
+
+/* ---- revisão ---- */
+let ri = 0; const vistas = new Set();
+function pintarRev(){
+  const x = TELAS[ri];
+  document.getElementById('revImg').innerHTML = tela(x, 'meet');
+  document.getElementById('revTit').textContent = `Passo ${x.p} · tela ${TELAS.filter(y => y.p === x.p).indexOf(x) + 1} de ${TELAS.filter(y => y.p === x.p).length}`;
+  document.getElementById('revHora').textContent = x.h; document.getElementById('revT').textContent = x.t;
+  document.getElementById('revPos').innerHTML = `Tela ${ri + 1} <span>de ${TELAS.length} · ${vistas.size} conferidas</span>`;
+  document.getElementById('revProx').firstChild.textContent = ri === TELAS.length - 1 ? 'Manter e concluir ' : 'Manter e próxima ';
+  document.getElementById('fita').innerHTML = TELAS.map((y, i) => `<button ${i === ri ? 'aria-current="true"' : ''} class="${vistas.has(i) ? 'okd' : ''}" data-i="${i}" aria-label="Tela ${i + 1}">${tela(y)}</button>`).join('');
+  const cur = document.querySelector('#fita [aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+document.getElementById('fita').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ri = +b.dataset.i; pintarRev(); });
+document.getElementById('revProx').addEventListener('click', () => { vistas.add(ri); conferidas = vistas.size; if (ri < TELAS.length - 1) ri++; pintarRev(); });
+document.getElementById('revAnt').addEventListener('click', () => { if (ri > 0) ri--; pintarRev(); });
+document.getElementById('revFora').addEventListener('click', () => { vistas.add(ri); if (ri < TELAS.length - 1) ri++; pintarRev(); });
+
+/* ---- as três telas da mock ---- */
+function mostrar(){
+  const v = (location.hash || '#entrada').slice(1);
+  const alvo = ['entrada', 'conferir', 'revisao'].includes(v) ? v : 'entrada';
+  document.querySelectorAll('.view').forEach(m => m.classList.toggle('on', m.id === 'v-' + alvo));
+  document.querySelectorAll('.seg a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === alvo));
+  wiz(alvo === 'entrada' ? 0 : 1);
+  if (alvo === 'conferir') pintarConferir();
+  if (alvo === 'revisao') pintarRev();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostrar); mostrar();
+}
+</script>
