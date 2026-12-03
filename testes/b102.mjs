@@ -1,11 +1,11 @@
 /* ESPERAR A TELA PARAR E DESTACAR O QUE MUDOU (Build 102, primeiro pacote de
  * inteligência, pensado para o Fiori).
  *
- *   [1] marcar depois de mudar uma região: a tela sai com um destaque
- *       automático em volta da região que mudou;
+ *   [1] (B133) marcar depois de mudar uma região: a tela sai SEM destaque
+ *       automático — ele errava muito e saiu;
  *   [2] marcar no meio de uma animação (o "carregando" do Fiori): a captura
  *       espera a tela parar e guarda o estado final, e não o meio;
- *   [3] com a opção desligada, a tela sai sem destaque automático;
+ *   [3] (B133) a opção "Destacar sozinho" saiu dos ajustes;
  *   [4] o destaque automático não conta como trabalho a perder.
  */
 import { chromium } from './_navegador.mjs';
@@ -51,7 +51,10 @@ try {
     let g = 0, n = 0; if (f && f.sig) for (let k = 0; k < f.sig.length; k += 3) { g += f.sig[k + 1]; n++; }
     return { n: q.length, manual: !!(f && f.manual), marcas: f && f.marcas || [], verde: n ? g / n : 0 }; });
 
-  console.log('[1] a região que mudou vira destaque');
+  /* B133 (relato de 03/12: "tira aquele retângulo que ele marca previamente,
+     ele erra muito; melhor sem"): o destaque automático saiu. A tela marcada
+     sai limpa, e o destaque é só o que a pessoa desenha. */
+  console.log('[1] a tela marcada sai sem retângulo automático');
   await pg.evaluate(() => window.__caixa(0.6, 0.25, 0.2, 0.15));
   await pg.waitForTimeout(400);
   const n0 = (await ultimo()).n;
@@ -60,9 +63,7 @@ try {
   const u1 = await ultimo();
   const m = u1.marcas[0] || {};
   ok('a tela marcada foi capturada', u1.n > n0 && u1.manual, `${n0} → ${u1.n}`);
-  ok('com um destaque automático', u1.marcas.length === 1 && m.auto === true && m.tipo === 'ret', JSON.stringify(u1.marcas));
-  ok('em volta da região que mudou', m.x <= 0.6 && m.x + m.w >= 0.8 && m.y <= 0.25 && m.y + m.h >= 0.4 && m.w < 0.4,
-     JSON.stringify(m));
+  ok('sem destaque automático', u1.marcas.length === 0, JSON.stringify(u1.marcas));
 
   console.log('\n[2] no meio de uma animação, espera parar');
   await pg.evaluate(() => window.__animar(true));
@@ -76,15 +77,10 @@ try {
   ok('a tela marcada foi capturada', u2.n > n1 && u2.manual, `${n1} → ${u2.n}`);
   ok('e é o estado final (verde), e não o meio da animação', u2.verde > 150, `verde médio ${Math.round(u2.verde)}`);
 
-  console.log('\n[3] com a opção desligada, sem destaque');
-  await pg.evaluate(() => { const c = document.getElementById('recDestAuto'); if (c) c.checked = false; });
-  await pg.evaluate(() => window.__caixa(0.1, 0.6, 0.15, 0.15));
-  await pg.waitForTimeout(400);
-  await pg.locator('#recMark').click();
-  await pg.waitForTimeout(1200);
-  ok('a tela sai sem destaque', (await ultimo()).marcas.length === 0);
+  console.log('\n[3] e a opção saiu dos ajustes');
+  ok('sem a caixa "Destacar sozinho"', (await pg.locator('#recDestAuto').count()) === 0);
 
-  console.log('\n[4] o destaque automático não é trabalho a perder');
+  console.log('\n[4] o destaque automático de projeto antigo não é trabalho a perder');
   const fonte = html;
   ok('a conta do trabalho ignora o automático', /f\.marcas\.some\(m => !m\.auto\)/.test(fonte));
   await pg.locator('#recStop').click();

@@ -167,6 +167,17 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 133 — sem o retângulo automático *(03/12)*
+
+Relato: "tira aquele retângulo que ele marca previamente, ele erra muito;
+melhor sem". O destaque automático do Build 102 (o retângulo em volta da região
+que mudou, desenhado em cada tela marcada) saiu, junto com a opção "Destacar
+sozinho o que mudou" dos ajustes da gravação. A tela marcada sai limpa; o
+destaque é só o que a pessoa desenha (o Destacar da janelinha e a lente
+continuam). Projetos antigos que já têm o retângulo continuam abrindo com ele, e
+ele sai na lente como antes. A espera pela tela parar (a outra metade do 102)
+continua. Régua: `b102.mjs` cobra a tela sem retângulo e a opção fora.
+
 ### Build 132 — a faixa de apoio proporcional *(03/12)*
 
 Relato, com foto da home no ar: "ficou feio, desproporcional, quebrado". A
