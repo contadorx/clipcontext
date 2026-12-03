@@ -61,7 +61,10 @@ try {
   await pg.selectOption('#mode', 'count'); await pg.fill('#count', '3');
   await pg.locator('#extract').click();
   await pg.waitForFunction(() => document.querySelectorAll('#thumbs figure').length >= 3, null, { timeout: 40000 });
-  const larg = () => pg.evaluate(() => Math.round(document.querySelector('main.wrap').getBoundingClientRect().width));
+  /* B116/B117: com telas, a página já tem 1240 px (o baixar fica ao lado). O
+     que a revisão ganha agora é a largura do PAINEL ao lado: o conferir ocupa
+     a página toda enquanto ela está aberta. Mede-se o cartão do conferir. */
+  const larg = () => pg.evaluate(() => Math.round(document.getElementById('prevCard').getBoundingClientRect().width));
   const antes = await larg();
   await pg.locator('#revisar').click(); await pg.waitForTimeout(500);
   const durante = await larg();

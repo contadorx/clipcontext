@@ -167,6 +167,35 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 117 — a revisão com a imagem grande *(03/12)*
+
+Do `mock-app-fiori.html`:
+- **Largura:** revisando, o conferir ocupa a largura toda, e o painel do
+  baixar sai de cena até a revisão acabar. A imagem fica grande (até 62% da
+  altura da tela), com a anotação e "Editar a imagem" ao lado.
+- **Fita:** embaixo da imagem, uma miniatura por tela, com a atual marcada e
+  as conferidas com ✓. Um clique leva à tela. Os botões só são refeitos quando
+  a lista muda.
+- **Barra no rodapé:** as ações saíram da coluna de botões iguais e foram
+  para uma barra que gruda no rodapé da tela. "Parar a revisão" fica à
+  esquerda; à direita, "Descartar tela" em vermelho, "Substituir imagem",
+  **"← Anterior"** (novo) e "Manter e próxima" como principal. Na ordem do
+  teclado, o principal continua sendo o primeiro, e o foco começa nele.
+- **Atalhos**, visíveis nos botões:
+  - → e Enter mantêm e avançam;
+  - ← volta;
+  - D descarta;
+  - Esc para a revisão;
+  - digitando na anotação, as teclas são texto, e com a lente aberta os
+    atalhos não valem.
+
+Réguas: `b117.mjs` (nova, porta 8717). `b88.mjs` [4] passou a medir o cartão
+do conferir, e não a página, porque com telas a página já tem 1240 px; o que
+a revisão ganha agora é a largura do painel ao lado.
+
+O "?" no lugar das duas abas laterais ("Como funciona" e "Falar com a gente")
+ficou para depois: elas são do site inteiro, não só do app.
+
 ### Build 116 — conferir com o baixar ao lado *(03/12)*
 
 Do `mock-app-fiori.html`:
