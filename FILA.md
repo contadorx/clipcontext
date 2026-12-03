@@ -167,6 +167,33 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 112 — a home mais Fiori, sem perder o visual *(03/12)*
+
+Do mock `mock-home-blog-fiori.html`, aprovado em 03/12:
+- **Dobra:** a ilustração volta à direita e desenha o produto: um app Fiori
+  ("Gerenciar pedidos de compra"), a janelinha por cima, o passo 3 destacado
+  e a página do PDF saindo de lado, com hora, ambiente e o hash conferido.
+  - Os textos da ilustração vêm do idioma da página, e o `aria-label` também.
+  - No telefone, ela fica depois dos botões.
+- **Fatos:** três fatos verdadeiros ficam no lugar da faixa: grátis, no
+  navegador, 5 idiomas. A manchete não quebra mais palavra no meio.
+- **Atalhos:** viram blocos de launchpad.
+  - Cada bloco tem um ícone desenhado (SVG, sem símbolo de fonte), e cada grupo
+    tem um subtítulo.
+  - "Abrir a ferramenta" ocupa dois espaços e leva "Grátis" no rodapé.
+  - No computador, cada grupo cabe numa linha.
+- **Últimos guias:** viram cartões com a capa do post, ao lado das novidades,
+  que agora citam os Builds 108–111. O cartão é o mesmo no Next (`lib/site.ts`)
+  e no tema (`ws_ultimos_bloco`, que agora troca o
+  `<div class="guiaCards" data-ws-ultimos>`).
+- **Apoio:** uma faixa larga antes do rodapé, com o botão para a página de
+  apoio.
+
+Réguas: `dobrafig.mjs` foi reescrita para a ilustração nova (cinco idiomas,
+à direita no computador, depois dos botões no telefone, sem rolagem para o
+lado). A pista do site passou inteira, e o `folha.mjs` apontou a regra órfã
+`.stripLado`, que saiu.
+
 ### Bateria final do Build 111 *(03/12)*
 
 166 ok, 3 pulados (falta a gravação longa), nenhum vermelho. Pacote: app

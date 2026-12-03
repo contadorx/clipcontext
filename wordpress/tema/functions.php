@@ -632,10 +632,13 @@ function ws_ultimos_bloco($html) {
     if (!$q) return $html;
     $li = '';
     foreach ($q as $p) {
-        $li .= '<li><a href="' . esc_url(get_permalink($p)) . '">' . esc_html(get_the_title($p)) . '</a><em>' .
-               ws_minutos($p) . ' min</em></li>';
+        /* B112: o mesmo cartão do site, com a capa do post. */
+        $capa = ws_capa($p);
+        $li .= '<a class="guiaCard" href="' . esc_url(get_permalink($p)) . '"><span class="guiaCapa">' .
+               ($capa ? '<img src="' . esc_url($capa) . '" alt="" loading="lazy">' : '') . '</span><span class="guiaTx"><b>' .
+               esc_html(get_the_title($p)) . '</b><em>' . ws_minutos($p) . ' min</em></span></a>';
     }
-    return preg_replace('#(<ul class="lst" data-ws-ultimos>).*?(</ul>)#s', '$1' . str_replace('$', '\$', $li) . '$2', $html, 1);
+    return preg_replace('#(<div class="guiaCards" data-ws-ultimos>).*?(</div>)#s', '$1' . str_replace('$', '\$', $li) . '$2', $html, 1);
 }
 /* Os blocos que o tema completa nas páginas vindas do site. */
 function ws_blocos($html) { return ws_ultimos_bloco(ws_pix_bloco($html)); }

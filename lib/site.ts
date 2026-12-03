@@ -418,7 +418,7 @@ export function paginaHtml(pagina: string, lang: Lang): string {
        "Últimos guias" da home. No WordPress o tema troca pela lista de lá. */
     {
       type V = { slug: string; titulo: string; corpo?: string };
-      const posts = ((dadosBlogHome as { posts: { publicado_em: string; versoes: Record<string, V> }[] }).posts || [])
+      const posts = ((dadosBlogHome as { posts: { publicado_em: string; capa?: string; versoes: Record<string, V> }[] }).posts || [])
         .filter((p) => p.versoes && p.versoes[lang])
         .sort((a, b) => (b.publicado_em || '').localeCompare(a.publicado_em || ''))
         .slice(0, 3);
@@ -426,7 +426,10 @@ export function paginaHtml(pagina: string, lang: Lang): string {
       t.ultimos = posts.map((p) => {
         const v = p.versoes[lang];
         const min = Math.max(1, Math.round(((v.corpo || '').split(/\s+/).length) / 200));
-        return `<li><a href="${base}/${v.slug}">${escapar(v.titulo)}</a><em>${min} min</em></li>`;
+        /* B112: o cartão leva a capa do post. Sem capa, um bloco de cor. */
+        const capa = p.capa ? `<img src="${escapar(p.capa)}" alt="" loading="lazy">` : '';
+        return `<a class="guiaCard" href="${base}/${v.slug}"><span class="guiaCapa">${capa}</span>` +
+               `<span class="guiaTx"><b>${escapar(v.titulo)}</b><em>${min} min</em></span></a>`;
       }).join('');
     }
     bruto = ler('site/home.html');

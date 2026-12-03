@@ -85,9 +85,51 @@
              ficou inteira gratis, e o que sobrou daquele trabalho e o link. -->
         <p class="ctas"><a class="btn" href="{{app}}">{{cta}}</a>
         <a class="btn ghost" href="{{blog}}">{{cta2}}</a></p>
+        <!-- B112: três fatos verdadeiros no lugar da faixa. Nenhum número inventado. -->
+        <dl class="fatos">
+          <div><dt>{{fatoA}}</dt><dd>{{fatoAD}}</dd></div>
+          <div><dt>{{fatoB}}</dt><dd>{{fatoBD}}</dd></div>
+          <div><dt>{{fatoC}}</dt><dd>{{fatoCD}}</dd></div>
+        </dl>
       </div>
-      <!-- B101: à direita, a faixa de mensagem, como no mock (a ilustração saiu). -->
-      <p class="strip stripLado" role="note"><b>✓ {{stripT}}</b> {{ctaSub}}</p>
+      <!-- B112 — A ILUSTRAÇÃO VOLTA À DOBRA, desenhando o produto: um app Fiori, a
+           janelinha por cima, o passo 3 destacado e a página do PDF saindo de
+           lado com a hora e o hash. Os textos vêm do idioma; as cores, do tema. -->
+      <figure class="heroIl"><svg viewBox="0 0 640 440" role="img" aria-label="{{ilAlt}}">
+        <rect x="10" y="20" width="520" height="360" rx="14" class="ilFundo"/>
+        <rect x="30" y="40" width="480" height="320" rx="10" class="ilJan"/>
+        <rect x="30" y="79" width="480" height="1" class="ilLinha"/>
+        <rect x="44" y="51" width="22" height="18" rx="3" class="ilAzul"/><rect x="76" y="56" width="120" height="8" rx="4" class="ilTx"/>
+        <circle cx="488" cy="60" r="10" class="ilSoft"/>
+        <text x="48" y="108" class="ilTit">{{ilApp}}</text>
+        <rect x="48" y="122" width="110" height="26" rx="6" class="ilCampo"/><rect x="166" y="122" width="110" height="26" rx="6" class="ilCampo"/>
+        <rect x="404" y="122" width="88" height="26" rx="6" class="ilAzul"/><text x="448" y="139" text-anchor="middle" class="ilBt">{{ilCriar}}</text>
+        <g class="ilLinhas">
+          <rect x="60" y="175" width="80" height="8" rx="4"/><rect x="170" y="175" width="120" height="8" rx="4"/><rect x="430" y="175" width="48" height="8" rx="4"/>
+          <rect x="60" y="207" width="80" height="8" rx="4"/><rect x="170" y="207" width="120" height="8" rx="4"/><rect x="430" y="207" width="48" height="8" rx="4"/>
+          <rect x="60" y="239" width="80" height="8" rx="4"/><rect x="170" y="239" width="120" height="8" rx="4"/><rect x="430" y="239" width="48" height="8" rx="4"/>
+          <rect x="60" y="271" width="80" height="8" rx="4"/><rect x="170" y="271" width="120" height="8" rx="4"/><rect x="430" y="271" width="48" height="8" rx="4"/>
+          <rect x="60" y="303" width="80" height="8" rx="4"/><rect x="170" y="303" width="120" height="8" rx="4"/><rect x="430" y="303" width="48" height="8" rx="4"/>
+        </g>
+        <rect x="330" y="173" width="58" height="12" rx="6" class="ilOk"/><rect x="330" y="205" width="58" height="12" rx="6" class="ilRuim"/>
+        <rect x="330" y="237" width="58" height="12" rx="6" class="ilOk"/><rect x="330" y="269" width="58" height="12" rx="6" class="ilOk"/><rect x="330" y="301" width="58" height="12" rx="6" class="ilOk"/>
+        <rect x="44" y="225" width="452" height="34" rx="5" class="ilMarca"/>
+        <circle cx="44" cy="225" r="12" class="ilPonto"/><text x="44" y="230" text-anchor="middle" class="ilNum">3</text>
+        <g transform="translate(232 318)">
+          <rect width="268" height="44" rx="22" class="ilFita"/><circle cx="24" cy="22" r="7" class="ilRec"/>
+          <text x="40" y="27" class="ilHora">02:14</text>
+          <rect x="88" y="9" width="84" height="26" rx="13" class="ilAzul"/><text x="130" y="26" text-anchor="middle" class="ilBt">{{ilMarcar}}</text>
+          <rect x="178" y="9" width="56" height="26" rx="13" class="ilErroBt"/><text x="206" y="26" text-anchor="middle" class="ilBtF">{{ilErro}}</text>
+          <rect x="242" y="13" width="6" height="18" rx="2" class="ilPausa"/><rect x="252" y="13" width="6" height="18" rx="2" class="ilPausa"/>
+        </g>
+        <g transform="translate(470 150) rotate(4)">
+          <rect width="158" height="210" rx="8" class="ilPdf"/><rect width="158" height="6" rx="3" class="ilVerde"/>
+          <text x="14" y="30" class="ilPdfT">{{ilPasso}}</text><text x="14" y="46" class="ilPdfH">14:32:05 · QAS 100</text>
+          <rect x="14" y="56" width="130" height="74" rx="4" class="ilSoft"/><rect x="22" y="84" width="114" height="16" rx="3" class="ilMarcaF"/>
+          <rect x="14" y="142" width="120" height="7" rx="3" class="ilCinza"/><rect x="14" y="156" width="96" height="7" rx="3" class="ilCinza"/>
+          <text x="14" y="190" class="ilHash">{{ilHash}}</text>
+        </g>
+      </svg></figure>
     </div>
 
 
@@ -101,29 +143,29 @@
 <section class="lpSec" id="atalhos">
   <div class="wrap">
     <h2 class="soLeitor">{{lpH}}</h2>
-    <h3 class="lpGrupo">{{lpFerr}}</h3>
+    <h3 class="lpGrupo">{{lpFerr}} <span>{{lpFerrS}}</span></h3>
     <div class="tiles">
-      <a class="tile tileMain" href="{{app}}"><b>{{navApp}}</b><span>{{lpAppD}}</span><i class="tileIc" aria-hidden="true">▶</i></a>
-      <a class="tile" href="{{casoEv}}"><b>{{casoEvT}}</b><span>{{lpEvD}}</span><i class="tileIc" aria-hidden="true">✓</i></a>
-      <a class="tile" href="{{casoIn}}"><b>{{casoInT}}</b><span>{{lpInD}}</span><i class="tileIc" aria-hidden="true">≡</i></a>
-      <a class="tile" href="{{verificar}}"><b>{{fVerif}}</b><span>{{lpVerD}}</span><i class="tileIc" aria-hidden="true">#</i></a>
-      <a class="tile" href="{{link}}"><b>{{lpLinkT}}</b><span>{{lpLinkD}}</span><i class="tileIc" aria-hidden="true">↗</i></a>
+      <a class="tile tileMain" href="{{app}}"><b>{{navApp}}</b><span>{{lpAppD}}</span><em class="tileKpi">{{fatoA}}</em><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a>
+      <a class="tile" href="{{casoEv}}"><b>{{casoEvT}}</b><span>{{lpEvD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      <a class="tile" href="{{casoIn}}"><b>{{casoInT}}</b><span>{{lpInD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.2"/></svg></a>
+      <a class="tile" href="{{verificar}}"><b>{{fVerif}}</b><span>{{lpVerD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="tile" href="{{link}}"><b>{{lpLinkT}}</b><span>{{lpLinkD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </div>
-    <h3 class="lpGrupo">{{lpApr}}</h3>
+    <h3 class="lpGrupo">{{lpApr}} <span>{{lpAprS}}</span></h3>
     <div class="tiles">
-      <a class="tile" href="{{blog}}"><b>{{fBlog}}</b><span>{{lpBlogD}}</span><i class="tileIc" aria-hidden="true">❐</i></a>
-      <a class="tile" href="{{ajuda}}"><b>{{navAjudaCurta}}</b><span>{{lpAjudaD}}</span><i class="tileIc" aria-hidden="true">?</i></a>
-      <a class="tile" href="{{steps}}"><b>{{fPsr}}</b><span>{{lpPsrD}}</span><i class="tileIc" aria-hidden="true">⟳</i></a>
-      <a class="tile" href="{{casoAta}}"><b>{{casoAtaT}}</b><span>{{lpAtaD}}</span><i class="tileIc" aria-hidden="true">✎</i></a>
-      <a class="tile" href="{{casoUx}}"><b>{{casoUxT}}</b><span>{{lpUxD}}</span><i class="tileIc" aria-hidden="true">◉</i></a>
-      <a class="tile" href="{{casoIa}}"><b>{{casoIaT}}</b><span>{{lpIaD}}</span><i class="tileIc" aria-hidden="true">✦</i></a>
+      <a class="tile" href="{{blog}}"><b>{{fBlog}}</b><span>{{lpBlogD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6v15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="tile" href="{{ajuda}}"><b>{{navAjudaCurta}}</b><span>{{lpAjudaD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="tile" href="{{steps}}"><b>{{fPsr}}</b><span>{{lpPsrD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></a>
+      <a class="tile" href="{{casoAta}}"><b>{{casoAtaT}}</b><span>{{lpAtaD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="tile" href="{{casoUx}}"><b>{{casoUxT}}</b><span>{{lpUxD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></a>
+      <a class="tile" href="{{casoIa}}"><b>{{casoIaT}}</b><span>{{lpIaD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg></a>
     </div>
-    <h3 class="lpGrupo">{{lpCom}}</h3>
+    <h3 class="lpGrupo">{{lpCom}} <span>{{lpComS}}</span></h3>
     <div class="tiles">
-      <a class="tile" href="{{apoiar}}"><b>{{fApoiar}}</b><span>{{lpApoiarD}}</span><i class="tileIc" aria-hidden="true">♥</i></a>
-      <a class="tile" href="{{seguranca}}"><b>{{fSec}}</b><span>{{lpSecD}}</span><i class="tileIc" aria-hidden="true">⚿</i></a>
-      <a class="tile" href="{{comparativo}}"><b>{{fComp}}</b><span>{{lpCompD}}</span><i class="tileIc" aria-hidden="true">⇄</i></a>
-      <a class="tile" href="{{privacidade}}"><b>{{fPriv}}</b><span>{{lpPrivD}}</span><i class="tileIc" aria-hidden="true">◎</i></a>
+      <a class="tile" href="{{apoiar}}"><b>{{fApoiar}}</b><span>{{lpApoiarD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></svg></a>
+      <a class="tile" href="{{seguranca}}"><b>{{fSec}}</b><span>{{lpSecD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="tile" href="{{comparativo}}"><b>{{fComp}}</b><span>{{lpCompD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="tile" href="{{privacidade}}"><b>{{fPriv}}</b><span>{{lpPrivD}}</span><svg class="tileIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </div>
   </div>
 </section>
@@ -134,9 +176,16 @@
 <section class="dinSec">
   <div class="wrap">
     <div class="dyn">
-      <div class="cardF"><h2>{{novH}}</h2><ul class="lst"><li>{{nov1}}</li><li>{{nov2}}</li><li>{{nov3}}</li></ul></div>
-      <div class="cardF"><h2>{{ultH}}</h2><ul class="lst" data-ws-ultimos>{{ultimos}}</ul>
+      <!-- B112: os últimos guias com a capa de cada um, e as novidades ao lado. -->
+      <div class="ultCx"><h2>{{ultH}}</h2><div class="guiaCards" data-ws-ultimos>{{ultimos}}</div>
         <p class="maisLink"><a href="{{blog}}">{{ultTodos}} →</a></p></div>
+      <div class="cardF"><h2>{{novH}}</h2><ul class="lst novLst"><li>{{nov1}}</li><li>{{nov2}}</li><li>{{nov3}}</li></ul></div>
+    </div>
+    <!-- B112: a faixa do apoio, larga, antes do rodapé. -->
+    <div class="apoioFaixa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></svg>
+      <div><h2>{{apoioH}}</h2><p>{{apoioP}}</p></div>
+      <a class="btn btnApoio" href="{{apoiar}}">{{apoioBtn}}</a>
     </div>
   </div>
 </section>
