@@ -167,6 +167,25 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 102 — esperar a tela parar e destacar o que mudou *(03/12)*
+
+Primeiro pacote de inteligência, pensado para o Fiori (o pessoal usa o Fiori,
+e não o GUI).
+
+- **Esperar a tela parar.** A captura automática já esperava a tela assentar;
+  as capturas feitas à mão ("Marcar", "+ Tela", "Erro") guardavam no instante
+  do clique — no Fiori, o meio do carregamento. Agora elas comparam duas
+  amostras com 150 ms de intervalo: tela quieta, captura na hora; tela
+  mexendo, espera duas amostras quietas seguidas, com teto de 1,5 s. O
+  "Destacar" aguarda a captura antes de abrir o editor.
+- **Destacar o que mudou.** Na tela marcada à mão, a região que mudou desde o
+  passo anterior (a última tela marcada, ou a primeira da gravação) vira um
+  retângulo marcado como automático. Mudança minúscula (cursor, relógio) e
+  troca de tela inteira não ganham destaque. Dá para desligar em Ajustes da
+  gravação, e o destaque automático não conta como trabalho a perder.
+- **Régua:** `b102.mjs` (nova, porta 8704), com uma tela simulada: região
+  pintada, animação de "carregando" e a opção desligada.
+
 ### Build 101 — o site como o mock *(03/12)*
 
 Relato: com o Build 98 no ar, *"o site também"* não parecia o mock.
