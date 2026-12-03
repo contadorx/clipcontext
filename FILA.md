@@ -167,6 +167,13 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 106–107 *(03/12)*
+
+162 ok, 3 pulados (falta a gravação longa), 1 vermelho, de régua:
+`edicaoaovivo.mjs` [3e] reabria o editor com espera fixa de 1,5 s, e desde o
+Build 102 o Destacar espera a tela parar (até 1,5 s) antes de abrir. A régua
+passou a esperar o editor aparecer. Pacote: app 2026.12.03-16.
+
 ### Build 107 — a fala limpa na anotação *(03/12)*
 
 "Usar a fala como anotação" agora passa a fala por `limparFala` antes de

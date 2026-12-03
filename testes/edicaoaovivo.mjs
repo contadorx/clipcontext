@@ -654,7 +654,9 @@ console.log('\n[3e] se o caminho do salvar estourar, a janela diz — e não fic
   await pg.waitForTimeout(1500);
   await pg.evaluate(() => { window.__pipSemId = 'edDesfazer'; });
   await fita().locator('#anotar').click();
-  await pg.waitForTimeout(1500);
+  /* B102: o Destacar espera a tela parar (até 1,5 s) antes de abrir o editor. */
+  await fita().locator('#edTam').waitFor({ state: 'attached', timeout: 8000 }).catch(() => {});
+  await pg.waitForTimeout(600);
 
   const av = fita().locator('#edTam');
   ok('com a montagem quebrada, a testeira acusa', await av.isVisible());
