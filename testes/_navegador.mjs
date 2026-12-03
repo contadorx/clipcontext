@@ -44,6 +44,10 @@ function abrirPaineis(){
        Ela abre pelo BOTÃO da pessoa, e não mexendo na classe à mão: assim o
        `aria-expanded` e a memória em `localStorage` andam junto, e a régua não
        vê um estado que a tela nunca produz. */
+    /* B123: com telas na mesa, o cartão da fala (idioma, modelo, critério
+       das telas) só aparece pelo "Transcrever a fala" do resumo da etapa 1.
+       Mesmo argumento dos painéis: a régua dirige controles que moram lá. */
+    document.body.classList.add('verFala');
     const cx = document.getElementById('saidasTodas');
     const bt = document.getElementById('recTodos');
     if (cx && bt && cx.classList.contains('hide')) bt.click();

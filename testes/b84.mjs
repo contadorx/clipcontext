@@ -85,7 +85,7 @@ try {
   await pg.locator('#sb1').evaluate((e) => (e.open = true));
   const b1 = pg.locator('#sb1 .sbOk');
   ok('o botão diz ir para baixar', /baixar/i.test(await b1.textContent()), await b1.textContent());
-  await b1.click(); await pg.waitForTimeout(600);
+  await b1.evaluate((e) => e.click()); await pg.waitForTimeout(600);   // B123: o "Pronto" saiu de vista (mock); o caminho continua
   ok('o bloco de gerar abriu', await pg.locator('#sb4').evaluate((e) => e.open));
   /* Os subpassos nascem abertos (ux.mjs); o que muda é para ONDE a página vai. */
   ok('e a página foi até ele', await pg.locator('#sb4').evaluate((e) => {

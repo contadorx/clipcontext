@@ -45,13 +45,13 @@ try {
   console.log('\n[2] sem caixa dentro de caixa');
   const b = await pg.evaluate(() => {
     const bord = (id) => { const s = getComputedStyle(document.getElementById(id)); return s.borderTopWidth + ' ' + s.borderLeftWidth; };
-    return { resumo: bord('resumoRev'), org: bord('orgRed'),
+    return { resumo: bord('resumoRev'), org: bord('barraConf'),
              letras: [...document.querySelectorAll('#prevCard .sbN, #cardVideo .sbN')].filter((e) => e.offsetParent !== null).length,
              placar: document.querySelector('.row.placar').offsetParent !== null,
              numeros: [...document.querySelectorAll('.resumoRev .passoN')].filter((e) => e.offsetParent !== null).length };
   });
   ok('o resumo não tem borda própria dos lados', /^0px 0px$/.test(b.resumo), b.resumo);
-  ok('nem o organizar', /^0px 0px$/.test(b.org), b.org);
+  ok('nem a barra de ações (B123: o organizar virou menu dela)', /^0px 0px$/.test(b.org), b.org);
   ok('sem letrinhas a/b/c', b.letras === 0, String(b.letras));
   ok('sem o placar repetido', !b.placar);
   ok('sem os números 1/2 nos botões', b.numeros === 0);

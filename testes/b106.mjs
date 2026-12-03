@@ -40,6 +40,7 @@ try {
   ok('nada sobre o roteiro', !/roteiro/i.test(a), a.slice(0, 120));
 
   console.log('\n[1] roteiro × gravação');
+  await pg.locator('#entradaMostrar').click(); await pg.waitForTimeout(200);   // B123: com telas, a entrada abre pelo "Trocar vídeo"
   await pg.evaluate(() => { const c = document.getElementById('roteiroCx'); if (c) c.classList.remove('hide'); });
   await pg.fill('#roteiroTxt', 'Abrir o app\nFiltrar pedidos\nAprovar pedido\nConferir o status');
   await pg.locator('#roteiroUsar').click(); await pg.waitForTimeout(400);

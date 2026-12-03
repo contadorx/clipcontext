@@ -1459,6 +1459,131 @@
   .caminhos #viaArq{align-items:stretch !important}
   #viaRec #roteiroAbrir{padding:0 !important;font-size:13px !important}
   #viaRec #roteiroBloco > .row{flex-wrap:wrap}
+
+  /* ===== B123 — O CONFERIR COMO NA MOCK (03/12) =====
+     A etapa 1 concluída vira uma linha de resumo (o que entrou + "Continuar a
+     gravação" e "Trocar vídeo"); o cartão da fala sai de cena; o conferir é
+     um cabeçalho com números, UMA barra de ações e os filtros; o resto das
+     ações mora no "Organizar ▾"; configurar o documento só aparece pedido. */
+  #cardVideo.recolhida > :not(#entradaResumo):not(#h2Entrada):not(#cenarioBloco){display:none !important}
+  /* o select do tipo continua no documento (1 px, como desde o B115): é ele
+     que guarda o valor, e mudar o tipo pelo teclado ou por um script não pode
+     depender de a entrada estar aberta. Os botões do tipo saem de vista. */
+  #cardVideo.recolhida #cenarioBloco{margin:0;padding:0;height:0;overflow:hidden}
+  #cardVideo.recolhida #cenarioBloco > :not(#modelo){display:none !important}
+  .entradaResumo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+  .entradaResumo .entOk{width:24px;height:24px;font-size:13px}
+  .entradaResumo .entAcoes{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .entradaResumo .entAcoes button{margin:0}
+  .entradaResumo #entradaMostrar{border-color:transparent;background:none;color:var(--accent);box-shadow:none}
+  .entradaResumo #entradaMostrar:hover{text-decoration:underline}
+  body.comTelas:not(.verFala) #cardTr:not(:has(#cancel:not(.hide))):not(:has(#abarWrap:not(.hide))):not(:has(#barWrap:not(.hide))){display:none}
+  body.comTelas .entreCards:has(#reset){display:none}
+  #h2Conferir .step{display:none}
+  #h2Conferir{font-size:16px;margin:0 0 2px}
+  #sb1 > summary{display:none}
+  #sb1 > .sbCorpo{padding-top:0}
+  #sb1 .sbFim{display:none}
+  .resumoRev{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .barraConf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0 0}
+  .barraConf .soResumo{display:contents}
+  #prevCard:has(#resumoRev.hide) .barraConf .soResumo{display:none}
+  .barraConf .passoN,.barraConf #faxinaVai{display:none}
+  .barraConf .sepBarra{width:1px;height:24px;background:var(--line);margin:0 4px}
+  .barraConf button{margin:0}
+  @media (min-width:1200px){ body.comTelas:not(.revendo) .barraConf #irBaixar{display:none} }
+  .barraConf #orgBtn[aria-expanded=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+  #faxinaMsg{margin:8px 0 0}
+  #orgRed > summary{display:none}
+  #orgRed[open]{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px;border:1px solid var(--line);border-radius:10px;
+    background:var(--panel);box-shadow:0 8px 24px rgba(29,45,62,.10);padding:10px 12px;margin:8px 0 0}
+  #orgRed .grupoOrg{display:block;margin:0}
+  #orgRed .grupoOrg .grupoTit{margin:4px 0 2px;min-width:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  #orgRed .grupoOrg .grupoTit b{font-weight:700}
+  #orgRed .grupoOrg .row{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  #orgRed .grupoOrg .row button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);box-shadow:none;
+    padding:7px 10px;border-radius:6px;font-weight:500;min-height:0;height:auto;white-space:normal}
+  #orgRed .grupoOrg .row button.hide{display:none}
+  #orgRed .grupoOrg .row button:hover{background:var(--soft)}
+  #orgRed .note{font-size:12px;margin:4px 10px 6px !important}
+  #orgCx:not([open]){display:none}
+  .entradaResumo #recCont{background:var(--panel);color:var(--accent);border-color:var(--accent)}
+  .barraConf #resumoMais{display:none}
+  .barraConf button{padding:6px 12px;font-size:13.5px;min-height:34px;height:auto}
+  .barraConf .sepBarra{margin:0 2px}
+  #sb1 > .sbCorpo{padding-left:0;padding-right:0}
+  #orgRed[open]{display:block;column-width:220px;column-gap:18px}
+  #orgRed .grupoOrg{break-inside:avoid}
+  #orgRed .grupoOrg:first-of-type .grupoTit{margin-top:0}
+  .filtroTelas{margin:12px 0 4px}
+
+  /* ===== B124 — OS CARTÕES AGRUPADOS POR PASSO (mock, 03/12) =====
+     Um título por passo ("Passo 3 · 2 telas") acima dos cartões dele; no
+     cartão, a hora e a anotação; as ações viram ícones no canto da imagem,
+     que aparecem ao passar o mouse ou com o foco (sempre à vista em tela de
+     toque, onde não existe passar o mouse). */
+  .thumbs .passoCab{grid-column:1 / -1;display:flex;align-items:baseline;gap:10px;margin:8px 0 -4px;font-weight:700;font-size:14.5px;color:var(--ink)}
+  .thumbs .passoCab span{font-weight:400;color:var(--muted);font-size:13px}
+  .thumbs .passoCab:first-child{margin-top:0}
+  #thumbs[data-filtro=dentro] .passoCab,#thumbs[data-filtro=sugestao] .passoCab,#thumbs[data-filtro=fora] .passoCab{display:none}
+  .thumbs figure{position:relative}
+  .thumbs figcaption .passo{display:none}
+  .thumbs figure.soUm figcaption .passo{display:inline}
+  /* passo de uma tela só: o nome no cartão, sem título numa linha inteira */
+  .thumbs figcaption{padding-top:8px}
+  .thumbs figure.juntoAoAnterior{border-left-width:1px;border-left-color:var(--line)}
+  .thumbs .acoes{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:0;margin:0;opacity:0;transition:opacity .15s;z-index:2}
+  .thumbs figure:hover .acoes,.thumbs figure:focus-within .acoes{opacity:1}
+  @media (hover:none){ .thumbs .acoes{opacity:1} }
+  .thumbs .acoes button{width:30px;height:30px;min-height:0;padding:0;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;flex:none;box-shadow:none;font-size:15px;line-height:1}
+  .thumbs .acoes button[hidden]{display:none}
+  .thumbs .acoes button:disabled{display:none}
+  .thumbs .acoes button:hover{border-color:var(--accent);color:var(--accent)}
+  .thumbs .acoes button svg{width:15px;height:15px}
+  .thumbs .acoes .junta[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+  .thumbs .acoes .fora:hover{color:#bb0000;border-color:#bb0000}
+  .thumbs .editar .rotIco{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .thumbs .editar{flex:none}
+  @media (max-width:600px){ .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+
+  /* ===== B125 — O PAINEL DE BAIXAR E A AJUDA COMO NA MOCK (03/12) =====
+     Três painéis no lado: "Antes de gerar" (a lista de conferência), "Baixar"
+     (Índice, transcrição no fim e PDF leve; Gerar PDF e Word; caso de teste,
+     projeto e "Mais formatos ▾") e o prompt. A ajuda é um "?" só. */
+  #ladoBaixar > .antesGerar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
+  #ladoBaixar > .antesGerar.hide{display:none}
+  body.semMaterial #ladoBaixar > .antesGerar{display:none}
+  #h2Baixar .step,#promptCard h2 .step{display:none}
+  #h2Baixar{font-size:16px;margin:0 0 10px}
+  #sb4 > summary{display:none}
+  #sb4 > .sbCorpo{padding:0}
+  #cardBaixar .sbFim{display:none}
+  #recCx #recTit{display:none}
+  #recCx{display:flex;flex-direction:column;gap:10px}
+  #recCx #pdfOpcoes{order:1;flex-direction:column !important;align-items:flex-start !important;gap:6px !important;flex-wrap:nowrap !important}
+  #recCx #pdfOpcoes label{font-size:13.5px;color:var(--ink)}
+  #recCx #pdfOpcoes > span:has(#pdfPeso){position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+  #saidasTodas #pdfLeveRot{display:none}
+  #recCx > .row:has(#recPrim){order:2;display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 !important}
+  #recCx > .row:has(#recPrim) button{justify-content:center}
+  #recCx #pdfOpcoes{display:flex}
+  #recCx #pdfOpcoes label{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+  #recCx .recPor{order:9;font-size:12px;color:var(--muted);margin:0}
+  .outrosRap{display:flex;flex-wrap:wrap;gap:4px 6px;margin:10px 0 4px !important}
+  .outrosRap button{border-color:transparent !important;background:none !important;color:var(--accent);padding:4px 6px;font-weight:600;box-shadow:none;min-height:0}
+  .outrosRap button:hover{text-decoration:underline}
+  .outrosRap button[hidden]{display:none}
+  #ladoBaixar #promptCard [data-i18n=s5note]{display:none}
+  .abaLado,.abaLado[class]{position:fixed;right:16px;bottom:16px;top:auto;transform:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:40}
+  .abaLado .ajudaBtn{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:20px;font-weight:700;padding:0;
+    writing-mode:horizontal-tb;transform:none;box-shadow:0 6px 18px rgba(10,110,209,.35);display:grid;place-items:center}
+  .abaLado .ajudaMenu{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(29,45,62,.15);padding:6px;display:flex;flex-direction:column;min-width:220px}
+  .abaLado .ajudaMenu[hidden]{display:none}
+  .abaLado .ajudaMenu a,.abaLado .ajudaMenu button{writing-mode:horizontal-tb;transform:none;display:flex;align-items:center;gap:10px;border:0;border-radius:6px;
+    background:none;color:var(--ink);padding:9px 10px;font:inherit;font-size:14px;text-decoration:none;box-shadow:none;width:100%;text-align:left}
+  .abaLado .ajudaMenu a:hover,.abaLado .ajudaMenu button:hover{background:var(--soft);color:var(--accent)}
+  .abaLado .ajudaMenu svg{width:16px;height:16px;transform:none;flex:none}
+  .abaLado .ajudaMenu span{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:nowrap}
 </style>
 </head>
 <body class="semMaterial">
@@ -1611,7 +1736,9 @@
     <!-- B115: com telas na mesa, a entrada recolhe neste resumo. -->
     <div class="entradaResumo hide" id="entradaResumo" role="status">
       <i class="entOk" aria-hidden="true">✓</i><b id="entResTipo"></b><span id="entResDados"></span>
-      <button type="button" class="ghost sm" id="entradaMostrar" aria-controls="cardVideo" aria-expanded="false"></button>
+      <span class="entAcoes"><button class="ghost sm hide" id="recCont" data-i18n="recContBtn"></button>
+      <button type="button" class="ghost sm hide" id="entFala" data-i18n="autoBtn"></button>
+      <button type="button" class="ghost sm" id="entradaMostrar" aria-controls="cardVideo" aria-expanded="false"></button></span>
     </div>
 
     <!-- O cenário vem PRIMEIRO, antes de gravar ou de escolher arquivo.
@@ -1777,7 +1904,6 @@
         <div class="row">
           <button id="rec" data-i18n="recBtn"></button>
           <!-- A27: acrescenta passos ao documento aberto, em vez de recomeçar. -->
-          <button class="ghost hide" id="recCont" data-i18n="recContBtn"></button>
           <button class="sm hide" id="recStop" data-i18n="recStopBtn"></button>
           <button class="ghost sm hide" id="recPause" data-i18n="recPauseBtn"></button>
           <button class="ghost sm hide" id="recMark" data-i18n="recMarkBtn"></button>
@@ -2582,29 +2708,31 @@
            das telas antes da revisão, pois já reviso com as limpezas". Com
            sugestões, o primeiro gesto é limpar (e ver o que saiu, com desfazer);
            a revisão tela por tela vem depois, sobre o que ficou. -->
-      <div class="row sugestaoFaxina" id="passoLimpar" style="margin-top:12px;align-items:center">
-        <span class="passoN" aria-hidden="true">1</span>
-        <button class="ghost" id="faxina"></button>
-        <span class="note" id="faxinaVai" style="margin:0"></span>
-      </div>
-      <p class="status ok hide" id="faxinaMsg" role="status">
+    </div>
+    <!-- B123 — A BARRA DO CONFERIR, COMO NA MOCK. Uma fileira só: limpar e
+         conferir (o caminho), depois os dois lotes mais usados e o "Organizar ▾",
+         que abre o resto logo abaixo, sem cobrir a grade. Fica FORA do resumo:
+         o resumo some quando todas as telas estão fora, e o "Manter todos" do
+         Organizar é justamente a volta disso. -->
+    <div class="barraConf" id="barraConf">
+      <span class="soResumo sugestaoFaxina" id="passoLimpar"><span class="passoN" aria-hidden="true">1</span><button class="ghost" id="faxina"></button><span class="note" id="faxinaVai"></span></span>
+      <span class="soResumo" id="resumoAcoes"><span class="passoN" id="passoRevN" aria-hidden="true">2</span><button class="destaque" id="revisar" data-i18n="revisarBtn"></button><button class="ghost" id="irBaixar" data-i18n="irBaixarBtn"></button><button class="ghost hide" id="resumoMais" data-i18n="resumoMaisBtn"></button></span>
+      <span class="sepBarra" aria-hidden="true"></span>
+      <button class="ghost sm" id="mute" data-i18n="dropQuiet"></button>
+      <button class="ghost sm" id="agruparApp" data-i18n="agruparBtn"></button>
+      <button type="button" class="ghost sm" id="orgBtn" aria-controls="orgRed" aria-expanded="false"><span data-i18n="orgBtn"></span> ▾</button>
+    </div>
+    <p class="status ok hide" id="faxinaMsg" role="status">
         <span id="faxinaMsgTxt"></span>
         <button type="button" class="ghost sm hide" id="faxinaDesfazer"></button>
       </p>
-      <div class="row" style="margin-top:12px;align-items:center" id="resumoAcoes">
-        <span class="passoN" id="passoRevN" aria-hidden="true">2</span>
-        <button class="destaque" id="revisar" data-i18n="revisarBtn"></button>
-        <button class="ghost" id="irBaixar" data-i18n="irBaixarBtn"></button>
-        <button class="ghost hide" id="resumoMais" data-i18n="resumoMaisBtn"></button>
-      </div>
-    </div>
     <!-- B111 — ORGANIZAR JUNTO DE CONFERIR. O pedido: "coloque organizar os
          quadros junto com as opções de conferir os 16 passos, assim podem ser
          reduzidos os passos". Reduzir e acrescentar moram logo abaixo do resumo,
          abertos, ANTES da grade: primeiro diminui o monte, depois confere o que
          sobrou. Fora do resumo de propósito: o resumo some quando todas as
          telas estão fora, e o "Manter todos" é justamente a volta disso. -->
-    <details class="org orgRed" id="orgRed" open>
+    <details class="org orgRed" id="orgRed">
       <summary data-i18n="orgRedTit"></summary>
     <p class="status" data-i18n="orgComo" style="margin:0 0 12px;max-width:620px"></p>
 
@@ -2613,14 +2741,12 @@
         <span class="status" data-i18n="orgReduzirP"></span></p>
       <div class="row">
         <button class="ghost sm" id="dedup" data-i18n="dropDup"></button>
-        <button class="ghost sm" id="mute" data-i18n="dropQuiet"></button>
         <button class="ghost sm" id="allOn" data-i18n="keepAll"></button>
         <button class="ghost sm hide" id="soMarcados" data-i18n="keepMarked"></button>
         <!-- B104: o avatar e o nome de quem está logado ficam no canto superior
              direito da barra do Fiori, em todas as telas. -->
         <button class="ghost sm" id="tarjarCanto" data-i18n="tarjarCantoBtn"></button>
         <!-- B106: telas seguidas do mesmo app (pela barra do Fiori) viram um passo. -->
-        <button class="ghost sm" id="agruparApp" data-i18n="agruparBtn"></button>
         <!-- B109: corta a borda vazia comum a todas as telas (a faixa preta da
              gravação de uma janela, a margem lisa do monitor largo). -->
         <button class="ghost sm" id="cortarBorda" data-i18n="cortarBordaBtn"></button>
@@ -2660,6 +2786,10 @@
            Quando alguém medir, o número entra; até lá, a frase diz o que é
            certo: que baixa, que é uma vez só, e que depois fica guardado. -->
       <p class="note" id="ocrCusto" data-i18n="ocrCusto" style="margin:8px 0 0"></p>
+    </div>
+    <div class="grupoOrg">
+      <p class="grupoTit"><b data-i18n="orgDocH"></b></p>
+      <div class="row"><button class="ghost sm" id="orgDoc" data-i18n="orgDocBtn"></button></div>
     </div>
     </details>
     <!-- Revisar quadro a quadro mora aqui, e não no cartão do vídeo: é o que se
@@ -3179,6 +3309,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        de quatro, e agora e a unica do cartao dela. -->
   <!-- B116: o baixar mora num painel ao lado do conferir, sempre à vista em tela larga. -->
   <div class="ladoBaixar" id="ladoBaixar">
+  <!-- B125: "Antes de gerar" é o primeiro painel do lado, como na mock. -->
+  <div class="antesGerar hide" id="antesGerar" role="status" aria-live="polite">
+      <p class="agTit" id="agTit"></p>
+      <ul class="agLista" id="agLista"></ul>
+  </div>
   <div class="card" id="cardBaixar">
     <h2 id="h2Baixar" tabindex="-1"><span class="step">3</span><span data-i18n="s6"></span></h2>
     <p class="lockHint hide" id="hintBaixar"></p>
@@ -3231,10 +3366,6 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
          documento, dito aqui, ao lado do botão: passo sem anotação, erro sem
          descrição, dado sensível sem tarja, tela que a limpeza ainda sugere
          tirar, identificação vazia. Só avisa; gerar continua liberado. -->
-    <div class="antesGerar hide" id="antesGerar" role="status" aria-live="polite">
-      <p class="agTit" id="agTit"></p>
-      <ul class="agLista" id="agLista"></ul>
-    </div>
     <div class="saidaRec hide" id="recCx">
       <span class="saidaTit" id="recTit"></span>
       <p class="recPor" id="recPor"></p>
@@ -3243,7 +3374,11 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
         <button class="ghost" id="recSeg"></button>
       </div>
     </div>
-    <div class="row" style="margin:14px 0 4px">
+    <!-- B125: os dois formatos que mais se pede depois do PDF, à mão (mock).
+         São atalhos que clicam no botão de verdade, lá na gaveta. -->
+    <div class="row outrosRap" id="outrosRap">
+      <button type="button" class="ghost sm rap" id="rapCaso" data-alvo="casoCsv" data-i18n="rapCaso"></button>
+      <button type="button" class="ghost sm rap" id="rapJson" data-alvo="json" data-i18n="rapJson"></button>
       <button class="ghost sm" id="recTodos" aria-expanded="false" aria-controls="saidasTodas"></button>
     </div>
 
@@ -3264,6 +3399,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
             </select>
           </span>
           <label class="status"><input type="checkbox" id="pdfIndice" checked> <span data-i18n="pdfIndiceLbl"></span></label>
+          <label class="status" id="pdfLeveRot"><input type="checkbox" id="pdfLeveChk"> <span data-i18n="pdfLeveChk"></span></label>
           <label class="status"><input type="checkbox" id="pdfTrFim" checked> <span data-i18n="pdfTrFimLbl"></span></label>
         </div>
         <span class="row" style="gap:7px;align-items:center">
@@ -3739,7 +3875,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
 
   <!-- A aba flutuante. Fica fora de todos os cartões de propósito: ela não é um
        passo do trabalho, é a saída de emergência dele. -->
+  <!-- B125: um botão "?" só, como na mock; ele abre as duas perguntas de
+       sempre ("como funciona?" e "falar com a gente"), sem cobrir o conteúdo. -->
   <div class="abaLado" id="abaLado">
+    <div class="ajudaMenu" id="ajudaMenu" hidden>
     <a id="abaKb" href="__SITE__/ajuda" data-rota="ajuda" target="_blank" rel="noopener"
        data-i18n-title="abaKbDica">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -3752,6 +3891,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
       </svg><span data-i18n="fbTit"></span></button>
+  </div>
+    <button type="button" class="ajudaBtn" id="ajudaBtn" aria-expanded="false" aria-controls="ajudaMenu" data-i18n-aria="ajudaBtnRot">?</button>
   </div>
 
 
@@ -4012,7 +4153,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revResumoTit:'Seu material está pronto para conferência',
       revResumoTelas:'{0} telas', revResumoComFala:'{0} com fala',
       irBaixarBtn:'Ir para baixar', resumoMaisBtn:'Gravar mais passos', resumoProg:'{0} de {1} telas conferidas', proxConferido:'Telas conferidas. Gere o PDF logo abaixo.', revResumoRevisar:'Revisar tela por tela',
-      faxinaBtn:'Aplicar limpeza recomendada',
+      faxinaBtn:'Aplicar limpeza',
       faxinaRepetU:'1 repetida', faxinaRepet:'{0} repetidas', faxinaSemFala:'{0} sem fala',
       faxinaVaiU:'Tira 1 tela da conferência ({1}). Nada é apagado — dá para desfazer, e as fixadas ficam.', faxinaVai:'Tira {0} telas da conferência ({1}). Nada é apagado — dá para desfazer, e as fixadas ficam.',
       faxinaNada:'Nada a limpar: nenhuma tela parece repetida ou sem fala.',
@@ -4147,7 +4288,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       limitInt:' Parou em {0} por atingir o limite de {1} quadros.',
       stopping:'Parando…', stopped:' Interrompido por você — só o trecho já varrido está aqui.',
       extracted:'{0} quadros extraídos.', reviewNext:' Revise abaixo antes de gerar o PDF.',
-      s4:'Conferir',
+      s4:'Conferir as telas',
       s6:'Baixar',
       etapasNav:'As três etapas',
       et1:'Entrada', et2:'Conferir', et3:'Baixar', etFeita:'feita',
@@ -4191,12 +4332,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'Tamanho do PDF', pdfPesoCompleto:'Completo (imagens originais)', pdfPesoLeve:'Leve (imagens reduzidas, para e-mail)', pdfIndiceLbl:'Índice', pdfTrFimLbl:'Transcrição completa no fim', pdfTam:' Arquivo de {0}.', pHashSubLeve:'SHA-256 de cada imagem ORIGINAL, a que fica guardada no projeto (.json). Este é um PDF leve: as imagens dele foram reduzidas e não têm o mesmo SHA-256. Para conferir, use a imagem original em __SITEDOM__/verificar — a conta é feita no seu navegador, e o arquivo não sai dele.', grFormato:'Formato', fmtLayout:'Layout', fmtPapel:'Papel',
       htmlPeso:'O HTML vai sair com cerca de {0} MB: ele carrega as imagens dentro do próprio arquivo, em texto, e isso pesa um terço a mais que o PDF. Acima de 10 MB a maioria dos e-mails recusa o anexo — se for mandar por e-mail, use o .zip, que leva as imagens ao lado.',
       grDoc:'O documento', grEntregar:'Entregar em outro sistema', grDados:'Dados e recuperação',
-      jsonBtn:'Guardar para recuperar depois (.json)', recTit:'Recomendado para o seu caso', recTodosBtn:'Ver todos os formatos', recMenos:'Recolher os outros formatos', recPor_go:'PDF: todo mundo abre, e ele sai igual em qualquer tela e na impressão. É o que se anexa a um chamado ou se manda por e-mail.', recPor_docx:'Word: dá para continuar escrevendo em cima — o texto ainda vai crescer.', fimTit:'✓ Documento pronto', fimResumo:'{0} telas', fimFalaOk:'{0} trechos de fala', fimFalaNao:'sem fala', fimFalaIndo:'fala ainda sendo transcrita', fimDoc:'Documento gerado: o download foi iniciado.', fimProjSim:'Projeto guardado — dá para reabrir e corrigir depois.', fimProjNao:'Projeto ainda não guardado. Fechar esta aba encerra a possibilidade de reabrir.', fimVideo:'O vídeo nunca saiu deste computador.', fimDeNovo:'Baixar de novo', fimProjBtn:'Guardar projeto para editar depois', fimProjDeNovo:'Guardar projeto de novo', fimDepoisTit:'Próximos passos', fimPromptBtn:'Preparar instrução para uma IA', 
+      jsonBtn:'Guardar para recuperar depois (.json)', recTit:'Recomendado para o seu caso', recTodosBtn:'Mais formatos ▾', recMenos:'Menos formatos ▴', recPor_go:'PDF: todo mundo abre, e ele sai igual em qualquer tela e na impressão. É o que se anexa a um chamado ou se manda por e-mail.', recPor_docx:'Word: dá para continuar escrevendo em cima — o texto ainda vai crescer.', fimTit:'✓ Documento pronto', fimResumo:'{0} telas', fimFalaOk:'{0} trechos de fala', fimFalaNao:'sem fala', fimFalaIndo:'fala ainda sendo transcrita', fimDoc:'Documento gerado: o download foi iniciado.', fimProjSim:'Projeto guardado — dá para reabrir e corrigir depois.', fimProjNao:'Projeto ainda não guardado. Fechar esta aba encerra a possibilidade de reabrir.', fimVideo:'O vídeo nunca saiu deste computador.', fimDeNovo:'Baixar de novo', fimProjBtn:'Guardar projeto para editar depois', fimProjDeNovo:'Guardar projeto de novo', fimDepoisTit:'Próximos passos', fimPromptBtn:'Preparar instrução para uma IA', 
       quietN:'{0} quadro(s) sem fala foram descartados.',
       quiet0:'Todos os quadros têm fala no trecho correspondente.',
       quietAudio:'Analisando o áudio para achar os trechos sem fala…',
       quietNone:'Não há transcrição nem áudio utilizável para identificar silêncio.',
-      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', ocrTitulos:'{0} passos ganharam o nome do app (da barra do Fiori) como título — dá para editar.', agRotFalta:'Passos do roteiro sem tela gravada: {0} (ex.: “{1}”)', agRotFora:'Passos gravados que não estão no roteiro: {0}', agruparBtn:'Juntar telas seguidas do mesmo app num passo', agruparFeito:'Telas juntadas ao passo anterior (mesmo app): {0}.', agruparSemOcr:'Leia o texto das telas primeiro: é ele que diz o nome do app.', casoCsvBtn:'Caso de teste (.csv)', casoPasso:'Passo', casoAcao:'Ação', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtido', casoStatus:'Status', casoTelas:'Telas', casoPassou:'Passou', casoFalhou:'Falhou', casoConferir:'A conferir', cortarBordaBtn:'Cortar a borda vazia de todas as telas', cortarBordaFeito:'Borda vazia cortada: {0}% da área era margem. “Desfazer o corte”, na edição de qualquer tela, volta tudo.', cortarBordaNada:'Não há borda vazia comum a todas as telas.', cortarBordaTarjas:'Há tarjas nas telas: corte a borda antes de tarjar, porque o corte desfaz as tarjas.', ocrEscuro:'As telas estão em tema escuro: a leitura do texto erra mais nele. Confira os títulos sugeridos, ou grave no tema claro.', vozCmdBtn:'Aplicar comandos ditos (“marcar”, “erro”)', vozFeito:'Comandos de voz aplicados: {0} passo(s) marcado(s), {1} erro(s).', vozSem:'{0} comando(s) sem tela capturada naquele instante.', vozNada:'Nenhum comando na fala. Diga “Marcar”, “Novo passo” ou “Erro” como uma frase própria, numa pausa, durante a gravação.', entResMostrar:'Mostrar a entrada', entResRecolher:'Recolher a entrada', entResTelas:'{0} telas capturadas', entResFalas:'{0} trechos de fala', entResSemFala:'sem transcrição', entResGravacao:'gravação da tela', entResSemTipo:'Tipo não escolhido', kTelas:'telas', kDentro:'no documento', kSug:'sugeridas para sair', kFora:'fora', kConf:'conferidas', kDe:'{0} de {1}', fTodas:'Todas', fDentro:'No documento', fSug:'Sugeridas', fFora:'Fora', fTelasAria:'Mostrar as telas', revAntBtn:'← Anterior', revFitaAria:'Telas da revisão', revFitaItem:'Tela {0} de {1}', pipPararConf:'Parar?', pipPararConfLongo:'Clique de novo para parar a gravação', pipDica:'Faça a ação no sistema e clique em Marcar para guardar a tela como um passo.', pipDicaOk:'Entendi', maisTambem:'Também:', maisProjeto:'Abrir projeto Walkstamp (.json ou .zip)', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', ocrTitulos:'{0} passos ganharam o nome do app (da barra do Fiori) como título — dá para editar.', agRotFalta:'Passos do roteiro sem tela gravada: {0} (ex.: “{1}”)', agRotFora:'Passos gravados que não estão no roteiro: {0}', agruparBtn:'Juntar telas do mesmo app', agruparFeito:'Telas juntadas ao passo anterior (mesmo app): {0}.', agruparSemOcr:'Leia o texto das telas primeiro: é ele que diz o nome do app.', casoCsvBtn:'Caso de teste (.csv)', casoPasso:'Passo', casoAcao:'Ação', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtido', casoStatus:'Status', casoTelas:'Telas', casoPassou:'Passou', casoFalhou:'Falhou', casoConferir:'A conferir', cortarBordaBtn:'Cortar a borda vazia de todas as telas', cortarBordaFeito:'Borda vazia cortada: {0}% da área era margem. “Desfazer o corte”, na edição de qualquer tela, volta tudo.', cortarBordaNada:'Não há borda vazia comum a todas as telas.', cortarBordaTarjas:'Há tarjas nas telas: corte a borda antes de tarjar, porque o corte desfaz as tarjas.', ocrEscuro:'As telas estão em tema escuro: a leitura do texto erra mais nele. Confira os títulos sugeridos, ou grave no tema claro.', vozCmdBtn:'Aplicar comandos ditos (“marcar”, “erro”)', vozFeito:'Comandos de voz aplicados: {0} passo(s) marcado(s), {1} erro(s).', vozSem:'{0} comando(s) sem tela capturada naquele instante.', vozNada:'Nenhum comando na fala. Diga “Marcar”, “Novo passo” ou “Erro” como uma frase própria, numa pausa, durante a gravação.', entResMostrar:'Trocar vídeo', entResRecolher:'Recolher a entrada', entResTelas:'{0} telas capturadas', entResFalas:'{0} trechos de fala', entResSemFala:'sem transcrição', entResGravacao:'gravação da tela', entResSemTipo:'Tipo não escolhido', kTelas:'telas', kDentro:'no documento', kSug:'sugeridas para sair', kFora:'fora', kConf:'conferidas', kDe:'{0} de {1}', fTodas:'Todas', fDentro:'No documento', fSug:'Sugeridas', fFora:'Fora', fTelasAria:'Mostrar as telas', revAntBtn:'← Anterior', revFitaAria:'Telas da revisão', revFitaItem:'Tela {0} de {1}', pipPararConf:'Parar?', pipPararConfLongo:'Clique de novo para parar a gravação', pipDica:'Faça a ação no sistema e clique em Marcar para guardar a tela como um passo.', pipDicaOk:'Entendi', maisTambem:'Também:', maisProjeto:'Abrir projeto Walkstamp (.json ou .zip)', orgBtn:'Organizar', orgDocH:'Documento', orgDocBtn:'Nome de cada quadro, modelos…', cabTela1:'1 tela', cabTelas:'{0} telas', juntarAnt:'Juntar ao passo anterior', separarPasso:'Separar num passo novo', rapCaso:'Caso de teste (.csv)', rapJson:'Projeto (.json)', pdfLeveChk:'PDF leve (imagens comprimidas)', ajudaBtnRot:'Ajuda e contato', baixarH:'Baixar', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
       clickHint:'Clique na imagem para descartar ou trazer de volta. O campo abaixo dela é a sua anotação daquele passo.',
       stepN:'Passo {0}', notaPh:'anotação do passo',
       dropDupN:'Descartar repetidos ({0})',
@@ -4286,7 +4427,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       trocarErro:'Não consegui ler esta imagem.',
       dupFeito:'{0} duplicado logo depois deste.',
       trocadoTag:'imagem trocada',
-      revisarBtn:'Revisar quadro a quadro', revisarBtnN:'Conferir os {0} {1}', orgReduzirH:'1 · Reduzir de uma vez', orgReduzirP:'Tire o que se repete e o que ficou mudo antes de olhar tela por tela.', orgJuntarH:'2 · Acrescentar', orgConferirH:'3 · Conferir tela por tela', orgConferirP:'Passa por cada tela mantida: renomear o passo, tarjar um dado, recortar a borda, trocar a imagem.', revNotaLbl:'Anotação deste passo',
+      revisarBtn:'Revisar quadro a quadro', revisarBtnN:'Conferir os {0} {1}', orgReduzirH:'Reduzir', orgReduzirP:'Tire o que se repete e o que ficou mudo antes de olhar tela por tela.', orgJuntarH:'Acrescentar', orgConferirH:'3 · Conferir tela por tela', orgConferirP:'Passa por cada tela mantida: renomear o passo, tarjar um dado, recortar a borda, trocar a imagem.', revNotaLbl:'Anotação deste passo',
       revEditarBtn:'Editar a imagem: tarja, destaque, seta, caneta',
       revAntes:'A tela que está no documento hoje',
       revUltimo:'o último', revIgualFim:'Continua assim — finalizar', revTrocarFim:'Mudou — trocar e finalizar', revForaFim:'Não existe mais — descartar e finalizar', revPos:'{0} de {1}',
@@ -4660,7 +4801,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revResumoTit:'Your material is ready for review',
       revResumoTelas:'{0} screens', revResumoComFala:'{0} with speech',
       irBaixarBtn:'Go to download', resumoMaisBtn:'Record more steps', resumoProg:'{0} of {1} screens checked', proxConferido:'Screens checked. Generate the PDF just below.', revResumoRevisar:'Review screen by screen',
-      faxinaBtn:'Apply recommended cleanup',
+      faxinaBtn:'Apply cleanup',
       faxinaRepetU:'1 repeated', faxinaRepet:'{0} repeated', faxinaSemFala:'{0} with no speech',
       faxinaVaiU:'Takes 1 screen out of the review ({1}). Nothing is deleted — you can undo, and pinned ones stay.', faxinaVai:'Takes {0} screens out of the review ({1}). Nothing is deleted — you can undo, and pinned ones stay.',
       faxinaNada:'Nothing to clean up: no screen looks repeated or silent.',
@@ -4789,7 +4930,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       limitInt:' Stopped at {0} after reaching the {1}-frame limit.',
       stopping:'Stopping…', stopped:' Stopped by you — only the part scanned so far is here.',
       extracted:'{0} frames extracted.', reviewNext:' Review them below before generating the PDF.',
-      s4:'Check',
+      s4:'Check the screens',
       s6:'Download',
       etapasNav:'The three steps',
       et1:'Input', et2:'Check', et3:'Download', etFeita:'done',
@@ -4833,12 +4974,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'PDF size', pdfPesoCompleto:'Full (original images)', pdfPesoLeve:'Light (reduced images, for e-mail)', pdfIndiceLbl:'Index', pdfTrFimLbl:'Full transcript at the end', pdfTam:' File of {0}.', pHashSubLeve:'SHA-256 of each ORIGINAL image, the one kept in the project (.json). This is a light PDF: its images were reduced and do not have the same SHA-256. To check, use the original image at __SITEDOM__/verificar — the computation happens in your browser, and the file does not leave it.', grFormato:'Format', fmtLayout:'Layout', fmtPapel:'Paper',
       htmlPeso:'The HTML will come out at about {0} MB: it carries the images inside the file itself, as text, and that weighs a third more than the PDF. Above 10 MB most mail servers refuse the attachment — if you are sending it by e-mail, use the .zip, which keeps the images alongside.',
       grDoc:'The document', grEntregar:'Deliver to another system', grDados:'Data and recovery',
-      jsonBtn:'Save to reopen later (.json)', recTit:'Recommended for your case', recTodosBtn:'See all formats', recMenos:'Collapse the other formats', recPor_go:'PDF: everyone can open it, and it looks the same on any screen and on paper. It is what you attach to a ticket or send by e-mail.', recPor_docx:'Word: you can keep writing on top of it — the text is still going to grow.', fimTit:'✓ Document ready', fimResumo:'{0} screens', fimFalaOk:'{0} speech segments', fimFalaNao:'no speech', fimFalaIndo:'speech still being transcribed', fimDoc:'Document generated: the download has started.', fimProjSim:'Project saved — you can reopen and fix it later.', fimProjNao:'Project not saved yet. Closing this tab ends the chance to reopen it.', fimVideo:'The video never left this computer.', fimDeNovo:'Download again', fimProjBtn:'Save project to edit later', fimProjDeNovo:'Save project again', fimDepoisTit:'Next steps', fimPromptBtn:'Prepare a prompt for an AI', 
+      jsonBtn:'Save to reopen later (.json)', recTit:'Recommended for your case', recTodosBtn:'More formats ▾', recMenos:'Fewer formats ▴', recPor_go:'PDF: everyone can open it, and it looks the same on any screen and on paper. It is what you attach to a ticket or send by e-mail.', recPor_docx:'Word: you can keep writing on top of it — the text is still going to grow.', fimTit:'✓ Document ready', fimResumo:'{0} screens', fimFalaOk:'{0} speech segments', fimFalaNao:'no speech', fimFalaIndo:'speech still being transcribed', fimDoc:'Document generated: the download has started.', fimProjSim:'Project saved — you can reopen and fix it later.', fimProjNao:'Project not saved yet. Closing this tab ends the chance to reopen it.', fimVideo:'The video never left this computer.', fimDeNovo:'Download again', fimProjBtn:'Save project to edit later', fimProjDeNovo:'Save project again', fimDepoisTit:'Next steps', fimPromptBtn:'Prepare a prompt for an AI', 
       quietN:'{0} frame(s) with no speech were discarded.',
       quiet0:'Every frame has speech in its interval.',
       quietAudio:'Analysing the audio to find the silent stretches…',
       quietNone:'There is no transcript and no usable audio to detect silence.',
-      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', ocrTitulos:'{0} steps got the app name (from the Fiori bar) as their title — you can edit it.', agRotFalta:'Script steps with no recorded screen: {0} (e.g. “{1}”)', agRotFora:'Recorded steps that are not in the script: {0}', agruparBtn:'Join consecutive screens of the same app into one step', agruparFeito:'Screens joined to the previous step (same app): {0}.', agruparSemOcr:'Read the text on the screens first: that is what tells the app name.', casoCsvBtn:'Test case (.csv)', casoPasso:'Step', casoAcao:'Action', casoEsperado:'Expected result', casoObtido:'Actual result', casoStatus:'Status', casoTelas:'Screens', casoPassou:'Passed', casoFalhou:'Failed', casoConferir:'To check', cortarBordaBtn:'Crop the empty border of all screens', cortarBordaFeito:'Empty border cropped: {0}% of the area was margin. “Undo the crop”, when editing any screen, restores everything.', cortarBordaNada:'There is no empty border shared by all screens.', cortarBordaTarjas:'Some screens have redactions: crop the border before redacting, because cropping removes redactions.', ocrEscuro:'The screens use a dark theme: text reading makes more mistakes on it. Check the suggested titles, or record in the light theme.', vozCmdBtn:'Apply spoken commands (“mark”, “error”)', vozFeito:'Voice commands applied: {0} step(s) marked, {1} error(s).', vozSem:'{0} command(s) with no screen captured at that moment.', vozNada:'No commands in the speech. Say “Mark”, “New step” or “Error” as a sentence of its own, in a pause, while recording.', entResMostrar:'Show the input', entResRecolher:'Collapse the input', entResTelas:'{0} screens captured', entResFalas:'{0} speech segments', entResSemFala:'no transcript', entResGravacao:'screen recording', entResSemTipo:'No type chosen', kTelas:'screens', kDentro:'in the document', kSug:'suggested for removal', kFora:'out', kConf:'checked', kDe:'{0} of {1}', fTodas:'All', fDentro:'In the document', fSug:'Suggested', fFora:'Out', fTelasAria:'Show screens', revAntBtn:'← Previous', revFitaAria:'Screens in the review', revFitaItem:'Screen {0} of {1}', pipPararConf:'Stop?', pipPararConfLongo:'Click again to stop recording', pipDica:'Do the action in the system and click Mark to keep the screen as a step.', pipDicaOk:'Got it', maisTambem:'Also:', maisProjeto:'Open a Walkstamp project (.json or .zip)', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
+      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', ocrTitulos:'{0} steps got the app name (from the Fiori bar) as their title — you can edit it.', agRotFalta:'Script steps with no recorded screen: {0} (e.g. “{1}”)', agRotFora:'Recorded steps that are not in the script: {0}', agruparBtn:'Join screens of the same app', agruparFeito:'Screens joined to the previous step (same app): {0}.', agruparSemOcr:'Read the text on the screens first: that is what tells the app name.', casoCsvBtn:'Test case (.csv)', casoPasso:'Step', casoAcao:'Action', casoEsperado:'Expected result', casoObtido:'Actual result', casoStatus:'Status', casoTelas:'Screens', casoPassou:'Passed', casoFalhou:'Failed', casoConferir:'To check', cortarBordaBtn:'Crop the empty border of all screens', cortarBordaFeito:'Empty border cropped: {0}% of the area was margin. “Undo the crop”, when editing any screen, restores everything.', cortarBordaNada:'There is no empty border shared by all screens.', cortarBordaTarjas:'Some screens have redactions: crop the border before redacting, because cropping removes redactions.', ocrEscuro:'The screens use a dark theme: text reading makes more mistakes on it. Check the suggested titles, or record in the light theme.', vozCmdBtn:'Apply spoken commands (“mark”, “error”)', vozFeito:'Voice commands applied: {0} step(s) marked, {1} error(s).', vozSem:'{0} command(s) with no screen captured at that moment.', vozNada:'No commands in the speech. Say “Mark”, “New step” or “Error” as a sentence of its own, in a pause, while recording.', entResMostrar:'Change video', entResRecolher:'Collapse the input', entResTelas:'{0} screens captured', entResFalas:'{0} speech segments', entResSemFala:'no transcript', entResGravacao:'screen recording', entResSemTipo:'No type chosen', kTelas:'screens', kDentro:'in the document', kSug:'suggested for removal', kFora:'out', kConf:'checked', kDe:'{0} of {1}', fTodas:'All', fDentro:'In the document', fSug:'Suggested', fFora:'Out', fTelasAria:'Show screens', revAntBtn:'← Previous', revFitaAria:'Screens in the review', revFitaItem:'Screen {0} of {1}', pipPararConf:'Stop?', pipPararConfLongo:'Click again to stop recording', pipDica:'Do the action in the system and click Mark to keep the screen as a step.', pipDicaOk:'Got it', maisTambem:'Also:', maisProjeto:'Open a Walkstamp project (.json or .zip)', orgBtn:'Organise', orgDocH:'Document', orgDocBtn:'Name of each frame, templates…', cabTela1:'1 screen', cabTelas:'{0} screens', juntarAnt:'Join to the previous step', separarPasso:'Split into a new step', rapCaso:'Test case (.csv)', rapJson:'Project (.json)', pdfLeveChk:'Light PDF (compressed images)', ajudaBtnRot:'Help and contact', baixarH:'Download', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
       clickHint:'Click the image to discard it or bring it back. The field below it is your note for that step.',
       stepN:'Step {0}', notaPh:'note for this step',
       dropDupN:'Discard duplicates ({0})',
@@ -4922,7 +5063,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       trocarErro:'I could not read this image.',
       dupFeito:'{0} duplicated right after this one.',
       trocadoTag:'image replaced',
-      revisarBtn:'Review frame by frame', revisarBtnN:'Check the {0} {1}', orgReduzirH:'1 · Cut it down in one go', orgReduzirP:'Drop what repeats and what came out silent before looking screen by screen.', orgJuntarH:'2 · Add to it', orgConferirH:'3 · Check screen by screen', orgConferirP:'Goes through every kept screen: rename the step, redact a detail, crop the edge, swap the image.', revNotaLbl:'Note for this step',
+      revisarBtn:'Review frame by frame', revisarBtnN:'Check the {0} {1}', orgReduzirH:'Cut down', orgReduzirP:'Drop what repeats and what came out silent before looking screen by screen.', orgJuntarH:'Add', orgConferirH:'3 · Check screen by screen', orgConferirP:'Goes through every kept screen: rename the step, redact a detail, crop the edge, swap the image.', revNotaLbl:'Note for this step',
       revEditarBtn:'Edit the image: redaction, highlight, arrow, pen',
       revAntes:'The screen that is in the document today',
       revUltimo:'the last one', revIgualFim:'Still like this — finish', revTrocarFim:'Changed — replace and finish', revForaFim:'Gone — discard and finish', revPos:'{0} of {1}',
@@ -5296,7 +5437,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revResumoTit:'Tu material está listo para la revisión',
       revResumoTelas:'{0} pantallas', revResumoComFala:'{0} con voz',
       irBaixarBtn:'Ir a descargar', resumoMaisBtn:'Grabar más pasos', resumoProg:'{0} de {1} pantallas revisadas', proxConferido:'Pantallas revisadas. Genera el PDF justo abajo.', revResumoRevisar:'Revisar pantalla por pantalla',
-      faxinaBtn:'Aplicar la limpieza recomendada',
+      faxinaBtn:'Aplicar limpieza',
       faxinaRepetU:'1 repetida', faxinaRepet:'{0} repetidas', faxinaSemFala:'{0} sin voz',
       faxinaVaiU:'Saca 1 pantalla de la revisión ({1}). No se borra nada — puedes deshacer, y las fijadas se quedan.', faxinaVai:'Saca {0} pantallas de la revisión ({1}). No se borra nada — puedes deshacer, y las fijadas se quedan.',
       faxinaNada:'Nada que limpiar: ninguna pantalla parece repetida ni sin voz.',
@@ -5425,7 +5566,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       limitInt:' Se detuvo en {0} al alcanzar el límite de {1} fotogramas.',
       stopping:'Parando…', stopped:' Interrumpido por ti — solo está aquí el tramo ya recorrido.',
       extracted:'{0} fotogramas extraídos.', reviewNext:' Revísalos abajo antes de generar el PDF.',
-      s4:'Comprobar',
+      s4:'Revisar las pantallas',
       s6:'Descargar',
       etapasNav:'Las tres etapas',
       et1:'Entrada', et2:'Comprobar', et3:'Descargar', etFeita:'hecha',
@@ -5469,12 +5610,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'Tamaño del PDF', pdfPesoCompleto:'Completo (imágenes originales)', pdfPesoLeve:'Ligero (imágenes reducidas, para correo)', pdfIndiceLbl:'Índice', pdfTrFimLbl:'Transcripción completa al final', pdfTam:' Archivo de {0}.', pHashSubLeve:'SHA-256 de cada imagen ORIGINAL, la que queda guardada en el proyecto (.json). Este es un PDF ligero: sus imágenes se redujeron y no tienen el mismo SHA-256. Para comprobar, usa la imagen original en __SITEDOM__/verificar — la cuenta se hace en tu navegador, y el archivo no sale de él.', grFormato:'Formato', fmtLayout:'Diseño', fmtPapel:'Papel',
       htmlPeso:'El HTML saldrá con unos {0} MB: lleva las imágenes dentro del propio archivo, como texto, y eso pesa un tercio más que el PDF. Por encima de 10 MB la mayoría de los correos rechaza el adjunto — si lo vas a enviar por correo, usa el .zip, que lleva las imágenes al lado.',
       grDoc:'El documento', grEntregar:'Entregar a otro sistema', grDados:'Datos y recuperación',
-      jsonBtn:'Guardar para recuperar después (.json)', recTit:'Recomendado para tu caso', recTodosBtn:'Ver todos los formatos', recMenos:'Recoger los otros formatos', recPor_go:'PDF: todo el mundo lo abre, y sale igual en cualquier pantalla y en papel. Es lo que se adjunta a un ticket o se envía por correo.', recPor_docx:'Word: puedes seguir escribiendo encima — el texto todavía va a crecer.', fimTit:'✓ Documento listo', fimResumo:'{0} pantallas', fimFalaOk:'{0} fragmentos de voz', fimFalaNao:'sin voz', fimFalaIndo:'la voz aún se está transcribiendo', fimDoc:'Documento generado: la descarga comenzó.', fimProjSim:'Proyecto guardado — puedes reabrirlo y corregirlo después.', fimProjNao:'Proyecto aún sin guardar. Cerrar esta pestaña termina la posibilidad de reabrirlo.', fimVideo:'El vídeo nunca salió de este ordenador.', fimDeNovo:'Descargar de nuevo', fimProjBtn:'Guardar proyecto para editar después', fimProjDeNovo:'Guardar proyecto otra vez', fimDepoisTit:'Próximos pasos', fimPromptBtn:'Preparar una instrucción para una IA', 
+      jsonBtn:'Guardar para recuperar después (.json)', recTit:'Recomendado para tu caso', recTodosBtn:'Más formatos ▾', recMenos:'Menos formatos ▴', recPor_go:'PDF: todo el mundo lo abre, y sale igual en cualquier pantalla y en papel. Es lo que se adjunta a un ticket o se envía por correo.', recPor_docx:'Word: puedes seguir escribiendo encima — el texto todavía va a crecer.', fimTit:'✓ Documento listo', fimResumo:'{0} pantallas', fimFalaOk:'{0} fragmentos de voz', fimFalaNao:'sin voz', fimFalaIndo:'la voz aún se está transcribiendo', fimDoc:'Documento generado: la descarga comenzó.', fimProjSim:'Proyecto guardado — puedes reabrirlo y corregirlo después.', fimProjNao:'Proyecto aún sin guardar. Cerrar esta pestaña termina la posibilidad de reabrirlo.', fimVideo:'El vídeo nunca salió de este ordenador.', fimDeNovo:'Descargar de nuevo', fimProjBtn:'Guardar proyecto para editar después', fimProjDeNovo:'Guardar proyecto otra vez', fimDepoisTit:'Próximos pasos', fimPromptBtn:'Preparar una instrucción para una IA', 
       quietN:'{0} fotograma(s) sin habla fueron descartados.',
       quiet0:'Todos los fotogramas tienen habla en su tramo.',
       quietAudio:'Analizando el audio para encontrar los tramos en silencio…',
       quietNone:'No hay transcripción ni audio utilizable para detectar el silencio.',
-      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', ocrTitulos:'{0} pasos recibieron el nombre de la app (de la barra de Fiori) como título — se puede editar.', agRotFalta:'Pasos del guion sin pantalla grabada: {0} (ej.: “{1}”)', agRotFora:'Pasos grabados que no están en el guion: {0}', agruparBtn:'Juntar pantallas seguidas de la misma app en un paso', agruparFeito:'Pantallas unidas al paso anterior (misma app): {0}.', agruparSemOcr:'Lee primero el texto de las pantallas: es lo que dice el nombre de la app.', casoCsvBtn:'Caso de prueba (.csv)', casoPasso:'Paso', casoAcao:'Acción', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtenido', casoStatus:'Estado', casoTelas:'Pantallas', casoPassou:'Aprobado', casoFalhou:'Fallido', casoConferir:'Por revisar', cortarBordaBtn:'Recortar el borde vacío de todas las pantallas', cortarBordaFeito:'Borde vacío recortado: el {0}% del área era margen. “Deshacer el recorte”, al editar cualquier pantalla, lo devuelve todo.', cortarBordaNada:'No hay borde vacío común a todas las pantallas.', cortarBordaTarjas:'Hay tachaduras en las pantallas: recorta el borde antes de tachar, porque el recorte deshace las tachaduras.', ocrEscuro:'Las pantallas están en tema oscuro: la lectura del texto falla más en él. Revisa los títulos sugeridos o graba en tema claro.', vozCmdBtn:'Aplicar comandos dichos (“marcar”, “error”)', vozFeito:'Comandos de voz aplicados: {0} paso(s) marcado(s), {1} error(es).', vozSem:'{0} comando(s) sin pantalla capturada en ese instante.', vozNada:'No hay comandos en el habla. Di “Marcar”, “Nuevo paso” o “Error” como una frase propia, en una pausa, durante la grabación.', entResMostrar:'Mostrar la entrada', entResRecolher:'Ocultar la entrada', entResTelas:'{0} pantallas capturadas', entResFalas:'{0} fragmentos de voz', entResSemFala:'sin transcripción', entResGravacao:'grabación de pantalla', entResSemTipo:'Tipo sin elegir', kTelas:'pantallas', kDentro:'en el documento', kSug:'sugeridas para quitar', kFora:'fuera', kConf:'revisadas', kDe:'{0} de {1}', fTodas:'Todas', fDentro:'En el documento', fSug:'Sugeridas', fFora:'Fuera', fTelasAria:'Mostrar las pantallas', revAntBtn:'← Anterior', revFitaAria:'Pantallas de la revisión', revFitaItem:'Pantalla {0} de {1}', pipPararConf:'¿Detener?', pipPararConfLongo:'Haz clic de nuevo para detener la grabación', pipDica:'Haz la acción en el sistema y pulsa Marcar para guardar la pantalla como un paso.', pipDicaOk:'Entendido', maisTambem:'También:', maisProjeto:'Abrir proyecto Walkstamp (.json o .zip)', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', ocrTitulos:'{0} pasos recibieron el nombre de la app (de la barra de Fiori) como título — se puede editar.', agRotFalta:'Pasos del guion sin pantalla grabada: {0} (ej.: “{1}”)', agRotFora:'Pasos grabados que no están en el guion: {0}', agruparBtn:'Juntar pantallas de la misma app', agruparFeito:'Pantallas unidas al paso anterior (misma app): {0}.', agruparSemOcr:'Lee primero el texto de las pantallas: es lo que dice el nombre de la app.', casoCsvBtn:'Caso de prueba (.csv)', casoPasso:'Paso', casoAcao:'Acción', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtenido', casoStatus:'Estado', casoTelas:'Pantallas', casoPassou:'Aprobado', casoFalhou:'Fallido', casoConferir:'Por revisar', cortarBordaBtn:'Recortar el borde vacío de todas las pantallas', cortarBordaFeito:'Borde vacío recortado: el {0}% del área era margen. “Deshacer el recorte”, al editar cualquier pantalla, lo devuelve todo.', cortarBordaNada:'No hay borde vacío común a todas las pantallas.', cortarBordaTarjas:'Hay tachaduras en las pantallas: recorta el borde antes de tachar, porque el recorte deshace las tachaduras.', ocrEscuro:'Las pantallas están en tema oscuro: la lectura del texto falla más en él. Revisa los títulos sugeridos o graba en tema claro.', vozCmdBtn:'Aplicar comandos dichos (“marcar”, “error”)', vozFeito:'Comandos de voz aplicados: {0} paso(s) marcado(s), {1} error(es).', vozSem:'{0} comando(s) sin pantalla capturada en ese instante.', vozNada:'No hay comandos en el habla. Di “Marcar”, “Nuevo paso” o “Error” como una frase propia, en una pausa, durante la grabación.', entResMostrar:'Cambiar vídeo', entResRecolher:'Ocultar la entrada', entResTelas:'{0} pantallas capturadas', entResFalas:'{0} fragmentos de voz', entResSemFala:'sin transcripción', entResGravacao:'grabación de pantalla', entResSemTipo:'Tipo sin elegir', kTelas:'pantallas', kDentro:'en el documento', kSug:'sugeridas para quitar', kFora:'fuera', kConf:'revisadas', kDe:'{0} de {1}', fTodas:'Todas', fDentro:'En el documento', fSug:'Sugeridas', fFora:'Fuera', fTelasAria:'Mostrar las pantallas', revAntBtn:'← Anterior', revFitaAria:'Pantallas de la revisión', revFitaItem:'Pantalla {0} de {1}', pipPararConf:'¿Detener?', pipPararConfLongo:'Haz clic de nuevo para detener la grabación', pipDica:'Haz la acción en el sistema y pulsa Marcar para guardar la pantalla como un paso.', pipDicaOk:'Entendido', maisTambem:'También:', maisProjeto:'Abrir proyecto Walkstamp (.json o .zip)', orgBtn:'Organizar', orgDocH:'Documento', orgDocBtn:'Nombre de cada fotograma, plantillas…', cabTela1:'1 pantalla', cabTelas:'{0} pantallas', juntarAnt:'Unir al paso anterior', separarPasso:'Separar en un paso nuevo', rapCaso:'Caso de prueba (.csv)', rapJson:'Proyecto (.json)', pdfLeveChk:'PDF ligero (imágenes comprimidas)', ajudaBtnRot:'Ayuda y contacto', baixarH:'Descargar', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
       clickHint:'Haz clic en la imagen para descartarla o recuperarla. El campo de abajo es tu anotación de ese paso.',
       stepN:'Paso {0}', notaPh:'anotación del paso',
       dropDupN:'Descartar repetidos ({0})',
@@ -5558,7 +5699,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       trocarErro:'No pude leer esta imagen.',
       dupFeito:'{0} duplicado justo después de este.',
       trocadoTag:'imagen cambiada',
-      revisarBtn:'Revisar fotograma a fotograma', revisarBtnN:'Revisar los {0} {1}', orgReduzirH:'1 · Reducir de una vez', orgReduzirP:'Quita lo que se repite y lo que salió mudo antes de mirar pantalla por pantalla.', orgJuntarH:'2 · Añadir', orgConferirH:'3 · Revisar pantalla por pantalla', orgConferirP:'Pasa por cada pantalla conservada: renombrar el paso, tapar un dato, recortar el borde, cambiar la imagen.', revNotaLbl:'Anotación de este paso',
+      revisarBtn:'Revisar fotograma a fotograma', revisarBtnN:'Revisar los {0} {1}', orgReduzirH:'Reducir', orgReduzirP:'Quita lo que se repite y lo que salió mudo antes de mirar pantalla por pantalla.', orgJuntarH:'Añadir', orgConferirH:'3 · Revisar pantalla por pantalla', orgConferirP:'Pasa por cada pantalla conservada: renombrar el paso, tapar un dato, recortar el borde, cambiar la imagen.', revNotaLbl:'Anotación de este paso',
       revEditarBtn:'Editar la imagen: zona tachada, resalte, flecha, lápiz',
       revAntes:'La pantalla que está hoy en el documento',
       revUltimo:'el último', revIgualFim:'Sigue así — finalizar', revTrocarFim:'Cambió — cambiar y finalizar', revForaFim:'Ya no existe — descartar y finalizar', revPos:'{0} de {1}',
@@ -5930,7 +6071,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revResumoTit:'Ihr Material ist bereit zur Durchsicht',
       revResumoTelas:'{0} Bildschirme', revResumoComFala:'{0} mit Sprache',
       irBaixarBtn:'Zum Herunterladen', resumoMaisBtn:'Weitere Schritte aufnehmen', resumoProg:'{0} von {1} Bildschirmen geprüft', proxConferido:'Bildschirme geprüft. Erzeugen Sie das PDF gleich darunter.', revResumoRevisar:'Bildschirm für Bildschirm durchgehen',
-      faxinaBtn:'Empfohlene Bereinigung anwenden',
+      faxinaBtn:'Bereinigung anwenden',
       faxinaRepetU:'1 doppelter', faxinaRepet:'{0} doppelte', faxinaSemFala:'{0} ohne Sprache',
       faxinaVaiU:'Nimmt 1 Bildschirm aus der Durchsicht ({1}). Nichts wird gelöscht — Sie können es rückgängig machen, und angeheftete bleiben.', faxinaVai:'Nimmt {0} Bildschirme aus der Durchsicht ({1}). Nichts wird gelöscht — Sie können es rückgängig machen, und angeheftete bleiben.',
       faxinaNada:'Nichts zu bereinigen: kein Bildschirm wirkt doppelt oder stumm.',
@@ -6059,7 +6200,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       limitInt:' Endete bei {0}, weil das Limit von {1} Screenshots erreicht wurde.',
       stopping:'Wird gestoppt…', stopped:' Von Ihnen gestoppt — hier ist nur der bereits durchsuchte Abschnitt.',
       extracted:'{0} Screenshots extrahiert.', reviewNext:' Prüfen Sie sie, bevor Sie das PDF erzeugen.',
-      s4:'Prüfen',
+      s4:'Bildschirme prüfen',
       s6:'Herunterladen',
       etapasNav:'Die drei Schritte',
       et1:'Eingabe', et2:'Prüfen', et3:'Herunterladen', etFeita:'erledigt',
@@ -6103,12 +6244,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'PDF-Größe', pdfPesoCompleto:'Vollständig (Originalbilder)', pdfPesoLeve:'Leicht (verkleinerte Bilder, für E-Mail)', pdfIndiceLbl:'Inhaltsverzeichnis', pdfTrFimLbl:'Vollständiges Transkript am Ende', pdfTam:' Datei mit {0}.', pHashSubLeve:'SHA-256 jedes ORIGINALBILDS, das im Projekt (.json) gespeichert ist. Dies ist ein leichtes PDF: Seine Bilder wurden verkleinert und haben nicht denselben SHA-256. Zum Prüfen das Originalbild auf __SITEDOM__/verificar verwenden — die Berechnung erfolgt in Ihrem Browser, und die Datei verlässt ihn nicht.', grFormato:'Format', fmtLayout:'Layout', fmtPapel:'Papierformat',
       htmlPeso:'Die HTML-Datei wird etwa {0} MB groß: Sie trägt die Bilder als Text in der Datei selbst, und das wiegt ein Drittel mehr als das PDF. Über 10 MB lehnen die meisten Mailserver den Anhang ab — wenn Sie sie per E-Mail versenden, nehmen Sie die .zip, die die Bilder daneben legt.',
       grDoc:'Das Dokument', grEntregar:'In ein anderes System übergeben', grDados:'Daten und Wiederherstellung',
-      jsonBtn:'Zum späteren Öffnen speichern (.json)', recTit:'Für Ihren Fall empfohlen', recTodosBtn:'Alle Formate anzeigen', recMenos:'Andere Formate einklappen', recPor_go:'PDF: Jeder kann es öffnen, und es sieht auf jedem Bildschirm und auf Papier gleich aus. Das hängt man an ein Ticket oder schickt es per E-Mail.', recPor_docx:'Word: Sie können darauf weiterschreiben — der Text wird noch wachsen.', fimTit:'✓ Dokument fertig', fimResumo:'{0} Bildschirme', fimFalaOk:'{0} Sprachabschnitte', fimFalaNao:'ohne Sprache', fimFalaIndo:'Sprache wird noch transkribiert', fimDoc:'Dokument erzeugt: der Download wurde gestartet.', fimProjSim:'Projekt gesichert — Sie können es später erneut öffnen und korrigieren.', fimProjNao:'Projekt noch nicht gesichert. Wird dieser Tab geschlossen, lässt es sich nicht mehr öffnen.', fimVideo:'Das Video hat diesen Rechner nie verlassen.', fimDeNovo:'Erneut herunterladen', fimProjBtn:'Projekt zum späteren Bearbeiten sichern', fimProjDeNovo:'Projekt erneut sichern', fimDepoisTit:'Nächste Schritte', fimPromptBtn:'Anweisung für eine KI vorbereiten', 
+      jsonBtn:'Zum späteren Öffnen speichern (.json)', recTit:'Für Ihren Fall empfohlen', recTodosBtn:'Weitere Formate ▾', recMenos:'Weniger Formate ▴', recPor_go:'PDF: Jeder kann es öffnen, und es sieht auf jedem Bildschirm und auf Papier gleich aus. Das hängt man an ein Ticket oder schickt es per E-Mail.', recPor_docx:'Word: Sie können darauf weiterschreiben — der Text wird noch wachsen.', fimTit:'✓ Dokument fertig', fimResumo:'{0} Bildschirme', fimFalaOk:'{0} Sprachabschnitte', fimFalaNao:'ohne Sprache', fimFalaIndo:'Sprache wird noch transkribiert', fimDoc:'Dokument erzeugt: der Download wurde gestartet.', fimProjSim:'Projekt gesichert — Sie können es später erneut öffnen und korrigieren.', fimProjNao:'Projekt noch nicht gesichert. Wird dieser Tab geschlossen, lässt es sich nicht mehr öffnen.', fimVideo:'Das Video hat diesen Rechner nie verlassen.', fimDeNovo:'Erneut herunterladen', fimProjBtn:'Projekt zum späteren Bearbeiten sichern', fimProjDeNovo:'Projekt erneut sichern', fimDepoisTit:'Nächste Schritte', fimPromptBtn:'Anweisung für eine KI vorbereiten', 
       quietN:'{0} Screenshot(s) ohne Sprache wurden verworfen.',
       quiet0:'Alle Screenshots haben Sprache im zugehörigen Abschnitt.',
       quietAudio:'Der Ton wird analysiert, um die Abschnitte ohne Sprache zu finden…',
       quietNone:'Es gibt weder eine Transkription noch verwertbaren Ton, um Stille zu erkennen.',
-      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', ocrTitulos:'{0} Schritte haben den App-Namen (aus der Fiori-Leiste) als Überschrift bekommen — bearbeitbar.', agRotFalta:'Drehbuch-Schritte ohne aufgenommenen Bildschirm: {0} (z. B. „{1}“)', agRotFora:'Aufgenommene Schritte, die nicht im Drehbuch stehen: {0}', agruparBtn:'Aufeinanderfolgende Bildschirme derselben App zu einem Schritt zusammenfassen', agruparFeito:'Dem vorigen Schritt zugeordnete Bildschirme (gleiche App): {0}.', agruparSemOcr:'Lesen Sie zuerst den Text der Bildschirme: er nennt den App-Namen.', casoCsvBtn:'Testfall (.csv)', casoPasso:'Schritt', casoAcao:'Aktion', casoEsperado:'Erwartetes Ergebnis', casoObtido:'Tatsächliches Ergebnis', casoStatus:'Status', casoTelas:'Bildschirme', casoPassou:'Bestanden', casoFalhou:'Fehlgeschlagen', casoConferir:'Zu prüfen', cortarBordaBtn:'Leeren Rand aller Bildschirme abschneiden', cortarBordaFeito:'Leerer Rand abgeschnitten: {0} % der Fläche war Rand. „Zuschnitt aufheben“ beim Bearbeiten eines Bildschirms stellt alles wieder her.', cortarBordaNada:'Es gibt keinen leeren Rand, den alle Bildschirme teilen.', cortarBordaTarjas:'Einige Bildschirme haben Schwärzungen: Schneiden Sie den Rand vor dem Schwärzen ab, denn der Zuschnitt entfernt Schwärzungen.', ocrEscuro:'Die Bildschirme nutzen ein dunkles Design: Die Texterkennung macht dort mehr Fehler. Prüfen Sie die vorgeschlagenen Titel oder nehmen Sie im hellen Design auf.', vozCmdBtn:'Gesprochene Befehle anwenden („markieren“, „Fehler“)', vozFeito:'Sprachbefehle angewendet: {0} Schritt(e) markiert, {1} Fehler.', vozSem:'{0} Befehl(e) ohne zu diesem Zeitpunkt erfassten Bildschirm.', vozNada:'Keine Befehle in der Sprache. Sagen Sie „Markieren“, „Neuer Schritt“ oder „Fehler“ als eigenen Satz, in einer Pause, während der Aufnahme.', entResMostrar:'Eingabe anzeigen', entResRecolher:'Eingabe einklappen', entResTelas:'{0} Bildschirme erfasst', entResFalas:'{0} Sprachabschnitte', entResSemFala:'ohne Transkript', entResGravacao:'Bildschirmaufnahme', entResSemTipo:'Kein Typ gewählt', kTelas:'Bildschirme', kDentro:'im Dokument', kSug:'zum Entfernen vorgeschlagen', kFora:'draußen', kConf:'geprüft', kDe:'{0} von {1}', fTodas:'Alle', fDentro:'Im Dokument', fSug:'Vorgeschlagen', fFora:'Draußen', fTelasAria:'Bildschirme anzeigen', revAntBtn:'← Zurück', revFitaAria:'Bildschirme der Durchsicht', revFitaItem:'Bildschirm {0} von {1}', pipPararConf:'Stopp?', pipPararConfLongo:'Erneut klicken, um die Aufnahme zu beenden', pipDica:'Führen Sie die Aktion im System aus und klicken Sie auf Markieren, um den Bildschirm als Schritt zu speichern.', pipDicaOk:'Verstanden', maisTambem:'Außerdem:', maisProjeto:'Walkstamp-Projekt öffnen (.json oder .zip)', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
+      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', ocrTitulos:'{0} Schritte haben den App-Namen (aus der Fiori-Leiste) als Überschrift bekommen — bearbeitbar.', agRotFalta:'Drehbuch-Schritte ohne aufgenommenen Bildschirm: {0} (z. B. „{1}“)', agRotFora:'Aufgenommene Schritte, die nicht im Drehbuch stehen: {0}', agruparBtn:'Bildschirme derselben App zusammenfassen', agruparFeito:'Dem vorigen Schritt zugeordnete Bildschirme (gleiche App): {0}.', agruparSemOcr:'Lesen Sie zuerst den Text der Bildschirme: er nennt den App-Namen.', casoCsvBtn:'Testfall (.csv)', casoPasso:'Schritt', casoAcao:'Aktion', casoEsperado:'Erwartetes Ergebnis', casoObtido:'Tatsächliches Ergebnis', casoStatus:'Status', casoTelas:'Bildschirme', casoPassou:'Bestanden', casoFalhou:'Fehlgeschlagen', casoConferir:'Zu prüfen', cortarBordaBtn:'Leeren Rand aller Bildschirme abschneiden', cortarBordaFeito:'Leerer Rand abgeschnitten: {0} % der Fläche war Rand. „Zuschnitt aufheben“ beim Bearbeiten eines Bildschirms stellt alles wieder her.', cortarBordaNada:'Es gibt keinen leeren Rand, den alle Bildschirme teilen.', cortarBordaTarjas:'Einige Bildschirme haben Schwärzungen: Schneiden Sie den Rand vor dem Schwärzen ab, denn der Zuschnitt entfernt Schwärzungen.', ocrEscuro:'Die Bildschirme nutzen ein dunkles Design: Die Texterkennung macht dort mehr Fehler. Prüfen Sie die vorgeschlagenen Titel oder nehmen Sie im hellen Design auf.', vozCmdBtn:'Gesprochene Befehle anwenden („markieren“, „Fehler“)', vozFeito:'Sprachbefehle angewendet: {0} Schritt(e) markiert, {1} Fehler.', vozSem:'{0} Befehl(e) ohne zu diesem Zeitpunkt erfassten Bildschirm.', vozNada:'Keine Befehle in der Sprache. Sagen Sie „Markieren“, „Neuer Schritt“ oder „Fehler“ als eigenen Satz, in einer Pause, während der Aufnahme.', entResMostrar:'Video wechseln', entResRecolher:'Eingabe einklappen', entResTelas:'{0} Bildschirme erfasst', entResFalas:'{0} Sprachabschnitte', entResSemFala:'ohne Transkript', entResGravacao:'Bildschirmaufnahme', entResSemTipo:'Kein Typ gewählt', kTelas:'Bildschirme', kDentro:'im Dokument', kSug:'zum Entfernen vorgeschlagen', kFora:'draußen', kConf:'geprüft', kDe:'{0} von {1}', fTodas:'Alle', fDentro:'Im Dokument', fSug:'Vorgeschlagen', fFora:'Draußen', fTelasAria:'Bildschirme anzeigen', revAntBtn:'← Zurück', revFitaAria:'Bildschirme der Durchsicht', revFitaItem:'Bildschirm {0} von {1}', pipPararConf:'Stopp?', pipPararConfLongo:'Erneut klicken, um die Aufnahme zu beenden', pipDica:'Führen Sie die Aktion im System aus und klicken Sie auf Markieren, um den Bildschirm als Schritt zu speichern.', pipDicaOk:'Verstanden', maisTambem:'Außerdem:', maisProjeto:'Walkstamp-Projekt öffnen (.json oder .zip)', orgBtn:'Ordnen', orgDocH:'Dokument', orgDocBtn:'Name jedes Bildes, Vorlagen…', cabTela1:'1 Bildschirm', cabTelas:'{0} Bildschirme', juntarAnt:'Mit dem vorherigen Schritt verbinden', separarPasso:'In einen neuen Schritt trennen', rapCaso:'Testfall (.csv)', rapJson:'Projekt (.json)', pdfLeveChk:'Leichtes PDF (komprimierte Bilder)', ajudaBtnRot:'Hilfe und Kontakt', baixarH:'Herunterladen', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
       clickHint:'Klicken Sie auf das Bild, um es zu verwerfen oder zurückzuholen. Das Feld darunter ist Ihre Notiz zu diesem Schritt.',
       stepN:'Schritt {0}', notaPh:'Notiz zum Schritt',
       dropDupN:'Wiederholungen verwerfen ({0})',
@@ -6198,7 +6339,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       trocarErro:'Dieses Bild konnte nicht gelesen werden.',
       dupFeito:'{0} direkt nach diesem dupliziert.',
       trocadoTag:'Bild ausgetauscht',
-      revisarBtn:'Bild für Bild prüfen', revisarBtnN:'Die {0} {1} prüfen', orgReduzirH:'1 · Auf einmal ausdünnen', orgReduzirP:'Werfen Sie Wiederholungen und Stummes raus, bevor Sie Bild für Bild schauen.', orgJuntarH:'2 · Ergänzen', orgConferirH:'3 · Aufnahme für Aufnahme prüfen', orgConferirP:'Geht jede behaltene Aufnahme durch: Schritt umbenennen, Detail schwärzen, Rand beschneiden, Bild tauschen.', revNotaLbl:'Notiz zu diesem Schritt',
+      revisarBtn:'Bild für Bild prüfen', revisarBtnN:'Die {0} {1} prüfen', orgReduzirH:'Reduzieren', orgReduzirP:'Werfen Sie Wiederholungen und Stummes raus, bevor Sie Bild für Bild schauen.', orgJuntarH:'Ergänzen', orgConferirH:'3 · Aufnahme für Aufnahme prüfen', orgConferirP:'Geht jede behaltene Aufnahme durch: Schritt umbenennen, Detail schwärzen, Rand beschneiden, Bild tauschen.', revNotaLbl:'Notiz zu diesem Schritt',
       revEditarBtn:'Bild bearbeiten: Schwärzung, Hervorhebung, Pfeil, Stift',
       revAntes:'Der Bildschirm, der heute im Dokument steht',
       revUltimo:'das letzte', revIgualFim:'Unverändert — abschließen', revTrocarFim:'Geändert — ersetzen und abschließen', revForaFim:'Gibt es nicht mehr — verwerfen und abschließen', revPos:'{0} von {1}',
@@ -6570,7 +6711,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       revResumoTit:'Votre matériel est prêt pour la relecture',
       revResumoTelas:'{0} écrans', revResumoComFala:'{0} avec parole',
       irBaixarBtn:'Aller au téléchargement', resumoMaisBtn:'Enregistrer d’autres étapes', resumoProg:'{0} écrans vérifiés sur {1}', proxConferido:'Écrans vérifiés. Générez le PDF juste en dessous.', revResumoRevisar:'Relire écran par écran',
-      faxinaBtn:'Appliquer le nettoyage recommandé',
+      faxinaBtn:'Appliquer le nettoyage',
       faxinaRepetU:'1 en double', faxinaRepet:'{0} en double', faxinaSemFala:'{0} sans parole',
       faxinaVaiU:'Retire 1 écran de la relecture ({1}). Rien n’est supprimé — vous pouvez annuler, et les écrans épinglés restent.', faxinaVai:'Retire {0} écrans de la relecture ({1}). Rien n’est supprimé — vous pouvez annuler, et les écrans épinglés restent.',
       faxinaNada:'Rien à nettoyer : aucun écran ne semble en double ni muet.',
@@ -6699,7 +6840,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       limitInt:' Arrêt à {0} en atteignant la limite de {1} captures.',
       stopping:'Arrêt…', stopped:' Interrompu par vous — seule la partie déjà analysée est ici.',
       extracted:'{0} captures extraites.', reviewNext:' Vérifiez-les ci-dessous avant de générer le PDF.',
-      s4:'Vérifier',
+      s4:'Vérifier les écrans',
       s6:'Télécharger',
       etapasNav:'Les trois étapes',
       et1:'Entrée', et2:'Vérifier', et3:'Télécharger', etFeita:'faite',
@@ -6743,12 +6884,12 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       pdfPesoLbl:'Taille du PDF', pdfPesoCompleto:'Complet (images originales)', pdfPesoLeve:'Léger (images réduites, pour l’e-mail)', pdfIndiceLbl:'Index', pdfTrFimLbl:'Transcription complète à la fin', pdfTam:' Fichier de {0}.', pHashSubLeve:'SHA-256 de chaque image ORIGINALE, celle gardée dans le projet (.json). Ceci est un PDF léger : ses images ont été réduites et n’ont pas le même SHA-256. Pour vérifier, utilisez l’image originale sur __SITEDOM__/verificar — le calcul se fait dans votre navigateur, et le fichier n’en sort pas.', grFormato:'Format', fmtLayout:'Mise en page', fmtPapel:'Format de papier',
       htmlPeso:'Le HTML fera environ {0} Mo : il porte les images à l’intérieur du fichier lui-même, en texte, ce qui pèse un tiers de plus que le PDF. Au-delà de 10 Mo, la plupart des messageries refusent la pièce jointe — pour un envoi par courriel, utilisez le .zip, qui garde les images à côté.',
       grDoc:'Le document', grEntregar:'Livrer dans un autre système', grDados:'Données et récupération',
-      jsonBtn:'Enregistrer pour rouvrir plus tard (.json)', recTit:'Recommandé pour votre cas', recTodosBtn:'Voir tous les formats', recMenos:'Replier les autres formats', recPor_go:'PDF : tout le monde l’ouvre, et il s’affiche pareil sur tout écran et sur papier. C’est ce qu’on joint à un ticket ou envoie par e-mail.', recPor_docx:'Word : vous pouvez continuer à écrire dessus — le texte va encore grandir.', fimTit:'✓ Document prêt', fimResumo:'{0} écrans', fimFalaOk:'{0} passages de parole', fimFalaNao:'sans parole', fimFalaIndo:'la parole est encore en transcription', fimDoc:'Document généré : le téléchargement a commencé.', fimProjSim:'Projet enregistré — vous pourrez le rouvrir et le corriger plus tard.', fimProjNao:'Projet pas encore enregistré. Fermer cet onglet met fin à la possibilité de le rouvrir.', fimVideo:'La vidéo n’a jamais quitté cet ordinateur.', fimDeNovo:'Télécharger à nouveau', fimProjBtn:'Enregistrer le projet pour l’éditer plus tard', fimProjDeNovo:'Enregistrer le projet à nouveau', fimDepoisTit:'Étapes suivantes', fimPromptBtn:'Préparer une instruction pour une IA', 
+      jsonBtn:'Enregistrer pour rouvrir plus tard (.json)', recTit:'Recommandé pour votre cas', recTodosBtn:'Plus de formats ▾', recMenos:'Moins de formats ▴', recPor_go:'PDF : tout le monde l’ouvre, et il s’affiche pareil sur tout écran et sur papier. C’est ce qu’on joint à un ticket ou envoie par e-mail.', recPor_docx:'Word : vous pouvez continuer à écrire dessus — le texte va encore grandir.', fimTit:'✓ Document prêt', fimResumo:'{0} écrans', fimFalaOk:'{0} passages de parole', fimFalaNao:'sans parole', fimFalaIndo:'la parole est encore en transcription', fimDoc:'Document généré : le téléchargement a commencé.', fimProjSim:'Projet enregistré — vous pourrez le rouvrir et le corriger plus tard.', fimProjNao:'Projet pas encore enregistré. Fermer cet onglet met fin à la possibilité de le rouvrir.', fimVideo:'La vidéo n’a jamais quitté cet ordinateur.', fimDeNovo:'Télécharger à nouveau', fimProjBtn:'Enregistrer le projet pour l’éditer plus tard', fimProjDeNovo:'Enregistrer le projet à nouveau', fimDepoisTit:'Étapes suivantes', fimPromptBtn:'Préparer une instruction pour une IA', 
       quietN:'{0} capture(s) sans parole ont été écartées.',
       quiet0:'Toutes les captures ont de la parole dans le segment correspondant.',
       quietAudio:'Analyse de l’audio pour repérer les passages sans parole…',
       quietNone:'Il n’y a ni transcription ni audio exploitable pour repérer les silences.',
-      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', ocrTitulos:'{0} étapes ont reçu le nom de l’app (de la barre Fiori) comme titre — modifiable.', agRotFalta:'Étapes du script sans écran enregistré : {0} (ex. « {1} »)', agRotFora:'Étapes enregistrées absentes du script : {0}', agruparBtn:'Regrouper les écrans consécutifs d’une même app en une étape', agruparFeito:'Écrans rattachés à l’étape précédente (même app) : {0}.', agruparSemOcr:'Lisez d’abord le texte des écrans : c’est lui qui donne le nom de l’app.', casoCsvBtn:'Cas de test (.csv)', casoPasso:'Étape', casoAcao:'Action', casoEsperado:'Résultat attendu', casoObtido:'Résultat obtenu', casoStatus:'Statut', casoTelas:'Écrans', casoPassou:'Réussi', casoFalhou:'Échoué', casoConferir:'À vérifier', cortarBordaBtn:'Rogner la bordure vide de tous les écrans', cortarBordaFeito:'Bordure vide rognée : {0} % de la surface était de la marge. « Annuler le rognage », en éditant n’importe quel écran, rétablit tout.', cortarBordaNada:'Aucune bordure vide n’est commune à tous les écrans.', cortarBordaTarjas:'Certains écrans ont des masquages : rognez la bordure avant de masquer, car le rognage supprime les masquages.', ocrEscuro:'Les écrans sont en thème sombre : la lecture du texte s’y trompe davantage. Vérifiez les titres suggérés, ou enregistrez en thème clair.', vozCmdBtn:'Appliquer les commandes dites (« marquer », « erreur »)', vozFeito:'Commandes vocales appliquées : {0} étape(s) marquée(s), {1} erreur(s).', vozSem:'{0} commande(s) sans écran capturé à ce moment.', vozNada:'Aucune commande dans la parole. Dites « Marquer », « Nouvelle étape » ou « Erreur » comme une phrase à part, dans une pause, pendant l’enregistrement.', entResMostrar:'Afficher l’entrée', entResRecolher:'Replier l’entrée', entResTelas:'{0} écrans capturés', entResFalas:'{0} passages de parole', entResSemFala:'sans transcription', entResGravacao:'enregistrement d’écran', entResSemTipo:'Type non choisi', kTelas:'écrans', kDentro:'dans le document', kSug:'suggérés au retrait', kFora:'exclus', kConf:'vérifiés', kDe:'{0} sur {1}', fTodas:'Tous', fDentro:'Dans le document', fSug:'Suggérés', fFora:'Exclus', fTelasAria:'Afficher les écrans', revAntBtn:'← Précédent', revFitaAria:'Écrans de la relecture', revFitaItem:'Écran {0} sur {1}', pipPararConf:'Arrêter ?', pipPararConfLongo:'Cliquez à nouveau pour arrêter l’enregistrement', pipDica:'Faites l’action dans le système et cliquez sur Marquer pour garder l’écran comme étape.', pipDicaOk:'Compris', maisTambem:'Aussi :', maisProjeto:'Ouvrir un projet Walkstamp (.json ou .zip)', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
+      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', ocrTitulos:'{0} étapes ont reçu le nom de l’app (de la barre Fiori) comme titre — modifiable.', agRotFalta:'Étapes du script sans écran enregistré : {0} (ex. « {1} »)', agRotFora:'Étapes enregistrées absentes du script : {0}', agruparBtn:'Regrouper les écrans d’une même app', agruparFeito:'Écrans rattachés à l’étape précédente (même app) : {0}.', agruparSemOcr:'Lisez d’abord le texte des écrans : c’est lui qui donne le nom de l’app.', casoCsvBtn:'Cas de test (.csv)', casoPasso:'Étape', casoAcao:'Action', casoEsperado:'Résultat attendu', casoObtido:'Résultat obtenu', casoStatus:'Statut', casoTelas:'Écrans', casoPassou:'Réussi', casoFalhou:'Échoué', casoConferir:'À vérifier', cortarBordaBtn:'Rogner la bordure vide de tous les écrans', cortarBordaFeito:'Bordure vide rognée : {0} % de la surface était de la marge. « Annuler le rognage », en éditant n’importe quel écran, rétablit tout.', cortarBordaNada:'Aucune bordure vide n’est commune à tous les écrans.', cortarBordaTarjas:'Certains écrans ont des masquages : rognez la bordure avant de masquer, car le rognage supprime les masquages.', ocrEscuro:'Les écrans sont en thème sombre : la lecture du texte s’y trompe davantage. Vérifiez les titres suggérés, ou enregistrez en thème clair.', vozCmdBtn:'Appliquer les commandes dites (« marquer », « erreur »)', vozFeito:'Commandes vocales appliquées : {0} étape(s) marquée(s), {1} erreur(s).', vozSem:'{0} commande(s) sans écran capturé à ce moment.', vozNada:'Aucune commande dans la parole. Dites « Marquer », « Nouvelle étape » ou « Erreur » comme une phrase à part, dans une pause, pendant l’enregistrement.', entResMostrar:'Changer de vidéo', entResRecolher:'Replier l’entrée', entResTelas:'{0} écrans capturés', entResFalas:'{0} passages de parole', entResSemFala:'sans transcription', entResGravacao:'enregistrement d’écran', entResSemTipo:'Type non choisi', kTelas:'écrans', kDentro:'dans le document', kSug:'suggérés au retrait', kFora:'exclus', kConf:'vérifiés', kDe:'{0} sur {1}', fTodas:'Tous', fDentro:'Dans le document', fSug:'Suggérés', fFora:'Exclus', fTelasAria:'Afficher les écrans', revAntBtn:'← Précédent', revFitaAria:'Écrans de la relecture', revFitaItem:'Écran {0} sur {1}', pipPararConf:'Arrêter ?', pipPararConfLongo:'Cliquez à nouveau pour arrêter l’enregistrement', pipDica:'Faites l’action dans le système et cliquez sur Marquer pour garder l’écran comme étape.', pipDicaOk:'Compris', maisTambem:'Aussi :', maisProjeto:'Ouvrir un projet Walkstamp (.json ou .zip)', orgBtn:'Organiser', orgDocH:'Document', orgDocBtn:'Nom de chaque image, modèles…', cabTela1:'1 écran', cabTelas:'{0} écrans', juntarAnt:'Joindre à l’étape précédente', separarPasso:'Séparer en une nouvelle étape', rapCaso:'Cas de test (.csv)', rapJson:'Projet (.json)', pdfLeveChk:'PDF léger (images compressées)', ajudaBtnRot:'Aide et contact', baixarH:'Télécharger', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
       clickHint:'Cliquez sur l’image pour l’écarter ou la remettre. Le champ en dessous est votre note pour cette étape.',
       stepN:'Étape {0}', notaPh:'note de l’étape',
       dropDupN:'Écarter les doublons ({0})',
@@ -6838,7 +6979,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       trocarErro:'Impossible de lire cette image.',
       dupFeito:'{0} : une copie a été ajoutée juste après.',
       trocadoTag:'image remplacée',
-      revisarBtn:'Vérifier image par image', revisarBtnN:'Vérifier les {0} {1}', orgReduzirH:'1 · Réduire d’un coup', orgReduzirP:'Enlevez ce qui se répète et ce qui est resté muet avant de regarder écran par écran.', orgJuntarH:'2 · Ajouter', orgConferirH:'3 · Vérifier écran par écran', orgConferirP:'Passe par chaque écran conservé : renommer l’étape, caviarder une donnée, rogner le bord, remplacer l’image.', revNotaLbl:'Note de cette étape',
+      revisarBtn:'Vérifier image par image', revisarBtnN:'Vérifier les {0} {1}', orgReduzirH:'Réduire', orgReduzirP:'Enlevez ce qui se répète et ce qui est resté muet avant de regarder écran par écran.', orgJuntarH:'Ajouter', orgConferirH:'3 · Vérifier écran par écran', orgConferirP:'Passe par chaque écran conservé : renommer l’étape, caviarder une donnée, rogner le bord, remplacer l’image.', revNotaLbl:'Note de cette étape',
       revEditarBtn:'Modifier l’image : caviardage, surlignage, flèche, stylo',
       revAntes:'L’écran qui figure aujourd’hui dans le document',
       revUltimo:'la dernière', revIgualFim:'Inchangée — terminer', revTrocarFim:'A changé — remplacer et terminer', revForaFim:'N’existe plus — écarter et terminer', revPos:'{0} sur {1}',
@@ -18291,13 +18432,73 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     let falas = 0; try { falas = parseTranscript($('tr').value).cues.length; } catch (e) {}
     pon('entResDados', [fileName || t('entResGravacao'), dur, t('entResTelas', frames.length),
       falas ? t('entResFalas', falas) : t('entResSemFala')].filter(Boolean).join(' · '));
+    { const ef = $('entFala'); if (ef) ef.classList.toggle('hide', !!falas || !$('auto') || document.body.classList.contains('verFala')); }
     const b = $('entradaMostrar');
     pon('entradaMostrar', t(recolhe ? 'entResMostrar' : 'entResRecolher'));
     b.setAttribute('aria-expanded', String(!recolhe));
   }
   if ($('entradaMostrar')) $('entradaMostrar').onclick = () => { entradaAberta = !entradaAberta; pintarEntrada(); };
+  /* ---- B125: o painel de baixar e a ajuda, como na mock ---- */
+  document.querySelectorAll('#outrosRap .rap').forEach((b) => {
+    b.onclick = () => { const a = $(b.dataset.alvo); if (a) a.click(); };
+  });
+  function pintarRaps(){
+    document.querySelectorAll('#outrosRap .rap').forEach((b) => {
+      const a = $(b.dataset.alvo); const some = !a || a.classList.contains('hide');
+      if (b.hidden !== some) b.hidden = some;
+      const off = !!(a && a.disabled); if (b.disabled !== off) b.disabled = off;
+    });
+    const chk = $('pdfLeveChk'), sel = $('pdfPeso');
+    if (chk && sel && chk.checked !== (sel.value === 'leve')) chk.checked = sel.value === 'leve';
+  }
+  if ($('pdfLeveChk') && $('pdfPeso')) {
+    $('pdfLeveChk').onchange = () => {
+      $('pdfPeso').value = $('pdfLeveChk').checked ? 'leve' : 'completo';
+      $('pdfPeso').dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    $('pdfPeso').addEventListener('change', pintarRaps);
+  }
+  setInterval(() => { try { pintarRaps(); } catch (e) {} }, 700);
+  if ($('ajudaBtn') && $('ajudaMenu')) {
+    const fecha = () => { $('ajudaMenu').hidden = true; $('ajudaBtn').setAttribute('aria-expanded', 'false'); };
+    $('ajudaBtn').onclick = (e) => {
+      e.stopPropagation();
+      const abre = $('ajudaMenu').hidden;
+      $('ajudaMenu').hidden = !abre; $('ajudaBtn').setAttribute('aria-expanded', String(abre));
+      if (abre) { const pri = $('ajudaMenu').querySelector('a,button'); if (pri) pri.focus(); }
+    };
+    $('ajudaMenu').addEventListener('click', () => setTimeout(fecha, 0));
+    document.addEventListener('click', (e) => { if (!$('ajudaMenu').hidden && !e.target.closest('#abaLado')) fecha(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ajudaMenu').hidden) { fecha(); $('ajudaBtn').focus(); } });
+  }
+
+  /* B123: com telas na mesa, o cartão da fala sai de cena (a mock não tem
+     cartão vazio). "Transcrever a fala" no resumo da etapa 1 o traz de volta. */
+  if ($('entFala')) $('entFala').onclick = () => {
+    document.body.classList.add('verFala'); pintarEntrada();
+    const c = $('cardTr'); if (c) try { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    const b = $('auto'); if (b) setTimeout(() => { try { b.focus({ preventScroll: true }); } catch (e) {} }, 300);
+  };
+  /* O "Organizar ▾" abre o resto das ações logo abaixo da barra. */
+  if ($('orgBtn') && $('orgRed')) {
+    const sinc = () => $('orgBtn').setAttribute('aria-expanded', String($('orgRed').open));
+    $('orgBtn').onclick = () => { $('orgRed').open = !$('orgRed').open; sinc(); };
+    $('orgRed').addEventListener('toggle', sinc);
+    $('orgRed').addEventListener('keydown', e => { if (e.key === 'Escape') { $('orgRed').open = false; sinc(); $('orgBtn').focus(); } });
+    sinc();
+  }
+  if ($('orgDoc')) $('orgDoc').onclick = () => {
+    const d = $('orgCx'); if (!d) return; d.open = true;
+    try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  };
   setInterval(() => { try { pintarEntrada(); } catch (e) {} }, 700);
 
+  const ICO_CARTAO = {
+    ed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',
+    junta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 12h12M8 12l4-4M8 12l4 4M4 4v16"/></svg>',
+    lixo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',
+    volta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>'
+  };
   function render(){
     try { pintarEntrada(); } catch (e) {}
     if (typeof pintarSoMarcados === 'function') pintarSoMarcados();
@@ -18506,7 +18707,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       editar.type = 'button';
       editar.className = 'editar';
       editar.dataset.i = i;
-      editar.textContent = t('editarBtn');
+      editar.innerHTML = ICO_CARTAO.ed + '<span class="rotIco">' + esc(t('editarBtn')) + '</span>';
       editar.title = t('editarTit');
       editar.setAttribute('aria-label', t('editarTit') + ' — ' + (n ? passoN(n) : fmt(f.t)));
       editar.onclick = e => { e.stopPropagation(); abrirLente(i); };
@@ -18560,13 +18761,42 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       /* A ordem do DOM é a ordem do teclado: ver a tela, ler a legenda,
          escrever a anotação — que é o trabalho desta etapa — e só então as
          ações sobre o cartão. */
+      /* B124 — as ações como ícones sobre a imagem (mock): editar, juntar ao
+         passo anterior, mover e descartar. Continuam por último no DOM (a
+         ordem do teclado é ver, ler, anotar, agir); o CSS as põe no canto. */
+      const junta = document.createElement('button');
+      junta.type = 'button'; junta.className = 'junta'; junta.dataset.i = i;
+      junta.hidden = !f.keep || f === frames.find(x => x.keep);
+      junta.setAttribute('aria-pressed', String(!!f.junto));
+      junta.title = t(f.junto ? 'separarPasso' : 'juntarAnt');
+      junta.setAttribute('aria-label', junta.title + ' — ' + (n ? passoN(n) : fmt(f.t)));
+      junta.innerHTML = ICO_CARTAO.junta;
+      junta.onclick = e => { e.stopPropagation(); if (f.junto) delete f.junto; else f.junto = true; render(); };
+      const fora = document.createElement('button');
+      fora.type = 'button'; fora.className = 'fora'; fora.dataset.i = i;
+      fora.title = t(f.keep ? 'descartarTit' : 'restaurarTit');
+      fora.setAttribute('aria-label', fora.title + ' — ' + (n ? passoN(n) : fmt(f.t)));
+      fora.innerHTML = f.keep ? ICO_CARTAO.lixo : ICO_CARTAO.volta;
+      fora.onclick = e => { e.stopPropagation(); alterna(); };
       const acoes = document.createElement('div');
       acoes.className = 'acoes';
-      acoes.appendChild(mover(-1, 'moverEsq'));
       acoes.appendChild(editar);
+      acoes.appendChild(junta);
+      acoes.appendChild(mover(-1, 'moverEsq'));
       acoes.appendChild(mover(1, 'moverDir'));
+      acoes.appendChild(fora);
       fig.appendChild(acoes);
       if (destaqueMov === i) fig.classList.add('moveu');
+      /* B124 — o título do passo acima do primeiro cartão dele (mock):
+         "Passo 3 · 2 telas". Os cartões que seguem no mesmo passo ficam
+         debaixo do mesmo título, em vez de repetirem "Passo 3" cada um. */
+      if (f.keep && n && cnt && cnt.de === 1) fig.classList.add('soUm');
+      if (f.keep && n && cnt && cnt.k === 0 && cnt.de > 1) {
+        const cab = document.createElement('p');
+        cab.className = 'passoCab';
+        cab.innerHTML = esc(passoN(n)) + ' <span>' + esc(cnt.de > 1 ? t('cabTelas', cnt.de) : t('cabTela1')) + '</span>';
+        box.appendChild(cab);
+      }
       box.appendChild(fig);
     });
 
@@ -18574,7 +18804,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        (que acontece a cada tecla digitada numa anotação) repintaria o destaque
        para sempre. */
     if (destaqueMov != null) {
-      const alvo = box.children[destaqueMov];
+      const alvo = box.querySelectorAll(':scope > figure')[destaqueMov];
       destaqueMov = null;
       if (alvo) {
         alvo.scrollIntoView({ block: 'nearest', inline: 'nearest',
@@ -19120,7 +19350,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     let sens = 0; try { sens = alvosSensiveis().total || 0; } catch (e) {}
     if (sens) itens.push({ txt: t('agSens', sens), ir: () => irPara('sensAviso', true) });
     let fax = 0; try { fax = planoDaFaxina().todos.length; } catch (e) {}
-    if (fax) itens.push({ txt: t('agFaxina', fax), ir: () => irPara('passoLimpar', true) });
+    if (fax) itens.push({ txt: t('agFaxina', fax), ir: () => irPara('barraConf', true) });
     let ev = null; try { ev = (typeof evDados === 'function') ? evDados() : null; } catch (e) {}
     // vazia = caso, sistema e quem executou em branco (o ambiente vem preenchido por padrão)
     if (m.ev && ev && !(ev.caso || ev.sistema || ev.quem)) itens.push({ txt: t('agEvId'), ir: () => { const d = $('sb3'); if (d) d.open = true; irPara('sb3', true); } });
@@ -22880,6 +23110,9 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       const pl = $('passoLimpar'); if (pl) pl.classList.toggle('semPasso', !tem);
       const n2 = $('passoRevN'); if (n2) n2.hidden = !tem;
     }
+    /* B123: a contagem no próprio botão, como na mock ("Aplicar limpeza (3)"). */
+    { const tx = t('faxinaBtn') + (p.todos.length ? ' (' + p.todos.length + ')' : '');
+      if ($('faxina').textContent !== tx) $('faxina').textContent = tx; }
     /* A CONSEQUÊNCIA, em números, antes do clique. */
     if (p.todos.length) {
       const quais = [];
@@ -22887,6 +23120,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       if (p.mudas.length) quais.push(t('faxinaSemFala', p.mudas.length));
       $('faxinaVai').textContent = p.todos.length === 1 ? t('faxinaVaiU', 0, quais.join(', '))
                                                      : t('faxinaVai', p.todos.length, quais.join(', '));
+      $('faxina').title = $('faxinaVai').textContent;
     } else {
       $('faxinaVai').textContent = t('faxinaNada');
     }

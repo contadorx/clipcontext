@@ -101,7 +101,7 @@ try {
   await pg.waitForTimeout(500);
   const res = await pg.evaluate(() => ({
     prog: document.getElementById('resumoProg').textContent,
-    noResumo: ['revisar', 'irBaixar'].every((i) => document.getElementById('resumoRev').contains(document.getElementById(i))),
+    noResumo: ['revisar', 'irBaixar'].every((i) => document.getElementById('barraConf').contains(document.getElementById(i))),   // B123: a barra do conferir
     atencao: !!document.querySelector('.etapa.atencao') }));
   ok('o resumo diz quantas telas foram conferidas', /0 de 3 telas conferidas/.test(res.prog), res.prog);
   ok('com revisar e ir para baixar lado a lado', res.noResumo);
