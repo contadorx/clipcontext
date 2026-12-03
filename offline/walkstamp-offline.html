@@ -1328,6 +1328,34 @@
   .resumoRev .progBarra{max-width:none;margin:0 0 12px}
   #passoLimpar,#resumoAcoes{margin-top:8px !important}
   .thumbs figcaption .passo,.thumbs figcaption .rel{font-family:inherit}
+
+  /* ===== B119 — O PAINEL DE BAIXAR PLANO, COM O PROMPT (mock, 03/12) =====
+     Sem caixa dentro de caixa: "Antes de gerar" é uma lista com ícone e
+     "Ver" como link; o recomendado é uma seção com o PDF em destaque; os
+     outros formatos são um link; o prompt vem logo depois, no mesmo painel. */
+  #cardBaixar details.sub{border:0;background:transparent;margin:0}
+  #cardBaixar details.sub > summary{padding-left:0;padding-right:0}
+  #sb4 > summary .sbEst{display:none}
+  .antesGerar{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 12px;margin:0 0 12px}
+  .antesGerar .agTit{font-size:15px;font-weight:700;color:var(--ink)}
+  .antesGerar .agLista li{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .antesGerar .agLista li:first-child{border-top:0}
+  .antesGerar .agLista li::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:#fff3e6;color:#b85a00;font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .antesGerar .agLista li.agOk::before{content:"✓";background:#e9f5ee;color:#107e3e}
+  .antesGerar .agLista button{border:0;background:none;color:var(--accent);font-weight:600;padding:0 2px;margin-left:auto;height:auto;box-shadow:none}
+  .antesGerar .agLista button:hover{text-decoration:underline}
+  .saidaRec{background:transparent;border:0;padding:0;margin:0}
+  .saidaRec .saidaTit{font-size:15px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .saidaRec .recPor{font-size:13px}
+  #ladoBaixar #recPrim{flex:1}
+  #recTodos{border:0;background:none;color:var(--accent);padding:0;font-weight:600;box-shadow:none}
+  #recTodos:hover{text-decoration:underline}
+  #cardBaixar .sbFim{margin:8px 0 0}
+  #cardBaixar .sbFim .sbOk{border:0;background:none;color:var(--accent);padding:0;font-weight:600;box-shadow:none}
+  #cardBaixar .sbFim .sbOk:hover{text-decoration:underline}
+  body.comTelas #ladoBaixar #promptCard{margin:12px 0 0;padding:16px}
+  body.comTelas #ladoBaixar #promptCard h2{font-size:16px}
+  body.comTelas #ladoBaixar #promptCard select{max-width:100%}
 </style>
 </head>
 <body>
@@ -3301,6 +3329,56 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
 
     </div></div><!-- /dobra -->
   </div>
+  <!-- B119: o prompt para a IA mora no painel, depois do baixar. -->
+  <div class="card" id="promptCard">
+    <!-- ---- O PROMPT NÃO É UM PASSO ----
+
+         Ele era o "passo 4 de 4" — a numeração dizia que entregar o vídeo a uma
+         IA é um quarto da tarefa, e para a maioria não é tarefa nenhuma. Quem
+         vem gravar uma tela e baixar um documento terminava o trabalho olhando
+         para um passo por fazer.
+
+         O cartão continua inteiro e no mesmo lugar: o que sai é o número. Ele
+         passa a ser oferecido no fim, junto dos outros próximos passos, para
+         quem de fato vai usar. -->
+    <h2><span data-i18n="s5"></span></h2>
+    <p class="lockHint hide" id="hintPrompt"></p>
+    <div class="dobra"><div>
+    <p class="status" style="margin:0 0 14px" data-i18n="s5sub"></p>
+    <div class="row">
+      <select id="goal" style="max-width:340px">
+        <option value="resumo" data-i18n="gSum"></option>
+        <option value="passos" data-i18n="gSteps"></option>
+        <option value="ata" data-i18n="gMinutes"></option>
+        <option value="evidencia" data-i18n="gEvid"></option>
+        <option value="revisao" data-i18n="gReview"></option>
+        <option value="livre" data-i18n="gFree"></option>
+      </select>
+      <button class="ghost sm" id="copyPrompt" data-i18n="copyBtn"></button>
+      <span class="status" id="copyMsg"></span>
+    </div>
+    <input type="text" id="goalFree" class="hide" placeholder="O que você quer que a IA faça com este vídeo?"
+           style="width:100%;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;
+                  background:var(--bg);color:var(--ink);font:inherit;font-size:14px">
+    <!-- O prompt recolhido.
+
+         Ele saía aberto, com trinta linhas de texto para um modelo ler — e
+         para uma pessoa NÃO ler. Quem chega aqui quer o texto no ChatGPT, não
+         na tela: o gesto é apertar copiar e sair. Trinta linhas empurravam a
+         explicação de como usar (a nota abaixo) para fora da vista, e essa a
+         pessoa precisa ler.
+
+         Recolhido, com o tamanho no rótulo — porque copiar algo sem saber se
+         são trezentos ou seis mil caracteres é copiar às cegas. Aberto, ele é
+         LONGO: 62% da altura da janela, não os 340 px de antes, que davam três
+         parágrafos e uma barra de rolagem. -->
+    <details class="ev" id="promptBox">
+      <summary><span data-i18n="promptVer"></span> <span class="sub" id="promptTam"></span></summary>
+      <pre id="promptOut"></pre>
+    </details>
+    <p class="note" data-i18n="s5note"></p>
+    </div></div><!-- /dobra -->
+  </div>
   </div><!-- /ladoBaixar -->
 
   <!-- A lente de um passo: fora do #thumbs de propósito, porque render()
@@ -3495,55 +3573,6 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     <button type="button" class="ghost sm hide" id="faixaParar"></button>
   </div>
 
-  <div class="card" id="promptCard">
-    <!-- ---- O PROMPT NÃO É UM PASSO ----
-
-         Ele era o "passo 4 de 4" — a numeração dizia que entregar o vídeo a uma
-         IA é um quarto da tarefa, e para a maioria não é tarefa nenhuma. Quem
-         vem gravar uma tela e baixar um documento terminava o trabalho olhando
-         para um passo por fazer.
-
-         O cartão continua inteiro e no mesmo lugar: o que sai é o número. Ele
-         passa a ser oferecido no fim, junto dos outros próximos passos, para
-         quem de fato vai usar. -->
-    <h2><span data-i18n="s5"></span></h2>
-    <p class="lockHint hide" id="hintPrompt"></p>
-    <div class="dobra"><div>
-    <p class="status" style="margin:0 0 14px" data-i18n="s5sub"></p>
-    <div class="row">
-      <select id="goal" style="max-width:340px">
-        <option value="resumo" data-i18n="gSum"></option>
-        <option value="passos" data-i18n="gSteps"></option>
-        <option value="ata" data-i18n="gMinutes"></option>
-        <option value="evidencia" data-i18n="gEvid"></option>
-        <option value="revisao" data-i18n="gReview"></option>
-        <option value="livre" data-i18n="gFree"></option>
-      </select>
-      <button class="ghost sm" id="copyPrompt" data-i18n="copyBtn"></button>
-      <span class="status" id="copyMsg"></span>
-    </div>
-    <input type="text" id="goalFree" class="hide" placeholder="O que você quer que a IA faça com este vídeo?"
-           style="width:100%;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;
-                  background:var(--bg);color:var(--ink);font:inherit;font-size:14px">
-    <!-- O prompt recolhido.
-
-         Ele saía aberto, com trinta linhas de texto para um modelo ler — e
-         para uma pessoa NÃO ler. Quem chega aqui quer o texto no ChatGPT, não
-         na tela: o gesto é apertar copiar e sair. Trinta linhas empurravam a
-         explicação de como usar (a nota abaixo) para fora da vista, e essa a
-         pessoa precisa ler.
-
-         Recolhido, com o tamanho no rótulo — porque copiar algo sem saber se
-         são trezentos ou seis mil caracteres é copiar às cegas. Aberto, ele é
-         LONGO: 62% da altura da janela, não os 340 px de antes, que davam três
-         parágrafos e uma barra de rolagem. -->
-    <details class="ev" id="promptBox">
-      <summary><span data-i18n="promptVer"></span> <span class="sub" id="promptTam"></span></summary>
-      <pre id="promptOut"></pre>
-    </details>
-    <p class="note" data-i18n="s5note"></p>
-    </div></div><!-- /dobra -->
-  </div>
 
   <!-- ---- COMEÇAR OUTRO, DEPOIS DE TERMINAR ESTE ----
 
@@ -10147,7 +10176,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-39';
+  const VERSAO = '2026.12.03-41';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `

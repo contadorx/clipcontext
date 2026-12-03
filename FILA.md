@@ -167,6 +167,22 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 119 — o painel de baixar plano, com o prompt *(03/12)*
+
+- O **prompt para a IA** passou para dentro do painel do baixar, logo depois
+  dele. No telefone, ou sem o painel ao lado, ele continua logo abaixo do
+  baixar. A ordem no código continua antes do "Começar outro documento".
+- **Sem caixa dentro de caixa:**
+  - "Antes de gerar" vira uma lista com um ícone "!" (ou "✓" quando está tudo
+    certo) e "Ver" como link;
+  - o recomendado vira uma seção com o título em letra normal e o PDF em
+    destaque;
+  - "Ver todos os formatos" vira um link.
+- **O fim da etapa:** "Pronto — ir para o prompt" continua, agora como link
+  discreto. A régua `lente2.mjs` lembrou que ele é o fim combinado da etapa 3.
+
+Régua: `b119.mjs` (nova, porta 8719).
+
 ### Build 118 — o conferir e as miniaturas como na mock *(03/12)*
 
 Relato: "o aplicativo não ficou igual à mock". Comparei tela a tela e dividi
