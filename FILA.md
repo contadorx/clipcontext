@@ -167,6 +167,12 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 108–110 *(03/12)*
+
+166 ok, 3 pulados (falta a gravação longa), **nenhum vermelho**: o conserto
+do Destacar resolveu a falha de `edicaoaovivo` sob carga. Pacote: app
+2026.12.03-23.
+
 ### Build 110 (conserto) — o Destacar que às vezes não abria o editor *(03/12)*
 
 Achado pela bateria: com a máquina carregada, `edicaoaovivo` ficava vermelha
