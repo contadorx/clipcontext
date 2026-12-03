@@ -167,6 +167,31 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 110 — os comandos ditos na gravação *(03/12)*
+
+A ideia original era agir na hora em que a pessoa fala. Não dá, porque a
+transcrição ao vivo chega em janelas de 20 s e a tela já seria outra. Então
+o comando é lido **depois**, na transcrição. O botão **"Aplicar comandos
+ditos"** (em Organizar → Acrescentar) aplica cada comando à tela capturada
+naquele instante, a última com tempo até o comando, mesmo que ela tenha sido
+descartada.
+- **"Marcar." / "Novo passo."** traz a tela de volta e abre um passo com ela.
+- **"Erro." / "Deu erro."** marca a tela como erro. O resto da mesma fala vira
+  a descrição, passada pela limpeza do Build 107.
+- Só vale a frase que é **só** o comando: "o erro aparece aqui" é fala e não
+  muda nada.
+- Funciona nos cinco idiomas. A transcrição continua como foi dita.
+
+Régua: `b110.mjs` (nova, porta 8712).
+
+### Bateria final dos Builds 108–109 *(03/12)*
+
+163 ok, 3 pulados (falta a gravação longa), 2 vermelhos, os dois de régua:
+- `inventario.mjs` viu a régua do 110, criada no meio da bateria e ainda não
+  registrada.
+- `edicaoaovivo.mjs` [3c] tinha a mesma espera fixa que o [3e] tinha antes.
+  Agora toda reabertura do editor na régua espera ele aparecer.
+
 ### Build 109 — o recorte da borda vazia e o aviso de tema escuro *(03/12)*
 
 Em "Organizar o conjunto", **"Cortar a borda vazia de todas as telas"** acha,
