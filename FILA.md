@@ -167,6 +167,22 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 120 — a entrada limpa e as ajudas no canto *(03/12)*
+
+- **Entrada:** o "1 Entrada" sai de vista, porque o assistente no alto já
+  diz; o título continua para o leitor de tela e recebe o foco do assistente.
+  Saem também a frase azul do tipo, a etiqueta "COMECE POR AQUI" e o parágrafo
+  longo do arquivo. A linha "Vai transcrever enquanto grava · trocar" vira uma
+  faixa com a ação à direita. O "Abrir projeto" fica numa linha discreta, e
+  "A fala e as telas" perde o peso de cartão (borda tracejada, sem sombra).
+- **Ajudas:** as duas abas verticais da direita ("Como funciona" e "Falar com
+  a gente") viram **dois botões redondos no canto de baixo**, em qualquer
+  largura. Esse já era o formato delas em tela estreita. A mock pedia um "?"
+  só, mas o código registra por que são duas: "como isso funciona?" tem
+  resposta escrita, e "isso está errado" precisa de gente.
+
+Régua: `b120.mjs` (nova, porta 8720).
+
 ### Build 119 — o painel de baixar plano, com o prompt *(03/12)*
 
 - O **prompt para a IA** passou para dentro do painel do baixar, logo depois

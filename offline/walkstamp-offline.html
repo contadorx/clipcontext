@@ -1356,6 +1356,34 @@
   body.comTelas #ladoBaixar #promptCard{margin:12px 0 0;padding:16px}
   body.comTelas #ladoBaixar #promptCard h2{font-size:16px}
   body.comTelas #ladoBaixar #promptCard select{max-width:100%}
+
+  /* ===== B120 — A ENTRADA LIMPA E OS BOTÕES DE AJUDA (mock, 03/12) =====
+     Sai o cabeçalho "1 Entrada" de vista (o assistente no alto já diz; o
+     título continua para o leitor de tela e para o foco), a frase azul do
+     tipo, a etiqueta "COMECE POR AQUI" e o parágrafo longo do arquivo. A
+     transcrição e o exemplo viram linhas com a ação à direita, como na mock.
+     O "abrir projeto" e o "recomeçar" ficam numa linha discreta. "A fala e
+     as telas" perde o peso de cartão. As duas abas laterais viram dois botões
+     redondos no canto, em qualquer largura: continuam DUAS perguntas
+     ("como funciona?" e "falar com a gente"), só sem cobrir o conteúdo. */
+  #h2Entrada{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  #cardVideo{padding-top:18px}
+  #cenDica{display:none}
+  .caminhos #viaRec > .vtag{display:none}
+  .caminhos #viaArq > p{display:none}
+  .caminhos .via h3{font-size:18px;margin:0 0 6px}
+  #trEstadoFicha{display:block;border:0;border-radius:8px;background:var(--bg);padding:9px 12px;margin:12px 0 0 !important}
+  #trEstadoFicha #trTrocar{float:right;margin-left:12px}
+  #viaArq .row{justify-content:flex-start}
+  #demoMsg{display:block;font-size:12.5px}
+  #recupBloco{background:transparent;border:0;padding:0;margin:14px 0 0;font-size:13.5px}
+  #recupBloco .status{display:none}
+  .entreCards{margin:8px 0}
+  #cardTr{box-shadow:none;border-style:dashed}
+  .abaLado{right:16px;bottom:16px;top:auto;transform:none;flex-direction:row;gap:8px}
+  .abaLado a,.abaLado button{writing-mode:horizontal-tb;transform:none;padding:12px;border-radius:50%}
+  .abaLado svg{transform:none;width:16px;height:16px}
+  .abaLado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -10176,7 +10204,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-41';
+  const VERSAO = '2026.12.03-44';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
