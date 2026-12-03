@@ -9962,7 +9962,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-11';
+  const VERSAO = '2026.12.03-15';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -22290,6 +22290,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
      Só preenche o que está vazio: sobrescrever o que alguém digitou seria
      apagar trabalho, e um botão que apaga trabalho não se usa duas vezes. */
+  /* B107 — A FALA LIMPA NA ANOTAÇÃO. A transcrição fica como foi dita (é
+     registro); a ANOTAÇÃO vira texto de documento. Sai o que é só som de
+     hesitação ("ééé", "ahn", "euh"), as muletas entre vírgulas (", né", "tipo,",
+     "aí,") e a palavra repetida colada ("o o botão"). Conservadora de
+     propósito: "é" sozinho é verbo e "tipo" é substantivo, então só saem quando
+     a pontuação ou a repetição mostram que eram hesitação. Depois, maiúscula no
+     começo e ponto no fim. */
+  const MULETAS = {
+    pt: { som: ['é{2,}', 'ahn*', 'h[ãa]+', 'hu+m+', 'hm+', 'u+h+'], virgula: ['é', 'tipo', 'aí', 'então', 'assim'], fim: ['né', 'tá'] },
+    en: { som: ['u+h+', 'u+m+', 'e+r+m*', 'hm+', 'a+h+'], virgula: ['like', 'you know', 'i mean', 'so', 'well'], fim: ['right'] },
+    es: { som: ['e+h+', 'm{2,}', 'ehm+', 'hm+'], virgula: ['o sea', 'este', 'pues', 'bueno'], fim: ['¿no\\?', 'vale'] },
+    de: { som: ['ä+h+m*', 'ö+h+m*', 'hm+', 'e+h+m*'], virgula: ['also', 'halt', 'sozusagen'], fim: ['ne', 'oder'] },
+    fr: { som: ['eu+h+', 'be+n+', 'hm+', 'ba+h+'], virgula: ['genre', 'enfin', 'bon', 'voilà'], fim: ['quoi', 'hein'] }
+  };
+  function limparFala(txt, lng){
+    let x = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (!x) return '';
+    const m = MULETAS[lng] || MULETAS[(LANG || 'pt')] || MULETAS.pt;
+    const L = '\\p{L}';   // só letras: "10 10" pode ser dado de verdade
+    // 1. sons de hesitação, onde estiverem
+    m.som.forEach(w => { x = x.replace(new RegExp('(^|[^\\p{L}])(' + w + ')(?=$|[^\\p{L}])[,.…]*', 'giu'), '$1'); });
+    // "é, é" no pt: pode ser o verbo dito duas vezes; fica um só
+    if (lng === 'pt' || !lng) x = x.replace(/(^|[^\p{L}])é(\s*,?\s*é)+(?=$|[^\p{L}])/giu, '$1é');
+    // 2. muletas que só valem seguidas de vírgula ou reticências
+    m.virgula.forEach(w => { x = x.replace(new RegExp('(^|[\\s,])' + w + '\\s*(,|\\.\\.\\.|…)\\s*', 'giu'), '$1 '); });
+    // 3. muletas de fim de frase, depois de vírgula
+    m.fim.forEach(w => { x = x.replace(new RegExp(',\\s*' + w + '(?=\\s*([.?!…,]|$))', 'giu'), ''); });
+    /* "né" não tem outro sentido: sai também no meio, onde duas falas se
+       juntam numa tela ("…pedidos, né depois clica"). */
+    if (lng === 'pt' || !lng) x = x.replace(/,?\s*(^|[^\p{L}])né(?=$|[^\p{L}])/giu, '$1');
+    // 4. palavra repetida colada ("o o botão", "clica clica")
+    x = x.replace(new RegExp('(^|[^\\p{L}])(' + L + '+)(\\s+\\2)+(?=$|[^\\p{L}])', 'giu'), '$1$2');
+    // 5. arrumação: espaços, vírgulas soltas, maiúscula e ponto
+    x = x.replace(/\s+([,.;:!?…])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1')
+         .replace(/^[\s,.;:…-]+/, '').replace(/[\s,;:-]+$/, '').replace(/\s{2,}/g, ' ').trim();
+    if (!x) return '';
+    x = x.charAt(0).toLocaleUpperCase(lng || undefined) + x.slice(1);
+    if (/[\p{L}\p{N})"”]$/u.test(x)) x += '.';
+    return x;
+  }
+  window.__limparFala = limparFala;
   $('falaNota').onclick = () => {
     const { cues } = parseTranscript($('tr').value);
     const kept = frames.filter(f => f.keep);
@@ -22297,7 +22338,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     let n = 0;
     kept.forEach((f, i) => {
       if (f.nota) return;
-      const fala = falaDoFrame(kept, i, cues, dur, true).trim();
+      const fala = limparFala(falaDoFrame(kept, i, cues, dur, true), ($('lang') && $('lang').value) || LANG);
       if (!fala) return;
       f.nota = fala.length > 180
         ? fala.slice(0, 179).replace(/\s\S*$/, '') + '…'

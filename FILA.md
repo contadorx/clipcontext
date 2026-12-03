@@ -167,6 +167,23 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 107 — a fala limpa na anotação *(03/12)*
+
+"Usar a fala como anotação" agora passa a fala por `limparFala` antes de
+escrever a anotação. Saem os sons de hesitação ("ééé", "ahn", "uh", "ähm",
+"euh") e as muletas entre vírgulas ("então,", "tipo,", ", né", "o sea,",
+"genre,"). A palavra repetida colada também sai: "o o botão" vira "o botão".
+A anotação ganha maiúscula no começo e ponto no fim. A regra é conservadora
+de propósito: "é" sozinho é verbo e "tipo" é substantivo, então só saem
+quando a vírgula ou a repetição mostram que eram hesitação. Números repetidos
+("10 10") ficam, porque podem ser dado. A **transcrição** continua como foi
+dita, porque ela é o registro, e só a anotação é limpa. Régua: `b107.mjs`
+(nova, porta 8709), com a tabela de casos nos cinco idiomas.
+
+A "limpeza mais esperta" da chuva de ideias (ideia 7) não entrou porque já
+existe: as repetidas ignoram mudanças de 1–2 células (o relógio, o cursor), e
+as faixas ignoradas cobrem a barra que pisca.
+
 ### Build 106 — roteiro × gravação e telas do mesmo app *(03/12)*
 
 Com um roteiro colado, o "Antes de gerar" agora diz quais passos do roteiro
