@@ -66,17 +66,17 @@ try {
   await pg.locator('#revIgual').click(); await pg.waitForTimeout(250);
   ok('a conferida ganha o ✓', await pg.evaluate(() => document.querySelectorAll('#revFita button')[0].classList.contains('ok')));
   await pg.locator('#revFita button').nth(4).click(); await pg.waitForTimeout(250);
-  ok('um clique na fita leva à tela', /^5 de/.test(await pg.locator('#revPos').textContent()), await pg.locator('#revPos').textContent());
+  ok('um clique na fita leva à tela', /^(Tela )?5 de/.test(await pg.locator('#revPos').textContent()), await pg.locator('#revPos').textContent());
 
   console.log('\n[4] o teclado');
   await pg.evaluate(() => document.activeElement && document.activeElement.blur());
   await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(200);
-  ok('← volta uma tela', /^4 de/.test(await pg.locator('#revPos').textContent()), await pg.locator('#revPos').textContent());
+  ok('← volta uma tela', /^(Tela )?4 de/.test(await pg.locator('#revPos').textContent()), await pg.locator('#revPos').textContent());
   await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(200);
-  ok('→ mantém e avança', /^5 de/.test(await pg.locator('#revPos').textContent()) &&
+  ok('→ mantém e avança', /^(Tela )?5 de/.test(await pg.locator('#revPos').textContent()) &&
      await pg.evaluate(() => window.__quadros().filter((f) => f.keep)[3].conferida === true));
   await pg.locator('#revNotaEd').focus(); await pg.keyboard.type('dado'); await pg.keyboard.press('ArrowLeft');
-  ok('digitando na anotação, as teclas são texto', (await pg.inputValue('#revNotaEd')).endsWith('dado') && /^5 de/.test(await pg.locator('#revPos').textContent()));
+  ok('digitando na anotação, as teclas são texto', (await pg.inputValue('#revNotaEd')).endsWith('dado') && /^(Tela )?5 de/.test(await pg.locator('#revPos').textContent()));
   await pg.evaluate(() => document.activeElement.blur());
   const antes = await pg.evaluate(() => window.__quadros().filter((f) => f.keep).length);
   await pg.keyboard.press('d'); await pg.waitForTimeout(250);
