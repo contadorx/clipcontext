@@ -134,7 +134,7 @@ const { pg, ctx, erros } = await pagina();
   /* O botão Diagnóstico saiu da tela na revisão de UX: ele virou o ANEXO de um
      recado, no rodapé. O caminho de uma pessoa com problema agora é este —
      abrir "avisar um problema" e ver o relatório antes de mandar. */
-  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;
@@ -188,7 +188,7 @@ console.log('\n[C] durante e depois de uma gravação');
   /* O botão Diagnóstico saiu da tela na revisão de UX: ele virou o ANEXO de um
      recado, no rodapé. O caminho de uma pessoa com problema agora é este —
      abrir "avisar um problema" e ver o relatório antes de mandar. */
-  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;

@@ -22,7 +22,7 @@
  * liberações. O que roda de verdade é a escada do `buildPipe` e o ciclo de vida
  * deste arquivo, que é exatamente o que estava quebrado.
  */
-import { chromium } from 'playwright';
+import { chromium } from './_navegador.mjs';   // B122/B123: o que a mock recolhe, aberto
 import http from 'http';
 import fs from 'fs';
 

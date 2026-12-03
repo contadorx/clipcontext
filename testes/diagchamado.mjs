@@ -110,7 +110,7 @@ const relatorioDoCorpo = (corpo) => {
 {
   const { pg, ctx, erros, nossos } = await abrir({ lentidao: 0 });
   console.log('\n[1] o relatório aparece no recado antes de sair');
-  await pg.click('#ajudaBtn'); await pg.click('#avisar');  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.click('#avisar');  // B125: o recado mora no menu do "?"
   await pg.click('#fbModal details summary');
   await pg.waitForFunction(() => /fim ---/.test(document.getElementById('fbDiagOut').textContent || ''),
                            null, { timeout: 60000 });
@@ -141,7 +141,7 @@ const relatorioDoCorpo = (corpo) => {
 {
   const { pg, ctx, erros, nossos } = await abrir({ lentidao: LENTO });
   console.log('\n[2] apertar Enviar depressa, com a rede ruim');
-  await pg.click('#ajudaBtn'); await pg.click('#avisar');  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.click('#avisar');  // B125: o recado mora no menu do "?"
   await pg.waitForTimeout(120);                    // o tempo de digitar, não de esperar
   await pg.fill('#fbTexto', 'a transcrição trava no 0%');
   const t0 = Date.now();
@@ -171,7 +171,7 @@ const relatorioDoCorpo = (corpo) => {
 {
   const { pg, ctx, erros } = await abrir({ lentidao: LENTO });
   console.log('\n[3] com a caixa desmarcada, não há espera nenhuma');
-  await pg.click('#ajudaBtn'); await pg.click('#avisar');  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.click('#avisar');  // B125: o recado mora no menu do "?"
   await pg.waitForTimeout(120);
   await pg.fill('#fbTexto', 'só uma ideia');
   await pg.uncheck('#fbDiag');

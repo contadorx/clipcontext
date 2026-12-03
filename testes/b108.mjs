@@ -34,6 +34,7 @@ try {
   await pg.waitForTimeout(400);
 
   console.log('[1] o roteiro com o resultado esperado');
+  await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c && c.classList.contains('recolhida')) document.getElementById('entradaMostrar').click(); });   // B123: com telas, a entrada abre pelo "Trocar vídeo"
   await pg.evaluate(() => { const c = document.getElementById('roteiroCx'); if (c) c.classList.remove('hide'); });
   await pg.fill('#roteiroTxt', '1. Abrir o app\tLista de pedidos aparece\nSalvar o pedido => =Mensagem de sucesso\nConferir o status');
   await pg.locator('#roteiroUsar').click(); await pg.waitForTimeout(400);

@@ -42,7 +42,7 @@ try {
   ok('o recomendado também', r.recBorda === '0px 0px', r.recBorda);
   console.log('\n[3] os outros formatos e o fim');
   ok('"Ver todos os formatos" é um link', r.todosLink === '0px', r.todosLink);
-  ok('o fim da etapa continua levando ao prompt', r.fim && await pg.locator('#cardBaixar .sbOk[data-sb="4"]').isVisible());
+  ok('o "Pronto" do fim saiu de vista (B125: a mock não tem), e o caminho continua no DOM', r.fim && await pg.locator('#cardBaixar .sbOk[data-sb="4"]').isHidden());
   ok('sem erro de JS', erros.length === 0, erros[0]);
 } finally { await br.close(); srv.close(); }
 console.log(falhas ? `\n${falhas} falha(s)` : '\nPainel de baixar plano (Build 119): tudo passou.');

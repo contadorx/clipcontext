@@ -147,7 +147,7 @@ console.log('\n[5] o recado abre o e-mail de quem escreve, com o diagnóstico ju
      pedido HTTP tenha sobrado no caminho. */
   const http = [];
   pg.on('request', r => { if (/\/api\/chamado|supabase/.test(r.url())) http.push(r.url()); });
-  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => {
     const el = document.getElementById('fbDiagOut');
     return el && el.textContent && el.textContent.length > 40;

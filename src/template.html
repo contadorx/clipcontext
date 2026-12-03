@@ -1537,7 +1537,7 @@
   @media (hover:none){ .thumbs .acoes{opacity:1} }
   .thumbs .acoes button{width:30px;height:30px;min-height:0;padding:0;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;flex:none;box-shadow:none;font-size:15px;line-height:1}
   .thumbs .acoes button[hidden]{display:none}
-  .thumbs .acoes button:disabled{display:none}
+  .thumbs .acoes button:disabled{opacity:.35;cursor:default}
   .thumbs .acoes button:hover{border-color:var(--accent);color:var(--accent)}
   .thumbs .acoes button svg{width:15px;height:15px}
   .thumbs .acoes .junta[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
@@ -1989,8 +1989,8 @@
         <!-- B90: o roteiro mora no cartão de gravar, como no mock — é ele que dá
              nome aos passos da janelinha. Continua depois do tipo de documento. -->
         <p class="note trEstado" id="trEstadoFicha" style="margin:8px 0 0;flex-basis:100%">
-          <b id="trEstadoTxt"></b><span id="trEstadoCusto"></span>
           <button type="button" class="comoLink" id="trTrocar" data-i18n="fichaTrTrocar"></button>
+          <b id="trEstadoTxt"></b><span id="trEstadoCusto"></span>
         </p>
         <div class="cenario hide" id="roteiroBloco">
           <div class="row" style="gap:9px 12px;align-items:center;flex-wrap:wrap">

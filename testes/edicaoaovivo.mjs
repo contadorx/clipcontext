@@ -31,7 +31,7 @@
  *
  *   node testes/edicaoaovivo.mjs
  */
-import { chromium } from 'playwright';
+import { chromium } from './_navegador.mjs';   // B122/B123: o que a mock recolhe, aberto
 import http from 'http'; import fs from 'fs'; import path from 'path';
 import { CHROME_WS } from './_caminhos.mjs';
 import { garantirPortaLivre } from './_porta.mjs';

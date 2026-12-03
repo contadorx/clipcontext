@@ -229,6 +229,7 @@ console.log('\n[6] a janelinha não corta os botões');
   /* A caixa entrou na janelinha também, e ela tem 250px de largura e altura
      fixa. Um corpo mais alto do que a janela, centrado, era cortado nas DUAS
      pontas — e a de baixo é onde ficam PAUSAR e PARAR. */
+  await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c && c.classList.contains('recolhida')) document.getElementById('entradaMostrar').click(); });   // B123: com telas, a entrada abre pelo "Trocar vídeo"
   await pg.locator('#rec').click().catch(() => {});
   await pg.waitForSelector('#recStop:visible', { timeout: 40000 });
   await pg.waitForTimeout(2500);

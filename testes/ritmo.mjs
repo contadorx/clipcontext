@@ -17,7 +17,7 @@
  *
  * E a válvula: tela que nunca para não pode terminar com zero quadros.
  */
-import { chromium } from 'playwright';
+import { chromium } from './_navegador.mjs';   // B122/B123: o que a mock recolhe, aberto
 import http from 'http'; import fs from 'fs';
 
 import { RAIZ_WS, CHROME_WS } from './_caminhos.mjs';

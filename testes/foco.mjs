@@ -188,7 +188,7 @@ console.log('\n[4] o diálogo modal prende o foco — ou não é modal');
      tabulações: quem usa teclado saía para a página de trás com ele aberto.
      Dizer o falso a um leitor de tela é pior que não dizer nada — ele para de
      anunciar o que está atrás justamente porque acreditou. */
-  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForTimeout(500);
   const aberto = await pg.evaluate(() => !document.getElementById('fbModal').classList.contains('hide'));
   ok('o diálogo do recado abre', aberto);

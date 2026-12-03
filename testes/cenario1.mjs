@@ -17,7 +17,7 @@
  * a página. Agora esse caso é barra listrada e uma frase que diz o que está
  * acontecendo — e o número só aparece quando existe número.
  */
-import { chromium } from 'playwright';
+import { chromium } from './_navegador.mjs';   // B122/B123: o que a mock recolhe, aberto
 import http from 'http'; import fs from 'fs';
 
 import { RAIZ_WS, CHROME_WS } from './_caminhos.mjs';

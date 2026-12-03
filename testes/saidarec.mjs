@@ -122,7 +122,7 @@ console.log('\n[2] os outros formatos ficam recolhidos, não removidos');
   ok('um clique abre', r2.aberta === true);
   ok('o PowerPoint aparece', await pg.locator('#pptx').isVisible());
   ok('e o papel também', await pg.locator('#papel').isVisible());
-  ok('o rótulo passa a oferecer recolher', /recolher/i.test(r2.rotuloGaveta), r2.rotuloGaveta);
+  ok('o rótulo passa a oferecer recolher', /recolher|menos formatos/i.test(r2.rotuloGaveta), r2.rotuloGaveta);
   ok('e o teclado sabe que abriu', r2.expandido === 'true', r2.expandido);
 }
 

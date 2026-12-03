@@ -79,7 +79,7 @@ for (const [larg, alt, nome] of [[1400, 900, 'tela larga'], [1000, 900, 'tela es
   ok('e não cobre controle nenhum da tela', conflito.length === 0, conflito.join(' | '));
 
   console.log(`[2·${nome}] o recado continua sendo o mesmo caminho de antes`);
-  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForTimeout(400);
   ok('o modal abriu', await pg.locator('#fbModal').isVisible());
   const tipos = await pg.locator('#fbTipos .fbTipo').allTextContents();

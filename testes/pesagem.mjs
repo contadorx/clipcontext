@@ -22,7 +22,7 @@
  *   node testes/pesagem.mjs            # a medição
  *   node testes/pesagem.mjs --segundos 25
  */
-import { chromium } from 'playwright';
+import { chromium } from './_navegador.mjs';   // B122/B123: o que a mock recolhe, aberto
 import http from 'http';
 import fs from 'fs';
 
@@ -213,7 +213,7 @@ if (heapAntes != null) {
    sai no relatório que a pessoa manda quando algo dá errado. Sem isto, a próxima
    investigação recomeça com adjetivo. */
 {
-  await pg.locator('#ajudaBtn').click(); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
+  await pg.evaluate(() => { const m = document.getElementById('ajudaMenu'); if (m && m.hidden) document.getElementById('ajudaBtn').click(); }); await pg.locator('#avisar').click();  // B125: o recado mora no menu do "?"
   await pg.waitForFunction(() => /fim ---/.test(
     (document.getElementById('fbDiagOut') || {}).textContent || ''), null, { timeout: 180000 });
   const rel = await pg.locator('#fbDiagOut').textContent();

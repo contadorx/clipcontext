@@ -19,7 +19,7 @@
  *   node testes/grade.mjs               # 300 quadros, o teto padrão
  *   node testes/grade.mjs --quadros 60
  */
-import { chromium } from 'playwright';
+import { chromium } from './_navegador.mjs';   // B122/B123: o que a mock recolhe, aberto
 import http from 'http';
 import fs from 'fs';
 
