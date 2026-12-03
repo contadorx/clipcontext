@@ -843,7 +843,7 @@ footer{padding:18px 0 22px}
 .guiaTx em{font-style:normal;font-size:12.5px;color:var(--muted);margin-top:auto}
 .novLst li{display:block;padding-left:16px;position:relative}
 .novLst li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:#107e3e}
-.apoioFaixa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding:18px 22px;border-radius:12px;background:#fbeef6;border:1px solid #efc6de}
+.apoioFaixa{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center;margin-top:16px;padding:18px 22px;border-radius:12px;background:#fbeef6;border:1px solid #efc6de}
 .apoioFaixa > svg{width:36px;height:36px;color:#b3317f}
 .apoioFaixa h2{font-size:17px;margin:0 0 2px}
 .apoioFaixa p{margin:0;font-size:14px;color:var(--muted)}
@@ -937,3 +937,7 @@ footer{padding:18px 0 22px}
 .aIndice a{white-space:normal;font-size:14px}
 .tagChip{display:inline-block;font-size:12px;border-radius:10px;padding:1px 9px;background:var(--soft);color:var(--accent);text-decoration:none}
 .tagChip:hover{text-decoration:underline}
+
+/* B131: o QR do Pix na faixa de apoio (o tema preenche; fora do WordPress fica vazio) */
+.apoioFaixa .pixMini:empty{display:none}
+@media (max-width:640px){ .apoioFaixa .pixMini{justify-self:start;align-items:flex-start} }

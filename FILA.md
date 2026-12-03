@@ -167,6 +167,30 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 131 — o Pix à mão, sem navegar *(03/12)*
+
+Pedido: "coloca o QR code do Pix na home e em outras áreas, como artigos e no
+app, para ter a doação diretamente sem precisar navegar na página".
+
+- **Home:** a faixa "Apoie o projeto" ganha o QR e o botão **Pix copia e
+  cola** (o tema troca o marcador `data-ws-pixmini` pelo bloco; sem chave, ele
+  some e a faixa fica como era).
+- **Artigos:** a faixa do fim já tinha o QR (B114); ganhou o **Pix copia e
+  cola** — no celular, ler o QR com o próprio aparelho não dá.
+- **App:** o Pix mora no WordPress. O tema oferece o código em
+  `/?rest_route=/walkstamp/v1/pix` (público: é o mesmo dado da página Apoiar),
+  e o app, no mesmo domínio, busca e desenha o QR com a biblioteca do próprio
+  site. Aparece no **"Documento pronto"** e no **"?" → Apoiar com Pix**. Aberto
+  fora do site (o arquivo offline) ou sem chave configurada, nada aparece.
+- O `pix.js` passou a cuidar de todos os blocos da página, e não só do primeiro.
+- Tema 1.9.
+
+**Atenção:** tudo isso só aparece com a chave Pix preenchida em Aparência →
+Personalizar → Pix.
+
+Réguas: `b131.mjs` (nova, porta 8730) e `testes/_wpfunc.php` (o functions.php
+do tema sem WordPress: o bloco da home e o endereço do app).
+
 ### Build 130 — a janelinha fora das telas, no Mac *(03/12)*
 
 Pergunta: "dá para habilitar a opção no app?". Não: página nenhuma liga opção

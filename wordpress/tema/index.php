@@ -131,7 +131,11 @@ if (is_singular('page')) {
         echo '<div class="apoioFaixa aApoio"' . ($pix ? ' data-pix="' . esc_attr($pix['codigo']) . '"' : '') . '>';
         echo $pix ? '<div class="pixQr" role="img" aria-label="' . esc_attr($en ? 'Pix QR code' : 'QR Code do Pix') . '"></div>'
                   : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></svg>';
-        echo '<div><h2>' . esc_html($q2[1]) . '</h2><p>' . esc_html($q2[2]) . '</p></div>';
+        echo '<div><h2>' . esc_html($q2[1]) . '</h2><p>' . esc_html($q2[2]) . '</p>';
+        /* B131: o "copia e cola" junto do QR — no celular, ler o QR com o próprio aparelho não dá. */
+        if ($pix) echo '<p class="pixLinha"><button type="button" class="pixCopiar" data-ok="' . esc_attr($en ? 'Copied — paste it in your bank app.' : 'Copiado — cole no app do banco.') . '">'
+                     . esc_html($en ? 'Pix copy and paste' : 'Pix copia e cola') . '</button> <span class="pixMsg status" role="status"></span></p>';
+        echo '</div>';
         echo '<a class="btn btnApoio" href="' . esc_url($ap) . '">' . esc_html($q2[3]) . '</a></div>';
         echo '</article><aside class="lado">';
         if (count($secoes) >= 2) {

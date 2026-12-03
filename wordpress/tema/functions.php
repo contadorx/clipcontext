@@ -651,4 +651,43 @@ function ws_ultimos_bloco($html) {
     return preg_replace('#(<div class="guiaCards" data-ws-ultimos>).*?(</div>)#s', '$1' . str_replace('$', '\$', $li) . '$2', $html, 1);
 }
 /* Os blocos que o tema completa nas páginas vindas do site. */
-function ws_blocos($html) { return ws_ultimos_bloco(ws_pix_bloco($html)); }
+/* ---- B131: O PIX À MÃO, SEM NAVEGAR ATÉ "APOIAR" ----
+ * A faixa de apoio da home traz `<div class="pixMini" data-ws-pixmini></div>`;
+ * aqui ela vira o QR e o "Pix copia e cola". Sem chave configurada, o marcador
+ * some e a faixa fica como era (só o botão para a página Apoiar). */
+function ws_pix_mini($d, $en) {
+    return '<div class="pixMini" data-pix="' . esc_attr($d['codigo']) . '">'
+        . '<div class="pixQr" role="img" aria-label="' . esc_attr($en ? 'Pix QR code' : 'QR Code do Pix') . '"></div>'
+        . '<button type="button" class="pixCopiar" data-ok="' . esc_attr($en ? 'Copied — paste it in your bank app.' : 'Copiado — cole no app do banco.') . '">'
+        . esc_html($en ? 'Pix copy and paste' : 'Pix copia e cola') . '</button>'
+        . '<span class="pixMsg status" role="status"></span></div>';
+}
+function ws_pixmini_bloco($html) {
+    if (strpos($html, 'data-ws-pixmini') === false) return $html;
+    $d = ws_pix_dados();
+    $troca = $d ? ws_pix_mini($d, ws_lang() === 'en') : '';
+    return str_replace('<div class="pixMini" data-ws-pixmini></div>', $troca, $html);
+}
+/* O app (em /app/, o mesmo domínio) busca o Pix aqui. É o mesmo dado que a
+ * página Apoiar já mostra a qualquer visitante: nada de privado sai daqui. */
+add_action('rest_api_init', function () {
+    register_rest_route('walkstamp/v1', '/pix', array(
+        'methods' => 'GET',
+        'permission_callback' => '__return_true',
+        'callback' => function () {
+            $d = ws_pix_dados();
+            if (!$d) return new WP_REST_Response(array('ok' => false), 404);
+            return array('ok' => true, 'codigo' => $d['codigo'], 'chave' => $d['chave'], 'nome' => $d['nome'],
+                         'qrjs' => get_template_directory_uri() . '/js/qrcode.js?ver=' . rawurlencode(wp_get_theme()->get('Version')),
+                         'apoiar' => home_url(ws_lang() === 'en' ? '/en/support' : '/apoiar'));
+        },
+    ));
+});
+/* E o QR na home, quando há chave. */
+add_action('wp_enqueue_scripts', function () {
+    if (!is_front_page() || !ws_pix_dados()) return;
+    $v = wp_get_theme()->get('Version');
+    wp_enqueue_script('ws-qrcode', get_template_directory_uri() . '/js/qrcode.js', array(), $v, true);
+    wp_enqueue_script('ws-pix', get_template_directory_uri() . '/js/pix.js', array('ws-qrcode'), $v, true);
+});
+function ws_blocos($html) { return ws_ultimos_bloco(ws_pixmini_bloco(ws_pix_bloco($html))); }
