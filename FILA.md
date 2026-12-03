@@ -167,6 +167,12 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final dos Builds 112–114 *(03/12)*
+
+168 ok, 3 pulados (falta a gravação longa), nenhum vermelho. Pacotes: tema
+**1.8** e raiz (com a `site.css` nova). A ferramenta não mudou desde a
+2026.12.03-26.
+
 ### Build 114 — o artigo como artigo *(03/12)*
 
 O relato: "a parte inicial fica esquisita, e no menu lateral não cabe a
