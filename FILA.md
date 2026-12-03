@@ -167,6 +167,28 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 116 — conferir com o baixar ao lado *(03/12)*
+
+Do `mock-app-fiori.html`:
+- **Painel de baixar:** com telas, em tela larga (≥ 1200 px), a página vira
+  duas colunas. O conferir fica à esquerda, e o **baixar** fica num painel de
+  340 px à direita, fixo, que continua na tela enquanto a grade rola. "Antes de
+  gerar", o recomendado e "Gerar PDF" ficam sempre à vista. O painel é o
+  próprio `#cardBaixar`, só embrulhado em `#ladoBaixar`, e nenhum id mudou.
+  Abaixo de 1200 px, ou sem telas, volta a uma coluna.
+- **Números no alto do conferir:** telas, no documento, sugeridas para sair,
+  fora e conferidas. Eles substituem a linha de contagem, que continua no DOM.
+- **Filtros acima da grade:** Todas, No documento, Sugeridas e Fora, com a
+  contagem. O filtro usa o mesmo selo de estado da miniatura (CSS `:has`), e
+  volta para "Todas" quando o grupo filtrado esvazia, por exemplo depois de
+  aplicar a limpeza.
+- **Organizar:** continua aberto junto do conferir, como pedido no Build 111. O
+  texto longo saiu e os grupos ficaram mais compactos. O "Organizar ▾" da mock
+  ficou de fora de propósito: esconderia de novo o que o Build 111 pôs à vista.
+
+Régua: `b116.mjs` (nova, porta 8716). A pista do app e as réguas do conferir
+e do baixar passaram sem mudança.
+
 ### Build 115 — a entrada numa tela *(03/12)*
 
 Do `mock-app-fiori.html`, aprovado em 03/12:
