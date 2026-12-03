@@ -167,6 +167,29 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 129 — só as telas que eu marcar *(03/12)*
+
+Pedido: "dar opção somente de telas marcadas no início, e na revisão, que fica
+escondido; eu, por exemplo, somente uso tela marcada".
+
+- No cartão de gravar, **"Só as telas que eu marcar"**, lembrado neste
+  navegador. Gravando com ela, a captura automática continua guardando as
+  telas (nada se perde), mas **fora do documento**, com o motivo "não
+  marcada"; a grade abre no filtro "No documento".
+- No conferir, **"Manter só as marcadas (N)"** saiu do menu e foi para a barra,
+  à vista sempre que separa alguma coisa (há marcadas e não marcadas).
+
+Régua: `b129.mjs` (nova, porta 8728).
+
+**A janelinha nas telas capturadas — resolvido pelo próprio Chrome.** O
+Chromium tem o recurso `ExcludePipFromScreenCapture` ("Exclude
+Picture-in-Picture windows from screen capture"): quando a página que abriu a
+janelinha (Document PiP) é a que captura a tela, a janelinha sai da captura.
+Ligado por padrão no Windows; no Mac, em `chrome://flags/#exclude-pip-from-screen-capture`;
+não existe no Linux. Ele se desliga sozinho quando OUTRA aba captura a mesma
+tela ao mesmo tempo (apresentar no Meet enquanto grava). Confirmado pelo uso no
+Chrome 158. Nada de tarja nem recorte na ferramenta.
+
 ### Bateria final dos Builds 122–128 *(03/12)*
 
 176 ok, 3 pulados (falta a gravação longa e o `PLANO-TIME.md`), 5 vermelhos na
