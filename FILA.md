@@ -167,6 +167,22 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 109 — o recorte da borda vazia e o aviso de tema escuro *(03/12)*
+
+Em "Organizar o conjunto", **"Cortar a borda vazia de todas as telas"** acha,
+em cada tela, onde o conteúdo começa e termina: linhas e colunas que não são
+da cor lisa do canto. O botão junta as áreas de todas as telas e corta só o
+que é borda em todas, então nada que apareça em alguma tela sai. Usa o
+recorte geral que já existia, e "Desfazer o corte" volta tudo.
+- Com tarjas nas telas, o botão não corta, porque o corte desfaz as tarjas,
+  e explica isso.
+- Sem borda comum, diz que não há o que cortar.
+
+Junto da leitura do texto aparece o aviso **"As telas estão em tema
+escuro"**, porque o OCR erra mais em letra clara sobre fundo escuro. O brilho
+vem da assinatura 32×18 que cada tela já tem, sem custo extra. Régua:
+`b109.mjs` (nova, porta 8711), com telas desenhadas no teste.
+
 ### Build 108 — o caso de teste a partir da gravação *(03/12)*
 
 Novo formato em "Dados": **"Caso de teste (.csv)"**, com uma linha por

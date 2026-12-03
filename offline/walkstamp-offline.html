@@ -2503,6 +2503,9 @@
         <button class="ghost sm" id="tarjarCanto" data-i18n="tarjarCantoBtn"></button>
         <!-- B106: telas seguidas do mesmo app (pela barra do Fiori) viram um passo. -->
         <button class="ghost sm" id="agruparApp" data-i18n="agruparBtn"></button>
+        <!-- B109: corta a borda vazia comum a todas as telas (a faixa preta da
+             gravação de uma janela, a margem lisa do monitor largo). -->
+        <button class="ghost sm" id="cortarBorda" data-i18n="cortarBordaBtn"></button>
       </div>
     </div>
 
@@ -2515,6 +2518,8 @@
         <button class="ghost sm hide" id="ocrStop" data-i18n="stopBtn"></button>
         <button class="ghost sm" id="falaNota" data-i18n="falaNota"></button>
       </div>
+      <!-- B109: tema escuro derruba a leitura do texto; dizer ANTES do clique. -->
+      <p class="note hide" id="ocrEscuro" data-i18n="ocrEscuro" role="status"></p>
       <!-- ---- O CUSTO DO OCR, DITO ANTES DO CLIQUE ----
 
            Este é o terceiro dos quatro recursos que dependem de algo que pode
@@ -4273,7 +4278,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Todos os quadros têm fala no trecho correspondente.',
       quietAudio:'Analisando o áudio para achar os trechos sem fala…',
       quietNone:'Não há transcrição nem áudio utilizável para identificar silêncio.',
-      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', ocrTitulos:'{0} passos ganharam o nome do app (da barra do Fiori) como título — dá para editar.', agRotFalta:'Passos do roteiro sem tela gravada: {0} (ex.: “{1}”)', agRotFora:'Passos gravados que não estão no roteiro: {0}', agruparBtn:'Juntar telas seguidas do mesmo app num passo', agruparFeito:'Telas juntadas ao passo anterior (mesmo app): {0}.', agruparSemOcr:'Leia o texto das telas primeiro: é ele que diz o nome do app.', casoCsvBtn:'Caso de teste (.csv)', casoPasso:'Passo', casoAcao:'Ação', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtido', casoStatus:'Status', casoTelas:'Telas', casoPassou:'Passou', casoFalhou:'Falhou', casoConferir:'A conferir', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice do vídeo', pIndexSub:'Cada linha é um instante em que a imagem mudou.', tErros:'erros', tKeep:'mantidos', tOff:'descartados', seloErro:'Parece erro · marcar?', agErroSug:'Telas que parecem ter erro e não estão marcadas: {0}', tarjarCantoBtn:'Tarjar o canto do usuário (Fiori) em todas as telas', tarjarCantoFeito:'Canto do usuário tarjado em {0} telas.', ocrTitulos:'{0} passos ganharam o nome do app (da barra do Fiori) como título — dá para editar.', agRotFalta:'Passos do roteiro sem tela gravada: {0} (ex.: “{1}”)', agRotFora:'Passos gravados que não estão no roteiro: {0}', agruparBtn:'Juntar telas seguidas do mesmo app num passo', agruparFeito:'Telas juntadas ao passo anterior (mesmo app): {0}.', agruparSemOcr:'Leia o texto das telas primeiro: é ele que diz o nome do app.', casoCsvBtn:'Caso de teste (.csv)', casoPasso:'Passo', casoAcao:'Ação', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtido', casoStatus:'Status', casoTelas:'Telas', casoPassou:'Passou', casoFalhou:'Falhou', casoConferir:'A conferir', cortarBordaBtn:'Cortar a borda vazia de todas as telas', cortarBordaFeito:'Borda vazia cortada: {0}% da área era margem. “Desfazer o corte”, na edição de qualquer tela, volta tudo.', cortarBordaNada:'Não há borda vazia comum a todas as telas.', cortarBordaTarjas:'Há tarjas nas telas: corte a borda antes de tarjar, porque o corte desfaz as tarjas.', ocrEscuro:'As telas estão em tema escuro: a leitura do texto erra mais nele. Confira os títulos sugeridos, ou grave no tema claro.', seloDentro:'✓ no documento', seloFora:'Fora do documento', seloForaPor:'Fora ({0})', seloSugestao:'Sugestão: tirar ({0})', seloRepetida:'repetida', seloSemFala:'sem fala', offTag:'descartado', keepAll:'Manter todos', dropDup:'Descartar repetidos',
       clickHint:'Clique na imagem para descartar ou trazer de volta. O campo abaixo dela é a sua anotação daquele passo.',
       stepN:'Passo {0}', notaPh:'anotação do passo',
       dropDupN:'Descartar repetidos ({0})',
@@ -4915,7 +4920,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Every frame has speech in its interval.',
       quietAudio:'Analysing the audio to find the silent stretches…',
       quietNone:'There is no transcript and no usable audio to detect silence.',
-      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', ocrTitulos:'{0} steps got the app name (from the Fiori bar) as their title — you can edit it.', agRotFalta:'Script steps with no recorded screen: {0} (e.g. “{1}”)', agRotFora:'Recorded steps that are not in the script: {0}', agruparBtn:'Join consecutive screens of the same app into one step', agruparFeito:'Screens joined to the previous step (same app): {0}.', agruparSemOcr:'Read the text on the screens first: that is what tells the app name.', casoCsvBtn:'Test case (.csv)', casoPasso:'Step', casoAcao:'Action', casoEsperado:'Expected result', casoObtido:'Actual result', casoStatus:'Status', casoTelas:'Screens', casoPassou:'Passed', casoFalhou:'Failed', casoConferir:'To check', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
+      pIndex:'Video index', pIndexSub:'Each line is a moment where the image changed.', tErros:'errors', tKeep:'kept', tOff:'discarded', seloErro:'Looks like an error · mark?', agErroSug:'Screens that look like an error and are not marked: {0}', tarjarCantoBtn:'Redact the user corner (Fiori) on every screen', tarjarCantoFeito:'User corner redacted on {0} screens.', ocrTitulos:'{0} steps got the app name (from the Fiori bar) as their title — you can edit it.', agRotFalta:'Script steps with no recorded screen: {0} (e.g. “{1}”)', agRotFora:'Recorded steps that are not in the script: {0}', agruparBtn:'Join consecutive screens of the same app into one step', agruparFeito:'Screens joined to the previous step (same app): {0}.', agruparSemOcr:'Read the text on the screens first: that is what tells the app name.', casoCsvBtn:'Test case (.csv)', casoPasso:'Step', casoAcao:'Action', casoEsperado:'Expected result', casoObtido:'Actual result', casoStatus:'Status', casoTelas:'Screens', casoPassou:'Passed', casoFalhou:'Failed', casoConferir:'To check', cortarBordaBtn:'Crop the empty border of all screens', cortarBordaFeito:'Empty border cropped: {0}% of the area was margin. “Undo the crop”, when editing any screen, restores everything.', cortarBordaNada:'There is no empty border shared by all screens.', cortarBordaTarjas:'Some screens have redactions: crop the border before redacting, because cropping removes redactions.', ocrEscuro:'The screens use a dark theme: text reading makes more mistakes on it. Check the suggested titles, or record in the light theme.', seloDentro:'✓ in the document', seloFora:'Out of the document', seloForaPor:'Out ({0})', seloSugestao:'Suggested: remove ({0})', seloRepetida:'duplicate', seloSemFala:'no speech', offTag:'discarded', keepAll:'Keep all', dropDup:'Discard duplicates',
       clickHint:'Click the image to discard it or bring it back. The field below it is your note for that step.',
       stepN:'Step {0}', notaPh:'note for this step',
       dropDupN:'Discard duplicates ({0})',
@@ -5551,7 +5556,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Todos los fotogramas tienen habla en su tramo.',
       quietAudio:'Analizando el audio para encontrar los tramos en silencio…',
       quietNone:'No hay transcripción ni audio utilizable para detectar el silencio.',
-      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', ocrTitulos:'{0} pasos recibieron el nombre de la app (de la barra de Fiori) como título — se puede editar.', agRotFalta:'Pasos del guion sin pantalla grabada: {0} (ej.: “{1}”)', agRotFora:'Pasos grabados que no están en el guion: {0}', agruparBtn:'Juntar pantallas seguidas de la misma app en un paso', agruparFeito:'Pantallas unidas al paso anterior (misma app): {0}.', agruparSemOcr:'Lee primero el texto de las pantallas: es lo que dice el nombre de la app.', casoCsvBtn:'Caso de prueba (.csv)', casoPasso:'Paso', casoAcao:'Acción', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtenido', casoStatus:'Estado', casoTelas:'Pantallas', casoPassou:'Aprobado', casoFalhou:'Fallido', casoConferir:'Por revisar', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
+      pIndex:'Índice del vídeo', pIndexSub:'Cada línea es un instante en que la imagen cambió.', tErros:'errores', tKeep:'conservados', tOff:'descartados', seloErro:'Parece error · ¿marcar?', agErroSug:'Pantallas que parecen tener error y no están marcadas: {0}', tarjarCantoBtn:'Tapar la esquina del usuario (Fiori) en todas las pantallas', tarjarCantoFeito:'Esquina del usuario tapada en {0} pantallas.', ocrTitulos:'{0} pasos recibieron el nombre de la app (de la barra de Fiori) como título — se puede editar.', agRotFalta:'Pasos del guion sin pantalla grabada: {0} (ej.: “{1}”)', agRotFora:'Pasos grabados que no están en el guion: {0}', agruparBtn:'Juntar pantallas seguidas de la misma app en un paso', agruparFeito:'Pantallas unidas al paso anterior (misma app): {0}.', agruparSemOcr:'Lee primero el texto de las pantallas: es lo que dice el nombre de la app.', casoCsvBtn:'Caso de prueba (.csv)', casoPasso:'Paso', casoAcao:'Acción', casoEsperado:'Resultado esperado', casoObtido:'Resultado obtenido', casoStatus:'Estado', casoTelas:'Pantallas', casoPassou:'Aprobado', casoFalhou:'Fallido', casoConferir:'Por revisar', cortarBordaBtn:'Recortar el borde vacío de todas las pantallas', cortarBordaFeito:'Borde vacío recortado: el {0}% del área era margen. “Deshacer el recorte”, al editar cualquier pantalla, lo devuelve todo.', cortarBordaNada:'No hay borde vacío común a todas las pantallas.', cortarBordaTarjas:'Hay tachaduras en las pantallas: recorta el borde antes de tachar, porque el recorte deshace las tachaduras.', ocrEscuro:'Las pantallas están en tema oscuro: la lectura del texto falla más en él. Revisa los títulos sugeridos o graba en tema claro.', seloDentro:'✓ en el documento', seloFora:'Fuera del documento', seloForaPor:'Fuera ({0})', seloSugestao:'Sugerencia: quitar ({0})', seloRepetida:'repetida', seloSemFala:'sin habla', offTag:'descartado', keepAll:'Conservar todos', dropDup:'Descartar repetidos',
       clickHint:'Haz clic en la imagen para descartarla o recuperarla. El campo de abajo es tu anotación de ese paso.',
       stepN:'Paso {0}', notaPh:'anotación del paso',
       dropDupN:'Descartar repetidos ({0})',
@@ -6185,7 +6190,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Alle Screenshots haben Sprache im zugehörigen Abschnitt.',
       quietAudio:'Der Ton wird analysiert, um die Abschnitte ohne Sprache zu finden…',
       quietNone:'Es gibt weder eine Transkription noch verwertbaren Ton, um Stille zu erkennen.',
-      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', ocrTitulos:'{0} Schritte haben den App-Namen (aus der Fiori-Leiste) als Überschrift bekommen — bearbeitbar.', agRotFalta:'Drehbuch-Schritte ohne aufgenommenen Bildschirm: {0} (z. B. „{1}“)', agRotFora:'Aufgenommene Schritte, die nicht im Drehbuch stehen: {0}', agruparBtn:'Aufeinanderfolgende Bildschirme derselben App zu einem Schritt zusammenfassen', agruparFeito:'Dem vorigen Schritt zugeordnete Bildschirme (gleiche App): {0}.', agruparSemOcr:'Lesen Sie zuerst den Text der Bildschirme: er nennt den App-Namen.', casoCsvBtn:'Testfall (.csv)', casoPasso:'Schritt', casoAcao:'Aktion', casoEsperado:'Erwartetes Ergebnis', casoObtido:'Tatsächliches Ergebnis', casoStatus:'Status', casoTelas:'Bildschirme', casoPassou:'Bestanden', casoFalhou:'Fehlgeschlagen', casoConferir:'Zu prüfen', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
+      pIndex:'Video-Index', pIndexSub:'Jede Zeile ist ein Moment, in dem sich das Bild geändert hat.', tErros:'Fehler', tKeep:'behalten', tOff:'verworfen', seloErro:'Sieht nach Fehler aus · markieren?', agErroSug:'Bildschirme, die nach Fehler aussehen und nicht markiert sind: {0}', tarjarCantoBtn:'Benutzerecke (Fiori) auf allen Bildschirmen schwärzen', tarjarCantoFeito:'Benutzerecke auf {0} Bildschirmen geschwärzt.', ocrTitulos:'{0} Schritte haben den App-Namen (aus der Fiori-Leiste) als Überschrift bekommen — bearbeitbar.', agRotFalta:'Drehbuch-Schritte ohne aufgenommenen Bildschirm: {0} (z. B. „{1}“)', agRotFora:'Aufgenommene Schritte, die nicht im Drehbuch stehen: {0}', agruparBtn:'Aufeinanderfolgende Bildschirme derselben App zu einem Schritt zusammenfassen', agruparFeito:'Dem vorigen Schritt zugeordnete Bildschirme (gleiche App): {0}.', agruparSemOcr:'Lesen Sie zuerst den Text der Bildschirme: er nennt den App-Namen.', casoCsvBtn:'Testfall (.csv)', casoPasso:'Schritt', casoAcao:'Aktion', casoEsperado:'Erwartetes Ergebnis', casoObtido:'Tatsächliches Ergebnis', casoStatus:'Status', casoTelas:'Bildschirme', casoPassou:'Bestanden', casoFalhou:'Fehlgeschlagen', casoConferir:'Zu prüfen', cortarBordaBtn:'Leeren Rand aller Bildschirme abschneiden', cortarBordaFeito:'Leerer Rand abgeschnitten: {0} % der Fläche war Rand. „Zuschnitt aufheben“ beim Bearbeiten eines Bildschirms stellt alles wieder her.', cortarBordaNada:'Es gibt keinen leeren Rand, den alle Bildschirme teilen.', cortarBordaTarjas:'Einige Bildschirme haben Schwärzungen: Schneiden Sie den Rand vor dem Schwärzen ab, denn der Zuschnitt entfernt Schwärzungen.', ocrEscuro:'Die Bildschirme nutzen ein dunkles Design: Die Texterkennung macht dort mehr Fehler. Prüfen Sie die vorgeschlagenen Titel oder nehmen Sie im hellen Design auf.', seloDentro:'✓ im Dokument', seloFora:'Nicht im Dokument', seloForaPor:'Entfernt ({0})', seloSugestao:'Vorschlag: entfernen ({0})', seloRepetida:'Wiederholung', seloSemFala:'ohne Sprache', offTag:'verworfen', keepAll:'Alle behalten', dropDup:'Wiederholungen verwerfen',
       clickHint:'Klicken Sie auf das Bild, um es zu verwerfen oder zurückzuholen. Das Feld darunter ist Ihre Notiz zu diesem Schritt.',
       stepN:'Schritt {0}', notaPh:'Notiz zum Schritt',
       dropDupN:'Wiederholungen verwerfen ({0})',
@@ -6825,7 +6830,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       quiet0:'Toutes les captures ont de la parole dans le segment correspondant.',
       quietAudio:'Analyse de l’audio pour repérer les passages sans parole…',
       quietNone:'Il n’y a ni transcription ni audio exploitable pour repérer les silences.',
-      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', ocrTitulos:'{0} étapes ont reçu le nom de l’app (de la barre Fiori) comme titre — modifiable.', agRotFalta:'Étapes du script sans écran enregistré : {0} (ex. « {1} »)', agRotFora:'Étapes enregistrées absentes du script : {0}', agruparBtn:'Regrouper les écrans consécutifs d’une même app en une étape', agruparFeito:'Écrans rattachés à l’étape précédente (même app) : {0}.', agruparSemOcr:'Lisez d’abord le texte des écrans : c’est lui qui donne le nom de l’app.', casoCsvBtn:'Cas de test (.csv)', casoPasso:'Étape', casoAcao:'Action', casoEsperado:'Résultat attendu', casoObtido:'Résultat obtenu', casoStatus:'Statut', casoTelas:'Écrans', casoPassou:'Réussi', casoFalhou:'Échoué', casoConferir:'À vérifier', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
+      pIndex:'Index de la vidéo', pIndexSub:'Chaque ligne est un instant où l’image a changé.', tErros:'erreurs', tKeep:'gardées', tOff:'écartées', seloErro:'Semble une erreur · marquer ?', agErroSug:'Écrans qui semblent en erreur et ne sont pas marqués : {0}', tarjarCantoBtn:'Masquer le coin utilisateur (Fiori) sur tous les écrans', tarjarCantoFeito:'Coin utilisateur masqué sur {0} écrans.', ocrTitulos:'{0} étapes ont reçu le nom de l’app (de la barre Fiori) comme titre — modifiable.', agRotFalta:'Étapes du script sans écran enregistré : {0} (ex. « {1} »)', agRotFora:'Étapes enregistrées absentes du script : {0}', agruparBtn:'Regrouper les écrans consécutifs d’une même app en une étape', agruparFeito:'Écrans rattachés à l’étape précédente (même app) : {0}.', agruparSemOcr:'Lisez d’abord le texte des écrans : c’est lui qui donne le nom de l’app.', casoCsvBtn:'Cas de test (.csv)', casoPasso:'Étape', casoAcao:'Action', casoEsperado:'Résultat attendu', casoObtido:'Résultat obtenu', casoStatus:'Statut', casoTelas:'Écrans', casoPassou:'Réussi', casoFalhou:'Échoué', casoConferir:'À vérifier', cortarBordaBtn:'Rogner la bordure vide de tous les écrans', cortarBordaFeito:'Bordure vide rognée : {0} % de la surface était de la marge. « Annuler le rognage », en éditant n’importe quel écran, rétablit tout.', cortarBordaNada:'Aucune bordure vide n’est commune à tous les écrans.', cortarBordaTarjas:'Certains écrans ont des masquages : rognez la bordure avant de masquer, car le rognage supprime les masquages.', ocrEscuro:'Les écrans sont en thème sombre : la lecture du texte s’y trompe davantage. Vérifiez les titres suggérés, ou enregistrez en thème clair.', seloDentro:'✓ dans le document', seloFora:'Hors du document', seloForaPor:'Retirée ({0})', seloSugestao:'Suggestion : retirer ({0})', seloRepetida:'répétée', seloSemFala:'sans parole', offTag:'écartée', keepAll:'Tout garder', dropDup:'Écarter les doublons',
       clickHint:'Cliquez sur l’image pour l’écarter ou la remettre. Le champ en dessous est votre note pour cette étape.',
       stepN:'Étape {0}', notaPh:'note de l’étape',
       dropDupN:'Écarter les doublons ({0})',
@@ -9964,7 +9969,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.03-17';
+  const VERSAO = '2026.12.03-19';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -18948,6 +18953,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   /* B103 — A REVISÃO ANTES DE GERAR. Cada item conta o que falta e leva até
      onde se resolve. Nada aqui bloqueia o botão de gerar. */
+  /* B109 — TEMA ESCURO. A leitura do texto (OCR) erra mais em letra clara
+     sobre fundo escuro, e o Fiori tem tema escuro. A assinatura de cada tela
+     (32×18) já diz o brilho médio, sem custo. Escura = brilho mediano < 80. */
+  function telasEscuras(kept){
+    const br = kept.filter(f => f.sig && f.sig.length).map(f => {
+      let soma = 0; for (let i = 0; i < f.sig.length; i += 3) soma += 0.299 * f.sig[i] + 0.587 * f.sig[i + 1] + 0.114 * f.sig[i + 2];
+      return soma / (f.sig.length / 3);
+    }).sort((a, b) => a - b);
+    return br.length > 0 && br[Math.floor(br.length / 2)] < 80;
+  }
+  function pintarOcrEscuro(kept){
+    const p = $('ocrEscuro'); if (!p) return;
+    p.classList.toggle('hide', !telasEscuras(kept || frames.filter(f => f.keep)));
+  }
+  window.__telasEscuras = () => telasEscuras(frames.filter(f => f.keep));
+
   function pintarAntesDeGerar(){
     const cx = $('antesGerar'); if (!cx) return;
     const kept = frames.filter(f => f.keep);
@@ -18971,6 +18992,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const fora = passos.filter(p => { const n2 = norm(p.quadros[0].nota); return n2 && !doRot.has(n2); }).length;
       if (fora) itens.push({ txt: t('agRotFora', fora), ir: () => irPara('thumbs', true) });
     }
+    try { pintarOcrEscuro(kept); } catch (e) {}
     const pErros = kept.filter(f => f.sugErro && f.tipo !== 'defeito');
     if (pErros.length) itens.push({ txt: t('agErroSug', pErros.length), ir: () => abrirLente(frames.indexOf(pErros[0])) });
     let sens = 0; try { sens = alvosSensiveis().total || 0; } catch (e) {}
@@ -22719,6 +22741,59 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
      por uma ação em lote. Ele continua podendo ser descartado com um clique na
      própria miniatura — fixar protege do automático, não da pessoa. Uma trava
      que a própria dona não consegue abrir é uma armadilha, não uma proteção. */
+  /* B109 — RECORTE INTELIGENTE. Acha, em cada tela, onde o conteúdo começa e
+     termina (linhas e colunas que não são da cor lisa do canto), junta as
+     áreas de TODAS as telas e corta só o que é borda em todas — nada que
+     apareça em alguma tela sai. Usa o mesmo recorte geral do "Cortar as
+     bordas", e o "Desfazer o corte" volta tudo. */
+  async function areaUtil(f){
+    const base = f.orig || f.img; if (!base) return null;
+    await base.pronta;
+    const im = await carregarImagem(base.url);
+    const W = 320, H = Math.max(8, Math.round(W * (im.naturalHeight || base.h) / (im.naturalWidth || base.w)));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data;
+    const r0 = d[0], g0 = d[1], b0 = d[2];
+    const liso = k => Math.abs(d[k] - r0) < 14 && Math.abs(d[k + 1] - g0) < 14 && Math.abs(d[k + 2] - b0) < 14;
+    const linhaVazia = y => { let n = 0; for (let x = 0; x < W; x++) if (!liso((y * W + x) * 4)) n++; return n < W * 0.01; };
+    const colVazia = (x, y0, y1) => { let n = 0; for (let y = y0; y <= y1; y++) if (!liso((y * W + x) * 4)) n++; return n < (y1 - y0 + 1) * 0.01; };
+    let y0 = 0, y1 = H - 1; while (y0 < y1 && linhaVazia(y0)) y0++; while (y1 > y0 && linhaVazia(y1)) y1--;
+    let x0 = 0, x1 = W - 1; while (x0 < x1 && colVazia(x0, y0, y1)) x0++; while (x1 > x0 && colVazia(x1, y0, y1)) x1--;
+    return { x0: x0 / W, y0: y0 / H, x1: (x1 + 1) / W, y1: (y1 + 1) / H };
+  }
+  async function cortarBordaVazia(){
+    const kept = frames.filter(f => f.keep);
+    if (!kept.length) return { feito: false, motivo: 'vazio' };
+    if (kept.some(f => (f.tarjas || []).length)) return { feito: false, motivo: 'tarjas' };
+    let u = null;
+    for (const f of kept) {
+      const a = await areaUtil(f); if (!a) continue;
+      u = u ? { x0: Math.min(u.x0, a.x0), y0: Math.min(u.y0, a.y0), x1: Math.max(u.x1, a.x1), y1: Math.max(u.y1, a.y1) } : a;
+    }
+    if (!u) return { feito: false, motivo: 'nada' };
+    const m = 0.006;   // um respiro, para não colar a borda no texto
+    const area = { x: Math.max(0, u.x0 - m), y: Math.max(0, u.y0 - m) };
+    area.w = Math.min(1, u.x1 + m) - area.x; area.h = Math.min(1, u.y1 + m) - area.y;
+    if (area.w > 0.97 && area.h > 0.97) return { feito: false, motivo: 'nada' };
+    if (area.w < 0.2 || area.h < 0.2) return { feito: false, motivo: 'nada' };
+    recorte = area;
+    await aplicarRecorte();
+    if ($('cropTirar')) $('cropTirar').classList.remove('hide');
+    render();
+    return { feito: true, area };
+  }
+  window.__cortarBorda = cortarBordaVazia;
+  if ($('cortarBorda')) $('cortarBorda').onclick = async () => {
+    const b = $('cortarBorda'); b.disabled = true;
+    if ($('movMsg')) $('movMsg').textContent = t('cropIndo');
+    try {
+      const r = await cortarBordaVazia();
+      if ($('movMsg')) $('movMsg').textContent = r.feito
+        ? t('cortarBordaFeito', Math.round((1 - r.area.w * r.area.h) * 100))
+        : t(r.motivo === 'tarjas' ? 'cortarBordaTarjas' : 'cortarBordaNada');
+    } finally { b.disabled = false; }
+  };
   if ($('agruparApp')) $('agruparApp').onclick = () => {
     const kept = frames.filter(f => f.keep);
     if (!kept.some(f => f.palavras && f.palavras.length)) {
