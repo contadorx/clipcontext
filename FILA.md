@@ -167,6 +167,45 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 121 — a janelinha aprovada *(03/12)*
+
+Do `mock-janelinha.html`, aprovado em 03/12, com o Destacar na mínima:
+- **Duas fileiras em vez de três.** Em cima ficam o ponto, o relógio e onde
+  a pessoa está: o passo do roteiro, a contagem ou o retorno do último gesto
+  ("✓ passo 4 marcado"). À direita, pausar, microfone, parar e tamanho, como
+  desenhos pequenos. Embaixo ficam os gestos, com **Marcar** no azul do app
+  (#0a6ed1). A casca é a escura do Fiori (#1d2d3e). Sem o zoom de 1,2, a
+  janela padrão mede 344×100 em português e 407×100 em alemão (antes, 372×129).
+- **Parar pede confirmação no próprio botão.** Ele virou um desenho
+  vermelho; o primeiro clique, ou a tecla S, vira "Parar?" em vermelho cheio
+  por 3 s, e só o segundo para. Na contagem antes de gravar, um clique
+  cancela, como sempre.
+- **Dica na primeira gravação:** uma linha embaixo explica o botão sob o
+  mouse ou com o foco, usando o nome longo dele. Some com "Entendi", fica
+  guardada neste navegador e não volta. A medida do produto só reserva a
+  altura dela enquanto ela não foi dispensada.
+- **Mínima:** o ponto, **Marcar com a palavra**, Destacar, Pausar, Parar e o
+  tamanho; de 244 a 273 px de largura, conforme o idioma. O Pausar ficou,
+  embora a mock o tirasse: ele foi pedido no Build 87 ("sem ele a mínima não
+  pausava").
+- **Dois defeitos meus pegos pela régua e consertados:** pausado e microfone
+  fechado tinham perdido o vermelho, e o número da contagem antes de gravar
+  tinha ficado pequeno.
+- **Reservas:** a janela passou a 460×150 e a mínima a 280×52, para cobrir o
+  alemão.
+
+Réguas: `b121.mjs` (nova, porta 8721). Três réguas foram atualizadas para o
+desenho aprovado:
+- `janelinha.mjs`: duas fileiras, parar como desenho com confirmação, as
+  cores do Fiori e a mínima com a palavra;
+- `roteirojanela.mjs`: o passo na fileira de cima;
+- `edicaoaovivo.mjs`: o S pede confirmação.
+
+Fica registrado o conflito com um pedido antigo: o passo do roteiro tinha ido
+para a fileira de baixo, com a largura inteira, a pedido ("poderia ter o passo
+na parte de baixo que sobra"). A mock aprovada o pôs em cima; ele corta com
+reticências antes, e o texto inteiro continua no nome do botão.
+
 ### Build 120 — a entrada limpa e as ajudas no canto *(03/12)*
 
 - **Entrada:** o "1 Entrada" sai de vista, porque o assistente no alto já

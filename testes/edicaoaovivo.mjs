@@ -1215,7 +1215,12 @@ console.log('\n[9a] a janela mínima: grava, aponta, volta mínima e para no S')
   ok('  e o relógio continua andando atrás da janela',
      /[1-9]/.test((await f4().locator('#rel').textContent() || '')));
 
-  /* A TECLA S continua valendo, agora com o parar À VISTA na mínima. */
+  /* A TECLA S continua valendo, agora com o parar À VISTA na mínima.
+     B121: parar pede confirmação (o primeiro S vira "Parar?"); o segundo para. */
+  await tecla('s');
+  await pg4.waitForTimeout(300);
+  ok('o primeiro S pede confirmação, e ainda não para', /\?/.test(await f4().locator('#stop').textContent() || ''),
+     await f4().locator('#stop').textContent());
   await tecla('s');
   await pg4.waitForTimeout(1500);
   ok('a tecla S encerra a gravação na mínima',

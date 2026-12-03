@@ -155,7 +155,10 @@ else {
        empilhada. Na de três fileiras ele foi primeiro para o lado do relógio,
        e depois, pelo relato "poderia ter o passo na parte de baixo que
        sobra", para a fileira de baixo — onde ele tem a largura inteira. */
-    ok('vem na fileira de baixo, depois do relógio e dos botões', r.topo > r.topoRelogio + 20,
+    /* B121 (mock-janelinha.html, aprovada em 03/12): duas fileiras, e o
+       passo sobe para a de cima, ao lado do relógio — onde a pessoa olha para
+       saber onde está. */
+    ok('vem na primeira fileira, ao lado do relógio', Math.abs(r.topo - r.topoRelogio) <= 6,
        r.topo + ' vs ' + r.topoRelogio);
     ok('e é maior que o corpo da janelinha', r.fonte > r.fonteCorpo,
        r.fonte + 'px vs ' + r.fonteCorpo + 'px');

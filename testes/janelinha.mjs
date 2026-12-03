@@ -158,7 +158,7 @@ console.log('\n[1] o tamanho é medido pelo produto, antes de abrir');
   ok('nem crescer quando o roteiro chega: sobra só o do editor', resizes === 1, `${resizes} chamadas`);
 }
 
-console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
+console.log('\n[2] a janela: duas fileiras estreitas, nos cinco idiomas (B121)');
 {
   /* TETOS, E NÃO LARGURAS EXATAS (Build 80). A régua escrevia a largura de
      cada idioma em pixels, medida com DejaVu Sans; numa máquina com outra
@@ -181,22 +181,23 @@ console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
       /* AS FILEIRAS DEPOIS DO RELATO "o passo na parte de baixo que sobra":
          os comandos da gravação junto do relógio, os gestos de captura no
          meio, e o passo (ou a contagem) com a fileira de baixo inteira. */
-      const linha1 = ['relogio', 'pausa', 'calar', 'stop', 'tam'].map((i) => f[i]);
+      /* B121 (mock-janelinha.html, aprovada em 03/12): DUAS fileiras. Em
+         cima, o relógio, ONDE a pessoa está (a contagem ou o passo) e os
+         comandos pequenos; embaixo, os gestos de captura. */
+      const linha1 = ['relogio', 'txt', 'pausa', 'calar', 'stop', 'tam'].map((i) => f[i]);
       const linha2 = ['marcar', 'maisTela', 'erro', 'anotar'].map((i) => f[i]);
-      ok(`  ${L}: relógio, pausar, microfone, parar e tamanho na primeira fileira`, mesma(linha1),
+      ok(`  ${L}: relógio, contagem, pausar, microfone, parar e tamanho na primeira fileira`, mesma(linha1),
          JSON.stringify(f));
       ok(`  ${L}: marcar, mais tela, erro e apontar na segunda`, mesma(linha2) && linha2[0] > linha1[0]);
-      ok(`  ${L}: e a contagem de quadros na de baixo`, f.txt != null && f.txt > linha2[0] + 10);
     }
   }
   /* A RESERVA tem que caber no idioma mais comprido, e ser estreita. */
   const maior = Math.max(...IDIOMAS.map((L) => (MEDIDA[L] && MEDIDA[L].min.w) || 0));
   const maisAlta = Math.max(...IDIOMAS.map((L) => (MEDIDA[L] && MEDIDA[L].min.h) || 0));
   ok('a reserva cobre o idioma mais largo', RW >= maior && RH >= maisAlta, `${RW}×${RH} para ${maior}×${maisAlta}`);
-  /* "O MENOR FORMATO POSSÍVEL": três fileiras, e não uma pilha. Com o zoom
-     de 1,2 e a folga de 10 px do Build 80, três fileiras dão uns 130 px;
-     passou do teto, alguém empilhou uma quarta. */
-  ok('e ela continua sendo três fileiras, e não uma pilha', maisAlta <= TETO_A && maior <= TETO_L,
+  /* "O MENOR FORMATO POSSÍVEL": duas fileiras (três só com a dica da
+     primeira gravação). Passou do teto, alguém empilhou mais uma. */
+  ok('e ela continua estreita, e não uma pilha', maisAlta <= TETO_A && maior <= TETO_L,
      `${maior}×${maisAlta}`);
 
   /* O DETALHE DOS COMANDOS, medido em português. */
@@ -214,7 +215,9 @@ console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
                       r('pausa').width <= 34 * (parseFloat(getComputedStyle(document.body).zoom) || 1) && icone('pausa'),
       calarSoDesenho: parseFloat(getComputedStyle(document.getElementById('calar')).fontSize) === 0 &&
                       r('calar').width <= 34 * (parseFloat(getComputedStyle(document.body).zoom) || 1) && icone('calar'),
-      pararTemPalavra: parseFloat(getComputedStyle(document.getElementById('stop')).fontSize) >= 9,
+      pararDesenho: parseFloat(getComputedStyle(document.getElementById('stop')).fontSize) === 0 && icone('stop') &&
+                    (document.getElementById('stop').getAttribute('aria-label') || '').length > 2,
+      marcarAzul: getComputedStyle(document.getElementById('marcar')).backgroundColor === 'rgb(10, 110, 209)',
       alvos: ['marcar', 'maisTela', 'erro', 'anotar', 'pausa', 'calar', 'stop', 'tam']
         .every((i) => r(i).width >= 28 && r(i).height >= 28),
     };
@@ -222,7 +225,12 @@ console.log('\n[2] a janela: três fileiras estreitas, nos cinco idiomas');
   ok('o tamanho fecha a fileira de cima, no canto direito', baixo.tamNoCanto);
   ok('pausar e microfone são só desenho, como o pedido', baixo.pausaSoDesenho && baixo.calarSoDesenho,
      JSON.stringify(baixo));
-  ok('o parar continua com a palavra — é o irreversível', baixo.pararTemPalavra);
+  /* B121: o parar vira desenho, com o nome para o leitor de tela, e o
+     irreversível é guardado por CONFIRMAÇÃO no próprio botão ("Parar?"). */
+  ok('o parar é desenho, com nome para o leitor de tela', baixo.pararDesenho, JSON.stringify(baixo));
+  ok('e pede confirmação: o texto dela existe nos cinco idiomas, e o produto o usa',
+     IDIOMAS.every((L) => dic(L, 'pipPararConf').length > 2) && /pipFrames\.textContent = t\('pipPararConf'\)/.test(app));
+  ok('marcar é o principal, no azul do app', baixo.marcarAzul);
   ok('e todo alvo se acerta sem mirar', baixo.alvos);
   ok('o medidor de som e a caixa de anotação ficaram de fora, como escolhido',
      await pg.evaluate(() => ['.vus', '.notaCx'].every((s) => getComputedStyle(document.querySelector(s)).display === 'none')));
@@ -255,20 +263,22 @@ console.log('\n[3] com roteiro colado: o passo entra na primeira fileira, na mes
       const m = document.getElementById('marcar').getBoundingClientRect();
       const q = rot.getBoundingClientRect();
       return { corta: t.scrollWidth > t.clientWidth,
-               embaixo: q.top >= m.bottom - 1,
+               emCima: q.bottom <= m.top + 1,
                largura: Math.round(q.width), janela: innerWidth,
                contagem: getComputedStyle(document.getElementById('txt')).display };
     });
     ok(`${L}: nada fica para fora, com o passo mais comprido`, vaza.length === 0, vaza.join(' '));
     /* A FILEIRA DE BAIXO INTEIRA: era o pedido, e é o que dá ao passo o
        triplo do texto que caberia no vão ao lado do parar. */
-    ok(`  ${L}: o passo fica embaixo, com a fileira inteira, e corta com reticências`,
-       r.embaixo && r.largura >= r.janela * 0.85 && r.corta, JSON.stringify(r));
+    /* B121: o passo sobe para a primeira fileira, ao lado do relógio, no
+       lugar da contagem; corta com reticências e não empurra nada. */
+    ok(`  ${L}: o passo fica em cima, ao lado do relógio, e corta com reticências`,
+       r.emCima && r.corta, JSON.stringify(r));
     ok(`  ${L}: e a contagem de quadros sai, para o passo ter o lugar`, r.contagem === 'none');
   }
 }
 
-console.log('\n[4] a mínima: ponto, marcar, apontar, parar e o tamanho');
+console.log('\n[4] a mínima: ponto, marcar (com o nome), apontar, pausar, parar e o tamanho');
 {
   /* O PEDIDO, em dois tempos: "uma janela muito minúscula, com somente o
      botão marcar" (Build 67) e "na telinha pequena coloque o botão parar"
@@ -295,6 +305,7 @@ console.log('\n[4] a mínima: ponto, marcar, apontar, parar e o tamanho');
                nomes: ['marcar', 'anotar', 'stop'].every((i) =>
                  (document.getElementById(i).getAttribute('aria-label') || '').length > 2 &&
                  (document.getElementById(i).textContent || '').trim().length > 0),
+               marcarPalavra: parseFloat(getComputedStyle(document.getElementById('marcar')).fontSize) >= 11,
                pararLonge: q('stop').left - q('marcar').right > 40,
                ponto: getComputedStyle(document.querySelector('.dot')).animationName };
     });
@@ -306,18 +317,20 @@ console.log('\n[4] a mínima: ponto, marcar, apontar, parar e o tamanho');
          !r.ve.maisTela && !r.ve.erro && !r.ve.calar && !r.ve.rel && !r.ve.txt,
          JSON.stringify(r.ve));
       ok('  e o ponto, que pisca', r.ponto === 'pulsa', r.ponto);
-      ok('os três são desenho, e a palavra fica para o leitor de tela', r.icones && r.nomes);
+      ok('os três têm desenho, e o nome para o leitor de tela', r.icones && r.nomes);
+      /* B121: na mínima o Marcar mostra a palavra (quem chega não lê um ícone sozinho). */
+      ok('e o marcar mostra a palavra', r.marcarPalavra);
       ok('o parar fica longe do marcar, que se aperta quarenta vezes', r.pararLonge);
     }
     ok(`  ${L}: ${tam.w}×${tam.h}, e nada fica para fora`, vaza.length === 0, vaza.join(' '));
   }
   const ls = Object.values(larguras);
-  ok('só desenho quer dizer a mesma largura nos cinco idiomas', Math.max(...ls) - Math.min(...ls) <= 1,
-     JSON.stringify(larguras));
-  /* O MÍNIMO DO CHROME, medido no Chromium 141: 240×52 de conteúdo. A mínima
-     mede menos e vem com 240 — a reserva já é o tamanho que ela tem de fato. */
-  ok('a reserva da mínima é o mínimo do Chrome, e cobre a medida',
-     MW === 240 && MH === 52 && Math.max(...ls) <= MW, `${MW}×${MH} para ${Math.max(...ls)}`);
+  /* B121: com o Marcar escrito, a largura muda com o idioma; o que se cobra
+     é que ela continue pequena e que a reserva cubra o idioma mais largo. O
+     mínimo do Chrome (240×52, Chromium 141) continua sendo o piso. */
+  ok('a mínima continua pequena em todo idioma', Math.max(...ls) <= 300, JSON.stringify(larguras));
+  ok('a reserva da mínima cobre a medida, e não fica abaixo do mínimo do Chrome',
+     MW >= 240 && MH === 52 && Math.max(...ls) <= MW, `${MW}×${MH} para ${Math.max(...ls)}`);
 
   /* ANTES DE GRAVAR: a frase volta, os botões saem, o ponto para e fica cinza. */
   await montar('pt', 'min micro', { w: MW, h: MH });
@@ -407,18 +420,24 @@ console.log('\n[6] a hierarquia dos botões, que é lida de relance');
   });
   /* MARCAR É O ACESO: entre botões iguais, o que se aperta quarenta vezes é
      achado sem procurar. Mais tela e apontar são da família, e mais claros. */
-  const azul = (c) => /rgba?\(\s*1[01]\d\s*,\s*1[12]\d\s*,\s*2[34]\d/.test(c);
+  /* B121: o azul é o do app (#0a6ed1), e não mais o lilás. */
+  const azul = (c) => { const m = (c.match(/\d+/g) || []).map(Number); return m.length >= 3 && m[0] < 60 && m[1] >= 95 && m[1] <= 135 && m[2] >= 195; };
   ok('marcar é o azul cheio', azul(b.marcar.fundo), b.marcar.fundo);
-  ok('mais tela e apontar são da família, e não o azul cheio',
-     b.maisTela.fundo !== b.marcar.fundo && b.anotar.fundo !== b.marcar.fundo &&
-     (azul(b.maisTela.fundo) || azul(b.maisTela.cor)), b.maisTela.fundo);
+  ok('mais tela e apontar ficam neutros, sem competir com o marcar',
+     b.maisTela.fundo !== b.marcar.fundo && b.anotar.fundo !== b.marcar.fundo && !azul(b.maisTela.fundo), b.maisTela.fundo);
   const vermelho = (c) => { const m = c.match(/\d+/g) || []; return +m[0] > 170 && +m[1] < 80 && +m[2] < 80; };
   /* B87 (23): o erro é um marcador, o parar é o irreversível. Eram o mesmo
      vermelho cheio; agora o vermelho cheio é só do parar, e o erro é da
      família pelo contorno e pelo texto. */
-  ok('parar é o vermelho cheio', vermelho(b.stop.fundo), b.stop.fundo);
+  /* B121: o parar é desenho vermelho; o vermelho CHEIO é a confirmação. */
+  const vermelhoClaro = (c) => { const m = (c.match(/\d+/g) || []).map(Number); return m[0] > 200 && m[1] < 160 && m[2] < 150; };
+  ok('parar é o desenho vermelho', vermelhoClaro(b.stop.cor), b.stop.cor);
+  ok('e o vermelho cheio fica para a confirmação', await pg.evaluate(() => {
+    const e = document.getElementById('stop'); e.classList.add('conf');
+    const f = getComputedStyle(e).backgroundColor; e.classList.remove('conf');
+    const m = f.match(/\d+/g).map(Number); return m[0] > 170 && m[1] < 80 && m[2] < 80; }));
   ok('erro é da família vermelha, mas sem o fundo cheio',
-     !vermelho(b.erro.fundo) && /255, 179, 179|239, 132, 132/.test(b.erro.cor + b.erro.fundo), `${b.erro.fundo} / ${b.erro.cor}`);
+     !vermelho(b.erro.fundo) && /255, 180, 171|255, 179, 179|239, 132, 132/.test(b.erro.cor + b.erro.fundo), `${b.erro.fundo} / ${b.erro.cor}`);
   ok('e o pausar fica fora das duas famílias', !azul(b.pausa.fundo) && !vermelho(b.pausa.fundo), b.pausa.fundo);
   /* O desenho vem da cor do próprio texto: pausado, ele fica vermelho junto. */
   ok('o desenho toma a cor do texto do botão',
