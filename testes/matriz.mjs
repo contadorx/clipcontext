@@ -152,7 +152,9 @@ await pg.selectOption('#modelo', 'evidencia');
   /* GRÁTIS DESDE O BUILD 69: a caixa da marca e a classificação estão à vista
      de todo mundo, sem plano nenhum. O que esta régua continua cobrando é que,
      com os campos VAZIOS, nenhum formato invente marca de cliente. */
-  ok('a caixa da marca do cliente está à vista, sem plano', await pg.locator('#marcaBox').isVisible());
+  /* B122: sem material, o conferir (onde a caixa mora) não aparece desde o primeiro
+     instante; o que se cobra aqui é que nenhum plano a esconde. */
+  ok('a caixa da marca do cliente não depende de plano', await pg.locator('#marcaBox').evaluate((e) => !e.classList.contains('hide') && !e.closest('.hide')));
   ok('e o seletor de classificação também',
      !(await pg.locator('#clsRow').evaluate(e => e.classList.contains('hide'))));
 

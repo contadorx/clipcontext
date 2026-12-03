@@ -130,8 +130,9 @@ else {
              prox: px.classList.contains('hide') ? '' : px.textContent,
              fonteProx: parseFloat(getComputedStyle(px).fontSize),
              fonte: parseFloat(cs.fontSize), fonteCorpo: parseFloat(corpo),
-             topo: Math.round(cx.getBoundingClientRect().top),
-             topoRelogio: Math.round(document.querySelector('.top').getBoundingClientRect().top),
+             /* B128: a caixa do passo tem duas linhas fixas; compara-se o MEIO dela com o do relógio */
+             topo: Math.round(cx.getBoundingClientRect().top + cx.getBoundingClientRect().height / 2),
+             topoRelogio: Math.round(document.querySelector('.top').getBoundingClientRect().top + document.querySelector('.top').getBoundingClientRect().height / 2),
              /* A FRASE INTEIRA mora no `title` desde que a janela é fita: na
                 tela vai o rótulo curto ("1/3"), que é o acordo dos botões. */
              titulo: cx.title || '' };
