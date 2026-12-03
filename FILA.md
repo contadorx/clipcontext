@@ -167,6 +167,11 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria final do Build 111 *(03/12)*
+
+166 ok, 3 pulados (falta a gravação longa), nenhum vermelho. Pacote: app
+2026.12.03-26.
+
 ### Build 111 — organizar os quadros junto do conferir *(03/12)*
 
 O pedido: "coloque organizar os quadros junto com as opções de conferir os
