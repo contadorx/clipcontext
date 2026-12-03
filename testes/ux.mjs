@@ -30,12 +30,19 @@ ok('e continua ligado por padrão', await pg.locator('#recMic').isChecked());
    O que se afirma agora é a propriedade: cada opção começa na mesma coluna e
    em alturas diferentes — uma por linha, que é o que estava escrito. */
 {
-  const caixas = await pg.locator('#recOpts label.opt, #opcoesVias label.opt').evaluateAll(
+  /* B115: a escolha da transcrição (#opcoesVias) virou uma fileira de botões,
+     com a nota só da marcada — ela é medida abaixo, à parte. As opções da
+     gravação continuam uma por linha. */
+  const caixas = await pg.locator('#recOpts label.opt').evaluateAll(
     els => els.map(e => { const r = e.getBoundingClientRect();
                           return { x: Math.round(r.left), y: Math.round(r.top) }; }));
   ok('há opções para medir', caixas.length >= 2, String(caixas.length));
   const mesmasLinhas = caixas.some((c, i) => caixas.some((d, j) => j !== i && d.y === c.y));
   ok('as opções são uma por linha', !mesmasLinhas, JSON.stringify(caixas));
+  const notas = await pg.evaluate(() => ['recTrNote', 'prontaNote', 'semTrNote'].map((id) => {
+    const e = document.getElementById(id); return !!(e && e.offsetParent !== null && e.textContent.trim());
+  }));
+  ok('da transcrição, só a nota da opção marcada aparece', notas.filter(Boolean).length <= 1, JSON.stringify(notas));
 }
 ok('as duas frases longas viraram ajuda', await pg.locator('#recAjudaCx').isHidden());
 /* O que fica ao lado da caixa é a RECOMENDAÇÃO, e não os megabytes.

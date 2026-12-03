@@ -39,13 +39,18 @@ ok('e a gaveta dos ajustes tem mesmo altura zero', (await alturaGaveta()) < 2,
    (await alturaGaveta()).toFixed(1) + 'px');
 ok('passo 3 (revisão) fechado', await fechado('prevCard'));
 ok('passo 4 (prompt) fechado', await fechado('promptCard'));
-ok('o passo 3 EXISTE na tela (a numeração não pula)',
-   await pg.locator('#prevCard').isVisible());
-ok('e explica quando vai servir',
+/* B115 (mock do app aprovado em 03/12): sem material, os cartões das etapas
+   2 e 3 NÃO aparecem como caixas cinza vazias — o assistente no alto já diz o
+   que vem, com os três números. A numeração continua lá, no assistente; e o
+   cartão volta assim que há vídeo, gravação ou tela. */
+ok('sem material, o cartão do passo 2 não aparece vazio', !(await pg.locator('#prevCard').isVisible()));
+ok('mas o assistente mostra as três etapas, em ordem',
+   JSON.stringify(await pg.locator('#etapas .etapaN').allTextContents()) === JSON.stringify(['1','2','3']));
+ok('e o texto que explica quando ele vai servir continua no cartão',
    /depois que você grava ou traz um vídeo/.test(await pg.locator('#hintPrev').textContent()),
    await pg.locator('#hintPrev').textContent());
 {
-  const nums = await pg.locator('.card .step').allTextContents();
+  const nums = await pg.locator('.card .step').evaluateAll((es) => es.map((e) => e.textContent));
   /* TRÊS, e não quatro. O quarto era o prompt para IA — a numeração dizia que
      entregar o vídeo a uma máquina é um quarto da tarefa, e para a maioria não
      é tarefa nenhuma: quem vinha gravar uma tela terminava o trabalho olhando

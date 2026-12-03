@@ -83,13 +83,15 @@ try {
   await pg.goto('http://localhost:8702/app.html?lang=pt'); await pg.waitForTimeout(600);
   const ent = await pg.evaluate(() => {
     const r = (id) => document.getElementById(id).getBoundingClientRect();
-    return { arqAbaixo: r('viaArq').top >= r('viaRec').bottom - 1,
-             largura: Math.round(r('viaRec').width), cartao: Math.round(document.getElementById('cardVideo').getBoundingClientRect().width),
+    /* B115 (mock do app): em tela larga, gravar e usar um arquivo ficam LADO A
+       LADO, e gravar é o maior dos dois e vem primeiro. */
+    return { arqAbaixo: r('viaArq').left >= r('viaRec').right - 1 && Math.abs(r('viaArq').top - r('viaRec').top) < 4,
+             largura: Math.round(r('viaRec').width), cartao: Math.round(r('viaArq').width),
              roteiroNoGravar: document.getElementById('viaRec').contains(document.getElementById('roteiroBloco')),
              gravarNaTela: r('rec').bottom <= innerHeight || document.getElementById('rec').classList.contains('hide') };
   });
-  ok('gravar ocupa a largura do cartão', ent.largura > ent.cartao * 0.85, `${ent.largura} de ${ent.cartao}`);
-  ok('e usar um arquivo vem abaixo, compacto', ent.arqAbaixo);
+  ok('gravar é o maior dos dois caminhos', ent.largura > ent.cartao, `${ent.largura} × ${ent.cartao}`);
+  ok('e usar um arquivo fica ao lado, à direita', ent.arqAbaixo);
   ok('o roteiro mora no cartão de gravar', ent.roteiroNoGravar);
   ok('o botão Gravar aparece sem rolar, em 1366×768', ent.gravarNaTela);
   await pg.setInputFiles('#file', AMOSTRA); await pg.waitForTimeout(2500);

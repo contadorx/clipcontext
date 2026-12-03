@@ -167,6 +167,33 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 115 — a entrada numa tela *(03/12)*
+
+Do `mock-app-fiori.html`, aprovado em 03/12:
+- **Tipo de documento:** vira uma fileira de botões (`#tipoChips`, com papel
+  de grupo de rádio e setas do teclado). O `select` continua por baixo, fora de
+  vista e do teclado, guardando o valor; os dois dizem sempre a mesma coisa,
+  nos dois sentidos.
+- **Gravar e usar um arquivo:** ficam **lado a lado** em tela larga, com
+  gravar maior e à esquerda; no telefone, um abaixo do outro.
+- **Transcrição:** vira uma fileira de opções, com a nota só da marcada. Os
+  rádios continuam os mesmos, e as 35 réguas que os marcam não mudaram.
+- **Sem material:** os cartões de Conferir, Baixar e Prompt **não aparecem
+  vazios**; o assistente no alto já mostra as três etapas. "A fala e as telas"
+  continua, porque o modelo de voz escolhido ali vale para a gravação.
+- **Com telas na mesa** (e sem gravação correndo), a etapa 1 **recolhe num
+  resumo**: tipo, arquivo, duração, telas e fala. Somem o arquivo, o vídeo, as
+  opções de transcrição e o abrir projeto. O tipo, "Continuar a gravação" e o
+  roteiro ficam à mão. "Mostrar a entrada" abre tudo, e fica aberto até a
+  pessoa recolher.
+
+Réguas: `b115.mjs` (nova, porta 8715). Três réguas antigas cobravam o desenho
+anterior e foram atualizadas para o aprovado:
+- `dobra.mjs`: sem material, o passo 2 não aparece vazio, e a numeração fica no
+  assistente;
+- `b86.mjs` [6]: lado a lado;
+- `ux.mjs`: a transcrição numa fileira, com a nota só da marcada.
+
 ### Bateria final dos Builds 112–114 *(03/12)*
 
 168 ok, 3 pulados (falta a gravação longa), nenhum vermelho. Pacotes: tema
