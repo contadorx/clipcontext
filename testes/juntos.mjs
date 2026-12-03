@@ -23,6 +23,7 @@ const erros = [];
 pg.on('pageerror', e => erros.push(e.message));
 await pg.route('**/jspdf**', r => r.fulfill({status:200,headers:{'content-type':'text/javascript'},body:jspdf}));
 await pg.goto('http://localhost:8917/app.html?lang=pt');
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 // o cenário de uso passou a ser obrigatório: sem ele o Gravar e o envio de vídeo cobram a escolha
 await pg.selectOption('#modelo', 'ia').catch(() => {});
 await pg.waitForTimeout(400);
@@ -179,6 +180,7 @@ await pg.waitForTimeout(500);
     const ctx2 = await br.newContext();
     const p2 = await ctx2.newPage();
     await p2.goto('http://localhost:8917/app.html?lang=pt');
+    await p2.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
     await p2.selectOption('#modelo', 'evidencia').catch(() => {});
     await p2.locator('#semTr').check();
     await p2.setInputFiles('#file', '/tmp/amostra.webm');

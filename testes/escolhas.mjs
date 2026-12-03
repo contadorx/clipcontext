@@ -64,6 +64,7 @@ await ctx.route('**/*', (rota) => {
 const pg = await ctx.newPage();
 const erros = []; pg.on('pageerror', (e) => erros.push(e.message));
 await pg.goto(`${BASE}/app.html?lang=pt`);
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 await pg.waitForTimeout(900);
 /* O cartão de gravar nasce escondido até a pessoa escolher o caminho; abrir
    pela classe é o que os outros testes fazem, e não muda comportamento nenhum. */
@@ -337,6 +338,7 @@ console.log('\n[7] e a escolha é lembrada — a próxima visita não paga o mod
 
   const antes = modelo.length;
   await pg.reload();
+  await pg.evaluate(() => document.getElementById('cardVideo').classList.add('verTr'));  // B122: o "Trocar" abre a escolha
   /* O adiantamento acontece 1200 ms depois de abrir; 3 s dá folga de sobra sem
      transformar a régua numa espera. */
   await pg.waitForTimeout(3000);
@@ -378,6 +380,7 @@ console.log('\n[8] e o modelo só desce depois que alguém mexe na página');
   });
   const p2 = await limpo.newPage();
   await p2.goto(`${BASE}/app.html?lang=pt`);
+  await p2.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
   /* Quatro segundos: o adiantamento espera 1200 ms DEPOIS do gesto, e sem
      gesto nenhum não há relógio correndo. */
   await p2.waitForTimeout(4000);

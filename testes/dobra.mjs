@@ -16,6 +16,7 @@ const pg=await br.newPage({viewport:{width:1000,height:900}});
 const erros=[]; pg.on('pageerror',e=>erros.push(e.message));
 await pg.route('**/rpc/*stamp_*', r=>r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},body:'null'}));
 await pg.goto('http://localhost:8878/app.html?lang=pt'); await pg.waitForTimeout(500);
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 // o cenário de uso passou a ser obrigatório: sem ele o botão Gravar cobra a escolha
 await pg.selectOption('#modelo', 'ia').catch(() => {});
 

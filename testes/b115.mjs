@@ -25,6 +25,7 @@ try {
   const pg = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
   const erros = []; pg.on('pageerror', (e) => erros.push(e.message));
   await pg.goto('http://localhost:8715/app.html?lang=pt'); await pg.waitForTimeout(800);
+  await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 
   console.log('[1] o tipo como fileira de botões');
   const chips = await pg.locator('#tipoChips button').allTextContents();
@@ -83,6 +84,7 @@ try {
   console.log('\n[5] no telefone');
   const tel = await (await br.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await tel.goto('http://localhost:8715/app.html?lang=pt'); await tel.waitForTimeout(600);
+  await tel.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
   ok('nada rola para o lado', (await tel.evaluate(() => document.documentElement.scrollWidth)) <= 390);
 } finally { await br.close(); srv.close(); }
 console.log(falhas ? `\n${falhas} falha(s)` : '\nA entrada numa tela (Build 115): tudo passou.');

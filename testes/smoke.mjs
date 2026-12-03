@@ -41,6 +41,7 @@ console.log('\n[1] sem configuracao');
 atual=desligado;
 let {pg,erros,google,ctx}=await pagina();
 await pg.goto('http://localhost:8811/app.html?lang=pt'); await pg.waitForTimeout(700);
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 // o cenário de uso passou a ser obrigatório: sem ele o botão Gravar cobra a escolha
 await pg.selectOption('#modelo', 'ia').catch(() => {});
 ok('sem as três constantes, a linha do Drive não existe',
@@ -55,6 +56,7 @@ console.log('\n[2] configurado');
 atual=cfg;
 ({pg,erros,google,ctx}=await pagina());
 await pg.goto('http://localhost:8811/app.html?lang=pt'); await pg.waitForTimeout(700);
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 // o cenário de uso passou a ser obrigatório: sem ele o botão Gravar cobra a escolha
 await pg.selectOption('#modelo', 'ia').catch(() => {});
 ok('linha do Drive visivel', await pg.locator('#driveRow').isVisible());

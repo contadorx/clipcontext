@@ -11,6 +11,7 @@ const ctx = await br.newContext({ acceptDownloads:true, viewport:{width:1280,hei
 const pg = await ctx.newPage(); const erros=[]; pg.on('pageerror',e=>erros.push(e.message));
 await pg.route('**/jspdf**', r=>r.fulfill({status:200,headers:{'content-type':'text/javascript'},body:jspdf}));
 await pg.goto('http://localhost:8941/app.html?lang=pt');
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 await pg.waitForTimeout(500);
 
 console.log('[1] o cartão de gravar enxugou');

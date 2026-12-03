@@ -167,6 +167,30 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Build 122 — a entrada como na mock *(03/12)*
+
+Relato: "novamente o app não está organizado como a mock". Desta vez a mock
+manda, inclusive onde eu tinha mantido decisões antigas.
+
+- O assistente (Entrada › Conferir › Baixar) é uma faixa branca no alto da
+  página, de ponta a ponta, com a próxima ação à direita.
+- O conteúdo tem a largura da mock (1240 px), alinhado com o topo.
+- O tipo de documento é uma fileira só, sem rótulo.
+- **Gravar a tela agora:** o botão e duas linhas com a ação à direita —
+  "Vai transcrever… Trocar" e "Já tem o roteiro?… Colar os passos".
+- **Usar um arquivo:** o arraste (com ícone) e a linha "Sem vídeo à mão? Use o
+  de exemplo… Usar".
+- **Também:** Abrir do Google Drive · Abrir projeto Walkstamp · Usar
+  transcrição do Meet, Zoom ou Teams · Ajustes da gravação. Cada link aciona o
+  controle de verdade. A escolha da transcrição só aparece pelo "Trocar" ou pelo
+  link do Meet; os ajustes (gravação, idioma e modelo da fala) só pelo link.
+- Sem material, o cartão "A fala e as telas" e o "Recomeçar" não aparecem (a
+  página já nasce nesse estado, sem piscar).
+
+Réguas: `b122.mjs` (nova, porta 8722). `dobra`, `entrada`, `escolhas`,
+`juntos`, `tapado`, `travado`, `ux`, `smoke` e `b115` abrem a escolha da
+transcrição e os ajustes antes de mexer neles, como a pessoa faria pelo link.
+
 ### Bateria final dos Builds 118–121 *(03/12)*
 
 175 ok, 3 pulados (falta a gravação longa e o `PLANO-TIME.md`), nenhum vermelho.

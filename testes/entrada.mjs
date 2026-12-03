@@ -48,6 +48,7 @@ const ctx = await br.newContext({ viewport: { width: 1250, height: 980 } });
 const pg = await ctx.newPage();
 const erros = []; pg.on('pageerror', e => erros.push(e.message));
 await pg.goto('http://localhost:8951/app.html?lang=pt');
+await pg.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
 await pg.waitForTimeout(600);
 
 console.log('[1] a grade tem dois caminhos, e o Drive não é o terceiro');
@@ -248,6 +249,7 @@ console.log('\n[9] os cinco idiomas, sem chave crua na tela');
   for (const L of ['pt', 'en', 'es', 'de', 'fr']) {
     const p2 = await ctx.newPage();
     await p2.goto('http://localhost:8951/app.html?lang=' + L);
+    await p2.evaluate(() => { const c = document.getElementById('cardVideo'); if (c) c.classList.add('verTr', 'verAjustes'); document.body.classList.add('verDrive'); }).catch(() => {});  // B122: o que a linha "Também:" e o "Trocar" abrem
     await p2.waitForTimeout(500);
     const v = await p2.evaluate(() => {
       const dr = document.getElementById('viaDrive');
