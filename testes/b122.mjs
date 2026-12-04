@@ -40,10 +40,11 @@ try {
   ok('os seis numa fileira só', tops.length === 6 && new Set(tops).size === 1, JSON.stringify(tops));
 
   console.log('\n[3] os dois caminhos');
-  const ordem = await pg.evaluate(() => ['rec', 'trEstadoFicha', 'roteiroBloco'].map((id) => { const e = document.getElementById(id); return e && e.offsetParent ? Math.round(e.getBoundingClientRect().top) : -1; }));
-  ok('gravar: botão, transcrição, roteiro', ordem.every((y) => y >= 0) && ordem[0] < ordem[1] && ordem[1] < ordem[2], JSON.stringify(ordem));
+  const ordem = await pg.evaluate(() => ['rec', 'roteiroBloco', 'semTrCx'].map((id) => { const e = document.getElementById(id); return e && e.offsetParent ? Math.round(e.getBoundingClientRect().top) : -1; }));
+  ok('gravar: botão, roteiro, "sem transcrição" (B137)', ordem.every((y) => y >= 0) && ordem[0] < ordem[1] && ordem[1] < ordem[2], JSON.stringify(ordem));
   const linha = async (cx, bt) => { const a = await box(cx), b = await box(bt); return a && b && b.y >= a.y && b.b <= a.b && (b.b - b.y) < 28 && (a.b - a.y) < 70; };
-  ok('"Trocar" na linha da transcrição', await linha('#trEstadoFicha', '#trTrocar'));
+  /* B137: a linha "Vai transcrever… Trocar" deu lugar à caixa "Sem transcrição". */
+  ok('a linha da transcrição dá lugar à caixa', await pg.locator('#trEstadoFicha').isHidden() && await pg.locator('#semTrCx').isVisible());
   ok('"Colar os passos" na linha do roteiro', await linha('#roteiroBloco', '#roteiroAbrir'));
   ok('o exemplo é uma linha com "Usar"', await linha('#linhaDemo', '#demo'));
   const rec = await box('#viaRec'), arq = await box('#viaArq');
@@ -81,3 +82,4 @@ try {
   ok('sem erro de JS', erros.length === 0, erros[0]);
 } finally { await br.close(); srv.close(); }
 console.log(falhas ? `\n${falhas} falha(s)` : '\nA entrada como na mock (Build 122): tudo passou.');
+process.exit(falhas ? 1 : 0);

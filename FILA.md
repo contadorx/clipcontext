@@ -182,6 +182,12 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 138 — a primeira gravação guiada *(04/12)*
+- Só na primeira vez, três dicas curtas no momento de cada uma: **1 de 3** na entrada, acima dos cartões ("Clique em Gravar a tela, escolha a janela do sistema e faça o percurso falando o que faz"); **2** na janelinha (a dica do Build 121); **3 de 3** no conferir, logo abaixo da barra ("Passe os olhos nas telas, tire o que não serve e clique em Gerar PDF").
+- Somem no "Entendi" ou no gesto que pedem (gravar/abrir um vídeo; baixar) e não voltam.
+- A linha "Vai transcrever enquanto grava · Trocar" saiu do cartão de gravar: a caixa "Sem transcrição" diz o mesmo; a transcrição do Meet continua no "Mais opções".
+- Régua nova `b138.mjs` (191). b122 atualizada (e passou a devolver código de saída).
+
 ### Build 137 — o caminho principal à vista *(04/12)*
 Pedido: deixar à vista só gravar → marcar → conferir → baixar PDF (e Word), com "sem transcrição" e "só as marcadas" como opções fortes; o resto escondido; o tipo começando genérico.
 - **Tipo:** nasce "Genérico (só as telas)" já escolhido, numa linha ("Tipo do documento: … · Trocar o tipo"); os outros tipos abrem no Trocar. Também dá para trocar no fim, no painel Baixar. O genérico numera "Passo".
