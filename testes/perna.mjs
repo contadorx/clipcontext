@@ -151,7 +151,7 @@ console.log('\n[5] o atalho da régua abre painéis, e mais nada');
   /* E não mexe em mais nada: cenário por escolher, sem telas, resumo escondido
      — exatamente o que uma página recém-aberta mostra. */
   ok('e não toca em estado nenhum',
-     comEle.cenario === '' && comEle.telas === 0 && comEle.resumo === true,
+     comEle.cenario === 'outro' /* B137: nasce genérico */ && comEle.telas === 0 && comEle.resumo === true,
      JSON.stringify(comEle));
   await br2.close();
 }

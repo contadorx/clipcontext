@@ -91,7 +91,8 @@ console.log('[1] o cartão de gravar não decide mais pela janelinha');
      importante volta a crescer aqui dentro — foi assim que 442px de escolha
      nasceram ao lado de um botão de 45. 620px dá folga para o cartão respirar
      e reprova antes de ele virar formulário de novo. */
-  ok('e o cartão cabe em 620px', cartao.altura <= 620, `${cartao.altura}px`);
+  /* B137: +1 linha, a caixa "Sem transcrição — só as telas" à vista. */
+  ok('e o cartão cabe em 680px', cartao.altura <= 680, `${cartao.altura}px`);
 }
 
 console.log('\n[2] os ajustes ficam recolhidos, e a gaveta diz o que tem dentro');

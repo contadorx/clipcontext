@@ -23,7 +23,7 @@ try {
   const pg = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
   const erros = []; pg.on('pageerror', (e) => erros.push(e.message));
   await pg.goto('http://localhost:8727/app.html?lang=pt'); await pg.waitForTimeout(500);
-  await pg.locator('#tipoChips button[data-v=evidencia]').click();
+  await pg.locator('#tipoTrocar').click(); await pg.locator('#tipoChips button[data-v=evidencia]').click();
   await pg.setInputFiles('#file', AMOSTRA); await pg.waitForTimeout(2500);
   await pg.evaluate(() => document.body.classList.add('verFala'));
   await pg.selectOption('#mode', 'count'); await pg.fill('#count', '4');

@@ -26,7 +26,7 @@ try {
   const pg = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
   const erros = []; pg.on('pageerror', (e) => erros.push(e.message));
   await pg.goto('http://localhost:8722/app.html?lang=pt'); await pg.waitForTimeout(600);
-  await pg.locator('#tipoChips button[data-v=evidencia]').click(); await pg.waitForTimeout(200);
+  await pg.locator('#tipoTrocar').click(); await pg.locator('#tipoChips button[data-v=evidencia]').click(); await pg.waitForTimeout(200);
   const box = (sel) => pg.evaluate((s) => { const e = document.querySelector(s); if (!e || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, b: r.bottom, w: r.width }; }, sel);
 
   console.log('[1] o assistente no alto');
@@ -50,6 +50,9 @@ try {
   ok('gravar à esquerda, arquivo à direita', rec && arq && rec.x < arq.x && Math.abs(rec.y - arq.y) < 4);
 
   console.log('\n[4] a linha "Também:" e o que ela abre');
+  /* B137: a linha "Também:" mora no "Mais opções", fechado. */
+  ok('o "Também:" nasce dentro do "Mais opções", fechado', await pg.locator('#maisMeet').isHidden() && await pg.locator('#maisEntradaCx > summary').isVisible());
+  await pg.locator('#maisEntradaCx > summary').click(); await pg.waitForTimeout(200);
   const vis = await pg.evaluate(() => ['maisDrive', 'maisProjeto', 'maisMeet', 'maisAjustes'].map((id) => !!document.getElementById(id).offsetParent));
   ok('projeto, transcrição de reunião e ajustes à vista', vis[1] && vis[2] && vis[3], JSON.stringify(vis));
   ok('a escolha da transcrição fechada', await pg.locator('#opcoesVias').isHidden());

@@ -27,7 +27,7 @@ try {
   const pg = await (await br.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
   const erros = []; pg.on('pageerror', (e) => erros.push(e.message));
   await pg.goto('http://localhost:8723/app.html?lang=pt'); await pg.waitForTimeout(500);
-  await pg.locator('#tipoChips button[data-v=evidencia]').click();
+  await pg.locator('#tipoTrocar').click(); await pg.locator('#tipoChips button[data-v=evidencia]').click();
   await pg.setInputFiles('#file', AMOSTRA); await pg.waitForTimeout(2500);
   await pg.evaluate(() => document.body.classList.add('verFala'));   // o "Só extrair" mora no cartão da fala
   await pg.selectOption('#mode', 'count'); await pg.fill('#count', '6');
@@ -50,9 +50,9 @@ try {
   console.log('\n[2] o cabeçalho e a barra');
   ok('o título é "Conferir as telas"', (await pg.locator('#h2Conferir').innerText()).trim() === 'Conferir as telas');
   ok('sem o resumo "Conferir os quadros" repetido', await pg.locator('#sb1 > summary').isHidden());
-  const tops = await pg.evaluate(() => ['faxina', 'revisar', 'mute', 'agruparApp', 'orgBtn'].map((id) => {
+  const tops = await pg.evaluate(() => ['faxina', 'revisar', 'orgBtn'].map((id) => {
     const e = document.getElementById(id); return e && e.offsetParent && e.closest('#barraConf') ? Math.round(e.getBoundingClientRect().top) : null; }));
-  ok('limpar, conferir, descartar sem fala, juntar e Organizar numa fileira só', tops.every((y) => y !== null) && Math.max(...tops) - Math.min(...tops) <= 4, JSON.stringify(tops));
+  ok('limpar, conferir e Mais numa fileira só (B137: o resto foi para o Mais)', tops.every((y) => y !== null) && Math.max(...tops) - Math.min(...tops) <= 4, JSON.stringify(tops));
   ok('a limpeza diz quantas telas', /\(\d+\)/.test(await pg.locator('#faxina').textContent()));
 
   console.log('\n[3] o Organizar');

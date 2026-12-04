@@ -51,6 +51,10 @@ function abrirPaineis(){
     /* B122: na entrada, a escolha da transcrição, os ajustes da gravação e o
        Drive abrem pelos links ("Trocar", "Também:"). Mesmo argumento. */
     document.body.classList.add('verDrive');
+    /* B137: o tipo, o prompt para IA e o "Mais opções" da entrada abrem por
+       clique. Mesmo argumento. */
+    document.body.classList.add('verTipos', 'verPrompt');
+    document.querySelectorAll('details.maisCx').forEach((d) => { d.open = true; });
     const cv = document.getElementById('cardVideo'); if (cv) cv.classList.add('verTr', 'verAjustes');
     const cx = document.getElementById('saidasTodas');
     const bt = document.getElementById('recTodos');

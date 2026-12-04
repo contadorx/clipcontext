@@ -182,6 +182,14 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 137 — o caminho principal à vista *(04/12)*
+Pedido: deixar à vista só gravar → marcar → conferir → baixar PDF (e Word), com "sem transcrição" e "só as marcadas" como opções fortes; o resto escondido; o tipo começando genérico.
+- **Tipo:** nasce "Genérico (só as telas)" já escolhido, numa linha ("Tipo do documento: … · Trocar o tipo"); os outros tipos abrem no Trocar. Também dá para trocar no fim, no painel Baixar. O genérico numera "Passo".
+- **Entrada:** "Sem transcrição — só as telas" e "Só as telas que eu marcar" à vista no cartão de gravar. Drive, projeto, transcrição do Meet e ajustes foram para "Mais opções" (fechado).
+- **Conferir:** a barra ficou com Aplicar limpeza, Conferir os passos e "Mais ▾" (o antigo Organizar), que agora guarda também Descartar sem fala e Juntar mesmo app.
+- **Baixar:** Gerar PDF com o Peso ao lado e Word logo abaixo. O prompt para IA aparece só no tipo IA ou pelo botão "Prompt para IA" nos outros formatos.
+- Régua nova `b137.mjs` (190). Atualizadas: b115, b122, b123, b127, escolhas, perna, `_navegador.mjs`.
+
 ### Build 136 — caixa ampliada opaca *(04/12)*
 - A caixa do texto ampliado (Build 135) era 96% opaca e ficava abaixo de partes da figura: o desenho da tela aparecia por trás do texto. Agora é opaca e fica por cima de tudo.
 - Ampliada, a caixa de cima mostra "Título do passo" no lugar do exemplo longo.

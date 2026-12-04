@@ -29,7 +29,7 @@ try {
 
   console.log('[1] o tipo como fileira de botões');
   const chips = await pg.locator('#tipoChips button').allTextContents();
-  ok('um botão por tipo', chips.length === 6 && chips[0] === 'Evidência de teste', JSON.stringify(chips));
+  ok('um botão por tipo', chips.length === 6 && chips[1] === 'Evidência de teste' /* B137: o genérico vem primeiro */, JSON.stringify(chips));
   ok('o select sai de vista e do teclado', await pg.evaluate(() => { const s = document.getElementById('modelo');
     return s.tabIndex === -1 && s.getAttribute('aria-hidden') === 'true' && getComputedStyle(s).opacity === '0'; }));
   await pg.locator('#tipoChips button', { hasText: 'Passo a passo' }).click(); await pg.waitForTimeout(150);
