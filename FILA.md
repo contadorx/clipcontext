@@ -182,6 +182,12 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 143 — a ajuda do seletor de tela *(04/12)*
+Pedido: "a primeira utilização é difícil". O ponto em que ela trava é a janela do Chrome "Escolha o que compartilhar".
+- Enquanto essa janela está aberta, a página mostra embaixo (fora do meio, onde o Chrome a abre) um desenho dela com **1 Tela inteira** e **2 Compartilhar** marcados, e três linhas do que fazer. Não é um passo a mais: o Gravar continua abrindo o seletor no primeiro clique.
+- Aparece até a primeira gravação dar certo; cancelar a faz voltar. A mensagem de cancelado agora diz como tentar de novo.
+- Régua nova `b143.mjs` (195), com um seletor falso que fica aberto até a régua responder.
+
 ### Build 142 — telas por página, à vista *(04/12)*
 Relato: "o PDF default é figuras pequenas? queria que isso ficasse visível — figura única, duas ou várias — com um select antes de baixar".
 - Era: o leiaute "Automático" virava a grade de 6 por página quando não havia fala — justamente o genérico "só as telas". A escolha morava fechada em "Opções do PDF".

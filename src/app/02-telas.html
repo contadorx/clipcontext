@@ -2296,6 +2296,22 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        Ela aparece SÓ quando a barra de verdade está fora da vista. Duas barras
        dizendo a mesma coisa na mesma tela seriam ruído; uma barra que some
        quando você desce é o defeito. -->
+  <!-- B143: A AJUDA DO SELETOR, ENQUANTO ELE ESTÁ ABERTO. A janela do Chrome
+       ("Escolha o que compartilhar") cobre o meio da página; esta faixa fica
+       embaixo, ao lado dela, e mostra o que escolher e onde clicar. Aparece
+       até a primeira gravação dar certo, e volta se a pessoa cancelar. -->
+  <div class="antesSeletor hide" id="antesSeletor" role="status" aria-live="polite">
+    <div class="asMock" aria-hidden="true">
+      <p class="asMockTit" data-i18n="asMockTit"></p>
+      <p class="asAbas"><span data-i18n="asAbaGuia"></span><span data-i18n="asAbaJanela"></span><span class="asEsta"><i>1</i><span data-i18n="asAbaTela"></span></span></p>
+      <p class="asMockMiolo"></p>
+      <p class="asBotoes"><span data-i18n="asCancelar"></span><span class="asEsta asCompart"><i>2</i><span data-i18n="asCompartilhar"></span></span></p>
+    </div>
+    <div class="asTx">
+      <p class="asTit" data-i18n="asTit"></p>
+      <ol><li data-i18n="as1"></li><li data-i18n="as2"></li><li data-i18n="as3"></li></ol>
+    </div>
+  </div>
   <div class="faixa hide" id="faixa" role="status" aria-live="polite">
     <span class="faixaTxt" id="faixaTxt"></span>
     <!-- B140: enquanto a fala transcreve, as telas já podem ser conferidas. -->

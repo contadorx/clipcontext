@@ -3805,6 +3805,12 @@
     // ---- 3. a tela, agora sem espera nenhuma antes ----
     controle('tela');
     $('recMsg').textContent = t('recAskTela');
+    /* B143: até a primeira gravação dar certo, a ajuda do seletor aparece
+       embaixo, enquanto a janela do Chrome está aberta. */
+    const SELETOR_OK = '__MARCA__.seletorOk';
+    let ajudaSel = false;
+    try { ajudaSel = localStorage.getItem(SELETOR_OK) !== '1'; } catch (e) {}
+    if (ajudaSel && $('antesSeletor')) $('antesSeletor').classList.remove('hide');
     try {
       /* As três chaves depois de `audio` vieram do SalaVox, e cada uma resolve
          um erro que a pessoa comete no seletor do navegador:
@@ -3855,8 +3861,12 @@
         surfaceSwitching: 'include'
       });
     } catch (e) {
+      if ($('antesSeletor')) $('antesSeletor').classList.add('hide');
+      try { localStorage.removeItem(SELETOR_OK); } catch (x) {}
       return desistir(t('recDeny'), 'err');
     }
+    if ($('antesSeletor')) $('antesSeletor').classList.add('hide');
+    try { localStorage.setItem(SELETOR_OK, '1'); } catch (e) {}
 
     const temSom = telaStream.getAudioTracks().length > 0;
     const temMic = !!micStream;
