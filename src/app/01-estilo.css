@@ -1608,7 +1608,9 @@
   #recCx > .row:has(#recPrim){flex-wrap:wrap !important}
   #recCx #recPrim{order:1}
   #recCx .pesoRec{order:2}
-  #recCx #recSeg{order:3;flex:1 1 100%;min-height:40px}
+  #recCx .layoutRec{order:3;flex:1 1 100%}
+  #recCx .layoutRec select{max-width:none !important;flex:1}
+  #recCx #recSeg{order:4;flex:1 1 100%;min-height:40px}
   /* ===== B138 — a primeira gravação guiada ===== */
   .guia{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;padding:10px 14px;
         background:var(--soft);border:1px solid var(--accent);border-radius:10px;font-size:14px;color:var(--ink)}

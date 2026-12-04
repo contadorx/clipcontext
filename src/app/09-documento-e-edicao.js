@@ -25,7 +25,7 @@
 
        O prefixo do arquivo é 'documento' e não 'analise': quem escolheu Outro
        não fez uma análise. */
-    outro:     { layout:'auto', ev:false, goal:'resumo',    prefixo:'documento',     dica:'mOutroH' }
+    outro:     { layout:'full',   /* B142: duas por página, e não a grade miúda */ ev:false, goal:'resumo',    prefixo:'documento',     dica:'mOutroH' }
   };
   const modeloAtual = () => MODELOS[$('modelo').value] || MODELOS.ia;
 

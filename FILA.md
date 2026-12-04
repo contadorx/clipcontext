@@ -182,6 +182,13 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 142 — telas por página, à vista *(04/12)*
+Relato: "o PDF default é figuras pequenas? queria que isso ficasse visível — figura única, duas ou várias — com um select antes de baixar".
+- Era: o leiaute "Automático" virava a grade de 6 por página quando não havia fala — justamente o genérico "só as telas". A escolha morava fechada em "Opções do PDF".
+- Agora o Baixar tem **Telas: 1 por página — grande · 2 por página · 6 por página — miniaturas**, logo abaixo do Gerar PDF (o mesmo `#layout` das opções, espelhado). O genérico e o automático começam em **2 por página**; a Ata continua na grade, e o seletor mostra.
+- b127 cobrava "Word" nos outros formatos e não devolvia código de saída (por isso a bateria não viu): corrigida.
+- Régua nova `b142.mjs` (194).
+
 ### Bateria completa depois dos Builds 136–141 *(04/12)*
 - 182 ok · 3 pulados (precisam do vídeo de uma hora) · 8 falharam — todos cobrando o desenho anterior ao Build 137 ("nenhum tipo vem escolhido", Word nos outros formatos, ajustes à vista). Atualizados: modelos, cenarios, paridade, cenario1, lente2, saidarec, b86, b130.
 - Um deles era defeito de verdade: com o genérico já escolhido de saída, o tipo lembrado da visita anterior não voltava. Agora o lembrado ganha do genérico.

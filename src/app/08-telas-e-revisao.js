@@ -1403,6 +1403,18 @@
       if (mb.value !== sel.value) mb.value = sel.value;
     }
   }
+  /* B142: o seletor de telas por página, à vista, espelha o #layout. */
+  function pintarLayoutRec(){
+    const s = $('layoutSel'), l = $('layout'); if (!s || !l) return;
+    if (l.value === 'auto') { l.value = 'full'; l.dispatchEvent(new Event('change', { bubbles: true })); }
+    const v = l.value;
+    if (s.value !== v && document.activeElement !== s) s.value = v;
+  }
+  if ($('layoutSel')) $('layoutSel').onchange = () => {
+    const l = $('layout'); if (!l) return;
+    l.value = $('layoutSel').value; l.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  if ($('layout')) $('layout').addEventListener('change', pintarLayoutRec);
   if ($('modeloBaixar')) $('modeloBaixar').onchange = () => {
     const sel = $('modelo'); if (!sel || sel.value === $('modeloBaixar').value) return;
     sel.value = $('modeloBaixar').value; sel.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1439,7 +1451,7 @@
   for (const id of ['recPrim', 'recSeg', 'go', 'docx']) if ($(id)) $(id).addEventListener('click', () => guiaDar(3));
   function pintarEntrada(){
     try { pintarChipsModelo(); } catch (e) {}
-    try { pintarTipo(); pintarSemTr(); } catch (e) {}
+    try { pintarTipo(); pintarSemTr(); pintarLayoutRec(); } catch (e) {}
     const temMaterial = frames.length > 0 || !!currentFile || liveOn;
     document.body.classList.toggle('semMaterial', !temMaterial);
     document.body.classList.toggle('comTelas', frames.length > 0);

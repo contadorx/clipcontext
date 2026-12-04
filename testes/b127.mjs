@@ -41,7 +41,7 @@ try {
   console.log('\n[2] os dois blocos, fechados, dizem o que têm');
   const t = await pg.evaluate(() => ['opPdf', 'opOutros'].map((id) => { const d = document.getElementById(id); return { aberto: d.open, tit: d.querySelector('summary').textContent.replace(/\s+/g, ' ').trim(), vis: !!d.offsetParent }; }));
   ok('"Opções do PDF" fechado, com o resumo', t[0].vis && !t[0].aberto && /Opções do PDF/.test(t[0].tit) && /índice no início/.test(t[0].tit) && /transcrição no fim/.test(t[0].tit), t[0].tit);
-  ok('"Outros formatos" fechado, com a lista', t[1].vis && !t[1].aberto && /Outros formatos/.test(t[1].tit) && /Word/.test(t[1].tit) && /SCORM/.test(t[1].tit), t[1].tit);
+  ok('"Outros formatos" fechado, com a lista', t[1].vis && !t[1].aberto && /Outros formatos/.test(t[1].tit) && /PowerPoint/.test(t[1].tit) && /Jira/.test(t[1].tit) /* B137: o Word foi para o lado do PDF */, t[1].tit);
 
   console.log('\n[3] abertos');
   await pg.locator('#opPdf > summary').click(); await pg.waitForTimeout(200);
@@ -53,3 +53,4 @@ try {
   ok('sem erro de JS', erros.length === 0, erros[0]);
 } finally { await br.close(); srv.close(); }
 console.log(falhas ? `\n${falhas} falha(s)` : '\nO baixar com mais opções à mão (Build 127): tudo passou.');
+process.exit(falhas ? 1 : 0);

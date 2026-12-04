@@ -1977,7 +1977,10 @@ ${relsSlide[i]}</Relationships>`) });
     const { cues, plain } = parseTranscript($('tr').value);
     const ev = evDados();
     let layout = $('layout').value;
-    if (layout === 'auto') layout = cues.length ? 'full' : 'grid';
+    /* B142: o automático era a grade de 6 por página quando não havia fala — e
+       "só as telas", sem fala, é o caso mais comum. A grade fica para quem a
+       escolhe; o automático é duas por página. */
+    if (layout === 'auto') layout = 'full';
 
     /* ---- O AGUARDE DO PDF ----
 
