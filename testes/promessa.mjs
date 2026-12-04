@@ -33,6 +33,7 @@
 import fs from 'fs';
 import { RAIZ_WS } from './_caminhos.mjs';
 
+import { fonteDoApp } from './_fonte.mjs';   // B141: o fonte em partes
 let falhas = 0;
 const ok = (n, c, e) => {
   console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (e ? '  → ' + e : ''));
@@ -103,7 +104,7 @@ for (const id of ['clipe', 'revisaoAssistida']) {
      O produto tem a mensagem `ocrSemCdn` — "se a rede da empresa bloqueia CDN
      público, este recurso não vai funcionar aqui". A página vendia o clique e
      não dizia isso, e rede corporativa que bloqueia CDN é o cliente-alvo. */
-  const prod = fs.readFileSync(`${RAIZ_WS}/src/template.html`, 'utf8');
+  const prod = fonteDoApp();
   ok('o produto realmente avisa quando não alcança a biblioteca de OCR',
      /ocrSemCdn:/.test(prod));
   for (const lg of LINGUAS) {

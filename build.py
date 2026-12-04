@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Gera os dois builds a partir de src/template.html.
+Gera os dois builds a partir das partes em src/app/ (Build 141).
 
   public/app.html                   -> a ferramenta, com jsPDF servido de casa
   offline/walkstamp-offline.html  -> jsPDF embutido, arquivo único, funciona sem internet
 
-Edite sempre src/template.html. Os arquivos gerados são descartáveis.
+Edite sempre as partes em src/app/. Os arquivos gerados são descartáveis.
 """
 
 import datetime as _dt
@@ -1642,8 +1642,22 @@ self.addEventListener('activate', e => {
 
 
 
+def ler_app(raiz: pathlib.Path = ROOT) -> str:
+    """O FONTE DA FERRAMENTA, em partes (Build 141).
+
+    Era um arquivo só, `src/template.html`, com 27 mil linhas. Agora são as
+    partes de `src/app/`, juntadas na ordem do nome, sem nada entre elas: o
+    texto juntado é exatamente o arquivo antigo. Por isso o corte pode passar
+    no meio do `<script>` — o que importa é o texto inteiro, e não cada parte
+    sozinha."""
+    partes = sorted((raiz / "src" / "app").glob("[0-9][0-9]-*"))
+    if not partes:
+        raise SystemExit("src/app/ sem partes — o fonte da ferramenta mora lá")
+    return "".join(f.read_text(encoding="utf-8") for f in partes)
+
+
 def main() -> int:
-    template = ROOT / "src" / "template.html"
+    template = ROOT / "src" / "app"
     vendor = ROOT / "vendor" / "jspdf.umd.min.js"
 
     sobras = sobras_que_tapam_o_site(ROOT)
@@ -1665,7 +1679,7 @@ def main() -> int:
             print(f"faltando: {path}", file=sys.stderr)
             return 1
 
-    src = template.read_text(encoding="utf-8")
+    src = ler_app(ROOT)
     src = src.replace("__MARCA__", MARCA)
     src = src.replace("__CONTATO__", CONTATO)
     src = src.replace("__SUPORTE__", SUPORTE)
@@ -1739,7 +1753,7 @@ def main() -> int:
     # as chaves públicas deixaram de entrar nela. Elas ainda alimentam o site
     # até ele perder a conta, no Build 71.
     if MARKER not in src:
-        print(f"marcador {MARKER} não encontrado em src/template.html", file=sys.stderr)
+        print(f"marcador {MARKER} não encontrado nas partes de src/app/", file=sys.stderr)
         return 1
 
     # build web: metadados de SEO + medição. O jsPDF NÃO entra por `<script>`:

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { RAIZ_WS } from './_caminhos.mjs';
-const s = fs.readFileSync(`${RAIZ_WS}/src/template.html`,'utf8');
+import { fonteDoApp } from './_fonte.mjs';   // B141: o fonte em partes
+const s = fonteDoApp();
 const i = s.indexOf('const I18N = {');
 // acha o fim do objeto contando chaves
 let d=0, j=s.indexOf('{', i), fim=j;

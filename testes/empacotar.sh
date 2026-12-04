@@ -104,7 +104,7 @@ obrigatorios=(
   'public/app.html'
   'offline/walkstamp-offline.html'
   'build.py'
-  'src/template.html'
+  'src/app/04-textos.js'
   'testes/rodar.sh'
   'testes/rapido.sh'
   'testes/preparar.sh'

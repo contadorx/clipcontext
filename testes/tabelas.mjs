@@ -25,6 +25,7 @@ import path from 'path';
 
 import { RAIZ_WS } from './_caminhos.mjs';
 
+import { fonteDoApp } from './_fonte.mjs';   // B141: o fonte em partes
 /* Tabelas que PODEM falar menos que cinco, e por quê. O motivo é obrigatório:
    sem ele, esta lista viraria o lugar onde se esconde o defeito. */
 const PERDOADAS = {
@@ -52,7 +53,7 @@ console.log('[1] a lista de idiomas do produto');
 ok('rotas.json traz os cinco', LANGS.length === 5 && SIGLAS.every((L) => LANGS.includes(L)),
    LANGS.join(','));
 
-const fonte = fs.readFileSync(path.join(RAIZ_WS, 'src/template.html'), 'utf8');
+const fonte = fonteDoApp();
 const linhaDe = (i) => fonte.slice(0, i).split('\n').length;
 
 /* O primeiro nível de um `{...}`: o corpo com tudo que está aninhado apagado.

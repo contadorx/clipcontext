@@ -33,13 +33,14 @@ import vm from 'vm';
 
 import { RAIZ_WS } from './_caminhos.mjs';
 
+import { fonteDoApp } from './_fonte.mjs';   // B141: o fonte em partes
 let falhas = 0;
 const ok = (n, c, e) => {
   console.log((c ? '  ok   ' : '  FALHA') + '  ' + n + (e ? '  → ' + e : ''));
   if (!c) falhas++;
 };
 
-const fonte = fs.readFileSync(path.join(RAIZ_WS, 'src/template.html'), 'utf8');
+const fonte = fonteDoApp();
 
 /** Recorta um bloco do produto pelo começo, até a linha que o fecha. */
 function recortar(inicio, fim) {

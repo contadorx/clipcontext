@@ -30,8 +30,9 @@ import http from 'http';
 import fs from 'fs';
 
 import { RAIZ_WS, CHROME_WS } from './_caminhos.mjs';
+import { fonteDoApp } from './_fonte.mjs';   // B141: o fonte em partes
 const RAIZ = `${RAIZ_WS}`;
-const fonte = fs.readFileSync(RAIZ + '/src/template.html', 'utf8');
+const fonte = fonteDoApp();
 const html = fs.readFileSync(RAIZ + '/public/app.html', 'utf8');
 
 let falhas = 0;

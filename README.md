@@ -70,7 +70,7 @@ src/rotas.json           GERADO pelo build.py — slug, título e descrição de
 public/site.css          estilo compartilhado das páginas institucionais
 public/app.html          A FERRAMENTA — gerada pelo build, não edite
 offline/*.html           build autocontido: um arquivo só, funciona sem internet
-src/template.html        fonte da ferramenta; contém o marcador /*__JSPDF__*/
+src/app/                 fonte da ferramenta, em partes (Build 141); o build junta na ordem do nome
 vendor/jspdf.umd.min.js  cópia da biblioteca usada no build offline
 brand/                   logotipos, favicon (.svg e .ico), marca do rodapé e paleta
 brand/paletas.py         validador de contraste WCAG da paleta — rode antes de mexer em cor
@@ -153,7 +153,7 @@ frame.
 
 ## Paleta
 
-Uma fonte de verdade por meio: as variáveis CSS em `src/template.html` e `public/site.css`, e os SVGs
+Uma fonte de verdade por meio: as variáveis CSS em `src/app/01-estilo.css` e `public/site.css`, e os SVGs
 de `brand/`. Os ícones (`favicon.ico`, `apple-touch-icon.png`, a marca do rodapé do Word) são
 **gerados a partir de `public/favicon.svg`**, lendo a cor de dentro do próprio SVG — assim não há como
 ficarem fora de sincronia com o resto.
@@ -205,7 +205,7 @@ e todas as transições passaram para acima de 8. Meça antes de publicar.
 ## Google Drive
 
 O botão "Abrir do Google Drive" nasce **desligado**, como o bloco de apoio. Preencha as três constantes
-`GOOGLE_*` no topo do script de `src/template.html` e ele aparece; vazias, a linha não é renderizada e
+`GOOGLE_*` no topo do script (`src/app/`) e ele aparece; vazias, a linha não é renderizada e
 nenhum endereço do Google é requisitado. Os SDKs do Google só são carregados quando alguém clica no
 botão — quem não usa o Drive continua com uma página que não fala com terceiro nenhum.
 
@@ -231,7 +231,7 @@ páginas geradas ao todo — nunca edite nada dentro de `public/`.
 outro idioma fica no português. O seletor PT/EN/ES no topo sempre permite trocar, e o link para a
 versão em português leva `?lang=pt` justamente para não ser redirecionado de volta.
 
-Edite sempre `src/template.html` e rode o build. Não edite os arquivos gerados.
+Edite sempre as partes de `src/app/` e rode o build. Não edite os arquivos gerados.
 
 ```bash
 python3 build.py

@@ -27,7 +27,7 @@ do português. Chave nova nasce escrita em pt e **copiada** para os outros quatr
 continua verde, nenhuma tela mostra vazio, e traduzir depois é trocar string — não caçar o que
 falta. Isso tira quase todo o custo "×5 idiomas" das estimativas.
 
-Vale só para a ferramenta (`I18N` no `src/template.html`). No site, `build.py` faz `return 1`
+Vale só para a ferramenta (`I18N` em `src/app/04-textos.js`). No site, `build.py` faz `return 1`
 se faltar chave em qualquer idioma — lá não existe pt-first.
 
 **2. O aditivo vem antes do reflow.** Builds 1 a 6 criam estado novo sem mexer na hierarquia da

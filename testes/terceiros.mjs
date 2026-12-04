@@ -37,6 +37,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { RAIZ_WS } from './_caminhos.mjs';
+import { fonteDoApp } from './_fonte.mjs';   // B141: o fonte em partes
 const RAIZ = `${RAIZ_WS}`;
 let falhas = 0;
 const ok = (n, c, e) => {
@@ -157,7 +158,7 @@ console.log('\n[4] o que a ferramenta busca no fonte está na tabela da polític
   /* Endereço que a ferramenta BUSCA (`fetch`, `<script src>`, `new Worker`,
      `import`), e não endereço para onde ela só aponta um link. O que separa os
      dois é o que vem ANTES do endereço no fonte: `href=` é destino de clique. */
-  const txt = fs.readFileSync(path.join(RAIZ, 'src', 'template.html'), 'utf8');
+  const txt = fonteDoApp();
   const busca = new Map();
   const re = /https:\/\/([a-z0-9.-]+\.[a-z]{2,})/g;
   let m;

@@ -1,0 +1,1693 @@
+  :root{
+    /* B95: a mesma paleta do site da comunidade (B91). */
+    --bg:#f5f6f7; --panel:#ffffff; --ink:#1d2d3e; --muted:#556b82;
+    --line:#d9dde2; --accent:#0a6ed1; --accent-ink:#ffffff; --warn:#8a6a12; --err:#b32a3a;
+    --ok:#1e7a35;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#12171c;--panel:#1d232a;--ink:#eaecee;--muted:#a9b4be;
+          --line:#2f3943;--accent:#4db1ff;--accent-ink:#0c1720;--warn:#d8bd63;--err:#ef8484;
+          --ok:#68c47d}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 90px}
+
+  /* O rodape da ferramenta. As mesmas tres colunas do site — mesmas medidas,
+     mesmos rotulos, mesma ordem —, e por isso as regras aqui sao copia das de
+     la: a ferramenta e um arquivo so e nao pode baixar o `site.css`. */
+  /* O botão cheio do cabeçalho ("Minha conta") saiu no Build 69, com a conta. */
+  .rodapeApp{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 30px;background:var(--panel)}
+  /* A medida do rodapé sai do `--maxTopo`, junto com a do cabeçalho: eles são
+     a moldura da página, e uma moldura com dois tamanhos não é moldura. */
+  .rodapeApp .wrap{padding-top:0;padding-bottom:0}
+  .rodapeApp .rodapeCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
+  .rodapeApp .rodapeCols h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;
+      color:var(--muted);margin:0 0 10px}
+  .rodapeApp .rodapeCols a{display:block;font-size:14px;color:var(--muted);
+      text-decoration:none;margin:0 0 7px}
+  .rodapeApp .rodapeCols a:hover{color:var(--accent)}
+  .rodapeApp .rodapeFim{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);
+      font-size:12.5px;color:var(--muted)}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+  h2{font-size:14px;margin:0 0 14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+  .step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+        background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:600;
+        margin-right:8px;vertical-align:2px}
+  /* ---- A BARRA DAS TRES ETAPAS ----
+     Botoes, e nao enfeite: cada um leva a etapa dele. Numa pagina de tres
+     cartoes longos, "voltar para conferir" era rolar e procurar. */
+  .etapas{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+  .etapa{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:150px;
+      border:1px solid var(--line);background:var(--panel);color:var(--muted);
+      border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;
+      cursor:pointer;text-align:left;transition:.14s}
+  .etapa:hover{border-color:var(--accent);color:var(--ink)}
+  .etapa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .etapaN{display:inline-grid;place-items:center;width:21px;height:21px;flex:0 0 auto;
+      border-radius:50%;border:1px solid currentColor;font-size:11px;font-weight:700;
+      font-style:normal}
+  /* ONDE VOCE ESTA. `aria-current="step"` e a fonte, e a cor vem dele — assim
+     nao existe um estado visual que o leitor de tela nao enxergue. */
+  .etapa[aria-current="step"]{border-color:var(--accent);color:var(--accent);font-weight:640}
+  .etapa[aria-current="step"] .etapaN{background:var(--accent);color:var(--accent-ink);
+      border-color:var(--accent)}
+  /* JA FEITA. O visto vem do CSS, mas a PALAVRA "feita" entra no rotulo
+     acessivel do botao — cor e simbolo somem para quem nao os distingue. */
+  .etapa.feita{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+  .etapa.feita .etapaN{background:var(--ok);color:#fff;border-color:var(--ok);font-size:12px}
+  .etapa.feita .etapaN::before{content:'\2713'}
+  .etapa.feita[aria-current="step"]{color:var(--accent);border-color:var(--accent)}
+  /* COM ATENCAO. Ha o que agir ali, e a acao esta escrita embaixo. O sinal e
+     um "!" no lugar do numero, e a PALAVRA entra no rotulo acessivel — cor
+     sozinha some para quem nao a distingue. */
+  .etapa.atencao{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+  .etapa.atencao .etapaN{background:var(--warn);color:#fff;border-color:var(--warn)}
+  .etapa.atencao .etapaN::before{content:'!'}
+  .etapa.atencao[aria-current="step"]{color:var(--warn);border-color:var(--warn)}
+  /* BLOQUEADA. Nao ha nada la ainda. Ela continua ALCANCAVEL pelo teclado —
+     `aria-disabled` e nao `disabled` —, porque tirar da ordem de foco esconde
+     de quem navega por tabulacao que a etapa existe. O clique e que nao faz
+     nada, e o leitor de tela ja avisou por que. */
+  .etapa[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+  .etapa[aria-disabled="true"]:hover{border-color:var(--line);color:var(--muted)}
+  /* ---- ELA ACOMPANHA A ROLAGEM ----
+
+     A barra dizia onde voce estava e sumia no primeiro rolar — numa pagina de
+     tres cartoes longos, ela ficava visivel nos primeiros 200 px e depois a
+     pessoa rolava mil px sem nenhuma referencia de onde estava.
+
+     `top` sai de `--altTopo`, MEDIDO em tempo de execucao. Cravar um numero
+     aqui daria certo em portugues a 1440 e erraria no alemao a 900, onde o
+     menu do cabecalho quebra em duas linhas e empurra tudo 30 px para baixo. */
+  /* ---- E NADA POUSA DEBAIXO DELA ----
+
+     Uma barra grudada cobre o que rola para o topo. Quem pegou foi o
+     `cartao.mjs`: `elementFromPoint` no centro do botao `Editar` devolvia
+     `proxAcao` — o botao estava LA, visivel na medida, e o clique batia na
+     barra. Nao e artefato de teste: e o botao inalcancavel.
+
+     `scroll-padding-top` conserta a classe inteira do problema de uma vez —
+     `scrollIntoView`, ancora com `#`, o `irPara()` dos subpassos e a travessia
+     das etapas. Cravar o numero aqui erraria como erraria no `top`: as duas
+     alturas sao MEDIDAS. */
+  html{scroll-padding-top:calc(var(--altTopo,0px) + var(--altEtapas,0px) + 12px)}
+  .etapasFixa{position:sticky;top:var(--altTopo,0px);z-index:20;
+      background:var(--bg);padding:12px 0 10px;margin:0 0 20px;
+      border-bottom:1px solid var(--line)}
+  .proxAcao{margin:0;font-size:13.5px;color:var(--ink);min-height:1.4em}
+  .proxAcao b{color:var(--muted);font-weight:600}
+  /* A LINHA CURTA, so no celular. */
+  .etapaCurta{display:none;margin:0 0 8px;font-size:13px;font-weight:640;color:var(--ink)}
+  /* ---- NO CELULAR, UMA FRASE E UMA BARRA CURTA ----
+
+     Tres pilulas com nome nao cabem em 360 px: elas quebram em tres linhas e
+     comem meia tela que era do trabalho. Entao o NOME sobe para uma frase
+     ("Etapa 2 de 3 · Conferir") e as tres viram segmentos de uma barra — que
+     continuam sendo botoes, com o mesmo rotulo acessivel de sempre. */
+  @media (max-width:560px){
+    .etapaCurta{display:block}
+    .etapas{gap:5px}
+    .etapa{min-width:0;flex:1 1 0;padding:0;height:7px;border-radius:99px;
+        border-width:0;background:var(--line);overflow:hidden}
+    .etapa > *{display:none}
+    .etapa[aria-current="step"]{background:var(--accent)}
+    .etapa.feita{background:var(--ok)}
+    .etapa.atencao{background:var(--warn)}
+    .etapa[aria-disabled="true"]{opacity:.45}
+    .etapasFixa{padding-top:10px}
+  }
+  /* Os dois caminhos do passo 1. O de gravar tem borda de destaque porque é o
+     que a maioria vem fazer; o de arquivo continua inteiro ao lado, e não
+     escondido atrás de um "ou". */
+  /* B90 — A ENTRADA DO MOCK. Gravar ocupa a largura inteira e vem primeiro;
+     usar um arquivo vira uma alternativa compacta logo abaixo. Eram dois
+     cartões do mesmo tamanho lado a lado, e numa tela de notebook o botão
+     Gravar ficava no rodapé. */
+  .caminhos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .caminhos #viaArq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 16px}
+  .caminhos #viaArq > .vtag{display:none}
+  .caminhos #viaArq > h3{margin:0;font-size:15px}
+  .caminhos #viaArq > p{grid-column:1;margin:0;font-size:13px}
+  .caminhos #viaArq > .drop{grid-column:2;grid-row:1 / span 2;padding:12px 18px}
+  .caminhos #viaArq > .drop strong{font-size:14px;margin:0}
+  .caminhos #viaArq > .drop span{display:none}
+  .caminhos #viaArq > :not(.vtag):not(h3):not(p):not(.drop){grid-column:1 / -1}
+  @media (max-width:640px){ .caminhos #viaArq{grid-template-columns:minmax(0,1fr)} .caminhos #viaArq > .drop{grid-column:1;grid-row:auto} }
+  #viaRec #roteiroBloco{margin:14px 0 0;background:var(--panel)}
+  main .lead{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+  @media (max-width:560px){ main .lead{font-size:20px} }
+  /* ENQUANTO SE ANOTA, O CARTÃO DE GRAVAR OCUPA A FILEIRA INTEIRA.
+     Ele é uma coluna de ~280px entre outras, e numa coluna dessas a caixa de
+     anotação nasce com 233px de campo — dá para escrever "ok", não dá para
+     descrever o que aconteceu numa tela. Os outros caminhos continuam ali,
+     embaixo: não escondemos nada, só paramos de dividir a largura com quem
+     não está sendo usado neste instante. */
+  body.anotando .caminhos #viaRec{grid-column:1 / -1}
+  /* A linha de opção fica FORA das caixas e ATRAVESSA as três: é o que a faz
+     ler como "vale para qualquer caminho" em vez de "é do caminho de cima". */
+  /* Grupo de ações com nome. O título é pequeno e o texto ao lado é a razão
+     de ser do grupo — sem ele um nome de grupo é só uma etiqueta. */
+  .grupoOrg{margin:0 0 12px}
+  /* B88 (24): em tela larga, a revisão ganha largura — a imagem que se confere
+     cresce, em vez de sobrar margem dos dois lados. Só enquanto ela está aberta. */
+  @media (min-width:1400px){ body.revendo main.wrap{max-width:1240px} }
+  .passoN{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;flex:none}
+  #passoLimpar.semPasso .passoN{display:none}
+  .antesGerar{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--panel));
+    border-radius:10px;padding:10px 14px;margin:0 0 12px}
+  .antesGerar.agTudoCerto{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 7%,var(--panel))}
+  .agTit{margin:0 0 4px;font-weight:700;font-size:14px}
+  .agLista{margin:0;padding:0;list-style:none}
+  .agLista li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:13.5px}
+  .agLista li.agOk{color:var(--ok);font-weight:600}
+  .resumoProg{margin:10px 0 6px;font-size:14px;color:var(--muted)}
+  .progBarra{height:6px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px}
+  .progBarra i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  @media (prefers-reduced-motion:reduce){ .progBarra i{transition:none} }
+  details.org{margin:14px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--panel)}
+  details.org > summary{cursor:pointer;font-weight:600;font-size:14px;padding:2px 0}
+  details.org[open] > summary{margin-bottom:10px}
+  .grupoTit{margin:0 0 6px;font-size:13.5px;display:flex;gap:9px;
+    align-items:baseline;flex-wrap:wrap}
+  .grupoTit b{color:var(--ink)}
+  .grupoTit .status{margin:0}
+  /* O de conferir respira mais: ele é a fronteira entre "mexer no monte" e
+     "olhar uma por uma", e fica encostado na grade de propósito. */
+  .grupoOrg.conferir{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  /* ---- A CAIXA DE ANOTAÇÃO AO VIVO ----
+     Ela nasce escondida e só aparece depois da primeira captura: um campo
+     pedindo "descreva o passo" antes de existir passo nenhum é uma pergunta
+     sem objeto. A borda do acento é o que a separa do resto do cartão — ela
+     está viva, e o resto do cartão está esperando. */
+  /* ELA MORA DENTRO DE UM `.row`, que é flex. Sem `flex-basis:100%` ela vira
+     mais um item da fileira dos botões e divide a largura com eles: a caixa
+     encolhia para uns 200px, o `textarea{width:100%}` obedecia àquela largura
+     e o botão de salvar era espremido para fora da vista pela mensagem ao
+     lado. Ocupar a linha inteira é o que separa "existe no código" de
+     "dá para usar". */
+  /* ---- O PAINEL DE CONCLUSÃO ----
+     Verde, e o único verde grande desta página: aqui não há o que decidir, há
+     o que constatar. O acento normal diria "isto está vivo, mexa"; o que se
+     quer dizer é "acabou". */
+  .fimCx{margin:26px 0 0;padding:20px 22px;border-radius:12px;
+      border:1px solid var(--ok);
+      background:color-mix(in srgb, var(--ok) 6%, var(--panel))}
+  .fimTit{margin:0 0 6px;font-size:19px;font-weight:700;color:var(--ok)}
+  .fimArq{margin:0 0 4px;font:600 15px/1.45 ui-monospace,Menlo,Consolas,monospace;
+      word-break:break-all}
+  .fimResumo{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .fimLista{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7}
+  .fimLista li{padding-left:22px;position:relative}
+  .fimLista li::before{position:absolute;left:2px;font-weight:700}
+  .fimLista li.sim::before{content:"✓";color:var(--ok)}
+  /* Pendente NÃO é erro: é um aviso de que existe um gesto a mais disponível.
+     Vermelho aqui faria a pessoa achar que perdeu alguma coisa. */
+  .fimLista li.nao::before{content:"•";color:var(--muted)}
+  .fimLista li.nao{color:var(--muted)}
+  .fimDepois{margin:16px 0 8px;font-size:12.5px;font-weight:700;
+      letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .anotViva{flex:1 0 100%;width:100%;box-sizing:border-box;
+      margin-top:12px;padding:11px 13px;border:1px solid var(--accent);
+      border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+  /* O botão nunca encolhe; a mensagem é que quebra de linha. O contrário —
+     mensagem inteira e botão espremido — foi o que aconteceu. */
+  .anotViva .row > button{flex:none}
+  #anotMsg{flex:1 1 260px;min-width:0;line-height:1.4}
+  .anotLbl{display:block;font-size:12.5px;font-weight:700;color:var(--accent);
+      margin:0 0 6px}
+  /* Três linhas e não uma: descrever o que aconteceu numa tela não cabe em
+     quarenta caracteres, e um campo de uma linha ENSINA a escrever pouco. */
+  #anotTxt{min-height:74px;font:14px/1.5 ui-sans-serif,system-ui,sans-serif;
+      resize:vertical}
+  /* O botão em três estados, e é ele que responde "salvou?":
+     — DESLIGADO, quando não há nada novo para salvar;
+     — CHEIO, quando há texto novo esperando;
+     — VAZADO e com "✓ Salvo" escrito, depois de guardar.
+
+     Vazado e não verde: este arquivo não tem um verde de marca, e inventar um
+     para um estado só é acrescentar uma cor que ninguém mais usa. A mudança de
+     cheio para vazado é visível de canto de olho, que é como este botão vai ser
+     olhado — a pessoa está de volta ao sistema que testa. */
+  #anotSalvar.salvo{background:transparent;color:var(--accent);
+      border:1px solid var(--accent);font-weight:700}
+  #anotSalvar.salvo:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  /* DESLIGADO, MAS LEGÍVEL. Ele fica desligado quando salvou — não há mais nada
+     novo para guardar, e é correto —, mas `button:disabled` o apagava para 62%
+     de opacidade. O estado "✓ Salvo" É A CONFIRMAÇÃO: desbotá-lo é apagar
+     justamente a resposta para "ele salvou?". A regra vale só para este caso;
+     o botão sem texto novo continua desbotado, porque ali o cinza é a mensagem. */
+  #anotSalvar.salvo:disabled{opacity:1;cursor:default}
+  .anotViva .status{font-size:12.5px}
+  .opcoesVias{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);
+    border-radius:10px;background:var(--bg)}
+  .trFonte{margin:0 0 14px;padding:12px 14px;border:1px dashed var(--line);
+    border-radius:10px;background:var(--bg)}
+  .trFonte b{font-size:14.5px}
+  .caminhos .via{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+  .caminhos #viaRec{border:2px solid var(--accent);
+      background:color-mix(in srgb,var(--accent) 5%,transparent)}
+  .caminhos .via h3{margin:8px 0 4px;font-size:16.5px}
+  .caminhos .via > p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .caminhos .vtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
+      text-transform:uppercase;color:#0854a0;background:#eaf1fb;
+      border-radius:99px;padding:3px 9px}
+  @media (prefers-color-scheme:dark){ .caminhos .vtag:not(.alt){color:#8fc8ff;background:#1c2a3a} }
+  .caminhos .vtag.alt{color:var(--muted);background:var(--panel);border:1px solid var(--line)}
+  /* O cartão do "não dá para gravar aqui". Ele NÃO leva a borda de destaque do
+     `#viaRec`: destacar o caminho que não existe é apontar para a parede. */
+  .caminhos #viaSemTela{background:var(--panel)}
+  .caminhos .comoGravar{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .caminhos .comoGravar.aviso{margin:0;padding-top:8px;border-top:1px solid var(--line)}
+  .caminhos .drop{padding:22px 16px}
+  /* ---- A SEGUNDA ORIGEM DO MESMO DESTINO ----
+
+     O Drive era um cartão irmão; aqui ele é uma alternativa dentro do cartão
+     do arquivo. A regra separadora não é enfeite: ela diz "acabou o caminho
+     principal, começa a alternativa" sem precisar de um título que competisse
+     com o `h3` do cartão. */
+  .deOutraOrigem{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .deOutraOrigem .ou{display:block;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .deOutraOrigem .row{margin:0}
+  /* ---- O PREÇO DA ESCOLHA DE CIMA ----
+
+     Indentada e menor: ela não é uma linha de opções, é o que a opção acima
+     custa. A borda à esquerda faz a ligação visual com o controle de que ela
+     depende — sem ela, é só mais uma fileira de caixas. */
+  .consequencia{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+        margin:8px 0 0;padding:0 0 0 11px;border-left:2px solid var(--line)}
+  .consequencia .status{margin:0}
+  /* ---- QUEM VOLTA, E NÃO QUEM CHEGA ----
+
+     Uma linha, e não uma caixa: ela é a porta de quem já usou a ferramenta, e
+     essa pessoa não precisa que a página insista. Fica embaixo dos caminhos
+     porque é lá que se procura o que não é o caminho. */
+  .voltando{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+        margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .voltando .status{flex-basis:100%;margin:0}
+  .drop{border:2px dashed var(--line);border-radius:10px;padding:36px 20px;text-align:center;cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+  .drop strong{display:block;font-size:16px;margin-bottom:4px}
+  .drop span{color:var(--muted);font-size:13px}
+  input[type=file]{display:none}
+  /* Passo a passo: o cartão que ainda não pode ser usado fica cinza e inerte, em
+     vez de ficar ali cheio de controles ativos que não levam a lugar nenhum.
+     `inert` tira o bloco da ordem de foco e da árvore de acessibilidade — bem
+     melhor que pointer-events, que só engana o mouse. */
+  /* Colapso: o passo que ainda não chegou mostra só o cabeçalho e a dica. Sem
+     isso a página abre com cinco cartões e uns vinte controles antes de a
+     pessoa decidir qualquer coisa — e o passo 1, que é o único que importa
+     naquele momento, some no meio.
+
+     grid-template-rows 0fr → 1fr anima altura sem precisar medir nada em JS. */
+  .dobra{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s ease}
+  .dobra > div{overflow:hidden;min-height:0}
+  .card.fechado .dobra{grid-template-rows:0fr}
+  .card.fechado{padding-bottom:20px}
+  /* Discretas de propósito: são ferramentas de exceção, e não o caminho que a
+     pessoa deve seguir. Mas sempre visíveis — ver o comentário no HTML. */
+  .ferramentas{margin:2px 0 0;gap:8px}
+  .ferramentas button{font-size:12px;padding:4px 10px;opacity:.75}
+  .ferramentas button:hover{opacity:1}
+  .card.fechado .ferramentas{margin-top:6px}
+  @media (prefers-reduced-motion:reduce){ .dobra{transition:none} }
+  [inert]{opacity:.45;filter:saturate(.4)}
+  /* O QUE FICA INERTE POR CAUSA DE UM DIÁLOGO NÃO DESBOTA.
+     O `[inert]` acima existe para o cartão TRAVADO, onde desbotar é a mensagem.
+     Um diálogo modal já tem o próprio véu por cima da página; aplicar os dois
+     deixaria o fundo lavado duas vezes. Aqui o `inert` é só sobre FOCO. */
+  [data-inerte-modal]{opacity:1;filter:none}
+  .lockHint{margin:-6px 0 14px;font-size:13px;color:var(--muted);
+            border-left:3px solid var(--line);padding-left:11px}
+  /* Sem isto, os dois elementos que acabaram de virar focáveis — a zona de
+     arraste e cada miniatura — recebem foco sem nenhum sinal na tela. */
+  /* transition:none porque .drop, button e textarea animam `all` em 150 ms:
+     sem isto o anel de foco aparece desbotando, que é o oposto do que um
+     anel de foco serve para fazer. */
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;transition:none}
+  textarea{width:100%;min-height:130px;padding:11px;border:1px solid var(--line);border-radius:8px;
+           background:var(--bg);color:var(--ink);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;
+           transition:.15s}
+  textarea.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+  /* O critério é o único campo com texto longo dentro: "Quando a imagem muda
+     (recomendado)" não cabe em 165 px e o rótulo saía cortado. */
+  .grid .largo{grid-column:span 2}
+  @media (max-width:560px){ .grid .largo{grid-column:auto} }
+  label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:500}
+  input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;
+        background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  button{font:inherit;font-weight:550;border:0;border-radius:8px;padding:11px 20px;cursor:pointer;
+         background:var(--accent);color:var(--accent-ink);transition:.15s}
+  button:hover{filter:brightness(1.07)}
+  button:disabled{opacity:.62;cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button.sm{padding:7px 13px;font-size:13px}
+  /* Um <a> que precisa parecer botão: é link de verdade porque abre outra
+     página, e abrir outra página com JavaScript quebra o clique do meio. */
+  a.btn{font:inherit;font-weight:550;border-radius:8px;padding:7px 13px;font-size:13px;
+        background:var(--accent);color:var(--accent-ink);text-decoration:none;display:inline-block}
+  a.btn:hover{filter:brightness(1.07)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  video{width:100%;max-height:300px;background:#000;border-radius:8px;display:block}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px;display:flex;gap:18px;flex-wrap:wrap}
+  .meta b{color:var(--ink);font-weight:550}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+  /* Barra sem número: listras andando. Diz "trabalhando" sem mentir um
+     progresso que ainda não se conhece. Quem pediu menos movimento no sistema
+     recebe a barra parada, cheia e mais clara — nunca uma tela imóvel sem
+     explicação, porque a frase ao lado continua contando os segundos. */
+  .bar.indef>i{width:100% !important;opacity:.55;
+    background:repeating-linear-gradient(115deg,var(--accent) 0 12px,transparent 12px 24px);
+    background-size:200% 100%;animation:corre 1.1s linear infinite;transition:none}
+  @keyframes corre{from{background-position:0 0}to{background-position:-48px 0}}
+  @media (prefers-reduced-motion: reduce){ .bar.indef>i{animation:none} }
+  /* O BOTÃO QUE ESTÁ TRABALHANDO não pode parecer o botão desligado. O
+     desligado é apagado (opacidade .62) e diz "aqui não"; este fica aceso,
+     com as mesmas listras da barra andando por dentro, e diz "estou nisso". O
+     relato que trouxe isto: "não dá para entender que está montando o PDF". */
+  button.montando,button.montando:disabled{opacity:1;cursor:progress;
+    background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.17) 0 12px,transparent 12px 24px);
+    background-size:200% 100%;animation:corre 1.1s linear infinite}
+  @media (prefers-reduced-motion: reduce){ button.montando{animation:none} }
+  .status{font-size:13px;color:var(--muted);min-height:19px}
+  /* ---- A LINHA DA TRANSCRIÇÃO, EM TRÊS PESOS ----
+
+     Etapa, progresso e previsão respondem perguntas diferentes e por isso não
+     podem ter o mesmo peso: quem olha de relance quer o número, quem chega
+     agora quer o nome do que está acontecendo, e quem está decidindo se
+     espera quer a previsão. Tudo em cinza de 13px é uma frase só com espaços
+     dentro.
+
+     O número é tabular de propósito: sem isso ele muda de largura a cada
+     ponto percentual e a frase inteira dança na tela durante quarenta
+     minutos. */
+  .trEtapa{color:var(--ink);font-weight:600}
+  .trPct{font-variant-numeric:tabular-nums;color:var(--ink)}
+  /* O ponto separador é TEXTO, e não um `::before`.
+
+     A faixa fixa se descreve pelo `textContent` do `#astatus`, e conteúdo de
+     pseudo-elemento não entra no `textContent`: com o ponto no CSS, a faixa
+     lia "Transcrevendo10%faltam ~7 min" — três fatos colados numa palavra só,
+     exatamente na barra que existe para ser lida de relance. */
+  .trSep{opacity:.5}
+  /* ---- O RESUMO DA CONFERÊNCIA ----
+     Ele abre a etapa, então tem peso de abertura: fundo próprio e uma borda que
+     o separa do que vem depois. Os números são grandes o bastante para se ler
+     de relance — é a única coisa nesta tela que se lê de relance. */
+  .resumoRev{margin:0 0 18px;padding:16px 18px;border:1px solid var(--line);
+        border-radius:10px;background:var(--bg)}
+  .resumoTit{margin:0;font-size:16px;font-weight:650;color:var(--ink)}
+  .resumoConta{margin:6px 0 0;font-size:14px;color:var(--muted)}
+  .resumoConta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .resumoRev .note{margin:10px 0 0}
+  .resumoRev .status{margin:10px 0 0}
+  #faxinaDesfazer{margin-left:10px}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px;margin-top:16px}
+  /* A tela que continua um passo encosta na anterior: o olho lê o grupo antes
+     de ler o número. Sem isso, "Passo 3 · 2/3" seria a única pista de que
+     aquelas três miniaturas são a mesma ação, e ninguém lê legenda de
+     miniatura antes de decidir o que está olhando. */
+  .fixoTag{position:absolute;right:4px;top:4px;z-index:3;font-size:10px;line-height:1;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:99px;padding:3px 4px;opacity:.92}
+  .thumbs figure.juntoAoAnterior{border-left:3px solid color-mix(in srgb,var(--accent) 40%,transparent);
+    border-top-left-radius:0;border-bottom-left-radius:0}
+  .thumbs figure.juntoAoAnterior .passo{color:var(--muted);font-weight:500}
+  /* ---- por que a grade NÃO é virtualizada ----
+
+     A proposta era `IntersectionObserver` na `.thumbs`: instanciar o `<figure>`
+     completo só para o que está visível e reciclar o resto. Medi antes
+     (`testes/grade.mjs`, passo fixo de 120 px por quadro de tela, que é o ritmo
+     de quem rola com o dedo):
+
+       300 quadros:  47,5 · 47,2 · 51,9 FPS   render() 15–22 ms
+       900 quadros:  45,4 FPS                 render() 47 ms
+
+     Não há problema de rolagem para consertar. Três mil nós de DOM não incomodam
+     um navegador de 2026.
+
+     Tentei mesmo assim o caminho mais barato — `content-visibility:auto` com
+     `contain-intrinsic-size`, que deixa o motor do navegador pular o que está
+     fora da tela sem tirar nada do documento. Medido três vezes de cada lado,
+     ele deixou a rolagem PIOR:
+
+       300 quadros:  43,1 · 43,1 · 40,9 FPS  (contra 47,5 · 47,2 · 51,9)
+       900 quadros:  34,3 FPS, render() 91 ms (contra 45,4 e 47 ms)
+
+     Foi removido. E a virtualização à mão, que custaria muito mais, cobraria o
+     pior preço possível: o campo de anotação seria RECICLADO, e reciclar um campo
+     com texto dentro apaga o comentário de quem acabou de digitar. Além disso,
+     tirar `<figure>` do documento quebra de uma vez a barra de rolagem, o
+     Ctrl+F, o leitor de tela e a contagem de passos.
+
+     Se um dia a medição mudar, ela está guardada em `testes/grade.mjs`. */
+  .thumbs figure{margin:0;position:relative;border-radius:6px;overflow:hidden;
+                 border:2px solid transparent;transition:.12s;background:var(--bg)}
+  .thumbs figure:hover{border-color:var(--accent)}
+  /* O QUE ESTÁ FORA E O QUE ESTÁ DENTRO, DE RELANCE (relato de 02/12: "na
+     limpeza das telas não ficou claro o que estava marcado"). Antes o cartão
+     inteiro ficava a 32% — inclusive a etiqueta que dizia "descartado", que
+     era justamente o que se precisava ler. Agora só a IMAGEM apaga (cinza), e
+     a etiqueta, com o motivo, fica em cor cheia. */
+  .thumbs figure.off{opacity:1;border-color:var(--err);border-style:dashed}
+  .thumbs figure.off img,.thumbs figure.off canvas{opacity:.35;filter:grayscale(1)}
+  .thumbs figure.off .nota,.thumbs figure.off figcaption{opacity:.5}
+  .thumbs figure.sugerida{border-color:#d99a00;border-style:dashed}
+  .thumbs .estadoSelo{position:absolute;right:4px;top:4px;z-index:2;font-size:10.5px;font-weight:700;
+      padding:2px 7px;border-radius:99px;pointer-events:none;line-height:1.35;max-width:calc(100% - 8px);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .thumbs .estadoSelo.dentro{background:#e3f4e8;color:#156b33;border:1px solid #9fd3b0}
+  .thumbs .estadoSelo.sugestao{background:#fff4cc;color:#7a5800;border:1px solid #e2b93b}
+  .thumbs .estadoSelo.sugErro{background:#fde7e9;color:#a51c30;border:1px solid #e9a0aa}
+  .thumbs .estadoSelo.fora{background:var(--err);color:#fff;border:1px solid var(--err)}
+  @media (prefers-color-scheme:dark){
+    .thumbs .estadoSelo.dentro{background:#173a24;color:#8fdca8;border-color:#2f6b45}
+    .thumbs .estadoSelo.sugestao{background:#3d3210;color:#f0cf6a;border-color:#7a6320}
+  }
+  .thumbs figure.off::after{display:none;content:attr(data-off);position:absolute;inset:auto 0 0 0;background:var(--err);
+        color:#fff;font-size:10px;text-align:center;padding:2px;font-weight:600;pointer-events:none}
+  /* A miniatura virou duas coisas: um botão (descartar) e um campo de texto (a
+     anotação do passo). Um <input> dentro de algo com role=button seria
+     controle interativo dentro de controle interativo — o leitor de tela
+     anuncia um e engole o outro. Então o botão é botão de verdade e o campo é
+     irmão dele. `all:unset` desfaz o estilo global de button sem cascata. */
+  .thumbs .toque{all:unset;display:block;width:100%;cursor:pointer}
+  .thumbs .toque:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  /* `height:auto` com os atributos `width`/`height` no `<img>`: é assim que o
+     navegador reserva a caixa CERTA antes de a imagem chegar. Sem isso a
+     miniatura tem altura zero até carregar, e a fileira inteira encolhe e salta
+     quando as imagens entram. */
+  .thumbs img{width:100%;height:auto;display:block}
+  .thumbs figcaption{font:11px ui-monospace,Menlo,monospace;color:var(--muted);padding:4px 0 5px;text-align:center}
+  .thumbs figcaption .passo{display:block;color:var(--ink);font-weight:700;font-size:11.5px}
+  .thumbs figcaption .rel{display:block;font-size:10px;margin-top:1px}
+  .thumbs figcaption .selo{color:var(--accent);font-weight:700}
+  /* ---- subpassos da revisão ---- */
+  /* uma opção por linha */
+  /* A contagem regressiva, grande. */
+  .contagem{display:block;font-size:56px;font-weight:800;line-height:1.05;margin:10px 0 4px;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){ .contagem{font-size:42px} }
+  label.opt{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:14.5px;cursor:pointer}
+  label.opt input[type=checkbox]{flex:none}
+  label.opt input[type=radio]{flex:none}
+
+  /* ---- O RECURSO QUE ESTE NAVEGADOR NÃO TEM ----
+     Desligado e DITO. O `usar a placa de vídeo` some quando não há WebGPU, e
+     ali sumir cabe: ninguém procura por ele. Clipe e webcam a pessoa procura —
+     e não achar responde "isto não existe no produto" em vez de "o seu
+     navegador não faz". Então eles ficam, apagados, com o motivo do lado.
+     `cursor:default` porque `not-allowed` sobre uma escolha que nunca foi
+     oferecida soa como recusa, e não é: é ausência. */
+  label.opt.semApoio{opacity:.5;cursor:default}
+  label.opt.semApoio:focus-within{outline-color:var(--muted)}
+  .semApoioNota{margin:2px 0 12px 26px;border-left-color:var(--muted)}
+  /* A etiqueta do plano no cabeçalho. Discreta de propósito: é um estado, não
+     um botão de ação — quem já pagou não precisa ser convidado de novo. */
+  .optNota{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--muted)}
+  /* "recomendado" não é uma nota de rodapé: é uma resposta. Quem lê uma caixa
+     marcada e não sabe se desmarca está fazendo uma pergunta, e esta é a
+     resposta dela. Cor da marca, e não cinza de observação. */
+  .optNota.rec{color:var(--accent);font-weight:600;font-size:12px;
+        text-transform:lowercase;letter-spacing:.01em}
+  /* O título de um sub-bloco dentro do cartão. Ele separa "o que fazer com os
+     quadros" de "como chamar um quadro" — duas perguntas que estavam na mesma
+     fileira e por isso não eram duas. */
+  .subTit{font-size:14px;font-weight:650;color:var(--ink);margin:16px 0 2px}
+  /* O placar fica por último e mais leve: ele é consequência do que está
+     acima, não um controle. Uma borda em cima o separa das ações sem precisar
+     de mais um título. */
+  .placar{border-top:1px solid var(--line);padding-top:12px}
+  .tag.err{background:#fdecea;color:#8c1d18;border-color:#f3c3bd}
+  details.sub{border:1px solid var(--linha,#e6e6ef);border-radius:12px;margin:0 0 10px;background:#fff}
+  details.sub[open]{box-shadow:0 1px 3px rgba(16,20,40,.05)}
+  details.sub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+    padding:13px 15px;font-weight:650;font-size:15px;color:var(--ink)}
+  details.sub>summary::-webkit-details-marker{display:none}
+  /* B88 (19): o marcador nativo saiu e nada dizia que o título abre e fecha.
+     A seta vai no fim da linha, depois do estado. */
+  details.sub>summary::after{content:'▸';margin-left:auto;color:var(--muted);font-weight:400;flex:none}
+  details.sub[open]>summary::after{content:'▾'}
+  /* O <summary> é focável por teclado e nasce sem contorno em vários
+     navegadores. Sem esta regra, tabular pela revisão fica invisível — e a
+     revisão passou a ser feita de quatro summaries. */
+  details.sub>summary:focus-visible,
+  label.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+  details.sub>summary:hover{background:#fafaff;border-radius:12px}
+  /* SUBITEM NÃO É PASSO, e a bolinha tem que dizer isso sozinha.
+
+     Cheia da cor da marca, ela era idêntica à bolinha numerada do cabeçalho do
+     cartão — mesma cor, mesmo tamanho, mesmo peso. Duas coisas iguais na tela
+     lêem-se como do mesmo nível, e a letra sozinha não desfazia isso: `a` e `1`
+     competiam pela mesma atenção.
+
+     Agora ela é OCA: fundo lavado, letra na cor da marca, contorno fino. Ela
+     continua sendo obviamente da mesma família — mesma forma, mesmo tamanho —
+     e obviamente um degrau abaixo. É a hierarquia dita pelo peso, que é como
+     ela se diz sem precisar de legenda. */
+  /* UMA MANEIRA SÓ DE DIZER "OPCIONAL".
+     O passo 2 dizia no próprio título, entre parênteses; as partes b e c do
+     passo 1 não diziam de jeito nenhum, e quem abria a ferramenta lia três
+     blocos em fila achando que tinha três coisas a fazer antes de gravar.
+     Duas grafias para a mesma ideia é o começo de três — então virou etiqueta,
+     e o texto sai do dicionário num lugar só. */
+  .opc{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+    background:var(--line);color:var(--muted);font:600 11px/17px ui-sans-serif,system-ui;
+    letter-spacing:.2px;vertical-align:middle;font-style:normal}
+  .sbN{flex:none;width:23px;height:23px;border-radius:50%;
+    background:color-mix(in srgb,var(--accent) 14%,var(--panel));
+    color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+    font:700 12px/21px ui-sans-serif,system-ui;text-align:center;font-style:normal}
+  /* Concluído continua VERDE e CHEIO. Aqui o peso é merecido: terminar um
+     subpasso é uma afirmação, e afirmação lavada não afirma nada. */
+  details.sub.feito .sbN{background:#1f9d55;color:#fff;border-color:#1f9d55}
+  details.sub.feito .sbN::after{content:"✓"}
+  details.sub.feito .sbN{font-size:0}
+  details.sub.feito .sbN::after{font-size:13px}
+  .sbEst{margin-left:auto;font-weight:400;font-size:13px;color:var(--muted)}
+  .sbCorpo{padding:0 15px 15px}
+  .rodapeAjuda{max-width:960px;margin:26px auto 40px;padding:0 20px;display:flex;
+    align-items:center;gap:10px;flex-wrap:wrap}
+
+  /* ---- a aba flutuante ----
+
+     "Avisar um problema" morava no rodapé, e rodapé é onde a pessoa chega
+     depois de rolar a página inteira — ou seja, nunca, porque quem está com
+     problema para de rolar exatamente onde o problema aconteceu. A aba fica
+     onde o olho procura ajuda em qualquer produto: canto de baixo, à direita, e
+     não sai de lá.
+
+     São dois botões e não um, porque são duas perguntas diferentes: "como isso
+     funciona?" tem resposta escrita, e "isso está errado" precisa de gente. Um
+     botão só forçaria quem quer a primeira a mandar recado para descobrir. */
+  .abaLado{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;
+    display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .abaLado a,.abaLado button{writing-mode:vertical-rl;transform:rotate(180deg);
+    display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;
+    background:var(--accent);color:#fff;text-decoration:none;
+    padding:15px 8px;font:600 13px/1 ui-sans-serif,system-ui;letter-spacing:.02em;
+    box-shadow:0 2px 10px rgba(16,20,40,.18)}
+  /* A primeira arredonda em cima e a última embaixo — depois do `rotate(180deg)`
+     o que se vê invertido, e é por isso que os cantos parecem trocados aqui. */
+  .abaLado a{border-radius:0 0 8px 8px}
+  .abaLado button{background:var(--card);color:var(--accent);
+    box-shadow:0 2px 10px rgba(16,20,40,.13);border-radius:8px 8px 0 0}
+  .abaLado a:hover{filter:brightness(1.08)}
+  .abaLado button:hover{background:var(--accent);color:#fff}
+  .abaLado svg{width:14px;height:14px;flex:none;transform:rotate(90deg)}
+  /* A aba vive na margem: com 1000 px de conteúdo centrado, sobram uns 100 px de
+     cada lado numa tela grande e ela não encosta em nada. Abaixo disso encostaria
+     — e cobrir um botão de saída com um botão de ajuda seria a pior troca
+     possível. Então ela desce para o canto, em símbolo, onde nada compete. */
+  @media(max-width:1120px){
+    .abaLado{right:12px;bottom:12px;top:auto;transform:none;flex-direction:row;gap:8px}
+    .abaLado a,.abaLado button{writing-mode:horizontal-tb;transform:none;
+      padding:11px;border-radius:50%}
+    .abaLado svg{transform:none}
+    .abaLado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+      clip-path:inset(50%);white-space:nowrap}
+  }
+  .fbTipo.on{border-color:var(--accent) !important;color:var(--accent) !important;font-weight:650}
+  /* O convite fica visualmente separado das saídas: ele não é mais um botão de
+     gerar coisa, é outra conversa — e misturado com os onze ele viraria o
+     décimo segundo, que ninguém lê. */
+  /* ELE PRECISA SER VISTO. Com 1px de linha cinza e 4% de tinta, esta caixa
+     era indistinguível do resto do cartão — e ela aparece no momento mais
+     disputado da tela, logo depois de o documento sair, competindo com onze
+     botões de formato. Sem cadastro, sem anúncio e sem rastreio, o único canal
+     deste produto é uma pessoa contando para outra: a caixa que faz isso
+     acontecer não podia ser a mais discreta da página.
+
+     Contorno na cor da marca, tinta ao dobro, faixa lateral e título maior — e
+     o botão de copiar deixou de ser fantasma. Não é enfeite: é a diferença
+     entre um convite e um rodapé. */
+  .compCx{margin-top:26px;padding:18px 20px 18px 22px;
+    border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));
+    border-left:5px solid var(--accent);
+    border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,transparent);
+    box-shadow:0 1px 6px color-mix(in srgb,var(--accent) 12%,transparent)}
+  .compTit{margin:0 0 12px;font-size:16.5px;font-weight:650;color:var(--ink);line-height:1.35}
+  .compCx .btnLike{display:inline-flex;align-items:center;padding:7px 13px;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    color:var(--ink);text-decoration:none;font:600 13px ui-sans-serif,system-ui;cursor:pointer}
+  .compCx .btnLike:hover{border-color:var(--accent);color:var(--accent)}
+  /* O primeiro botão é o gesto principal, e um fantasma ao lado de outros dois
+     fantasmas não diz qual é. */
+  .compCx #compCopiar{background:var(--accent);color:var(--accent-ink);
+    border-color:var(--accent);font-weight:650}
+  .compCx #compCopiar:hover{filter:brightness(1.06)}
+  .saidaGrupo{margin-top:16px}
+  /* A saída recomendada usa o acento: aqui HÁ o que decidir, e a decisão já vem
+     tomada esperando confirmação. */
+  .saidaRec{padding:14px 16px;border:1px solid var(--accent);border-radius:11px;
+      background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+  .saidaRec .saidaTit{color:var(--accent)}
+  /* O PORQUÊ, e não só o quê. */
+  .recPor{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .saidaTit{display:block;font:600 12px/1 ui-sans-serif,system-ui;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .sbFim{margin-top:14px}
+  /* Concluir um subpasso é uma afirmação, e cinza não afirma nada. Verde aqui
+     não é decoração: é o único botão do bloco que fecha alguma coisa. */
+  .sbOk{border-color:#1f9d55 !important;color:#177a42 !important;font-weight:650}
+  .sbOk:hover{background:#f0fbf4 !important}
+  @media (prefers-color-scheme:dark){
+    .sbOk{color:#5fd08a !important} .sbOk:hover{background:#12281c !important}
+  }
+  @media (prefers-color-scheme:dark){
+    details.sub{background:transparent;border-color:#2a2f45}
+    details.sub>summary:hover{background:#171b2c}
+  }
+  .thumbs figcaption .capSelo{display:block;margin-top:3px;font:600 10px/1.3 inherit;
+    color:#fff;background:var(--accent);border-radius:999px;padding:2px 7px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .thumbs .nota{display:block;width:100%;box-sizing:border-box;border:0;border-top:1px solid var(--line);
+        background:var(--panel);color:var(--ink);font:12px/1.35 inherit;padding:6px 7px;cursor:text}
+  .thumbs .nota::placeholder{color:var(--muted);opacity:.8}
+  .thumbs .nota:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .thumbs figure.off .nota{pointer-events:none}
+  /* ---- A FILEIRA DE AÇÕES DO CARTÃO ----
+
+     Eram três botões flutuando POR CIMA da imagem, com `opacity:0` até o mouse
+     chegar. Três defeitos, e o terceiro é o grave:
+
+     1. num aparelho de toque não existe `:hover`. A lente — onde moram tarja,
+        recorte, comparação, troca de imagem, clipe e a fala — ficava
+        inalcançável, e nada na tela dizia que ela existe;
+     2. a seta desabilitada era `opacity:0 !important`. Nas pontas da fileira o
+        controle não ficava apagado: ele sumia, e quem está no primeiro quadro
+        conclui que a ferramenta não move quadros;
+     3. o botão se chamava "Ampliar" e desenhava uma lupa. Quem procura onde
+        tapar um CPF não procura dentro de uma lupa — procura em `Editar`.
+
+     Agora é uma fileira de verdade, sempre visível, no pé do cartão, com o nome
+     do lugar escrito por extenso. O custo é ~24 px de altura por cartão; o que
+     ele compra é a única porta para metade das funções da ferramenta. */
+  .thumbs .acoes{display:flex;gap:4px;align-items:center;justify-content:center;
+      padding:5px 5px 6px;border-top:1px solid var(--line)}
+  .thumbs .acoes button{border:1px solid var(--line);background:var(--panel);
+      color:var(--ink);cursor:pointer;border-radius:6px;padding:0;line-height:1;
+      font-family:inherit}
+  .thumbs .editar{flex:1;min-width:0;height:24px;font-size:11px;font-weight:600;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .thumbs .editar:hover{border-color:var(--accent);color:var(--accent)}
+  .thumbs .mover{width:24px;height:24px;font-size:13px;flex:0 0 auto}
+  .thumbs .mover:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  /* Desabilitada, e VISÍVEL. Ver o controle apagado responde "não há para onde
+     mover"; não ver controle nenhum responde "isto não existe". */
+  .thumbs .mover:disabled{opacity:.32;cursor:default}
+  .thumbs .acoes button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  /* Um quadro descartado não tem o que editar nem para onde ir. A fileira fica
+     no lugar, vazia: escondê-la mudaria a altura do cartão e desalinharia a
+     grade a cada descarte — o mesmo motivo pelo qual a legenda mantém o traço
+     no lugar do número. */
+  .thumbs figure.off .acoes{visibility:hidden}
+  /* ---- A PRIMEIRA LINHA DA FALA ----
+
+     O essencial que faltava no cartão. Numa gravação de quarenta telas de
+     sistema as imagens são quase idênticas — mesma janela, mesmo menu — e o
+     instante não distingue nada: `04:12` e `04:31` são o mesmo nada. O que
+     distingue é o que estava sendo dito ali. Duas linhas no máximo; o texto
+     inteiro, editável, continua em `Editar`. */
+  .thumbs figcaption .fala{display:-webkit-box;-webkit-line-clamp:2;
+      -webkit-box-orient:vertical;overflow:hidden;margin-top:4px;text-align:left;
+      /* Padding próprio: a legenda não tem nenhum na horizontal, e nunca
+         precisou — número e relógio são curtos e centrados. Uma frase alinhada
+         à esquerda sem isto encosta na borda do cartão. */
+      padding:0 6px;
+      /* E a fonte do texto, não a monoespaçada da legenda. O relógio e o
+         número são medidas e ganham monoespaçada de propósito; isto é uma
+         frase que alguém falou, e prosa em monoespaçada de 10px lê-se como
+         log de sistema. */
+      font:italic 400 10.5px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      color:var(--muted)}
+  /* O quadro que acabou de mudar de lugar.
+
+     Numa gravação de sistema as telas são quase idênticas — mesma janela,
+     mesmo menu, um campo diferente. Trocar duas de posição não muda NADA do
+     que se vê, e a pessoa fica sem saber se o clique funcionou. Cor de botão
+     não resolve isso: a cor está no botão, e o que mudou foi o quadro.
+
+     Então o quadro que se moveu pisca por um instante e a frase abaixo da
+     fileira diz, em palavras, o que aconteceu com a numeração. Movimento e
+     texto — duas linguagens diferentes, porque uma delas some para quem não
+     enxerga cor e a outra some para quem não lê a tela inteira. */
+  .thumbs figure.moveu{outline:3px solid var(--accent);outline-offset:-3px;
+      animation:pisca 1.5s ease-out 1}
+  .thumbs figure.moveu figcaption{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+  @keyframes pisca{
+    0%{outline-color:var(--accent);transform:scale(1.035)}
+    35%{outline-color:transparent}
+    60%{outline-color:var(--accent)}
+    100%{outline-color:var(--accent);transform:scale(1)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .thumbs figure.moveu{animation:none}
+  }
+  /* A tela anexada à mão fica reconhecível na fileira: ela não tem instante no
+     vídeo, e quem revisa precisa saber disso antes de abrir. */
+  .thumbs figure.colada{outline:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);
+      outline-offset:-2px}
+  /* O tipo do momento. Cor E palavra: a cor sozinha some para quem não a
+     distingue, e num relatório de pesquisa a diferença entre "elogiou" e
+     "desistiu" não pode depender de vermelho contra verde. */
+  /* O painel da revisão assistida. Ele ocupa o lugar de honra do cartão de
+     revisão enquanto está aberto: uma revisão guiada que divide a atenção com
+     vinte miniaturas não guia ninguém. */
+  /* O botão que não pode se perder no meio dos outros. */
+  /* O BOTÃO DE ERRO, NA PÁGINA. Vermelho e cheio: entre três botões cinzentos,
+     o que se aperta com pressa tem que ser achado sem procurar. */
+  button.erro{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:650}
+  button.erro:hover:not(:disabled){filter:brightness(1.1)}
+  button.destaque{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+    font-weight:650}
+  button.destaque:hover{filter:brightness(1.08)}
+  .revBox{border:2px solid var(--accent);border-radius:12px;padding:18px;margin:16px 0;
+      background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+  .revGrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.9fr);gap:18px;
+      margin-top:12px;align-items:start}
+  .revGrid figure{margin:0}
+  .revGrid figcaption{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .revGrid img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+  .revAcoes{display:flex;flex-direction:column;gap:9px}
+  .revAcoes button{width:100%}
+  @media (max-width:720px){ .revGrid{grid-template-columns:1fr} }
+  .thumbs .tipoTag{position:absolute;left:4px;top:4px;z-index:2;font-size:10.5px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:99px;
+      background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .thumbs .tipoTag.t-friccao {border-color:#e08a1e;color:#a8630c}
+  .thumbs .tipoTag.t-desistiu{border-color:#e0281e;color:#b01d15}
+  .thumbs .tipoTag.t-elogiou {border-color:#1e9e5a;color:#137a43}
+  .thumbs .tipoTag.t-defeito {border-color:#7a3ce0;color:#5b28ab}
+  /* O filtro em vigor. Borda e peso, não fundo cheio: estes botões convivem com
+     o "Gerar PDF", que é o primário da tela, e dois cheios brigam. */
+  button.ghost.ativo{border-color:var(--accent);color:var(--accent);font-weight:640;
+      background:color-mix(in srgb,var(--accent) 8%,transparent)}
+  /* A lente: o passo em tamanho de conferir, com o que se corrige nele. */
+  .lente{position:fixed;inset:0;z-index:50;background:rgba(11,13,20,.72);
+      display:flex;align-items:center;justify-content:center;padding:20px}
+  /* `.modalCx` compartilha o visual da lente e NÃO o nome dela. Enquanto os
+     dois usavam `.lenteCx`, qualquer seletor que quisesse dizer "a lente"
+     passou a casar com dois diálogos — e um teste esperando a lente ficava
+     esperando para sempre. */
+  .lenteCx,.modalCx{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+      max-width:var(--lenteW,980px);width:100%;max-height:100%;overflow:auto;padding:18px}
+  .lenteTopo{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+  .lenteTopo b{font-size:15.5px}
+  .lenteImgCx{position:relative;line-height:0;border-radius:8px;overflow:hidden}
+  .lenteImgCx.tarjando{cursor:crosshair;box-shadow:0 0 0 2px var(--err)}
+  /* A camada de destaque fica ACIMA da de tarjas e não recebe clique: quem
+     desenha mira na imagem, e a tarja continua clicável para ser removida. */
+  .marcas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .lenteImgCx.marcando{cursor:crosshair;box-shadow:0 0 0 2px var(--accent)}
+  .mkCores{display:inline-flex;gap:5px;align-items:center}
+  .mkCores button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;
+    padding:0;cursor:pointer}
+  .mkCores button.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+  .lente img{width:100%;display:block;background:#000}
+  .tarjas{position:absolute;inset:0;pointer-events:none}
+  /* A tarja é preta e opaca já na tela: o que se vê aqui é exatamente o que sai
+     no arquivo, e não uma marcação que "depois vira" preto. */
+  .tarjas i{position:absolute;background:#000;display:block}
+  .lenteImgCx.tarjando .tarjas i{pointer-events:auto;cursor:not-allowed;outline:1px solid rgba(255,255,255,.55)}
+  .tarjas i.nova{background:rgba(0,0,0,.6);outline:2px dashed #fff}
+  .lenteCampos{display:grid;gap:12px;margin-top:14px}
+  .lenteCampos label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:500}
+  .lenteCampos input,.lenteCampos textarea{width:100%;box-sizing:border-box;padding:9px 11px;
+      border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);
+      font:inherit;font-size:14px}
+  .lenteCampos textarea{min-height:74px;resize:vertical;line-height:1.5}
+  /* O número da espera. Grande porque é a resposta que a pessoa está
+     procurando, e tabular para não dançar a cada repintura — um "9%" que vira
+     "10%" empurrando o resto da linha para o lado chama mais atenção que o
+     próprio número. */
+  b.contando{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--accent);
+      font-variant-numeric:tabular-nums;margin:0 2px}
+  .lenteFala{display:flex;gap:9px;align-items:center;margin-bottom:8px}
+  .lenteFala span{font:12px ui-monospace,Menlo,monospace;color:var(--muted);flex:none;width:52px}
+  .lenteNav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+  /* O modelo de saída fica no topo do cartão 4 e com cara de decisão, não de
+     ajuste fino: é ele que define o documento inteiro. */
+  /* margin-top ZERO, e não -4px: este bloco é o primeiro filho de um contêiner
+     com overflow:hidden (o colapso do cartão), e a margem negativa empurrava o
+     topo da caixa para fora — a borda de cima sumia. */
+  /* O cenário, no topo do passo 1. Maior que um seletor comum de propósito:
+     é a decisão que governa todas as outras, e precisa parecer isso. */
+  .cenario{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin:0 0 20px;
+        padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+  .cenario label{font-size:14px;font-weight:650;color:var(--ink)}
+  /* A mesma bolinha dos subpassos do passo 3, aqui dentro do passo 1: são a
+     mesma ideia — uma parte de um passo — e duas formas para a mesma ideia
+     fazem a pessoa aprender duas vezes. */
+  .cenario .sbN{margin-right:-4px}
+  .cenario select{width:auto;min-width:250px;padding:10px 12px;border:1px solid var(--line);
+        border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px;
+        font-weight:550}
+  .cenario .status{flex-basis:100%;margin:0}
+  /* ---- A CAIXA DO ROTEIRO OCUPA A LARGURA INTEIRA ----
+
+     E ISTO NÃO É ENFEITE — foi um defeito de produção. O bloco do roteiro
+     carregava um `style="display:block"` no HTML que parecia sobra de outra
+     época; ele não era. Era o que vencia o `display:flex` daqui de cima. Sem
+     ele, a gaveta do roteiro virou um item de flex ao lado da fileira do
+     título e encolheu para o tamanho do próprio conteúdo: a caixa onde se cola
+     uma lista de quarenta passos passou de 884 px para 319 px, medidos.
+
+     `flex-basis:100%` é como o resto deste arquivo resolve "este filho ocupa a
+     linha toda" — a linha de cima, do `.status`, faz o mesmo. Fica no CSS, e
+     não como estilo embutido, porque aqui cabe o motivo: quem for limpar isto
+     um dia lê antes de apagar. */
+  #roteiroCx{flex-basis:100%}
+  #roteiroBloco > .row{flex-basis:100%}
+  /* O título que separa o que se FAZ do que se afina. Discreto de propósito:
+     ele não é um passo, é uma gaveta que quase ninguém abre. */
+  .ajustesTit{display:flex;align-items:center;gap:8px;width:100%;
+        margin:26px 0 0;padding:16px 0 10px;border:0;border-top:1px solid var(--line);
+        background:none;box-shadow:none;border-radius:0;text-align:left;cursor:pointer;
+        font:600 13px/1.3 inherit;color:var(--muted);text-transform:uppercase;
+        letter-spacing:.06em}
+  .ajustesTit:hover{color:var(--ink)}
+  .ajustesTit .seta{transition:transform .2s ease;display:inline-block;font-size:11px}
+  .ajustesTit[aria-expanded="true"] .seta{transform:rotate(90deg)}
+  /* A gaveta usa a mesma mecânica da dobra dos cartões: grid-template-rows de
+     0fr a 1fr anima sem precisar medir altura em JavaScript, e o conteúdo
+     continua no documento (Ctrl+F e leitor de tela continuam achando). */
+  .gaveta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+  .gaveta > div{overflow:hidden;min-height:0}
+  .gaveta.aberta{grid-template-rows:1fr;margin-top:12px}
+  @media (prefers-reduced-motion:reduce){ .gaveta{transition:none} }
+  /* Maior. Na primeira versão ela tinha 9px de respiro, texto de 13,5 e uma
+     barra de 6px de altura — do tamanho de um rodapé, quando o trabalho dela é
+     ser o ÚNICO sinal de vida numa espera de vinte minutos com a página rolada.
+     Quem está esperando não deve precisar procurar onde está o progresso. */
+  .faixa{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:16px;
+        align-items:center;padding:15px 20px;background:var(--panel);
+        border-top:2px solid var(--accent);box-shadow:0 -8px 24px rgba(0,0,0,.14);
+        font-size:15.5px;color:var(--ink)}
+  .faixaTxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+        font-weight:550}
+  .faixaDica{flex:0 1 auto;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .faixaDica.hide{display:none}
+  @media (max-width:700px){ .faixaDica{display:none} }
+  .faixaBar{flex:0 0 240px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+  .faixaBar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  /* Listrada quando não se sabe a porcentagem — que é diferente de zero por
+     cento, e as duas coisas mereciam telas diferentes. */
+  .faixaBar.solta i{width:100%;background:repeating-linear-gradient(90deg,
+        var(--accent) 0 12px, transparent 12px 24px);animation:faixaAnda 1s linear infinite}
+  @keyframes faixaAnda{ to{ background-position:24px 0 } }
+  @media (prefers-reduced-motion:reduce){ .faixaBar.solta i{animation:none} }
+  /* A folga acompanha a faixa: ela cresceu, e o último passo não pode ficar
+     por baixo dela. Este número e a altura da faixa são a mesma medida escrita
+     duas vezes, e `espera.mjs` cobra que o fim da página continua alcançável. */
+  /* O estado "acabou": mesma faixa, outra cor. Verde e não indigo porque a
+     pergunta que ela responde mudou — de "quanto falta" para "terminou". */
+  .faixa.pronta{border-top-color:#2f9e44;
+        background:color-mix(in srgb,#2f9e44 9%,var(--panel))}
+  .faixa.pronta .faixaBar i{background:#2f9e44}
+  .faixa.pronta .faixaTxt{font-weight:650}
+  body.comFaixa{padding-bottom:76px}
+  @media (max-width:560px){ .faixaBar{flex-basis:110px} .faixa{font-size:14px;padding:12px 14px} }
+  /* A caixa da gravação que ficou para trás. Contorno na cor da marca pelo mesmo
+     motivo do seletor de cenário sem resposta: é uma pergunta em aberto, e quem
+     abre a ferramenta depois de perder duas horas precisa ver isso antes de ver
+     qualquer outra coisa. */
+  .cenario.espelho{border-color:var(--accent);flex-direction:column;align-items:stretch;
+        background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+  .espelhoTopo b{display:block;font-size:15px;color:var(--ink)}
+  .espelhoTopo .status{margin:3px 0 0}
+  .espelhoLista{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:7px}
+  .espelhoLista li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+        border-top:1px solid var(--line);padding-top:7px;font-size:13.5px;color:var(--muted)}
+  .espelhoLista li b{color:var(--ink);font-weight:650}
+  /* Enquanto ninguém escolheu, a caixa PARECE uma pergunta em aberto: contorno
+     na cor da marca, e a linha de baixo dizendo por que a pergunta importa.
+     Depois de respondida ela volta a ser um campo comum — o realce é para quem
+     ainda não respondeu, e não enfeite permanente. */
+  .cenario select.pede{border-color:var(--accent);
+        box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);
+        animation:pedeCen .5s ease 2}
+  .cenario .status.pede{color:var(--accent)}
+  @keyframes pedeCen{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}
+        75%{transform:translateX(3px)}}
+  @media (prefers-reduced-motion:reduce){ .cenario select.pede{animation:none} }
+  /* Fora da vista, dentro da página. É a diferença entre esconder de todo
+     mundo (`display:none`, que apaga também para quem ouve) e esconder só de
+     quem enxerga. */
+  .soLeitor{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+        overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .entreCards{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 18px;
+        padding:0 2px}
+  .entreCards .note{margin:0}
+  .modelo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px}
+  .modelo label{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .modelo select{width:auto;min-width:220px;padding:8px 10px;border:1px solid var(--line);
+        border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+  .modelo .status{flex-basis:100%;margin:0}
+  /* Bloco da evidência: fechado por padrão, porque metade das pessoas não está
+     documentando teste — mas o resumo diz o que tem dentro, senão ninguém abre. */
+  .ev{border:1px solid var(--line);border-radius:8px;margin:16px 0 0;background:var(--bg)}
+  .ev>summary{cursor:pointer;padding:11px 14px;font-size:13.5px;font-weight:600;list-style:none}
+  .ev>summary::-webkit-details-marker{display:none}
+  .ev>summary::before{content:'▸';margin-right:8px;color:var(--muted)}
+  .ev[open]>summary::before{content:'▾'}
+  .ev>summary .sub{font-weight:400;color:var(--muted)}
+  .evGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;padding:2px 14px 12px}
+  .evGrid label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:500}
+  .evGrid input,.evGrid select{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);
+        border-radius:7px;background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px}
+  .evPe{padding:0 14px 12px;margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+  .evPe+.evPe{padding-top:0}
+  .evPe label{cursor:pointer;color:var(--ink)}
+  .evPe input[type=checkbox]{accent-color:var(--accent);margin-right:7px;vertical-align:-1px}
+  /* `!important` porque .hide é utilitário: ele precisa ganhar de qualquer
+     regra de mesma especificidade que apareça DEPOIS dele na folha. Sem isso,
+     esconder um `label.chk` não funcionava — `.chk{display:inline-flex}` está
+     mais abaixo e vencia por ordem de origem. O tipo de defeito que não dá
+     erro, não aparece em revisão de código e só se vê na tela. */
+  .hide{display:none !important}
+  /* O `.hide` é `!important`, então a caixa de guardar não pode declarar o
+     `display` no atributo de estilo: lá ele venceria a regra e o controle
+     apareceria no plano gratuito, onde não faz nada. */
+  #vocGuardarRow{display:flex}
+  /* A condição fica FORA da grade de duas colunas: ela é um parágrafo, e
+     um parágrafo numa célula estreita vira um resumo. */
+  .evCond{display:grid;gap:10px;margin-top:10px}
+  .evCond textarea{width:100%;resize:vertical;min-height:44px}
+  .note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin-top:14px}
+  .note b{color:var(--warn)}
+  /* ---- O LINK DE PULAR ----
+     O mesmo desenho do `public/site.css`, e é de propósito que seja o mesmo: o
+     site e a ferramenta são o mesmo produto, e quem aprendeu a pular num não
+     pode ter que reaprender no outro.
+     `display:none` o tiraria da ordem de tabulação, que é o contrário do que
+     ele existe para fazer. Ele sai por posição e volta quando é focado. */
+  .pular{position:absolute;left:-9999px;top:0;z-index:100;
+    background:var(--accent);color:#fff;padding:11px 16px;border-radius:0 0 8px 0;
+    font-weight:600;text-decoration:none}
+  .pular:focus{left:0}
+  /* O alvo do pulo não pode nascer embaixo do cabeçalho, que é grudado. */
+  #conteudo{scroll-margin-top:16px}
+  /* Ver a nota do `tabindex` no `main`: o contorno em volta da página inteira
+     leria como erro, e o pulo já é dito pela rolagem. */
+  #conteudo:focus{outline:none}
+  /* ---- A LINHA DE ESTADO DA TRANSCRIÇÃO, DENTRO DA FICHA ----
+     Ela NÃO é um controle: é a leitura do que já está escolhido, ao lado do
+     botão que consome a escolha. Por isso o `b` dela não herda o amarelo de
+     aviso do `.note b` — não há nada de errado acontecendo; há uma decisão
+     tomada sendo dita antes de ser cobrada. */
+  .trEstado b{color:var(--ink);font-weight:600}
+  .trEstado span{color:var(--muted)}
+  /* O "trocar" é um BOTÃO, e não um `<a href="#...">`: âncora empurra a página
+     e escreve no histórico, e voltar depois disso leva a pessoa para fora da
+     ferramenta. O que ele faz é levar o foco para o rádio, que é o gesto que
+     um leitor de tela também entende. Parece link porque age como link. */
+  .comoLink{background:none;border:0;padding:0;margin-left:8px;font:inherit;
+    font-size:13px;color:var(--accent);text-decoration:underline;cursor:pointer}
+  .comoLink:hover{filter:brightness(1.15)}
+  .ok{color:var(--accent);font-weight:550}
+  .err{color:var(--err);font-weight:550}
+  /* O degrau entre "deu certo" e "deu errado": uma observação. Cor de aviso, sem
+     o peso do vermelho — quem lê entende que é para saber, não para consertar. */
+  .nota{color:var(--warn);font-weight:500}
+  .autobox{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px;
+           background:color-mix(in srgb,var(--accent) 4%,transparent)}
+  #promptOut{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:14px;
+           font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:14px 0 0;
+           user-select:all;color:var(--ink);max-height:min(62vh,760px);overflow:auto}
+  #diagOut{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:11px;
+           font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:12px 0 0;
+           user-select:all;color:var(--ink)}
+  .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;
+       padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+  .tag b{color:var(--ink);font-weight:600}
+  /* Os mesmos números do site: 62px de altura, fundo com 88% de opacidade,
+     desfoque de 9px e uma borda de 1px embaixo. */
+  /* B92: a barra superior lisa e branca, igual à do site (B91). */
+  header.topo{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;
+    background:var(--panel)}
+  /* ---- O CABEÇALHO TEM A MEDIDA DO SITE, E NÃO A DO CORPO DESTA PÁGINA ----
+
+     Medido a 1440 de largura, antes: o logo da página principal começava em
+     x=272, o da conta em x=272, e o da ferramenta em **x=356** — 84 px à
+     direita dos outros dois. O corpo da ferramenta é largo (1240) porque ele
+     tem grade de miniaturas; o corpo do site é estreito (940) porque ele tem
+     texto corrido. Isso é legítimo. O que não é legítimo é o cabeçalho seguir o
+     corpo: quem pula da home para a ferramenta vê a marca dar um passo para o
+     lado, e é a mesma marca.
+
+     A conta já resolvia assim — cabeçalho de 940 sobre um corpo de 1220 — e é
+     esse o padrão que passa a valer nas três telas. `--maxTopo` existe para ser
+     UM número: mudá-lo aqui sem mudar o do site é o que produziu os 84 px. */
+  /* O MESMO número do `public/site.css`. Ver o comentário de lá: o menu com
+     o Blog não cabia em 940 e transbordava em português, espanhol e francês. */
+  :root{ --maxTopo:1000px; --padTopo:22px }
+  header.topo .wrap, .rodapeApp .wrap{max-width:var(--maxTopo);padding-left:var(--padTopo);
+    padding-right:var(--padTopo);display:block}
+  header.topo .wrap{padding-top:0;padding-bottom:0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    height:52px}   /* B98: a barra compacta do site */
+  @media (max-width:560px){ .topbar{height:56px;gap:10px} }
+  /* O menu do topo, com os mesmos números do site: 20 de vão, 14,5 de corpo. */
+  .topoNav{display:flex;gap:16px;align-items:center}
+  .topoNav > a{color:var(--muted);text-decoration:none;font-size:14.5px;cursor:pointer;
+      white-space:nowrap}
+  .topoNav > a:hover{color:var(--ink)}
+  /* As MESMAS quebras do site, na mesma ordem: o menu encolhe igual nas duas
+     telas. Escritas aqui porque este arquivo não carrega o `site.css` — ele
+     abre de `file://` no pacote offline, onde folha externa nenhuma existe. */
+  @media (max-width:620px){ .topoNav .hide-sm{display:none} }
+  @media (max-width:430px){ .topoNav .hide-xs{display:none} }
+  @media (max-width:560px){ .topoNav{gap:12px} .topoNav > a{font-size:13.5px} }
+  /* O miolo perdeu o respiro que o cabeçalho ocupava; devolve aqui. */
+  header.topo + .wrap{padding-top:26px}
+  .topbar .back{color:var(--muted);text-decoration:none;font-size:13.5px}
+  .topbar select{width:auto;padding:5px 9px;font-size:13px}
+  /* A marca vai inline, e não como <img src>: assim o arquivo offline mostra a
+     logo sem depender de rede nem de um arquivo ao lado. */
+  /* Os MESMOS números da home: 24px, peso 700, espaçamento -.015em, respiro de
+     11. O símbolo tinha crescido para 38 e o nome tinha ficado nos 16,5 de
+     antes — do lado de um símbolo desse tamanho ele parecia legenda, e não
+     marca. Duas telas do mesmo produto com a mesma marca em dois tamanhos é a
+     diferença que ninguém sabe nomear e todo mundo sente. */
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);
+         font-weight:700;font-size:19px;letter-spacing:-.015em}
+  /* Símbolo E nome, como na home. O nome tinha saído porque aparecia três
+     vezes na mesma tela — no símbolo, escrito ao lado, e como <h1>. A
+     duplicação era o <h1>, que continua escondido da vista e presente para
+     quem ouve a página. O nome ao lado do símbolo não é repetição: é a marca,
+     e um símbolo sozinho não se lê. */
+  .brand svg{width:28px;height:28px;display:block;flex:none}
+  .brand b{font-weight:700;color:var(--accent)}
+  @media (max-width:560px){ .brand svg{width:32px;height:32px} .brand{font-size:21px} }
+  @media (max-width:430px){ .brand svg{width:29px;height:29px} .brand{font-size:19px} }
+  /* Siglas em vez de caixa de seleção, como na home: três letras ocupam menos
+     que um <select> de "Português" e ficam iguais nos dois lugares. */
+  .idiomas{display:inline-flex;gap:9px;align-items:center;
+      border-left:1px solid var(--line);padding-left:12px}
+  .idiomas a{color:var(--muted);text-decoration:none;font-size:14px;cursor:pointer}
+  .idiomas a:hover{color:var(--ink)}
+  .idiomas a.atual{color:var(--ink);font-weight:600}
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink);cursor:pointer}
+  .chk input{width:auto;margin:0;cursor:pointer}
+  /* últimas falas transcritas durante a gravação */
+  .live{margin-top:8px;max-height:160px;overflow:auto;border:1px solid var(--line);border-radius:8px;
+        padding:8px 10px;font-size:13px;line-height:1.5;background:var(--bg)}
+  .live:empty{display:none}
+  .live p{margin:0 0 4px}
+  /* Medidores: a pessoa precisa VER que está captando. Sem isso, "não saiu som"
+     só se descobre no fim, quando não dá mais para refazer a reunião. */
+  .vus{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  .vu{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .vuBar{width:104px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+  .vuBar i{display:block;height:100%;width:0;background:var(--accent);transition:width .08s linear}
+  .vu.off .vuBar i{background:var(--err)}
+  button.ghost.rec{border-color:var(--err);color:var(--err)}
+  /* O único botão que manda alguma coisa para fora: borda tracejada e uma seta
+     apontando para cima e para a direita. Não é enfeite — é para a pessoa
+     distinguir, antes de clicar, o botão que sai do computador dos que não
+     saem. */
+  button.ghost#gdocs{border-style:dashed}
+  button.ghost#gdocs::before{content:'\2197\00a0'}
+  /* O espelho do vídeo, durante a captura ao vivo.
+
+     Ele mostrava, dentro do passo 1, a MESMA tela que a pessoa está olhando —
+     e quando o compartilhamento é da tela inteira isso vira o túnel de espelhos
+     clássico. Não informa nada, ocupa meia página e empurra a contagem para
+     fora da vista.
+
+     Sumir por `display:none` seria o jeito errado: é DESTE elemento que cada
+     quadro é copiado, e um vídeo que o navegador considera fora de layout pode
+     parar de decodificar — a gravação terminaria com zero quadros. Então ele
+     continua sendo desenhado, e só deixa de ser visto. */
+  #playerBox.soCaptura{max-height:0;margin:0;overflow:hidden;opacity:0;pointer-events:none}
+  .vu.off span{color:var(--err)}
+  .live .who{font-weight:600;color:var(--accent)}
+  .live .who.sys{color:var(--warn)}
+  .live .tm{font:11px ui-monospace,Menlo,monospace;color:var(--muted);margin-right:6px}
+
+  /* ====================================================================
+     B100 — A FERRAMENTA NO VISUAL FIORI DO MOCK DO SITE
+     "Os dois": a disposição do mock da ferramenta (84–88) com o visual do
+     mock do site. Só aparência: a estrutura, os ids e a ordem do teclado
+     continuam os mesmos.
+     ==================================================================== */
+  body{font-size:14px;line-height:1.5}
+  /* os títulos dos cartões: título de painel, e não etiqueta em caixa alta */
+  .card > h2,.card h2:first-child{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);
+     display:flex;align-items:center;gap:10px;margin:0 0 14px}
+  .card{border-radius:12px;padding:18px 20px}
+  /* as etapas como um assistente (wizard): círculos ligados por uma linha */
+  @media (min-width:561px){
+    .etapas{gap:0;position:relative;margin:0 0 8px}
+    .etapa{border:0;background:transparent;border-radius:0;padding:6px 8px 6px 0;min-width:0;
+           color:var(--muted);font-size:13.5px;position:relative}
+    .etapa:not(:last-child)::after{content:'';flex:1 1 auto;height:2px;background:var(--line);margin:0 12px;border-radius:2px}
+    .etapa.feita:not(:last-child)::after{background:var(--ok)}
+    .etapa .etapaN{width:26px;height:26px;font-size:12.5px;background:var(--panel);border:2px solid var(--line);color:var(--muted)}
+    .etapa:hover{border-color:transparent;color:var(--accent)}
+    .etapa[aria-current="step"]{color:var(--ink);font-weight:700;border-color:transparent}
+    .etapa[aria-current="step"] .etapaN{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .etapa.feita{color:var(--ink);border-color:transparent}
+    .etapa.feita .etapaN{background:var(--ok);border-color:var(--ok);color:#fff}
+    .etapasFixa{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px 8px;margin-bottom:16px}
+  }
+  /* o tipo de documento: uma linha, e não uma caixa */
+  #cenarioBloco{background:transparent;border:0;padding:0 0 4px;margin:0 0 14px}
+  #cenarioBloco #cenDica{flex-basis:100%;margin:2px 0 0;font-size:13px}
+  /* gravar: cartão branco; o destaque é o botão */
+  .caminhos .via{background:var(--panel);border-radius:12px}
+  .caminhos #viaRec{border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:none;background:var(--panel)}
+  .caminhos .via h3{font-size:16px}
+  #viaRec #roteiroBloco{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;margin-top:14px;background:transparent}
+  /* botões no tamanho Fiori: 36 px, cantos de 8 */
+  button,.btnLike{border-radius:8px}
+  button.destaque,#rec,#recPrim,#go{min-height:36px}
+  /* painéis (details) como cabeçalhos de painel */
+  details.sub{border-radius:12px}
+  details.sub > summary{font-size:14.5px}
+
+  /* ===== B115 — A ENTRADA NUMA TELA (mock do app, aprovado em 03/12) =====
+     O tipo vira uma fileira de botões (o select continua por baixo, é ele que
+     guarda o valor); gravar e usar um arquivo ficam lado a lado; a escolha da
+     transcrição é uma fileira, com a nota só da marcada; os cartões das etapas
+     futuras não aparecem vazios; e, com telas na mesa, a etapa 1 recolhe num
+     resumo de uma linha. */
+  .tipoChips{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+  .tipoChips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:6px 14px;font-weight:600;font-size:14px;box-shadow:none}
+  .tipoChips button:hover{border-color:var(--accent)}
+  .tipoChips button[aria-checked=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+  #modelo.tipoSel{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0;padding:0;border:0}
+  @media (min-width:900px){
+    .caminhos{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+    .caminhos #viaArq{display:flex;flex-direction:column;gap:10px;padding:16px}
+    .caminhos #viaArq > .drop{grid-column:auto;grid-row:auto;padding:26px 16px;flex:1;display:grid;place-content:center;text-align:center}
+    .caminhos #viaArq > .drop span{display:block}
+    .caminhos #viaArq > .vtag{display:none}
+    .caminhos #viaArq > p{margin:0}
+    #cardVideo.recolhida .caminhos{grid-template-columns:minmax(0,1fr)}
+  }
+  .opcoesVias{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .opcoesVias > label.opt{order:0;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+  .opcoesVias > label.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+  .opcoesVias > p.note{order:1;flex-basis:100%}
+  .opcoesVias > label.opt:has(input:not(:checked)) + p.note{display:none}
+  body.semMaterial #prevCard,body.semMaterial #cardBaixar,body.semMaterial #promptCard{display:none}
+  .entradaResumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13.5px}
+  .entradaResumo .entOk{width:22px;height:22px;border-radius:50%;background:#107e3e;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .entradaResumo span{color:var(--muted)}
+  .entradaResumo b{color:var(--ink)}
+  .entradaResumo button{margin-left:auto}
+  #cardVideo.recolhida #viaArq,#cardVideo.recolhida #viaSemTela,#cardVideo.recolhida #opcoesVias,#cardVideo.recolhida #recupBloco,
+  #cardVideo.recolhida #playerBox,#cardVideo.recolhida #cenDica,#cardVideo.recolhida #trEstadoFicha,
+  #cardVideo.recolhida #recOpts,#cardVideo.recolhida #viaRec > h3,#cardVideo.recolhida #viaRec > p,#cardVideo.recolhida #viaRec > .vtag,
+  #cardVideo.recolhida #recMsg{display:none !important}
+  #cardVideo.recolhida .caminhos #viaRec{border:0;padding:0;background:none}
+  #cardVideo.recolhida .tipoChips button{padding:3px 11px;font-size:13px}
+  #cardVideo.recolhida #cenarioBloco{margin-bottom:8px}
+
+  /* ===== B116 — CONFERIR COM O BAIXAR AO LADO (mock do app, 03/12) =====
+     Com telas, em tela larga, a página vira duas colunas: o conferir à
+     esquerda e o baixar num painel fixo à direita, que acompanha a rolagem.
+     No alto do conferir, os números (telas, no documento, sugeridas, fora,
+     conferidas); a organização vira uma barra compacta; filtros acima da grade. */
+  @media (min-width:1200px){
+    body.comTelas main.wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:20px;align-items:start}
+    body.comTelas main.wrap > *{grid-column:1 / -1}
+    body.comTelas main.wrap > #prevCard{grid-column:1}
+    body.comTelas main.wrap > #ladoBaixar{grid-column:2;position:sticky;top:calc(var(--altTopo,0px) + 96px);max-height:calc(100vh - var(--altTopo,0px) - 110px);overflow:auto;overscroll-behavior:contain}
+    body.comTelas #ladoBaixar #cardBaixar{margin:0;padding:16px}
+    body.comTelas #ladoBaixar .row{flex-wrap:wrap}
+    body.comTelas #ladoBaixar select{max-width:100%;width:100%}
+    body.comTelas #ladoBaixar .row > *{max-width:100%}
+    body.comTelas #ladoBaixar label{flex-wrap:wrap}
+  }
+  .resumoKpis{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0 8px}
+  .resumoKpis div{display:flex;flex-direction:column}
+  .resumoKpis b{font-size:24px;font-weight:300;line-height:1.1;color:var(--ink)}
+  .resumoKpis span{font-size:12.5px;color:var(--muted)}
+  .resumoKpis .kOk b{color:#107e3e}
+  .resumoKpis .kSug b{color:#b85a00}
+  @media (prefers-color-scheme:dark){ .resumoKpis .kOk b{color:#5ed38e} .resumoKpis .kSug b{color:#ffb366} }
+  #resumoConta{display:none}
+  #orgRed{padding:10px 14px}
+  #orgRed > p.status{display:none}
+  #orgRed .grupoOrg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0}
+  #orgRed .grupoOrg .grupoTit{margin:0;min-width:120px}
+  #orgRed .grupoOrg .grupoTit .status{display:none}
+  #orgRed .grupoOrg .row{margin:0;gap:6px}
+  .filtroTelas{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .filtroTelas button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:3px 12px;font-size:13px;box-shadow:none}
+  .filtroTelas button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+  #thumbs[data-filtro=dentro] figure:not(:has(.estadoSelo.dentro,.estadoSelo.sugErro)),
+  #thumbs[data-filtro=sugestao] figure:not(:has(.estadoSelo.sugestao)),
+  #thumbs[data-filtro=fora] figure:not(:has(.estadoSelo.fora)){display:none}
+
+  /* ===== B117 — A REVISÃO COM A IMAGEM GRANDE (mock do app, 03/12) =====
+     Imagem grande com a fita das telas embaixo; anotação ao lado; as ações
+     numa barra que gruda no rodapé da tela enquanto a revisão está aberta. */
+  .revGrid{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
+  .revGrid img#revImg{max-height:62vh;object-fit:contain;background:var(--bg)}
+  .revFita{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scroll-snap-type:x mandatory}
+  .revFita button{flex:none;width:96px;padding:0;border:2px solid transparent;border-radius:7px;background:var(--panel);position:relative;scroll-snap-align:start;box-shadow:none}
+  .revFita button img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;border:0}
+  .revFita button[aria-current=true]{border-color:var(--accent)}
+  .revFita button.ok::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#107e3e;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+  .revBarra{position:sticky;bottom:0;z-index:15;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px -18px -18px;padding:10px 18px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:0 -4px 14px rgba(29,45,62,.08)}
+  .revBarra #revSair{order:0;margin-right:auto;border-color:transparent;background:none;color:var(--accent)}
+  .revBarra #revFora{order:1}
+  .revBarra #revTrocar{order:2}
+  .revBarra #revAnt{order:3}
+  .revBarra #revIgual{order:4;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:650}
+  .revBarra .revNeg{color:#bb0000;border-color:color-mix(in srgb,#bb0000 45%,transparent)}
+  @media (prefers-color-scheme:dark){ .revBarra .revNeg{color:#ff8080} }
+  .revBarra button[data-k]::after{content:attr(data-k);font:600 10.5px ui-monospace,Menlo,monospace;border:1px solid currentColor;border-bottom-width:2px;border-radius:4px;padding:0 4px;margin-left:7px;opacity:.7}
+  @media (max-width:720px){ .revBarra button[data-k]::after{display:none} .revBarra #revSair{flex-basis:100%;margin:0} }
+  /* Revisando, a revisão ocupa a largura toda: o painel do baixar sai de cena até ela acabar. */
+  @media (min-width:1200px){ body.revendo.comTelas main.wrap > #prevCard{grid-column:1 / -1} body.revendo.comTelas main.wrap > #ladoBaixar{display:none} }
+
+  /* ===== B118 — O CONFERIR E AS MINIATURAS COMO NA MOCK (03/12) =====
+     Relato: "o aplicativo não ficou igual à mock". As miniaturas viram
+     cartões maiores, com o passo como título discreto, a hora numa linha, a
+     anotação sublinhada e as ações aparecendo ao passar o mouse (sempre à
+     vista em tela de toque). O conferir perde a caixa dentro da caixa: o
+     painel cinza do resumo e a caixa de organizar viram faixas do mesmo
+     cartão, e as letrinhas "a/b/c" saem (o assistente no alto já numera). */
+  .thumbs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .thumbs figure{border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .12s}
+  .thumbs figure:hover{border-color:var(--accent)}
+  .thumbs figure.sugerida{border:1px solid #e9730c;box-shadow:0 0 0 1px #e9730c}
+  .thumbs figure.off{border:1px dashed var(--line)}
+  .thumbs figure.juntoAoAnterior{border-left:3px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+  .thumbs .toque img,.thumbs .toque canvas{aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
+  .thumbs .estadoSelo{left:8px;right:auto;top:8px;font-size:11px;border-radius:10px;padding:2px 8px}
+  .thumbs figcaption{font-family:inherit;font-size:12px;line-height:1.35;text-align:left;padding:8px 10px 0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+  .thumbs figcaption .passo{display:inline;font-size:13px;font-weight:700;color:var(--ink)}
+  .thumbs figcaption .rel{color:var(--muted);font-family:inherit}
+  .thumbs figcaption .fala{flex-basis:100%}
+  .thumbs .nota{border:0;border-bottom:1px solid var(--line);margin:4px 10px 10px;width:calc(100% - 20px);padding:5px 0;background:transparent;font-size:13.5px}
+  .thumbs .nota:focus-visible{outline:0;border-bottom-color:var(--accent)}
+  /* As ações ficam SEMPRE à vista, dentro do cartão (régua cartao.mjs: um
+     "Editar" que só aparece com o mouse é um "Editar" que ninguém descobre). */
+  .thumbs .acoes{padding:0 10px 10px;margin:0;gap:6px;justify-content:flex-start}
+  .thumbs .acoes button{height:28px;border-radius:7px;background:var(--panel)}
+  .thumbs .editar{flex:1;padding:0 10px;font-size:12.5px}
+  .thumbs .mover{width:28px;height:28px}
+  .thumbs .fixoTag{right:auto;left:8px;top:34px}
+  /* as letrinhas dos subpassos e o painel dentro do painel */
+  #cardVideo .sbN,#prevCard .sbN,#cardBaixar .sbN{display:none}
+  #prevCard details.sub{border:0;background:transparent;margin:0}
+  #prevCard details.sub > summary{padding-left:0;padding-right:0}
+  .resumoRev{border:0;background:transparent;padding:4px 0 12px;margin:0 0 6px;border-bottom:1px solid var(--line);border-radius:0}
+  .resumoRev .resumoTit{font-size:17px}
+  #orgRed{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:6px 0 12px;margin:0}
+  #orgRed > summary{font-size:13px;color:var(--muted)}
+  .row.placar{display:none}
+  /* um título só ("Conferir as telas"), sem a contagem repetida e sem os
+     números 1/2 nos botões: a barra de ações já é a ordem. */
+  #sb1 > summary .sbEst{display:none}
+  .resumoRev .resumoTit{display:none}
+  .resumoRev .resumoProg{display:none}
+  .resumoRev .passoN{display:none}
+  .resumoRev .progBarra{max-width:none;margin:0 0 12px}
+  #passoLimpar,#resumoAcoes{margin-top:8px !important}
+  .thumbs figcaption .passo,.thumbs figcaption .rel{font-family:inherit}
+
+  /* ===== B119 — O PAINEL DE BAIXAR PLANO, COM O PROMPT (mock, 03/12) =====
+     Sem caixa dentro de caixa: "Antes de gerar" é uma lista com ícone e
+     "Ver" como link; o recomendado é uma seção com o PDF em destaque; os
+     outros formatos são um link; o prompt vem logo depois, no mesmo painel. */
+  #cardBaixar details.sub{border:0;background:transparent;margin:0}
+  #cardBaixar details.sub > summary{padding-left:0;padding-right:0}
+  #sb4 > summary .sbEst{display:none}
+  .antesGerar{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 12px;margin:0 0 12px}
+  .antesGerar .agTit{font-size:15px;font-weight:700;color:var(--ink)}
+  .antesGerar .agLista li{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .antesGerar .agLista li:first-child{border-top:0}
+  .antesGerar .agLista li::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:#fff3e6;color:#b85a00;font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .antesGerar .agLista li.agOk::before{content:"✓";background:#e9f5ee;color:#107e3e}
+  .antesGerar .agLista button{border:0;background:none;color:var(--accent);font-weight:600;padding:0 2px;margin-left:auto;height:auto;box-shadow:none}
+  .antesGerar .agLista button:hover{text-decoration:underline}
+  .saidaRec{background:transparent;border:0;padding:0;margin:0}
+  .saidaRec .saidaTit{font-size:15px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .saidaRec .recPor{font-size:13px}
+  #ladoBaixar #recPrim{flex:1}
+  #recTodos{border:0;background:none;color:var(--accent);padding:0;font-weight:600;box-shadow:none}
+  #recTodos:hover{text-decoration:underline}
+  #cardBaixar .sbFim{margin:8px 0 0}
+  #cardBaixar .sbFim .sbOk{border:0;background:none;color:var(--accent);padding:0;font-weight:600;box-shadow:none}
+  #cardBaixar .sbFim .sbOk:hover{text-decoration:underline}
+  body.comTelas #ladoBaixar #promptCard{margin:12px 0 0;padding:16px}
+  body.comTelas #ladoBaixar #promptCard h2{font-size:16px}
+  body.comTelas #ladoBaixar #promptCard select{max-width:100%}
+
+  /* ===== B120 — A ENTRADA LIMPA E OS BOTÕES DE AJUDA (mock, 03/12) =====
+     Sai o cabeçalho "1 Entrada" de vista (o assistente no alto já diz; o
+     título continua para o leitor de tela e para o foco), a frase azul do
+     tipo, a etiqueta "COMECE POR AQUI" e o parágrafo longo do arquivo. A
+     transcrição e o exemplo viram linhas com a ação à direita, como na mock.
+     O "abrir projeto" e o "recomeçar" ficam numa linha discreta. "A fala e
+     as telas" perde o peso de cartão. As duas abas laterais viram dois botões
+     redondos no canto, em qualquer largura: continuam DUAS perguntas
+     ("como funciona?" e "falar com a gente"), só sem cobrir o conteúdo. */
+  #h2Entrada{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  #cardVideo{padding-top:18px}
+  #cenDica{display:none}
+  .caminhos #viaRec > .vtag{display:none}
+  .caminhos #viaArq > p{display:none}
+  .caminhos .via h3{font-size:18px;margin:0 0 6px}
+  #trEstadoFicha{display:block;border:0;border-radius:8px;background:var(--bg);padding:9px 12px;margin:12px 0 0 !important}
+  #trEstadoFicha #trTrocar{float:right;margin-left:12px}
+  #viaArq .row{justify-content:flex-start}
+  #demoMsg{display:block;font-size:12.5px}
+  #recupBloco{background:transparent;border:0;padding:0;margin:14px 0 0;font-size:13.5px}
+  #recupBloco .status{display:none}
+  .entreCards{margin:8px 0}
+  #cardTr{box-shadow:none;border-style:dashed}
+  .abaLado{right:16px;bottom:16px;top:auto;transform:none;flex-direction:row;gap:8px}
+  .abaLado a,.abaLado button{writing-mode:horizontal-tb;transform:none;padding:12px;border-radius:50%}
+  .abaLado svg{transform:none;width:16px;height:16px}
+  .abaLado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+  /* ===== B122 — A ENTRADA COMO NA MOCK (relato de 03/12: "novamente o app
+     não está organizado como a mock") =====
+     O assistente é uma faixa branca no alto da página, de ponta a ponta, com
+     a próxima ação à direita. O tipo é uma fileira sem rótulo. Gravar tem o
+     botão e duas linhas (transcrição e roteiro), cada uma com a ação à
+     direita; usar um arquivo tem o arraste e a linha do exemplo. O resto vira
+     a linha "Também:". A escolha da transcrição e os ajustes só abrem quando
+     pedidos, e a etapa 2 não aparece como cartão vazio. */
+  .etapasFixa,.etapasFixa[class]{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;background:var(--panel);border:0;border-radius:0;
+    margin:-26px 0 22px;padding:6px 0;position:sticky}
+  .etapasFixa::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--panel);border-bottom:1px solid var(--line);z-index:-1}
+  html,body{overflow-x:clip}
+  .etapasFixa .etapas{flex:0 1 600px;margin:0}
+  .etapasFixa .proxAcao{flex:1 1 260px;text-align:right;font-size:13px;color:var(--muted)}
+  .etapasFixa .proxAcao b{color:var(--ink)}
+  .etapasFixa .etapaCurta{flex-basis:100%}
+  @media (max-width:980px){ .etapasFixa .proxAcao{text-align:left} }
+  #conteudo > p.lead{font-size:22px;margin:0 0 4px}
+  body.comTelas #conteudo > p.lead,body.comTelas #conteudo > p.sub{display:none}
+  #cardVideo{background:transparent;border:0;box-shadow:none;padding:0}
+  #cenLblTit{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  #cenarioBloco{margin:14px 0 18px}
+  .caminhos{gap:16px}
+  .caminhos .via{padding:22px;border:1px solid var(--line)}
+  .caminhos #viaRec{border-top:4px solid var(--accent)}
+  .caminhos .via h3{font-size:18px;margin:0 0 6px;text-align:left}
+  .caminhos #viaArq{text-align:left}
+  #viaRec #rec{font-size:16px;padding:11px 20px;min-height:44px}
+  #viaRec #trEstadoFicha,#viaRec #roteiroBloco,#viaArq .linhaDemo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;
+    font-size:13px;color:var(--muted);padding:10px 12px;border-radius:8px;background:var(--bg);border:0;margin:10px 0 0 !important}
+  #viaRec #roteiroBloco.hide,#viaRec #trEstadoFicha.hide{display:none}
+  #viaRec #trEstadoFicha b{color:var(--ink)}
+  #viaRec #trTrocar,#viaRec #roteiroAbrir,#viaArq #demo{margin-left:auto;float:none;border:0;background:none;color:var(--accent);
+    font-weight:600;font-size:13px;padding:0;min-height:0;height:auto;box-shadow:none;text-transform:none}
+  #viaRec #trTrocar:first-letter{text-transform:uppercase}
+  #viaRec #roteiroBloco > .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;margin:0}
+  #viaRec #roteiroBloco label{color:var(--ink);font-weight:700;order:0}
+  #viaRec #roteiroBloco .opc{display:none}
+  #viaRec #roteiroBloco #roteiroMsg{order:1;color:var(--muted)}
+  #viaRec #roteiroBloco #roteiroAbrir{order:2}
+  #viaRec #roteiroCx{width:100%}
+  #viaArq .linhaDemo #demoMsg{display:inline;margin:0;font-size:13px}
+  #viaArq .drop{border:2px dashed var(--line);border-radius:12px;display:grid;place-content:center;justify-items:center;text-align:center;gap:2px;padding:26px 16px;flex:1}
+  #viaArq .drop .dropIc{width:40px;height:40px;color:var(--accent)}
+  #viaArq .drop strong{font-size:15px;color:var(--ink);margin-top:6px}
+  #cardVideo:not(.verAjustes) #recOpts{display:none !important}
+  #cardVideo:not(.verTr) #opcoesVias{display:none !important}
+  body:not(.verDrive) #viaDrive{display:none !important}
+  #recupBloco{display:none !important}
+  .maisEntrada{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 0;font-size:13.5px;color:var(--muted)}
+  .maisEntrada .comoLink{margin:0;border:0;background:none;color:var(--accent);font-weight:600;padding:0;font-size:13.5px;min-height:0;box-shadow:none;cursor:pointer}
+  .maisEntrada .comoLink:hover{text-decoration:underline}
+  #cardVideo:has(#viaDrive.hide) #maisDrive,body:has(#recOpts.hide) #maisAjustes{display:none}
+  #cardVideo.recolhida #maisEntrada{display:none !important}
+  /* os ajustes de transcrição (modelo, idioma) moram no cartão da fala: pedidos os ajustes, ele aparece */
+  body.semMaterial:has(#cardVideo.verAjustes) #cardTr{display:block}
+  #opcoesVias{margin-top:14px}
+  body.semMaterial #cardTr,body.semMaterial .entreCards:has(#reset){display:none}
+  /* A largura do topo fica a do site (1000 px): o logo não pode pular de
+     lugar entre o site, o blog e a ferramenta (régua cabecalho.mjs). Com
+     telas na mesa, o conteúdo abre para 1240 (B116). */
+  #viaArq h3,.caminhos #viaArq > h3{text-align:left !important}
+  .maisEntrada .comoLink,#viaRec #trTrocar,#viaRec #roteiroAbrir,#viaArq #demo{text-decoration:none}
+  #viaRec #trEstadoFicha{display:block !important}
+  #viaRec #trEstadoFicha.hide{display:none !important}
+  #viaRec #trEstadoFicha #trTrocar{float:right;margin-left:12px}
+  #viaArq .linhaDemo,#viaRec #roteiroBloco > .row{flex-wrap:nowrap}
+  #viaArq .linhaDemo #demoMsg,#viaRec #roteiroBloco #roteiroMsg{flex:1 1 auto;min-width:0}
+  #viaRec #roteiroBloco label{white-space:nowrap}
+  #viaRec #roteiroAbrir,#viaArq #demo{white-space:nowrap;flex:none}
+  .caminhos #viaArq{align-items:stretch !important}
+  #viaRec #roteiroAbrir{padding:0 !important;font-size:13px !important}
+  #viaRec #roteiroBloco > .row{flex-wrap:wrap}
+
+  /* ===== B123 — O CONFERIR COMO NA MOCK (03/12) =====
+     A etapa 1 concluída vira uma linha de resumo (o que entrou + "Continuar a
+     gravação" e "Trocar vídeo"); o cartão da fala sai de cena; o conferir é
+     um cabeçalho com números, UMA barra de ações e os filtros; o resto das
+     ações mora no "Organizar ▾"; configurar o documento só aparece pedido. */
+  /* a gravação que ficou para trás (espelho) continua à vista: é trabalho que a pessoa achava perdido */
+  #cardVideo.recolhida > :not(#entradaResumo):not(#h2Entrada):not(#cenarioBloco):not(#espelhoCx){display:none !important}
+  /* o select do tipo continua no documento (1 px, como desde o B115): é ele
+     que guarda o valor, e mudar o tipo pelo teclado ou por um script não pode
+     depender de a entrada estar aberta. Os botões do tipo saem de vista. */
+  #cardVideo.recolhida #cenarioBloco{margin:0;padding:0;height:0;overflow:hidden}
+  #cardVideo.recolhida #cenarioBloco > :not(#modelo){display:none !important}
+  .entradaResumo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+  .entradaResumo .entOk{width:24px;height:24px;font-size:13px}
+  .entradaResumo .entAcoes{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .entradaResumo .entAcoes button{margin:0}
+  .entradaResumo #entradaMostrar{border-color:transparent;background:none;color:var(--accent);box-shadow:none}
+  .entradaResumo #entradaMostrar:hover{text-decoration:underline}
+  body.comTelas:not(.verFala) #cardTr:not(:has(#cancel:not(.hide))):not(:has(#abarWrap:not(.hide))):not(:has(#barWrap:not(.hide))){display:none}
+  body.comTelas .entreCards:has(#reset){display:none}
+  #h2Conferir .step{display:none}
+  #h2Conferir{font-size:16px;margin:0 0 2px}
+  #sb1 > summary{display:none}
+  #sb1 > .sbCorpo{padding-top:0}
+  #sb1 .sbFim{display:none}
+  .resumoRev{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .barraConf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0 0}
+  .barraConf .soResumo{display:contents}
+  #prevCard:has(#resumoRev.hide) .barraConf .soResumo{display:none}
+  .barraConf .passoN,.barraConf #faxinaVai{display:none}
+  .barraConf .sepBarra{width:1px;height:24px;background:var(--line);margin:0 4px}
+  .barraConf button{margin:0}
+  @media (min-width:1200px){ body.comTelas:not(.revendo) .barraConf #irBaixar{display:none} }
+  .barraConf #orgBtn[aria-expanded=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+  #faxinaMsg{margin:8px 0 0}
+  #orgRed > summary{display:none}
+  #orgRed[open]{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px;border:1px solid var(--line);border-radius:10px;
+    background:var(--panel);box-shadow:0 8px 24px rgba(29,45,62,.10);padding:10px 12px;margin:8px 0 0}
+  #orgRed .grupoOrg{display:block;margin:0}
+  #orgRed .grupoOrg .grupoTit{margin:4px 0 2px;min-width:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  #orgRed .grupoOrg .grupoTit b{font-weight:700}
+  #orgRed .grupoOrg .row{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  #orgRed .grupoOrg .row button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);box-shadow:none;
+    padding:7px 10px;border-radius:6px;font-weight:500;min-height:0;height:auto;white-space:normal}
+  #orgRed .grupoOrg .row button.hide{display:none}
+  #orgRed .grupoOrg .row button:hover{background:var(--soft)}
+  #orgRed .note{font-size:12px;margin:4px 10px 6px !important}
+  #orgCx:not([open]){display:none}
+  .entradaResumo #recCont{background:var(--panel);color:var(--accent);border-color:var(--accent)}
+  .barraConf #resumoMais{display:none}
+  .barraConf button{padding:6px 12px;font-size:13.5px;min-height:34px;height:auto}
+  .barraConf .sepBarra{margin:0 2px}
+  #sb1 > .sbCorpo{padding-left:0;padding-right:0}
+  #orgRed[open]{display:block;column-width:220px;column-gap:18px}
+  #orgRed .grupoOrg{break-inside:avoid}
+  #orgRed .grupoOrg:first-of-type .grupoTit{margin-top:0}
+  .filtroTelas{margin:12px 0 4px}
+
+  /* ===== B124 — OS CARTÕES AGRUPADOS POR PASSO (mock, 03/12) =====
+     Um título por passo ("Passo 3 · 2 telas") acima dos cartões dele; no
+     cartão, a hora e a anotação; as ações viram ícones no canto da imagem,
+     que aparecem ao passar o mouse ou com o foco (sempre à vista em tela de
+     toque, onde não existe passar o mouse). */
+  .thumbs .passoCab{grid-column:1 / -1;display:flex;align-items:baseline;gap:10px;margin:8px 0 -4px;font-weight:700;font-size:14.5px;color:var(--ink)}
+  .thumbs .passoCab span{font-weight:400;color:var(--muted);font-size:13px}
+  .thumbs .passoCab:first-child{margin-top:0}
+  #thumbs[data-filtro=dentro] .passoCab,#thumbs[data-filtro=sugestao] .passoCab,#thumbs[data-filtro=fora] .passoCab{display:none}
+  .thumbs figure{position:relative}
+  .thumbs figcaption .passo{display:none}
+  .thumbs figure.soUm figcaption .passo{display:inline}
+  /* passo de uma tela só: o nome no cartão, sem título numa linha inteira */
+  .thumbs figcaption{padding-top:8px}
+  .thumbs figure.juntoAoAnterior{border-left-width:1px;border-left-color:var(--line)}
+  .thumbs .acoes{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:0;margin:0;opacity:0;transition:opacity .15s;z-index:2}
+  .thumbs figure:hover .acoes,.thumbs figure:focus-within .acoes{opacity:1}
+  @media (hover:none){ .thumbs .acoes{opacity:1} }
+  .thumbs .acoes button{width:30px;height:30px;min-height:0;padding:0;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;flex:none;box-shadow:none;font-size:15px;line-height:1}
+  .thumbs .acoes button[hidden]{display:none}
+  .thumbs .acoes button:disabled{opacity:.35;cursor:default}
+  .thumbs .acoes button:hover{border-color:var(--accent);color:var(--accent)}
+  .thumbs .acoes button svg{width:15px;height:15px}
+  .thumbs .acoes .junta[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+  .thumbs .acoes .fora:hover{color:#bb0000;border-color:#bb0000}
+  .thumbs .editar .rotIco{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .thumbs .editar{flex:none}
+  @media (max-width:600px){ .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+
+  /* ===== B125 — O PAINEL DE BAIXAR E A AJUDA COMO NA MOCK (03/12) =====
+     Três painéis no lado: "Antes de gerar" (a lista de conferência), "Baixar"
+     (Índice, transcrição no fim e PDF leve; Gerar PDF e Word; caso de teste,
+     projeto e "Mais formatos ▾") e o prompt. A ajuda é um "?" só. */
+  #ladoBaixar > .antesGerar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
+  #ladoBaixar > .antesGerar.hide{display:none}
+  body.semMaterial #ladoBaixar > .antesGerar{display:none}
+  #h2Baixar .step,#promptCard h2 .step{display:none}
+  #h2Baixar{font-size:16px;margin:0 0 10px}
+  #sb4 > summary{display:none}
+  #sb4 > .sbCorpo{padding:0}
+  #cardBaixar .sbFim{display:none}
+  #recCx #recTit{display:none}
+  #recCx{display:flex;flex-direction:column;gap:10px}
+  #recCx #pdfOpcoes{order:1;flex-direction:column !important;align-items:flex-start !important;gap:6px !important;flex-wrap:nowrap !important}
+  #recCx #pdfOpcoes label{font-size:13.5px;color:var(--ink)}
+  #recCx #pdfOpcoes > span:has(#pdfPeso){position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+  #recCx > .row:has(#recPrim){order:2;display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 !important}
+  #recCx > .row:has(#recPrim) button{justify-content:center}
+  #recCx #pdfOpcoes{display:flex}
+  #recCx #pdfOpcoes label{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+  #recCx .recPor{order:9;font-size:12px;color:var(--muted);margin:0}
+  .outrosRap{display:flex;flex-wrap:wrap;gap:4px 6px;margin:10px 0 4px !important}
+  .outrosRap button{border-color:transparent !important;background:none !important;color:var(--accent);padding:4px 6px;font-weight:600;box-shadow:none;min-height:0}
+  .outrosRap button:hover{text-decoration:underline}
+  .outrosRap button[hidden]{display:none}
+  #ladoBaixar #promptCard [data-i18n=s5note]{display:none}
+  .abaLado,.abaLado[class]{position:fixed;right:16px;bottom:16px;top:auto;transform:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:40}
+  .abaLado .ajudaBtn{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:20px;font-weight:700;padding:0;
+    writing-mode:horizontal-tb;transform:none;box-shadow:0 6px 18px rgba(10,110,209,.35);display:grid;place-items:center}
+  .abaLado .ajudaMenu{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(29,45,62,.15);padding:6px;display:flex;flex-direction:column;min-width:220px}
+  .abaLado .ajudaMenu[hidden]{display:none}
+  .abaLado .ajudaMenu a,.abaLado .ajudaMenu button{writing-mode:horizontal-tb;transform:none;display:flex;align-items:center;gap:10px;border:0;border-radius:6px;
+    background:none;color:var(--ink);padding:9px 10px;font:inherit;font-size:14px;text-decoration:none;box-shadow:none;width:100%;text-align:left}
+  .abaLado .ajudaMenu a:hover,.abaLado .ajudaMenu button:hover{background:var(--soft);color:var(--accent)}
+  .abaLado .ajudaMenu svg{width:16px;height:16px;transform:none;flex:none}
+  .abaLado .ajudaMenu span{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:nowrap}
+
+  /* ===== B126 — A REVISÃO COM O LADO CHEIO E A BARRA FIXA (relato de 03/12) =====
+     O lado da imagem tem a anotação numa caixa de várias linhas, a hora, o
+     tempo no vídeo e a fala da tela, e o "Editar a imagem". A barra das ações
+     gruda no rodapé da JANELA durante a revisão, de ponta a ponta, com
+     "Tela N de M · K conferidas" à esquerda. */
+  #revNotaEd{width:100%;min-height:110px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;margin:2px 0 4px}
+  #revNotaEd:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .revInfo{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 10px;font-size:13.5px}
+  .revInfo dt{color:var(--muted)}
+  .revInfo dd{margin:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+  .revInfo dd:last-child{font-weight:400}
+  .revAcoes{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .revAcoes #revEditar{white-space:normal;justify-content:center;border-color:var(--accent);color:var(--accent)}
+  #revBox > .row:first-child{margin-bottom:6px}
+  #revBox > .row:first-child #revTit{font-size:17px}
+  body.revendo .revBarra{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;border-radius:0;
+    padding:10px max(16px, calc(50vw - 620px));box-shadow:0 -4px 14px rgba(29,45,62,.10)}
+  body.revendo{padding-bottom:76px}
+  body.revendo .abaLado{bottom:84px}
+  .revBarra #revPos{order:-1;margin:0 8px 0 0;font-size:14px;color:var(--muted)}
+  .revBarra #revPos b{color:var(--ink);font-weight:600}
+  .revBarra #revSair{margin-right:auto}
+  @media (max-width:720px){ .revBarra #revPos{flex-basis:100%} body.revendo{padding-bottom:150px} }
+
+  /* ===== B127 — O BAIXAR COM MAIS OPÇÕES À MÃO (mock antiga, 03/12) =====
+     O botão principal com o peso ao lado; "Opções do PDF" e "Outros formatos"
+     como dois blocos que abrem, com o resumo do que há dentro no título. */
+  #recCx > .row:has(#recPrim){display:flex !important;flex-wrap:nowrap;align-items:center;gap:8px}
+  #recCx #recPrim{flex:1;font-size:15px;min-height:42px;white-space:nowrap}
+  #recCx > .row:has(#recPrim){flex-wrap:wrap !important}
+  #recCx #recPrim{order:1}
+  #recCx .pesoRec{order:2}
+  #recCx #recSeg{order:3;flex:1 1 100%;min-height:40px}
+  /* ===== B138 — a primeira gravação guiada ===== */
+  .guia{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;padding:10px 14px;
+        background:var(--soft);border:1px solid var(--accent);border-radius:10px;font-size:14px;color:var(--ink)}
+  .guia.hide{display:none}
+  .guia .guiaN{color:var(--accent);white-space:nowrap}
+  .guia span{flex:1 1 260px}
+  #guia3{margin:10px 0 4px}
+  /* ===== B137 — O CAMINHO PRINCIPAL À VISTA ===== */
+  .tipoLinha{margin:0;font-size:14px;color:var(--muted);flex-basis:100%}
+  .tipoLinha b{color:var(--ink)}
+  body:not(.verTipos) #cenarioBloco:not(.tiposAbertos) #tipoChips{display:none}
+  #cardVideo.recolhida #tipoLinha{display:none}
+  details.maisCx{margin:4px 0 0}
+  details.maisCx > summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;list-style:none;display:inline-block}
+  details.maisCx > summary::-webkit-details-marker{display:none}
+  details.maisCx > summary::after{content:' ▾'}
+  details.maisCx[open] > summary::after{content:' ▴'}
+  details.maisCx .maisEntrada{margin-top:8px}
+  /* a caixa "Sem transcrição" diz o mesmo que esta ficha; o Meet foi para o Mais opções */
+  #cardVideo:not(.verTr) #viaRec #trEstadoFicha,#cardVideo:not(.verTr) #trEstadoFicha{display:none !important}
+  .tipoBaixar label{white-space:nowrap}
+  .tipoBaixar{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .tipoBaixar label{margin:0;font-size:13px;color:var(--muted)}
+  .tipoBaixar select{width:auto !important;flex:1 1 0;min-width:0;font-size:13.5px;padding:6px 8px}
+  body:not([data-tipo=ia]):not(.verPrompt) #promptCard{display:none}
+  .pesoRec{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:18px;padding:2px 4px 2px 12px;background:var(--bg);flex:none}
+  .pesoRec[hidden]{display:none}
+  .pesoRec label{color:var(--ink);font-size:13px;margin:0}
+  .pesoRec select{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink);padding:4px 2px;width:auto !important;max-width:150px !important}
+  #cardBaixar details.opBaixar{border:1px solid var(--line) !important;border-radius:10px;background:var(--panel);margin:10px 0 0 !important}
+  #cardBaixar details.opBaixar > summary{display:flex;flex-wrap:wrap;gap:2px 8px;padding:10px 12px !important;font-size:14px;font-weight:600}
+  #cardBaixar details.opBaixar > summary .sbEst{flex-basis:100%;order:3;font-weight:400;font-size:12.5px;color:var(--muted);margin:0}
+  #cardBaixar details.opBaixar > summary::after{order:2}
+  #cardBaixar details.opBaixar > .sbCorpo{padding:0 12px 12px !important}
+  #cardBaixar details.opBaixar .saidaGrupo{margin:8px 0 0;padding:0;border:0}
+  #cardBaixar details.opBaixar .saidaGrupo .row{flex-wrap:wrap;gap:6px}
+  #opPdf #pdfOpcoes{display:flex;flex-direction:column;align-items:flex-start;gap:6px !important;flex-basis:100%}
+  #opOutros #saidasTodas.hide{display:block !important}
+  #opOutros #saidasTodas .saidaGrupo button{font-size:13px;padding:5px 10px;min-height:0}
+
+  /* ===== B129 — SÓ AS TELAS MARCADAS (pedido de 03/12) ===== */
+  #viaRec .soMarcCx{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted);padding:10px 12px;border-radius:8px;background:var(--bg);margin:10px 0 0;cursor:pointer}
+  #viaRec .soMarcCx input{margin:2px 0 0;flex:none}
+  #viaRec .soMarcCx b{color:var(--ink)}
+  #cardVideo.recolhida .soMarcCx{display:none}
+
+  /* ===== B130 — A JANELINHA FORA DAS TELAS, NO MAC ===== */
+  #viaRec .pipMac{font-size:13px;color:var(--muted);padding:10px 12px;border-radius:8px;background:var(--bg);margin:10px 0 0}
+  #viaRec .pipMac > summary{cursor:pointer;list-style:none}
+  #viaRec .pipMac > summary::-webkit-details-marker{display:none}
+  #viaRec .pipMac > summary::after{content:' ▸';color:var(--accent)}
+  #viaRec .pipMac[open] > summary::after{content:' ▾'}
+  #viaRec .pipMac #pipMacFeito{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:var(--accent);font-weight:600;font-size:13px}
+  #viaRec .pipMac .comoLink{text-decoration:none}
+  #viaRec .pipMac.hide{display:none}
+  #viaRec .pipMac p{margin:0}
+  #viaRec .pipMac b{color:var(--ink)}
+  #viaRec .pipMacPassos{margin:6px 0 4px;padding-left:20px}
+  #viaRec .pipMacPassos li{margin:2px 0}
+  #viaRec .pipMacPassos code{display:block;font:12px ui-monospace,Menlo,monospace;color:var(--ink);margin:3px 0 0;overflow-wrap:anywhere;user-select:all}
+  #viaRec .pipMac .comoLink{margin-left:4px;color:var(--accent);font-weight:600}
+  #viaRec .pipMacMeet{font-size:12.5px}
+  #cardVideo.recolhida .pipMac{display:none}
+
+  /* ===== B131 — O PIX NO APP ===== */
+  .pixApp{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#fbeef6;border:1px solid #efc6de}
+  .pixApp.hide{display:none}
+  .pixApp .pixQr{width:104px;height:104px;flex:none;background:#fff;padding:6px;border-radius:8px;border:1px solid #e6d2de}
+  .pixApp .pixQr svg{width:100%;height:100%;display:block}
+  .pixApp .pixTx b{display:block;font-size:14.5px;color:var(--ink)}
+  .pixApp .pixTx p{margin:2px 0 8px;font-size:13px;color:var(--muted)}
+  .pixApp .pixMsg{font-size:12.5px}
+  @media (prefers-color-scheme:dark){ .pixApp{background:#3a1d30;border-color:#6b3358} }
+  .abaLado .pixAjuda{margin:0;width:300px;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(29,45,62,.18)}
+  .abaLado .pixAjuda .pixQr{width:96px;height:96px}
+  .abaLado .ajudaMenu #ajudaPix svg{color:#b3317f}
+
+  /* ===== B134 — TÍTULO ACIMA, DETALHE ABAIXO (revisão) ===== */
+  #revNotaEd{min-height:58px}
+  #revDetEd{width:100%;min-height:110px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;margin:2px 0 4px}
+  #revDetEd:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}

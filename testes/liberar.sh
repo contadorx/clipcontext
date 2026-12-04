@@ -64,11 +64,11 @@ read -r -d '' MAPA <<'MAPA_FIM'
 #
 # Quem quiser o corredor curto tem `bash testes/liberar.sh --tudo` para o
 # oposto, e o `rapido.sh app` para um pedaço.
-^src/template[.]html$ => grupo:produto
+^src/app/ => grupo:produto
 # O PACOTE DA HOSTGATOR (Build 73): ele sai do mesmo `web` do app, com os
 # endereços trocados e o .htaccess de `src/cabecalhos.json`. Quem mexe em
 # qualquer um dos três roda a régua dele.
-^src/template[.]html$|^build[.]py$|^src/cabecalhos[.]json$ => pacote.mjs
+^src/app/|^build[.]py$|^src/cabecalhos[.]json$ => pacote.mjs
 ^src/cabecalhos[.]json$ => site:csp.mjs site:paginas.mjs
 ^src/features[.]json$ => promessa.mjs
 ^src/i18n-site[.]json$ => chaves.mjs site:cinco.mjs site:contradicao.mjs site:buscaajuda.mjs
