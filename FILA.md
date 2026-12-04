@@ -182,6 +182,11 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 139 — regravar uma tela só *(04/12)*
+- Cada cartão do conferir ganhou **Regravar esta tela** (ícone de gravação, ao lado do lápis). Ele abre a gravação como o "Continuar", sem transcrição; o primeiro **Marcar** na janelinha troca a imagem daquele passo — mesma posição, mesmo tempo no vídeo, mesmo título e mesmo texto — e a gravação para sozinha.
+- O que a gravação guardou além disso sai; a escolha da transcrição volta ao que era. Parar sem marcar não muda nada, e o conferir avisa.
+- Régua nova `b139.mjs` (192).
+
 ### Build 138 — a primeira gravação guiada *(04/12)*
 - Só na primeira vez, três dicas curtas no momento de cada uma: **1 de 3** na entrada, acima dos cartões ("Clique em Gravar a tela, escolha a janela do sistema e faça o percurso falando o que faz"); **2** na janelinha (a dica do Build 121); **3 de 3** no conferir, logo abaixo da barra ("Passe os olhos nas telas, tire o que não serve e clique em Gerar PDF").
 - Somem no "Entendi" ou no gesto que pedem (gravar/abrir um vídeo; baixar) e não voltam.
