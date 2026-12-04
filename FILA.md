@@ -182,6 +182,11 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 140 — a espera da transcrição com tempo *(04/12)*
+- A previsão "faltam ~N" já existia, mas só entrava depois de o ritmo ser medido duas vezes; até lá a linha dizia só a porcentagem. Agora diz "calculando o tempo que falta…" desde o começo.
+- Com telas na mesa, a faixa de baixo diz "Pode conferir as telas enquanto isso." — e o aviso sai quando a transcrição acaba.
+- Régua nova `b140.mjs` (193), que faz um vídeo de dois minutos com o ffmpeg se faltar.
+
 ### Build 139 — regravar uma tela só *(04/12)*
 - Cada cartão do conferir ganhou **Regravar esta tela** (ícone de gravação, ao lado do lápis). Ele abre a gravação como o "Continuar", sem transcrição; o primeiro **Marcar** na janelinha troca a imagem daquele passo — mesma posição, mesmo tempo no vídeo, mesmo título e mesmo texto — e a gravação para sozinha.
 - O que a gravação guardou além disso sai; a escolha da transcrição volta ao que era. Parar sem marcar não muda nada, e o conferir avisa.
