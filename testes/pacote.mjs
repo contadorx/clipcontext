@@ -71,7 +71,7 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const pedidos = [];
 const srv = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
-  pedidos.push(u.pathname);
+  pedidos.push(u.pathname === '/' && u.search === '?rest_route=/walkstamp/v1/pix' ? '/?rest_route=/walkstamp/v1/pix' : u.pathname);
   let arq = null;
   if (u.pathname === '/app') { res.writeHead(301, { Location: '/app/' }); return res.end(); }
   if (u.pathname.startsWith('/app/')) {
@@ -111,8 +111,10 @@ try {
   ok('o jsPDF responde em /app/', pdf === 200, pdf);
   /* `/favicon.ico` na raiz o NAVEGADOR pede sozinho, a ferramenta não: no ar,
      quem responde é o WordPress, com o ícone do tema. */
+  /* B131: o app pede ao próprio site o código Pix público (o tema responde em
+     `/?rest_route=/walkstamp/v1/pix`). É o único pedido fora de /app/, e de propósito. */
   const fora = [...new Set(pedidos.filter((p) => !p.startsWith('/app/') && p !== '/app' &&
-                                              p !== '/favicon.ico'))];
+                                              p !== '/favicon.ico' && p !== '/?rest_route=/walkstamp/v1/pix'))];
   ok('nenhum pedido ao domínio fora de /app/', fora.length === 0, fora.join(' '));
   const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
   ok('sem a contagem de visitas da Vercel', !/_vercel\/insights/.test(html));

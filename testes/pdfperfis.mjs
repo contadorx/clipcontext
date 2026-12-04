@@ -108,7 +108,8 @@ try {
   const pc = paginas('/tmp/pdfperfis-completo.pdf'), pcurto = paginas('/tmp/pdfperfis-curto.pdf');
   ok('o PDF tem menos páginas', pcurto < pc, `${pc} → ${pcurto}`);
   const txtCurto = execSync('pdftotext /tmp/pdfperfis-curto.pdf -', { encoding: 'utf8' });
-  ok('mas a fala de cada passo continua junto da imagem', /informei o fornecedor/.test(txtCurto));
+  /* B134: a fala vira o título (a primeira frase, com maiúscula) e o detalhe (o resto). */
+  ok('mas a fala de cada passo continua junto da imagem', /informei o fornecedor/i.test(txtCurto));
 
   console.log('\n[5] o tamanho aparece na tela');
   const st = (await pg.locator('#pdfStatus').textContent()) || '';

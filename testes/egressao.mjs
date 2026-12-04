@@ -106,6 +106,9 @@ pg.on('request', (q) => {
   if (/^(data|blob):/.test(u)) return;
   if (u === 'http://localhost:8849/app.html') return;      // a própria página
   if (u.includes('/favicon.ico')) return;                   // o ícone da aba
+  /* B131: o código Pix público do PRÓPRIO site (aqui, o servidor de teste; no
+     ar, walkstamp.com) — é a hospedagem, já declarada, e a linha dela diz isso. */
+  if (u === 'http://localhost:8849/?rest_route=/walkstamp/v1/pix') return;
   pedidos.push(u);
 });
 await pg.goto('http://localhost:8849/app.html');

@@ -7948,6 +7948,10 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        do botão original — desligada enquanto não há quadro —, e um espelho
        pintado só na carga mostraria para sempre o estado do primeiro instante. */
     try { pintarRecomendado(); } catch (e) {}
+    /* B134: o estado "sem material" acompanha as travas na mesma batida, e
+       não só no relógio de 0,7 s — senão o conferir fica escondido logo depois
+       de escolher o arquivo. */
+    try { if (typeof pintarEntrada === 'function') pintarEntrada(); } catch (e) {}
     const modo = modoAtual();
     const trancar = (id, aberto) => {
       const el = $(id); if (!el) return;
@@ -25082,13 +25086,13 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
     return kept.map((f, i) => {
       const fala = falaLimpaDoFrame(kept, i, cues, dur);
       const nota = (f.nota || '').trim();
-      let titulo, auto;
-      if (nota) { const [a, b] = partirFrase(nota); titulo = a; auto = [b, fala].filter(Boolean).join(' '); }
-      else { const [a, b] = partirFrase(fala); titulo = a; auto = b; }
-      /* a frase tirada do meio da fala começa minúscula ("abri a lista…"); no
-         documento, título e detalhe começam com maiúscula. */
+      /* A frase tirada do meio da fala começa minúscula ("abri a lista…"):
+         o que vem da FALA começa com maiúscula. O que a pessoa digitou fica
+         exatamente como foi digitado. */
       const mai = x => x ? x.charAt(0).toLocaleUpperCase() + x.slice(1) : x;
-      titulo = mai(titulo); auto = mai(auto);
+      let titulo, auto;
+      if (nota) { const [a, b] = partirFrase(nota); titulo = a; auto = [b, mai(fala)].filter(Boolean).join(' '); }
+      else { const [a, b] = partirFrase(fala); titulo = mai(a); auto = mai(b); }
       const detalhe = typeof f.detalhe === 'string' ? f.detalhe.trim() : auto;
       return { titulo, detalhe, detalheAuto: auto };
     });

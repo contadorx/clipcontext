@@ -167,6 +167,45 @@ guardadas sem perda (PNG); a compressão do jsPDF já está ligada, e JPEG em
 tudo **piorou** 30%. O caminho é o PDF leve opcional do Build 78 (−19% a −36%,
 conferindo que centavos e códigos continuam legíveis).
 
+### Bateria dos Builds 129–134 *(04/12)*
+
+173 ok, 3 pulados, 12 vermelhos na primeira passada. Três eram de produto:
+- **`gratis`:** escolhido o arquivo, o estado "sem material" só saía no relógio
+  de 0,7 s, e nesse meio tempo o conferir e o baixar continuavam escondidos.
+  Agora ele acompanha as travas (`passos()`) na mesma batida.
+- **`egressao` e `pacote`:** o pedido do Pix (B131) ao próprio site não estava
+  declarado. Entrou na linha da hospedagem da matriz de egressão (a página de
+  privacidade diz isso nos cinco idiomas) e nas duas réguas.
+- **`comentario`, `reabrir`, `trocar`:** o B134 punha maiúscula também na
+  anotação digitada. Agora só o que vem da fala ganha maiúscula; o digitado fica
+  como foi escrito.
+O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
+ajustes; `pdfperfis`: a fala agora começa com maiúscula).
+
+### Build 134 — título acima da imagem, detalhe abaixo *(04/12)*
+
+Pedido: "no documento final, ter o texto falado acima, de passo, e abaixo o
+detalhe do que foi realizado". Proposta aceita nos dois pontos.
+
+- **Título (acima da imagem):** a primeira frase da anotação; sem anotação, a
+  primeira frase da fala daquele passo, limpa das muletas e com maiúscula.
+- **Detalhe (abaixo da imagem):** o que se escreve em "O que foi feito"; sem
+  isso, o resto da anotação e o resto da fala. A fala crua não se repete
+  embaixo da imagem; ela continua inteira no fim, na transcrição.
+- Uma regra só (`textosDoPasso`) para PDF (as três páginas e o índice), Word,
+  PowerPoint, HTML, Markdown, planilha, chamado e caso de teste (Ação = título,
+  Resultado obtido = detalhe). Calculada na hora: nada fica velho.
+- **No cartão:** o campo é o título; sem anotação, mostra em cinza o título que
+  viria da fala. **Na revisão:** "Título do passo (acima da imagem)" (Enter
+  leva ao detalhe) e "O que foi feito (abaixo da imagem)", já preenchido com o
+  resto da fala e editável; Ctrl+Enter mantém e avança.
+- O detalhe escrito vai no projeto (`.json`, campo `detalhe`), volta ao
+  reabrir e vai também para o espelho da gravação.
+- A nota escrita durante a gravação continua sendo a anotação; longa, ela se
+  divide sozinha (primeira frase no título, o resto no detalhe).
+
+Régua: `b134.mjs` (nova, porta 8732).
+
 ### Build 133 — sem o retângulo automático *(03/12)*
 
 Relato: "tira aquele retângulo que ele marca previamente, ele erra muito;

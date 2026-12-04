@@ -58,31 +58,31 @@
       "pt": {
         "quem": "HostGator (hospedagem)",
         "gesto": "Sempre, ao abrir a página",
-        "leva": "O pedido do arquivo da página, com IP e navegador — como em qualquer site.",
+        "leva": "O pedido do arquivo da página, com IP e navegador — como em qualquer site. Na ferramenta, também o código Pix público do site, para mostrar o QR de apoio.",
         "nunca": "Seu conteúdo"
       },
       "en": {
         "quem": "HostGator (hosting)",
         "gesto": "Always, on opening the page",
-        "leva": "The request for the page file, with IP and browser — as on any website.",
+        "leva": "The request for the page file, with IP and browser — as on any website. In the tool, also the site’s public Pix code, to show the support QR.",
         "nunca": "Your content"
       },
       "es": {
         "quem": "HostGator (alojamiento)",
         "gesto": "Siempre, al abrir la página",
-        "leva": "La petición del archivo de la página, con IP y navegador — como en cualquier sitio.",
+        "leva": "La petición del archivo de la página, con IP y navegador — como en cualquier sitio. En la herramienta, también el código Pix público del sitio, para mostrar el QR de apoyo.",
         "nunca": "Tu contenido"
       },
       "de": {
         "quem": "HostGator (Hosting)",
         "gesto": "Immer, beim Öffnen der Seite",
-        "leva": "Die Anfrage der Seitendatei, mit IP und Browser — wie auf jeder Website.",
+        "leva": "Die Anfrage der Seitendatei, mit IP und Browser — wie auf jeder Website. Im Werkzeug auch der öffentliche Pix-Code der Website, um den Unterstützungs-QR zu zeigen.",
         "nunca": "Ihre Inhalte"
       },
       "fr": {
         "quem": "HostGator (hébergement)",
         "gesto": "Toujours, à l’ouverture de la page",
-        "leva": "La requête du fichier de la page, avec IP et navigateur — comme sur tout site.",
+        "leva": "La requête du fichier de la page, avec IP et navigateur — comme sur tout site. Dans l’outil, aussi le code Pix public du site, pour afficher le QR de soutien.",
         "nunca": "Votre contenu"
       },
       "ehAPagina": true,

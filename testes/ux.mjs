@@ -37,7 +37,8 @@ ok('e continua ligado por padrão', await pg.locator('#recMic').isChecked());
   const caixas = await pg.locator('#recOpts label.opt').evaluateAll(
     els => els.map(e => { const r = e.getBoundingClientRect();
                           return { x: Math.round(r.left), y: Math.round(r.top) }; }));
-  ok('há opções para medir', caixas.length >= 2, String(caixas.length));
+  /* B133: "Destacar sozinho" saiu; sobrou "Parar sozinho depois de". */
+  ok('há opções para medir', caixas.length >= 1, String(caixas.length));
   const mesmasLinhas = caixas.some((c, i) => caixas.some((d, j) => j !== i && d.y === c.y));
   ok('as opções são uma por linha', !mesmasLinhas, JSON.stringify(caixas));
   const notas = await pg.evaluate(() => ['recTrNote', 'prontaNote', 'semTrNote'].map((id) => {
