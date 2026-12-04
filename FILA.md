@@ -182,6 +182,10 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 136 — caixa ampliada opaca *(04/12)*
+- A caixa do texto ampliado (Build 135) era 96% opaca e ficava abaixo de partes da figura: o desenho da tela aparecia por trás do texto. Agora é opaca e fica por cima de tudo.
+- Ampliada, a caixa de cima mostra "Título do passo" no lugar do exemplo longo.
+
 ### Build 135 — texto ampliado na janelinha *(04/12)*
 Pedido: "no momento de marcar a figura na janelinha, criar um botão para expandir a caixa de texto sobre a figura para descrever a execução do passo".
 - O editor do Destacar (janelinha) ganhou **⤢ Ampliar o texto**: abre o título e uma caixa grande "O que foi feito (abaixo da imagem)" por cima da figura, deixando o alto da imagem à vista, com o cursor já na caixa.
