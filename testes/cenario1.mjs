@@ -61,11 +61,12 @@ await pg.waitForTimeout(600);
 
 console.log('[1] de saída, ninguém escolheu nada');
 {
-  ok('a caixa está no pedido, e não num cenário',
-     (await pg.locator('#modelo').inputValue()) === '',
+  /* B137: de saída vem o genérico, "só as telas" — gravar sem pensar no tipo. */
+  ok('a caixa está no genérico',
+     (await pg.locator('#modelo').inputValue()) === 'outro',
      JSON.stringify(await pg.locator('#modelo').inputValue()));
   const txt = await pg.locator('#modelo option:checked').textContent();
-  ok('e o texto é um pedido', /escolha/i.test(txt || ''), txt);
+  ok('e o texto diz que é o genérico', /Genérico/.test(txt || ''), txt);
   /* Não se pode voltar a ela por engano depois de escolher: o pedido não é um
      cenário, e uma caixa que aceita "nenhum" no meio do caminho é uma caixa
      que produz documento sem formato. */

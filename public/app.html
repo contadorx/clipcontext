@@ -10347,7 +10347,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
      depois, e não tem como se atualizar sozinho. Sem carimbo, "estou com um
      problema no offline" é uma conversa sem chão — ninguém sabe de qual build
      se fala nem se o defeito já foi consertado. */
-  const VERSAO = '2026.12.04-20';
+  const VERSAO = '2026.12.04-23';
   window.__versao = () => VERSAO;
 
   const PIP_CSS = `
@@ -20684,7 +20684,8 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
   setTimeout(() => {
     try {
       const sel = $('modelo'); const v = localStorage.getItem('ws_cenario');
-      if (sel && !sel.value && v && MODELOS[v] && [...sel.options].some(o => o.value === v)) {
+      /* B137: o genérico vem escolhido de saída; o lembrado ganha dele. */
+      if (sel && (!sel.value || sel.value === 'outro') && v && MODELOS[v] && [...sel.options].some(o => o.value === v)) {
         sel.value = v; sel.onchange();
       }
     } catch (e) {}

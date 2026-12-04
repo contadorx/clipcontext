@@ -39,7 +39,8 @@ console.log('\n[1] não há padrão: a caixa começa perguntando');
    hora de relógio, o nome do quadro e o formato do documento inteiro para quem
    não reparou na caixa. Um padrão invisível numa escolha irreversível é pior
    que uma pergunta: o erro só aparece no fim, quando não há o que fazer. */
-ok('nenhum cenário vem escolhido', (await pg.locator('#modelo').inputValue()) === '',
+/* B137: o pedido mudou — "uma opção inicial somente gravar telas". O genérico vem escolhido. */
+ok('o genérico vem escolhido', (await pg.locator('#modelo').inputValue()) === 'outro',
    JSON.stringify(await pg.locator('#modelo').inputValue()));
 /* A explicação do cenário mora no passo 1, ao lado da escolha; a revisão só
    lembra qual cenário está valendo. Enquanto ninguém escolheu, ela diz por que

@@ -46,8 +46,9 @@ console.log('[1] o cenário é a primeira coisa do passo 1');
   ok('"Outro" é o último, porque é a saída e não uma opção do meio',
      vals[vals.length - 1] === 'outro');
   ok('inclui o teste de usabilidade', vals.includes('usabilidade'));
-  ok('nenhum cenário vem escolhido de fábrica',
-     (await pg.locator('#modelo').inputValue()) === '',
+  /* B137: o genérico ("só as telas") vem escolhido de fábrica. */
+  ok('o genérico vem escolhido de fábrica',
+     (await pg.locator('#modelo').inputValue()) === 'outro',
      JSON.stringify(await pg.locator('#modelo').inputValue()));
   ok('sem erro de JS', erros.length === 0, erros.join(' | ').slice(0, 150));
   await pg.close();

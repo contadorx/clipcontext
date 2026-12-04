@@ -37,7 +37,7 @@ try {
   console.log('\n[2] tipo de documento');
   const lbl = (await pg.locator('label[for="modelo"]').textContent() || '').trim();
   ok('a caixa se chama Tipo de documento', lbl === 'Tipo de documento', lbl);
-  ok('na primeira visita ela ainda pede a escolha', (await pg.locator('#modelo').inputValue()) === '');
+  ok('na primeira visita ela vem no genérico (B137)', (await pg.locator('#modelo').inputValue()) === 'outro');
 
   console.log('\n[3] o tipo fica lembrado');
   await pg.selectOption('#modelo', 'tutorial');

@@ -53,6 +53,7 @@ try {
   ok('nada aparece (o Chrome já tira a janelinha sozinho)', await win.locator('#pipMac').isHidden());
 
   console.log('\n[3] o aviso do Meet');
+  await win.locator('#maisEntradaCx > summary').click();   // B137: os ajustes moram no "Mais opções"
   await win.locator('#maisAjustes').click(); await win.waitForTimeout(250);
   ok('nos ajustes da gravação, em qualquer sistema', /Meet/.test(await win.locator('#recAjustes .pipMeetNota').textContent()) && await win.locator('#recAjustes .pipMeetNota').isVisible());
 } finally { await br.close(); srv.close(); }

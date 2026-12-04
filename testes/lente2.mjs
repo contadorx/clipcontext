@@ -48,14 +48,15 @@ await pg.waitForTimeout(500);
 
 console.log('[1] o exemplo escolhe o cenário — e DIZ que escolheu');
 {
-  ok('nada escolhido de saída', (await pg.locator('#modelo').inputValue()) === '');
+  ok('o genérico de saída (B137)', (await pg.locator('#modelo').inputValue()) === 'outro');
   /* O vídeo do exemplo não baixa nesta máquina de teste (não há rede para o
      arquivo), mas a escolha do cenário acontece ANTES do download — é a
      primeira coisa do clique, de propósito: travar o exemplo numa pergunta é
      perder a pessoa no primeiro clique. */
   await pg.locator('#demo').click();
   await pg.waitForTimeout(700);
-  ok('o exemplo escolheu por ela', (await pg.locator('#modelo').inputValue()) === 'evidencia',
+  /* B137: com o genérico já escolhido, o exemplo não troca o tipo de ninguém. */
+  ok('o exemplo respeita o tipo que está escolhido', (await pg.locator('#modelo').inputValue()) === 'outro',
      await pg.locator('#modelo').inputValue());
   /* Escolher em silêncio seria voltar ao padrão invisível que acabou de sair.
      A caixa pisca e a tela diz o que foi escolhido e onde trocar. */

@@ -110,7 +110,8 @@ console.log('\n[2] os outros formatos ficam recolhidos, não removidos');
      formatos", cada um dizendo no título o que tem dentro. */
   const fechado = await pg.evaluate(() => ({ outros: document.getElementById('opOutros').open, pdf: document.getElementById('opPdf').open }));
   ok('"Outros formatos" nasce fechado', fechado.outros === false);
-  ok('e diz no título o que tem dentro', /Word/.test(await pg.locator('#opOutros > summary').textContent()));
+  /* B137: o Word saiu dos outros formatos para o lado do PDF. */
+  ok('e diz no título o que tem dentro', /PowerPoint/.test(await pg.locator('#opOutros > summary').textContent()));
   ok('o PowerPoint continua existindo', await pg.locator('#pptx').count() === 1);
   ok('mas não está à vista', !(await pg.locator('#pptx').isVisible()));
   ok('o papel também não está à vista', !(await pg.locator('#papel').isVisible()));

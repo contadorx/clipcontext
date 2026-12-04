@@ -114,7 +114,7 @@ console.log('\n[4] sem cenário escolhido, "Outro" assume — e a gravação nã
   const erros = [];
   pg.on('pageerror', (e) => erros.push(e.message));
   await pg.goto(`${BASE}/app?lang=pt`, { waitUntil: 'networkidle' });
-  ok('o seletor começa sem escolha', await pg.locator('#modelo').inputValue() === '');
+  ok('o seletor começa no genérico (B137)', await pg.locator('#modelo').inputValue() === 'outro');
   /* `getDisplayMedia` nao existe neste contexto de teste, entao o clique para
      logo depois da checagem do cenario — que e exatamente o que se quer medir:
      o cenario deixou de ser porta trancada. */

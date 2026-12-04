@@ -573,7 +573,8 @@
   setTimeout(() => {
     try {
       const sel = $('modelo'); const v = localStorage.getItem('ws_cenario');
-      if (sel && !sel.value && v && MODELOS[v] && [...sel.options].some(o => o.value === v)) {
+      /* B137: o genérico vem escolhido de saída; o lembrado ganha dele. */
+      if (sel && (!sel.value || sel.value === 'outro') && v && MODELOS[v] && [...sel.options].some(o => o.value === v)) {
         sel.value = v; sel.onchange();
       }
     } catch (e) {}

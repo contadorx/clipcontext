@@ -182,6 +182,10 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Bateria completa depois dos Builds 136–141 *(04/12)*
+- 182 ok · 3 pulados (precisam do vídeo de uma hora) · 8 falharam — todos cobrando o desenho anterior ao Build 137 ("nenhum tipo vem escolhido", Word nos outros formatos, ajustes à vista). Atualizados: modelos, cenarios, paridade, cenario1, lente2, saidarec, b86, b130.
+- Um deles era defeito de verdade: com o genérico já escolhido de saída, o tipo lembrado da visita anterior não voltava. Agora o lembrado ganha do genérico.
+
 ### Build 141 — o fonte da ferramenta em partes *(04/12)*
 - `src/template.html` (27.640 linhas) virou 12 partes em `src/app/` — estilo, telas, textos dos cinco idiomas, entrada, gravação e janelinha, transcrição, conferir e revisão, documento e edição, saídas. O `build.py` (`ler_app()`) junta na ordem do nome, sem nada entre elas.
 - Conferido byte a byte: o texto juntado é o arquivo antigo, e o `app.html` e o offline saem iguais aos de antes (tirando o número da versão).
