@@ -182,6 +182,13 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 135 — texto ampliado na janelinha *(04/12)*
+Pedido: "no momento de marcar a figura na janelinha, criar um botão para expandir a caixa de texto sobre a figura para descrever a execução do passo".
+- O editor do Destacar (janelinha) ganhou **⤢ Ampliar o texto**: abre o título e uma caixa grande "O que foi feito (abaixo da imagem)" por cima da figura, deixando o alto da imagem à vista, com o cursor já na caixa.
+- O texto vai para o detalhe do quadro (o mesmo do Build 134, abaixo da imagem no documento) e é guardado a cada tecla no espelho do disco. Ctrl+Enter salva e volta a gravar.
+- A escolha fica lembrada: a próxima tela já abre ampliada. "⤡ Reduzir o texto" volta ao normal.
+- Régua nova `b135.mjs` (189). Passaram também edicaoaovivo, anotacao, b121, janelinha, b128, b134.
+
 ### Build 134 — título acima da imagem, detalhe abaixo *(04/12)*
 
 Pedido: "no documento final, ter o texto falado acima, de passo, e abaixo o
