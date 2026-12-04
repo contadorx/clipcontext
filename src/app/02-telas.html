@@ -300,6 +300,7 @@
     <p class="guia hide" id="guia1" role="note"><b class="guiaN" data-i18n="guia1N"></b>
       <span data-i18n="guia1Tx"></span>
       <!-- B144: treinar antes, num sistema de mentira, numa aba nova. -->
+      <button type="button" class="comoLink tutorialBtn" data-i18n="tutorialLink"></button>
       <a class="comoLink treinoLink" href="demo/treino.html" target="_blank" rel="noopener" data-i18n="treinoLink"></a>
       <button type="button" class="comoLink" data-guia="1" data-i18n="pipDicaOk"></button></p>
     <div class="caminhos">
@@ -2298,6 +2299,14 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
        Ela aparece SÓ quando a barra de verdade está fora da vista. Duas barras
        dizendo a mesma coisa na mesma tela seriam ruído; uma barra que some
        quando você desce é o defeito. -->
+  <!-- B145: O VÍDEO DE PRIMEIRO USO — ~1 minuto, legenda gravada na imagem e
+       o .vtt ao lado. Gravado com o app de verdade e o sistema de treino
+       (brand/gerar/tutorial.mjs). -->
+  <dialog class="tutorialDlg" id="tutorialDlg" aria-labelledby="tutorialTit">
+    <div class="tutCab"><b id="tutorialTit" data-i18n="tutorialTit"></b>
+      <button type="button" class="ghost sm" id="tutorialFechar" data-i18n="avisoFechar"></button></div>
+    <video id="tutorialVid" controls playsinline preload="none"></video>
+  </dialog>
   <!-- B143: A AJUDA DO SELETOR, ENQUANTO ELE ESTÁ ABERTO. A janela do Chrome
        ("Escolha o que compartilhar") cobre o meio da página; esta faixa fica
        embaixo, ao lado dela, e mostra o que escolher e onde clicar. Aparece
@@ -2390,6 +2399,7 @@ Com marcação de tempo, cada frame sai no PDF junto do que é dito naquele trec
       </div>
     <div class="ajudaMenu" id="ajudaMenu" hidden>
     <button type="button" id="ajudaPix" class="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></svg><span data-i18n="ajudaPix"></span></button>
+    <button type="button" class="tutorialBtn" id="ajudaTutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg><span data-i18n="tutorialMenu"></span></button>
     <a class="treinoLink" id="ajudaTreino" href="demo/treino.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M10 9l4 2-4 2z"/></svg><span data-i18n="treinoMenu"></span></a>
     <a id="abaKb" href="__SITE__/ajuda" data-rota="ajuda" target="_blank" rel="noopener"
        data-i18n-title="abaKbDica">

@@ -1455,6 +1455,25 @@
     if (location.protocol === 'file:') { a.remove(); return; }
     a.href = 'demo/treino.html?lang=' + encodeURIComponent(LANG);
   });
+  /* B145: o vídeo de primeiro uso. Só existe em português por enquanto; nas
+     outras línguas e no arquivo offline o botão sai. */
+  const TUTORIAL_LINGUAS = ['pt'];
+  document.querySelectorAll('.tutorialBtn').forEach((b) => {
+    if (location.protocol === 'file:' || !TUTORIAL_LINGUAS.includes(LANG)) { b.remove(); return; }
+    b.onclick = () => {
+      const dlg = $('tutorialDlg'), v = $('tutorialVid'); if (!dlg || !v) return;
+      if (!v.dataset.pronto) {
+        v.poster = `demo/tutorial.${LANG}.jpg`;
+        v.innerHTML = `<source src="demo/tutorial.${LANG}.webm" type="video/webm"><source src="demo/tutorial.${LANG}.mp4" type="video/mp4">` +
+                      `<track kind="captions" src="demo/tutorial.${LANG}.vtt" srclang="${LANG}" label="${LANG}">`;
+        v.dataset.pronto = '1'; v.load();
+      }
+      try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+      v.play().catch(() => {});
+    };
+  });
+  if ($('tutorialFechar')) $('tutorialFechar').onclick = () => { const v = $('tutorialVid'); if (v) v.pause(); $('tutorialDlg').close(); };
+  if ($('tutorialDlg')) $('tutorialDlg').addEventListener('close', () => { const v = $('tutorialVid'); if (v) v.pause(); });
   function pintarEntrada(){
     try { pintarChipsModelo(); } catch (e) {}
     try { pintarTipo(); pintarSemTr(); pintarLayoutRec(); } catch (e) {}

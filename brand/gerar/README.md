@@ -61,3 +61,19 @@ ffmpeg -y -i media/clipcontext-demo.mp4 -i /tmp/pal.png \
 
 Paleta adaptativa e 8 quadros por segundo seguram o arquivo perto de 2,4 MB.
 Sem `palettegen`, o mesmo GIF passa de 4 MB.
+
+## Vídeo de primeiro uso — `public/demo/tutorial.pt.{mp4,webm,jpg,vtt}` (Build 145)
+
+Gravado com o app de verdade (`public/app.html`) e o sistema de treino
+(`public/demo/treino.html`) num "palco" de 1280×720: duas abas, a janelinha
+por cima, um cursor desenhado e a legenda embaixo (gravada na imagem). As telas
+que o app captura são fotos do sistema de treino, então o PDF do fim é o real.
+
+```
+python3 build.py                              # o app.html atual
+node    brand/gerar/tutorial.mjs pt           # grava o bruto e anota as legendas
+python3 brand/gerar/montar-tutorial.py pt     # mp4, webm, capa e .vtt
+```
+
+Refaça depois de mudar a entrada, a janelinha ou o Baixar: o vídeo mostra o app
+como ele é. As falas estão no objeto `L` do tutorial.mjs.

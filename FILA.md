@@ -182,6 +182,12 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 145 — o vídeo de primeiro uso *(04/12)*
+- `public/demo/tutorial.pt.mp4` (68 s, 1,2 MB), `.webm`, capa `.jpg` e a legenda `.vtt`. A legenda vai gravada na imagem e também em texto, para publicar em outro lugar.
+- Gravado com o app de verdade e o sistema de treino num palco de 1280×720 (`brand/gerar/tutorial.mjs` + `montar-tutorial.py`): marcar as opções, Gravar, a janela do Chrome, o percurso no Portal de Pedidos com Marcar, Destacar com o texto ampliado, Parar, conferir, telas por página e o PDF real.
+- A ferramenta oferece o vídeo na dica "1 de 3" ("Ver o vídeo (1 min)") e no menu de ajuda, numa janela por cima. Só em português por enquanto: nas outras línguas e no offline o botão sai.
+- Régua nova `b145.mjs` (197).
+
 ### Build 144 — o sistema de treino *(04/12)*
 - `public/demo/treino.html`: um "Portal de Pedidos" de mentira, numa página só e sem nada de fora, com o roteiro no topo — 1 Abra o pedido 4500012345 · 2 Clique em Aprovar · 3 Veja a mensagem de sucesso — e o passo da vez em destaque. No fim diz como voltar ao Walkstamp e parar. Cinco idiomas (`?lang=`).
 - A ferramenta aponta para ele na dica "1 de 3" ("Quer treinar antes? Abrir o sistema de treino") e no menu de ajuda, numa aba nova e no idioma da ferramenta. No arquivo offline o link sai (não há o treino ao lado).
