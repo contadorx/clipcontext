@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portal de Pedidos — treino Walkstamp</title>
+<!-- B144: O SISTEMA DE TREINO. Um sistema de mentira, numa página só e sem
+     nada de fora, para a primeira gravação acontecer num lugar seguro: abrir
+     um pedido, aprovar, ver a mensagem de sucesso. O roteiro fica numa faixa
+     no topo, com o passo da vez em destaque. Os nomes, números e valores são
+     inventados. -->
+<style>
+  :root{--fundo:#f1f3f6;--painel:#fff;--tinta:#1d2733;--fraco:#5b6675;--linha:#d9dee5;--azul:#0a6ed1;--verde:#107e3e;--barra:#1f2d3d;--treino:#fff4d6;--treinoBorda:#e9b949}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .treino{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 20px;background:var(--treino);border-bottom:2px solid var(--treinoBorda);font-size:14px}
+  .treino b{white-space:nowrap}
+  .treino ol{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;counter-reset:p}
+  .treino li{counter-increment:p;color:var(--fraco)}
+  .treino li::before{content:counter(p);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--linha);color:var(--tinta);font-weight:700;font-size:12px}
+  .treino li.agora{color:var(--tinta);font-weight:650}
+  .treino li.agora::before{background:var(--azul);color:#fff}
+  .treino li.feito{text-decoration:line-through}
+  .treino li.feito::before{content:'✓';background:var(--verde);color:#fff}
+  .treino .dica{margin-left:auto;color:var(--fraco)}
+  header{display:flex;align-items:center;gap:14px;padding:0 20px;height:48px;background:var(--barra);color:#fff}
+  header .marca{font-weight:700;letter-spacing:.2px}
+  header .app{opacity:.85}
+  header .user{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9}
+  header .user i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#3b4b5e;font-style:normal;font-weight:700}
+  main{max-width:980px;margin:24px auto;padding:0 20px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--fraco);margin:0 0 18px}
+  .cartao{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:18px 20px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--linha)}
+  th{font-size:12.5px;color:var(--fraco);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#eef5fc}
+  .num{font-variant-numeric:tabular-nums}
+  .estado{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12.5px;font-weight:600;background:#fff1d6;color:#8a5a00}
+  .estado.ok{background:#e3f4e8;color:var(--verde)}
+  a.lnk{color:var(--azul);font-weight:650;text-decoration:none}
+  .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;margin:6px 0 18px}
+  .campos dt{font-size:12.5px;color:var(--fraco)}
+  .campos dd{margin:2px 0 0;font-weight:600}
+  .acoes{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  button{font:inherit;font-weight:650;border-radius:8px;padding:9px 18px;cursor:pointer;border:1px solid var(--linha);background:var(--painel);color:var(--tinta)}
+  button.prim{background:var(--azul);border-color:var(--azul);color:#fff}
+  button.prim:hover{background:#085caf}
+  .sucesso{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:10px;background:#e3f4e8;border:1px solid #9bd3ad;margin-bottom:18px}
+  .sucesso .ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700}
+  .sucesso b{display:block;font-size:16px}
+  .voltar{background:none;border:0;padding:0;color:var(--azul);font-weight:650}
+  .hide{display:none !important}
+  .fim{margin-top:16px;padding:12px 16px;border:1px dashed var(--treinoBorda);border-radius:10px;background:var(--treino);font-size:14px}
+</style>
+</head>
+<body>
+  <div class="treino" role="note">
+    <b id="tTit"></b>
+    <ol><li id="p1"></li><li id="p2"></li><li id="p3"></li></ol>
+    <span class="dica" id="tDica"></span>
+  </div>
+  <header><span class="marca">ACME</span><span class="app" id="hApp"></span><span class="user"><span id="hUser"></span><i>MS</i></span></header>
+  <main>
+    <section id="lista">
+      <h1 id="lTit"></h1>
+      <p class="sub" id="lSub"></p>
+      <div class="cartao">
+        <table>
+          <thead><tr><th id="cPed"></th><th id="cForn"></th><th id="cVal"></th><th id="cEst"></th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="detalhe" class="hide">
+      <button class="voltar" id="dVoltar" type="button"></button>
+      <div class="sucesso hide" id="ok" role="status"><span class="ico">✓</span><span><b id="okTit"></b><span id="okTx"></span></span></div>
+      <h1 id="dTit"></h1>
+      <p class="sub" id="dSub"></p>
+      <div class="cartao">
+        <dl class="campos">
+          <div><dt id="fForn"></dt><dd>ACME Industrial Ltda.</dd></div>
+          <div><dt id="fVal"></dt><dd class="num">R$ 18.469,00</dd></div>
+          <div><dt id="fCC"></dt><dd>1200 — Compras</dd></div>
+          <div><dt id="fEst"></dt><dd><span class="estado" id="dEstado"></span></dd></div>
+        </dl>
+        <table>
+          <thead><tr><th id="cItem"></th><th id="cQtd"></th><th id="cPreco"></th></tr></thead>
+          <tbody>
+            <tr><td id="i1"></td><td class="num">40</td><td class="num">R$ 312,00</td></tr>
+            <tr><td id="i2"></td><td class="num">12</td><td class="num">R$ 499,08</td></tr>
+          </tbody>
+        </table>
+        <div class="acoes" id="botoes"><button type="button" id="rejeitar"></button><button type="button" class="prim" id="aprovar"></button></div>
+      </div>
+      <p class="fim hide" id="fim"></p>
+    </section>
+  </main>
+<script>
+(function(){
+  const T = {
+    pt: { tit:'Treino Walkstamp:', p1:'Abra o pedido 4500012345', p2:'Clique em Aprovar', p3:'Veja a mensagem de sucesso',
+          dica:'Grave esta aba e clique em Marcar na janelinha a cada passo.', app:'Portal de Pedidos', user:'Maria Silva',
+          lTit:'Pedidos para aprovar', lSub:'Pedidos de compra aguardando a sua aprovação.', ped:'Pedido', forn:'Fornecedor', val:'Valor', est:'Status',
+          aguarda:'Em aprovação', aprovado:'Aprovado', voltar:'← Voltar à lista', dTit:'Pedido 4500012345', dSub:'Criado em 02/12 por João Pereira',
+          cc:'Centro de custo', item:'Item', qtd:'Qtd.', preco:'Preço unit.', i1:'Luva nitrílica (caixa)', i2:'Óculos de proteção',
+          aprovar:'Aprovar', rejeitar:'Rejeitar', okTit:'Pedido 4500012345 aprovado.', okTx:' O documento 5100098765 foi gerado e o fornecedor foi avisado.',
+          fim:'Pronto! Volte à aba do Walkstamp, clique em Parar na janelinha e veja o PDF sair.' },
+    en: { tit:'Walkstamp practice:', p1:'Open order 4500012345', p2:'Click Approve', p3:'See the success message',
+          dica:'Record this tab and click Mark in the small window at each step.', app:'Order Portal', user:'Maria Silva',
+          lTit:'Orders to approve', lSub:'Purchase orders waiting for your approval.', ped:'Order', forn:'Supplier', val:'Amount', est:'Status',
+          aguarda:'Pending approval', aprovado:'Approved', voltar:'← Back to the list', dTit:'Order 4500012345', dSub:'Created on 02/12 by João Pereira',
+          cc:'Cost centre', item:'Item', qtd:'Qty', preco:'Unit price', i1:'Nitrile gloves (box)', i2:'Safety glasses',
+          aprovar:'Approve', rejeitar:'Reject', okTit:'Order 4500012345 approved.', okTx:' Document 5100098765 was created and the supplier was notified.',
+          fim:'Done! Go back to the Walkstamp tab, click Stop in the small window and watch the PDF come out.' },
+    es: { tit:'Práctica Walkstamp:', p1:'Abre el pedido 4500012345', p2:'Haz clic en Aprobar', p3:'Mira el mensaje de éxito',
+          dica:'Graba esta pestaña y pulsa Marcar en la ventanita en cada paso.', app:'Portal de Pedidos', user:'Maria Silva',
+          lTit:'Pedidos por aprobar', lSub:'Pedidos de compra esperando tu aprobación.', ped:'Pedido', forn:'Proveedor', val:'Importe', est:'Estado',
+          aguarda:'En aprobación', aprovado:'Aprobado', voltar:'← Volver a la lista', dTit:'Pedido 4500012345', dSub:'Creado el 02/12 por João Pereira',
+          cc:'Centro de coste', item:'Artículo', qtd:'Cant.', preco:'Precio unit.', i1:'Guantes de nitrilo (caja)', i2:'Gafas de protección',
+          aprovar:'Aprobar', rejeitar:'Rechazar', okTit:'Pedido 4500012345 aprobado.', okTx:' Se generó el documento 5100098765 y se avisó al proveedor.',
+          fim:'¡Listo! Vuelve a la pestaña de Walkstamp, pulsa Detener en la ventanita y mira salir el PDF.' },
+    de: { tit:'Walkstamp-Übung:', p1:'Bestellung 4500012345 öffnen', p2:'Auf Genehmigen klicken', p3:'Erfolgsmeldung ansehen',
+          dica:'Nehmen Sie diesen Tab auf und klicken Sie bei jedem Schritt im kleinen Fenster auf Markieren.', app:'Bestellportal', user:'Maria Silva',
+          lTit:'Zu genehmigende Bestellungen', lSub:'Bestellungen, die auf Ihre Genehmigung warten.', ped:'Bestellung', forn:'Lieferant', val:'Betrag', est:'Status',
+          aguarda:'In Genehmigung', aprovado:'Genehmigt', voltar:'← Zurück zur Liste', dTit:'Bestellung 4500012345', dSub:'Angelegt am 02.12. von João Pereira',
+          cc:'Kostenstelle', item:'Position', qtd:'Menge', preco:'Stückpreis', i1:'Nitrilhandschuhe (Karton)', i2:'Schutzbrille',
+          aprovar:'Genehmigen', rejeitar:'Ablehnen', okTit:'Bestellung 4500012345 genehmigt.', okTx:' Beleg 5100098765 wurde erzeugt und der Lieferant benachrichtigt.',
+          fim:'Fertig! Zurück zum Walkstamp-Tab, im kleinen Fenster auf Stopp klicken und das PDF entsteht.' },
+    fr: { tit:'Entraînement Walkstamp :', p1:'Ouvrez la commande 4500012345', p2:'Cliquez sur Approuver', p3:'Voyez le message de réussite',
+          dica:'Enregistrez cet onglet et cliquez sur Marquer dans la petite fenêtre à chaque étape.', app:'Portail des commandes', user:'Maria Silva',
+          lTit:'Commandes à approuver', lSub:'Commandes d’achat en attente de votre approbation.', ped:'Commande', forn:'Fournisseur', val:'Montant', est:'Statut',
+          aguarda:'En approbation', aprovado:'Approuvée', voltar:'← Retour à la liste', dTit:'Commande 4500012345', dSub:'Créée le 02/12 par João Pereira',
+          cc:'Centre de coût', item:'Article', qtd:'Qté', preco:'Prix unit.', i1:'Gants en nitrile (boîte)', i2:'Lunettes de protection',
+          aprovar:'Approuver', rejeitar:'Refuser', okTit:'Commande 4500012345 approuvée.', okTx:' Le document 5100098765 a été créé et le fournisseur a été prévenu.',
+          fim:'C’est fait ! Revenez à l’onglet Walkstamp, cliquez sur Arrêter dans la petite fenêtre et regardez le PDF sortir.' }
+  };
+  const q = new URLSearchParams(location.search).get('lang');
+  const L = T[q] ? q : (T[(navigator.language || 'pt').slice(0, 2)] ? (navigator.language || 'pt').slice(0, 2) : 'pt');
+  const t = T[L];
+  document.documentElement.lang = L;
+  const $ = (id) => document.getElementById(id);
+  const pon = (id, k) => { const e = $(id); if (e) e.textContent = t[k]; };
+  [['tTit','tit'],['p1','p1'],['p2','p2'],['p3','p3'],['tDica','dica'],['hApp','app'],['hUser','user'],['lTit','lTit'],['lSub','lSub'],
+   ['cPed','ped'],['cForn','forn'],['cVal','val'],['cEst','est'],['dVoltar','voltar'],['dTit','dTit'],['dSub','dSub'],['fForn','forn'],
+   ['fVal','val'],['fCC','cc'],['fEst','est'],['cItem','item'],['cQtd','qtd'],['cPreco','preco'],['i1','i1'],['i2','i2'],
+   ['aprovar','aprovar'],['rejeitar','rejeitar'],['okTit','okTit'],['okTx','okTx'],['fim','fim']].forEach(([a, b]) => pon(a, b));
+  document.title = t.app + ' — ' + t.tit.replace(/:\s*$/, '');
+  const pedidos = [['4500012345', 'ACME Industrial Ltda.', 'R$ 18.469,00'], ['4500012346', 'Papelaria Central', 'R$ 1.240,50'],
+                   ['4500012351', 'TransLog Fretes', 'R$ 7.900,00'], ['4500012358', 'Café do Vale', 'R$ 612,30']];
+  let aprovado = false, passo = 1;
+  function pintar(){
+    ['p1','p2','p3'].forEach((id, i) => { const e = $(id); e.classList.toggle('feito', i + 1 < passo); e.classList.toggle('agora', i + 1 === passo); });
+    $('linhas').innerHTML = '';
+    pedidos.forEach(([n, f, v]) => {
+      const tr = document.createElement('tr');
+      const ok = aprovado && n === '4500012345';
+      tr.innerHTML = '<td><a class="lnk" href="#' + n + '">' + n + '</a></td><td>' + f + '</td><td class="num">' + v + '</td><td><span class="estado' + (ok ? ' ok' : '') + '">' + (ok ? t.aprovado : t.aguarda) + '</span></td>';
+      tr.onclick = (e) => { e.preventDefault(); if (n === '4500012345') abrir(); };
+      $('linhas').appendChild(tr);
+    });
+    $('dEstado').textContent = aprovado ? t.aprovado : t.aguarda;
+    $('dEstado').classList.toggle('ok', aprovado);
+    $('ok').classList.toggle('hide', !aprovado);
+    $('botoes').classList.toggle('hide', aprovado);
+    $('fim').classList.toggle('hide', !aprovado);
+  }
+  function abrir(){ $('lista').classList.add('hide'); $('detalhe').classList.remove('hide'); if (passo < 2) passo = 2; pintar(); scrollTo(0, 0); }
+  $('dVoltar').onclick = () => { $('detalhe').classList.add('hide'); $('lista').classList.remove('hide'); pintar(); };
+  $('aprovar').onclick = () => { aprovado = true; passo = 4; pintar(); };
+  $('rejeitar').onclick = () => { $('dVoltar').click(); };
+  pintar();
+})();
+</script>
+</body>
+</html>

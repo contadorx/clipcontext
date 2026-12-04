@@ -182,6 +182,12 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 144 — o sistema de treino *(04/12)*
+- `public/demo/treino.html`: um "Portal de Pedidos" de mentira, numa página só e sem nada de fora, com o roteiro no topo — 1 Abra o pedido 4500012345 · 2 Clique em Aprovar · 3 Veja a mensagem de sucesso — e o passo da vez em destaque. No fim diz como voltar ao Walkstamp e parar. Cinco idiomas (`?lang=`).
+- A ferramenta aponta para ele na dica "1 de 3" ("Quer treinar antes? Abrir o sistema de treino") e no menu de ajuda, numa aba nova e no idioma da ferramenta. No arquivo offline o link sai (não há o treino ao lado).
+- Vai no pacote da HostGator em `app/demo/treino.html`. O `build.py` passa a aceitar esse único HTML em `public/demo/` (não é rota do site).
+- Régua nova `b144.mjs` (196).
+
 ### Build 143 — a ajuda do seletor de tela *(04/12)*
 Pedido: "a primeira utilização é difícil". O ponto em que ela trava é a janela do Chrome "Escolha o que compartilhar".
 - Enquanto essa janela está aberta, a página mostra embaixo (fora do meio, onde o Chrome a abre) um desenho dela com **1 Tela inteira** e **2 Compartilhar** marcados, e três linhas do que fazer. Não é um passo a mais: o Gravar continua abrindo o seletor no primeiro clique.

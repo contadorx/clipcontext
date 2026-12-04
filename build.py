@@ -1438,6 +1438,10 @@ def sobras_que_tapam_o_site(root: pathlib.Path) -> list[str]:
     for f in sorted(pub.rglob("*.html")):
         if f.name == "app.html" and f.parent == pub:
             continue
+        # B144: o sistema de treino mora ao lado dos vídeos do exemplo, em
+        # /demo/, que não é rota do site — não tapa nada.
+        if f.name == "treino.html" and f.parent == pub / "demo":
+            continue
         achados.append(str(f.relative_to(root)))
     # e as pastas por idioma, que tapariam /en, /es, /de, /fr inteiros
     for L in IDIOMAS:

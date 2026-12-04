@@ -1449,6 +1449,12 @@
   document.querySelectorAll('[data-guia]').forEach((b) => { b.onclick = () => guiaDar(b.dataset.guia); });
   for (const id of ['rec', 'file']) if ($(id)) $(id).addEventListener(id === 'file' ? 'change' : 'click', () => guiaDar(1));
   for (const id of ['recPrim', 'recSeg', 'go', 'docx']) if ($(id)) $(id).addEventListener('click', () => guiaDar(3));
+  /* B144: o treino mora em demo/treino.html, ao lado da ferramenta (no site e
+     no pacote da HostGator). No arquivo offline não há ao lado: o link sai. */
+  document.querySelectorAll('a.treinoLink').forEach((a) => {
+    if (location.protocol === 'file:') { a.remove(); return; }
+    a.href = 'demo/treino.html?lang=' + encodeURIComponent(LANG);
+  });
   function pintarEntrada(){
     try { pintarChipsModelo(); } catch (e) {}
     try { pintarTipo(); pintarSemTr(); pintarLayoutRec(); } catch (e) {}
