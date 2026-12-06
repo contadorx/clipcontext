@@ -182,6 +182,12 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 146 — o vídeo de primeiro uso na home *(06/12)*
+- A home em português ganhou, logo depois da dobra, a seção **"Do clique ao PDF em 1 minuto"**: o vídeo do Build 145 (com a capa, webm/mp4 e a legenda), "Abrir a ferramenta" e "Treinar num sistema de mentira".
+- O vídeo não é copiado para a raiz: a home aponta para `/app/demo/tutorial.pt.*`, que já sobe no pacote da ferramenta (2026.12.04-33). Nas outras línguas a seção não aparece (ainda não há vídeo nelas).
+- Tema e raiz regerados (`walkstamp-tema.zip`, `walkstamp-raiz.zip`) — levam junto o texto do Pix na privacidade, que estava pendente.
+- Réguas do site: paginas, cinco, dobrafig, buscaajuda, seo, folha, b113, b114, b131 — todas passam.
+
 ### Build 145 — o vídeo de primeiro uso *(04/12)*
 - `public/demo/tutorial.pt.mp4` (68 s, 1,2 MB), `.webm`, capa `.jpg` e a legenda `.vtt`. A legenda vai gravada na imagem e também em texto, para publicar em outro lugar.
 - Gravado com o app de verdade e o sistema de treino num palco de 1280×720 (`brand/gerar/tutorial.mjs` + `montar-tutorial.py`): marcar as opções, Gravar, a janela do Chrome, o percurso no Portal de Pedidos com Marcar, Destacar com o texto ampliado, Parar, conferir, telas por página e o PDF real.

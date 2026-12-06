@@ -964,3 +964,12 @@ footer{padding:18px 0 22px}
   .apoioHome .pixMini .pixQr,.apoioHome.aApoio .pixQr{width:84px;height:84px;padding:5px}
   .apoioHome .pixMini .pixLeg{display:none}
 }
+
+/* ===== B146 — o vídeo de primeiro uso na home ===== */
+.tutSec{padding:34px 0 10px}
+.tutWrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.tutTx h2{margin:4px 0 10px;font-size:28px;line-height:1.2}
+.tutTx p{color:var(--muted)}
+.tutTx .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tutVid video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 18px 44px rgba(20,30,50,.22)}
+@media(max-width:860px){ .tutWrap{grid-template-columns:1fr;gap:18px} .tutTx h2{font-size:24px} }

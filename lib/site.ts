@@ -432,6 +432,19 @@ export function paginaHtml(pagina: string, lang: Lang): string {
                `<span class="guiaTx"><b>${escapar(v.titulo)}</b><em>${min} min</em></span></a>`;
       }).join('');
     }
+    /* B146: o vídeo de primeiro uso, logo depois da dobra. Ele mora no pacote
+       da ferramenta (/app/demo/), e por enquanto só em português. */
+    t.tutorial = lang === 'pt'
+      ? '<section class="tutSec" id="video"><div class="wrap tutWrap">' +
+        '<div class="tutTx"><p class="eyebrow">Primeiro uso</p><h2>Do clique ao PDF em 1 minuto</h2>' +
+        '<p>Grave a tela, marque os passos na janelinha, confira e baixe o PDF. O vídeo mostra o caminho inteiro, com legenda.</p>' +
+        `<p class="ctas"><a class="btn" href="${escapar(String(t.app || '/app'))}">Abrir a ferramenta</a> ` +
+        '<a class="btn ghost" href="/app/demo/treino.html?lang=pt" target="_blank" rel="noopener">Treinar num sistema de mentira</a></p></div>' +
+        '<div class="tutVid"><video controls playsinline preload="none" poster="/app/demo/tutorial.pt.jpg" aria-label="Vídeo: o primeiro uso do Walkstamp em 1 minuto">' +
+        '<source src="/app/demo/tutorial.pt.webm" type="video/webm"><source src="/app/demo/tutorial.pt.mp4" type="video/mp4">' +
+        '<track kind="captions" src="/app/demo/tutorial.pt.vtt" srclang="pt" label="Português"></video></div>' +
+        '</div></section>'
+      : '';
     bruto = ler('site/home.html');
   } else {
     const m = METAS[pagina]?.[lang];
