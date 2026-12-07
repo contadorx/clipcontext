@@ -182,6 +182,20 @@ conferindo que centavos e códigos continuam legíveis).
 O resto era régua cobrando o desenho anterior (`ux`: sobrou uma opção nos
 ajustes; `pdfperfis`: a fala agora começa com maiúscula).
 
+### Build 147 — revisão do site (pt e en) e do blog *(07/12)*
+Pedido: "faz uma revisão no site, tem tabela errada, menção a 5 idiomas quando só tem pt e inglês".
+- Revisadas as 30 páginas (15 pt + 15 en) e os 16 artigos contra o produto de hoje; ~130 trocas nos arquivos-fonte.
+- **Idiomas:** a home dizia "5 idiomas" como fato do site; agora "Ferramenta em 5 idiomas" (o site é pt e en).
+- **Fluxo antigo:** "escolha o cenário no passo 1", "passo 3 (Revisão)", "passos 3 e 4", "Contexto para IA é o padrão", "modelo de saída" → Tipo do documento, que começa em Genérico e troca no fim; etapas Entrada, Conferir e Baixar.
+- **Janelinha:** Marcar, + Tela, Erro, Destacar, Pausar, Parar; sem a caixa de comentário antiga; aviso do Windows/Mac; "janelinha flutuante/mini window/control window" → janelinha/small window.
+- **Tabelas:** formatos (PDF, Word, HTML, Markdown, PowerPoint, Jira, CSV, ZIP, JSON) no comparativo, no Steps Recorder e nos termos; SHA-256 em toda tela; limite de capturas 300 (ajustável até 2000); nomes dos tipos na tabela da Ajuda; layout 1, 2 ou 6 por página; modelo de voz ~206 MB; datas "Atualizado em 7 de dezembro de 2026".
+- **Contradições:** biblioteca de PDF (nosso endereço; jsDelivr só de reserva), tela inteira x janela, versão offline enviada por e-mail (Termos e Privacidade alinhados), nomes de botões ("Ler o texto da tela", "apagar o modelo de voz baixado", "Ajuda e contato").
+- **Blog:** o "link pronto para Zephyr, Jira e TestRail" (não existia) virou o que existe (resumo para o Jira; PDF anexado; link que abre a ferramenta com o caso); formatos; ambiente só no tipo Evidência (DEV, QAS, PRD, SBX); verificação pelo .zip ou .json; hash "quando a imagem entra no documento"; prazos do SolMan; "800" igual em pt e en; uma frase da janelinha onde o fluxo é descrito.
+- Home: novidades atualizadas (regravar uma tela, Destacar, 1/2/6 por página).
+- Na ferramenta: o aviso de tipo assumido dizia "trocar na etapa 1" → "a qualquer hora, também no Baixar".
+- Não mexido, para o autor conferir: nota SAP 3585220 e fim do SolMan em 2027; situação do adiamento de IBS/CBS; números de Brynjolfsson e Hitt e a atribuição do relatório dos 95%.
+- Réguas: paginas, cinco, legal, ajuda (passou a medir com o menu do "?" fechado), buscaajuda, vitrine, cenarios, comparar, chaves, folha, egressao, terceiros, matriz, apoiar, verificador, seo, dobrafig, idiomas, contradicao, promessa, b113, b114, b131, b122, b137, b138, b144, b145 — todas passam.
+
 ### Build 146 — o vídeo de primeiro uso na home *(06/12)*
 - A home em português ganhou, logo depois da dobra, a seção **"Do clique ao PDF em 1 minuto"**: o vídeo do Build 145 (com a capa, webm/mp4 e a legenda), "Abrir a ferramenta" e "Treinar num sistema de mentira".
 - O vídeo não é copiado para a raiz: a home aponta para `/app/demo/tutorial.pt.*`, que já sobe no pacote da ferramenta (2026.12.04-33). Nas outras línguas a seção não aparece (ainda não há vídeo nelas).

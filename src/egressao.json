@@ -145,13 +145,13 @@
       "pt": {
         "quem": "O modelo de voz",
         "leva": "Nada sai. O modelo é BAIXADO e roda no seu computador; o áudio não é enviado a lugar nenhum.",
-        "gesto": "Escolher “transcrever enquanto gravo”",
+        "gesto": "Gravar ou abrir um vídeo com a transcrição ligada (o padrão; não vale para “Sem transcrição” nem para a transcrição importada)",
         "nunca": "Seu áudio"
       },
       "en": {
         "quem": "The speech model",
         "leva": "Nothing leaves. The model is DOWNLOADED and runs on your computer; the audio is not sent anywhere.",
-        "gesto": "Choosing “transcribe while I record”",
+        "gesto": "Recording or opening a video with transcription on (the default; not with “No transcript” or an imported transcript)",
         "nunca": "Your audio"
       },
       "es": {
@@ -188,13 +188,13 @@
       "pt": {
         "quem": "A leitura de texto da imagem",
         "leva": "Nada sai. O leitor é BAIXADO e roda no seu computador; a imagem não é enviada.",
-        "gesto": "Clicar em “ler o texto da imagem”",
+        "gesto": "Clicar em “Ler o texto da tela”",
         "nunca": "Sua imagem"
       },
       "en": {
         "quem": "Reading the text in the image",
         "leva": "Nothing leaves. The reader is DOWNLOADED and runs on your computer; the image is not sent.",
-        "gesto": "Clicking “read the text in the image”",
+        "gesto": "Clicking “Read the on-screen text”",
         "nunca": "Your image"
       },
       "es": {

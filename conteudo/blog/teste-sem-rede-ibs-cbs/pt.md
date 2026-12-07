@@ -76,9 +76,9 @@ O terceiro item é o mais desconfortável e o mais barato de fazer agora: é uma
 
 O Walkstamp cuida da terceira parte do pacote — o registro da execução — e não tenta fazer as outras duas.
 
-Quem executa grava a tela e roda o cenário normalmente, narrando. A ferramenta separa os momentos em que a tela muda, inclusive as mensagens de aviso e erro que aparecem no caminho, e monta um documento com a hora de relógio de cada passo, o ambiente declarado (DEV, QAS, PRD ou sandbox) e a fala pareada com cada trecho. Sai em PDF, Word, HTML ou Markdown, com link pronto para anexar em Zephyr, Jira e TestRail — ao lado do XML, que continua sendo a prova do cálculo.
+Quem executa grava a tela e roda o cenário normalmente, narrando. Uma janelinha fica por cima do sistema: um clique em Marcar e a tela vira um passo. A ferramenta também separa os momentos em que a tela muda, inclusive as mensagens de aviso e erro que aparecem no caminho, e monta um documento com a hora de relógio de cada passo, a fala pareada com cada trecho e, no tipo Evidência de teste, o ambiente que você declarar (DEV, QAS, PRD ou SBX). Sai em PDF ou Word — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira. No Zephyr, no TestRail ou numa planilha, você anexa o PDF — ao lado do XML, que continua sendo a prova do cálculo.
 
-Duas coisas que ele **não** faz, e que ninguém deveria prometer: não confere alíquota, não valida cálculo e não dá conformidade a nada. E não substitui o confronto do XML com a regra, que continua sendo trabalho de quem entende de tributo.
+O que ele **não** faz, e que ninguém deveria prometer: não confere alíquota, não valida cálculo e não dá conformidade a nada. E não substitui o confronto do XML com a regra, que continua sendo trabalho de quem entende de tributo.
 
 O vídeo não sai da sua máquina — o processamento acontece inteiro no navegador, sem servidor no caminho, o que costuma encerrar a conversa com a segurança da informação antes de ela começar. Está tudo em [Segurança](/seguranca), inclusive o que a ferramenta não faz. É grátis e não pede cadastro: dá para [abrir agora](/) com uma gravação qualquer.
 

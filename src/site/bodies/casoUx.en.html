@@ -24,7 +24,7 @@
     <p>A session report where you can find the moment without reopening the video:</p>
     <ul>
       <li><b>Moderator and participant kept apart</b> in the transcript — the two audio channels come out labelled, and the report knows who asked what</li>
-      <li><b>Mark the moment during the session</b>: the button on the floating window forces a frame and marks it, without interrupting the person</li>
+      <li><b>Mark the moment during the session</b>: <b>Mark</b> in the small window keeps the screen and marks the moment, without interrupting the person</li>
       <li><b>Participant code instead of name</b> — the field already reads that way, because the default is what teaches anonymisation</li>
       <li><b>Redaction to anonymise</b> whatever shows up on screen, burned into the exported image</li>
       <li><b>Clock time on every moment</b>, to cross-check against your paper notes</li>
@@ -33,15 +33,15 @@
 
     <h2>How to do it</h2>
     <ol class="passos">
-      <li>Pick the <b>Usability test</b> use case in step 1.</li>
+      <li>Set the document type to <b>Usability test</b> (it starts on <i>Generic</i>; you can also change it at the end).</li>
       <li>Start recording before the participant shares their screen, with your microphone on.</li>
-      <li>During the session, use <b>mark screen</b> on the floating window whenever something important happens — that is what you will be looking for afterwards.</li>
+      <li>During the session, click <b>Mark</b> in the small window whenever something important happens — that is what you will be looking for afterwards.</li>
       <li>At the end, keep only the marked moments, fill in study and participant code, and produce the document.</li>
     </ol>
 
     <h2>What it does not do — better to know up front</h2>
     <p data-nao="sessaoInteira"><b>It does not keep the whole session as video.</b> The ~15 s clip around each mark does exist, comes out in the <code>.zip</code> and opens inside the document — but only if you switch it on before recording, and an old browser may not record it. The rest of the recording is still discarded, and that is what makes client sessions workable.</p>
-    <p data-nao="webcam"><b>It does not record the participant’s webcam.</b> Only the shared screen and the two audio channels.</p>
+    <p data-nao="webcam"><b>It does not record a remote participant’s webcam.</b> Only the shared screen and the two audio channels — plus, if you switch it on, your own camera in a corner.</p>
     <p data-nao="analiseEntreSessoes"><b>It does not do cross-session analysis</b> — tags, affinity, comparing five participants. That is another product (Dovetail, Condens) and keeping the content on a server to compare sessions would erase our only advantage. The bridge to those tools is the export in Markdown, CSV and JSON.</p>
     <p data-nao="questionario"><b>It is not a questionnaire.</b> SUS and NPS are forms, not capture — whoever needs them already has them.</p>
 

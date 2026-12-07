@@ -76,11 +76,11 @@ Uma verificação rápida e reveladora: pegue vinte casos ao acaso e conte quant
 
 O Walkstamp não monta massa e não escreve cenário — isso é trabalho de quem conhece o processo. Ele resolve a última linha da lista acima: **registrar, sem trabalho extra, com que condições a execução foi feita.**
 
-A pessoa grava a tela enquanto executa e narra o que está fazendo. A ferramenta separa os momentos em que a tela muda e monta um documento com a hora de relógio de cada passo, o ambiente declarado e a fala pareada com cada trecho. Os dados mestres usados aparecem nas telas, na ordem em que foram informados — e é isso que torna o cenário reexecutável por outra pessoa, meses depois.
+A pessoa grava a tela enquanto executa e narra o que está fazendo. Uma janelinha fica por cima do sistema: um clique em Marcar e a tela vira um passo. A ferramenta também separa os momentos em que a tela muda e monta um documento com a hora de relógio de cada passo, o ambiente declarado e a fala pareada com cada trecho. Os dados mestres usados aparecem nas telas, na ordem em que foram informados — e é isso que torna o cenário reexecutável por outra pessoa, meses depois.
 
 Na prática, o documento de execução vira a pré-condição que ninguém escreveu. Não porque alguém parou para documentar, mas porque ficou registrado enquanto acontecia.
 
-Sai em PDF, Word, HTML ou Markdown, e o vídeo não sai da sua máquina — o processamento acontece inteiro no navegador. Está tudo em [Segurança](/seguranca). É grátis e sem cadastro: dá para [abrir agora](/).
+Sai em PDF ou Word — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira. E o vídeo não sai da sua máquina — o processamento acontece inteiro no navegador. Está tudo em [Segurança](/seguranca). É grátis e sem cadastro: dá para [abrir agora](/).
 
 Escrevi antes sobre [o defeito que ninguém consegue reproduzir](/blog/defeito-que-ninguem-reproduz), que é o mesmo problema um degrau adiante: quando não se sabe com que condições o teste rodou, não se consegue repetir nem o sucesso nem a falha.
 

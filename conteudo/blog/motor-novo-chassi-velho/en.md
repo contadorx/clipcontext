@@ -83,7 +83,7 @@ That is the link between the economics and the operation: **80% of the budget bu
 
 Walkstamp exists for the step almost nobody performs: **recording execution while it happens.**
 
-The person records the screen and works normally, narrating. The tool isolates the moments when the screen changes — including the error that appeared and the workaround that was used — and builds a document with clock time per step, the environment, and the spoken audio paired with each segment. Output is PDF, Word, HTML or Markdown, and it serves both as test evidence and as a work instruction born from what was actually done.
+The person records the screen and works normally, narrating. A small window stays on top of the system: one click on Mark and the screen becomes a step. The tool also isolates the moments when the screen changes — including the error that appeared and the workaround that was used — and builds a document with clock time per step, the environment, and the spoken audio paired with each segment. Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira — and it serves both as test evidence and as a work instruction born from what was actually done.
 
 It does not design processes, does not measure adoption on its own, and does not grant compliance with anything. It does one thing: it turns execution into a record, without asking anyone to stop and document afterwards.
 

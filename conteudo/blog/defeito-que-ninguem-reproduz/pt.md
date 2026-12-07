@@ -63,7 +63,7 @@ O relato deixa de ser a fonte da verdade e passa a ser o índice: *"o erro está
 
 O Walkstamp transforma a gravação da execução em documento — e é isso que fecha o ciclo do chamado.
 
-A pessoa grava a tela e refaz o cenário narrando. A ferramenta separa os momentos em que a tela muda, inclusive as mensagens de aviso e de erro que apareceram no caminho, e monta um documento com a hora de relógio de cada passo, o ambiente declarado (DEV, QAS, PRD ou sandbox) e a fala pareada com cada trecho. Sai em PDF, Word, HTML ou Markdown, num arquivo que cabe em anexo de chamado — com [link pronto para Zephyr, Jira e TestRail](/), que é onde o defeito costuma morar.
+A pessoa grava a tela e refaz o cenário narrando. Uma janelinha fica por cima do sistema: um clique em Marcar e a tela vira um passo. A ferramenta também separa os momentos em que a tela muda, inclusive as mensagens de aviso e de erro que apareceram no caminho, e monta um documento com a hora de relógio de cada passo, a fala pareada com cada trecho e, no tipo Evidência de teste, o ambiente que você declarar (DEV, QAS, PRD ou SBX). Sai em PDF ou Word, num arquivo que cabe em anexo de chamado — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira, que é onde o defeito costuma morar. No Zephyr, no TestRail ou numa planilha, você anexa o PDF — e pode colar no caso um [link](/link) que já abre a ferramenta com o caso preenchido.
 
 Ele não reproduz o defeito por você, não analisa a causa e não substitui o dump quando existe um. Faz uma coisa: entrega ao desenvolvedor a entrada que faltava, no formato que ele consegue ler em trinta segundos.
 

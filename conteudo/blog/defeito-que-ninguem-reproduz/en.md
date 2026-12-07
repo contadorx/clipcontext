@@ -63,7 +63,7 @@ The report stops being the source of truth and becomes the index: *"the error is
 
 Walkstamp turns the recording of an execution into a document — and that is what closes the ticket loop.
 
-The person records the screen and reproduces the scenario while narrating. The tool isolates the moments when the screen changes, including the warnings and errors that appeared along the way, and builds a document with clock time per step, the declared environment (DEV, QA, PRD or sandbox) and the speech paired with each segment. Output is PDF, Word, HTML or Markdown, in a file that fits a ticket attachment — with [ready-made links for Zephyr, Jira and TestRail](/en), where defects usually live.
+The person records the screen and reproduces the scenario while narrating. A small window stays on top of the system: one click on Mark and the screen becomes a step. The tool also isolates the moments when the screen changes, including the warnings and errors that appeared along the way, and builds a document with clock time per step, the speech paired with each segment and, in the Test evidence type, the environment you declare (DEV, QAS, PRD or SBX). Output is PDF or Word, in a file that fits a ticket attachment — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira, where defects usually live. In Zephyr, TestRail or a spreadsheet you attach the PDF — and you can paste into the case a [link](/en/link) that opens the tool with the case already filled in.
 
 It does not reproduce the defect for you, does not analyse root cause, and does not replace the dump when there is one. It does one thing: it hands the developer the input that was missing, in a format they can read in thirty seconds.
 

@@ -76,9 +76,9 @@ The third one is the most uncomfortable and the cheapest to start now: one extra
 
 Walkstamp handles the third part of the package — the execution record — and does not attempt the other two.
 
-The tester records the screen and runs the scenario as usual, narrating. The tool isolates the moments when the screen changes, including the warnings and errors that appear along the way, and builds a document with clock time per step, the declared environment (DEV, QA, PRD or sandbox) and the spoken audio paired with each segment. Output is PDF, Word, HTML or Markdown, with ready-made links for attaching in Zephyr, Jira and TestRail — next to the XML, which remains the proof of the calculation.
+The tester records the screen and runs the scenario as usual, narrating. A small window stays on top of the system: one click on Mark and the screen becomes a step. The tool also isolates the moments when the screen changes, including the warnings and errors that appear along the way, and builds a document with clock time per step, the spoken audio paired with each segment and, in the Test evidence type, the environment you declare (DEV, QAS, PRD or SBX). Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira. In Zephyr, TestRail or a spreadsheet you attach the PDF — next to the XML, which remains the proof of the calculation.
 
-Two things it does **not** do, and nobody should promise: it does not check tax rates, does not validate calculations, and does not grant compliance to anything. It does not replace comparing the XML with the rule, which remains the work of people who understand tax.
+What it does **not** do, and nobody should promise: it does not check tax rates, does not validate calculations, and does not grant compliance to anything. Nor does it replace comparing the XML with the rule, which remains the work of people who understand tax.
 
 The video never leaves your machine — the whole process runs in the browser, with no server in the path, which tends to end the conversation with information security before it starts. It is all in [Security](/en/seguranca), including what the tool does not do. It is free and needs no account: you can [open it now](/en) with any recording you have.
 

@@ -76,11 +76,11 @@ A quick and revealing check: take twenty cases at random and count how many have
 
 Walkstamp does not build test data and does not write scenarios — that is the work of people who know the process. It solves the last item on the list above: **recording, with no extra work, the conditions the execution actually ran under.**
 
-The person records the screen while executing and narrates what they are doing. The tool isolates the moments when the screen changes and builds a document with clock time per step, the declared environment, and the speech paired with each segment. The master data used appears on the screens, in the order it was entered — and that is what makes the scenario re-executable by someone else, months later.
+The person records the screen while executing and narrates what they are doing. A small window stays on top of the system: one click on Mark and the screen becomes a step. The tool also isolates the moments when the screen changes and builds a document with clock time per step, the declared environment, and the speech paired with each segment. The master data used appears on the screens, in the order it was entered — and that is what makes the scenario re-executable by someone else, months later.
 
 In practice, the execution document becomes the precondition nobody wrote. Not because someone stopped to document it, but because it was recorded while it happened.
 
-Output is PDF, Word, HTML or Markdown, and the video never leaves your machine — the whole process runs in the browser. It is all on the [Security page](/en/seguranca). It is free and needs no account: you can [open it now](/en).
+Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira. And the video never leaves your machine — the whole process runs in the browser. It is all on the [Security page](/en/seguranca). It is free and needs no account: you can [open it now](/en).
 
 I wrote earlier about [the defect nobody can reproduce](/en/blog/the-defect-nobody-can-reproduce), which is the same problem one step further along: when you do not know the conditions a test ran under, you cannot repeat either the success or the failure.
 

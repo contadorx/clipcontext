@@ -48,7 +48,7 @@ Essa quase nunca é discutida, e é a que mais importa quando a evidência vira 
 
 Uma imagem colada num documento pode ser recortada, editada, trocada por outra. Não estou dizendo que alguém vai falsificar de má-fé — na prática o que acontece é banal: a pessoa refaz o print porque o primeiro ficou cortado, e cola o novo sem avisar ninguém. Fica tudo certo. Só que o documento não tem como demonstrar que está certo.
 
-Uma evidência forte carrega uma impressão digital de cada imagem, calculada no momento em que ela foi capturada. Quem receber o documento consegue conferir depois se a imagem é aquela mesma. Isso não impede ninguém de trocar a imagem — impede de trocar **sem que apareça**, que é o que importa.
+Uma evidência forte carrega uma impressão digital de cada imagem, calculada no momento em que a imagem entra no documento. Quem receber o documento consegue conferir depois se a imagem é aquela mesma. Isso não impede ninguém de trocar a imagem — impede de trocar **sem que apareça**, que é o que importa.
 
 ## Por que isso não dói agora
 
@@ -82,11 +82,11 @@ O quarto buraco — integridade — não dá para resolver com disciplina. Ou a 
 
 ## Onde o Walkstamp entra
 
-O Walkstamp resolve os quatro de uma vez, e por um caminho diferente: em vez de você fotografar o que pareceu importante, ele **grava a execução** e depois separa os momentos em que a tela mudou.
+O Walkstamp ataca os quatro de uma vez, e por um caminho diferente: em vez de você fotografar o que pareceu importante, ele **grava a execução** e depois separa os momentos em que a tela mudou.
 
-Cada momento sai com a hora de relógio, com o ambiente que você declarou (DEV, QAS, PRD ou sandbox), na ordem em que aconteceu — inclusive o erro que apareceu no meio, porque ele é uma mudança de tela como qualquer outra — e com a impressão digital de cada imagem, que qualquer pessoa pode conferir depois na [página de verificação](/verificar). Sai em PDF, Word, HTML ou Markdown.
+Cada momento sai com a hora de relógio, com o ambiente que você declarou no tipo Evidência de teste (DEV, QAS, PRD ou SBX), na ordem em que aconteceu — inclusive o erro que apareceu no meio, porque ele é uma mudança de tela como qualquer outra — e com uma impressão digital (SHA-256) de cada tela, que qualquer pessoa confere depois na [página de verificação](/verificar) a partir do .zip das imagens ou do projeto .json. Sai em PDF ou Word — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira.
 
-E o vídeo não sai da sua máquina. Não existe servidor recebendo nada: o processamento inteiro acontece no navegador, e dá para conferir isso com o F12 aberto na aba de rede enquanto um arquivo grande é processado. Está tudo escrito em [Segurança](/seguranca), inclusive o que a ferramenta não faz.
+E o vídeo não sai da sua máquina. Não existe servidor recebendo nada: o processamento inteiro acontece no navegador, e dá para conferir isso com o F12 aberto na aba de rede enquanto um arquivo grande é processado: nenhuma requisição leva o vídeo, as imagens ou o texto para fora — o único tráfego é o download do modelo de transcrição (cerca de 206 MB, uma vez só). Está tudo escrito em [Segurança](/seguranca), inclusive o que a ferramenta não faz.
 
 É grátis, não pede cadastro, e você pode [abrir agora](/) com qualquer gravação que tenha aí.
 

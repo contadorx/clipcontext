@@ -1,6 +1,6 @@
 Last week I asked a key user, in the middle of the first test cycle of an S/4HANA rollout, how his team was storing evidence of what they were testing. The answer was relaxed:
 
-*"We use AI to generate all the scenario documents. There are about 780 of them. You just take a screenshot and drop it into the matching step. It doesn't take much time."*
+*"We use AI to generate all the scenario documents. There are about 800 of them. You just take a screenshot and drop it into the matching step. It doesn't take much time."*
 
 He is right. Which is exactly what makes this subject harder than it looks.
 
@@ -48,7 +48,7 @@ This one is almost never discussed, and it matters most when evidence becomes a 
 
 An image pasted into a document can be cropped, edited, replaced. I am not suggesting bad faith — in practice what happens is mundane: someone retakes the screenshot because the first one was clipped, and pastes the new one without telling anyone. Everything is fine. The document simply has no way to show that it is fine.
 
-Strong evidence carries a fingerprint of each image, calculated at the moment of capture. Whoever receives the document can check later that the image is the same one. That does not stop anyone from replacing an image — it stops them from replacing it **invisibly**, which is what matters.
+Strong evidence carries a fingerprint of each image, calculated when the image goes into the document. Whoever receives the document can check later that the image is the same one. That does not stop anyone from replacing an image — it stops them from replacing it **invisibly**, which is what matters.
 
 ## Why none of this hurts today
 
@@ -82,11 +82,11 @@ The fourth gap — integrity — cannot be closed with discipline. Either the to
 
 ## Where Walkstamp fits
 
-Walkstamp closes all four at once, by a different route: instead of you photographing what seemed important, it **records the execution** and then isolates the moments when the screen changed.
+Walkstamp tackles all four at once, by a different route: instead of you photographing what seemed important, it **records the execution** and then isolates the moments when the screen changed.
 
-Each moment comes out with clock time, with the environment you declared (DEV, QA, PRD or sandbox), in the order it happened — including the error that showed up along the way, because that is a screen change like any other — and with a fingerprint of each image that anyone can check later on the [verification page](/en/verificar). Output is PDF, Word, HTML or Markdown.
+Each moment comes out with clock time, with the environment you declared in the Test evidence type (DEV, QAS, PRD or SBX), in the order it happened — including the error that showed up along the way, because that is a screen change like any other — and with a fingerprint (SHA-256) of every screen, which anyone can check later on the [verification page](/en/verificar) using the .zip of the images or the .json project. Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira.
 
-And the video never leaves your machine. There is no server receiving anything: the whole process runs in your browser, and you can confirm that with DevTools open on the Network tab while a large file is processed. It is all written out in [Security](/en/seguranca), including what the tool does not do.
+And the video never leaves your machine. There is no server receiving anything: the whole process runs in your browser, and you can confirm that with DevTools open on the Network tab while a large file is processed: no request carries the video, the images or the text out — the only traffic is the one-time download of the transcription model (about 206 MB). It is all written out in [Security](/en/seguranca), including what the tool does not do.
 
 It is free, needs no account, and you can [open it now](/en) with any recording you have.
 

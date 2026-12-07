@@ -43,7 +43,7 @@ Worth saying plainly, because not every test has this problem:
 
 - **Automated tests already produce better evidence.** The runner logs everything with timestamps and captures on failure. The problem there is retention and readability, not production.
 - **Processes with sensitive data need redaction before anything circulates.** Recording a screen full of personal data and distributing the document trades one problem for a larger one.
-- **Regulated audits usually have their own format,** with specific requirements for signature, retention and trail. No tool grants compliance — the process does.
+- **Regulated audits usually have their own format.** Pharma, finance and the public sector have specific requirements for signature, retention and trail. No tool grants compliance — the process does.
 
 This article is about the middle: manual testing, user acceptance, post-integration validation and work instructions. That is where most of the volume and nearly all of the pain live.
 
@@ -65,9 +65,9 @@ None of the five asks for discipline afterwards. All of them happen during — a
 
 Walkstamp exists for the middle step: turning the recording into a document without manual work.
 
-You record your screen, or use a recording you already have. The tool finds the moments when the screen actually **changes** — the click that opened the window, the error message, the record that was saved — and builds a document from those moments, with the time of each one and the spoken audio transcribed and paired with the matching segment. Output is PDF, Word, HTML or Markdown. A two-gigabyte recording becomes a file of a few megabytes that answers all six questions, and the recording can be deleted.
+You record your screen now (Chrome or Edge on a computer) or open a video you already have (MP4, MOV or WebM). The tool finds the moments when the screen actually **changes** — the click that opened the window, the error message, the record that was saved — and builds a document from those moments, with the time of each one and the speech, transcribed on your own computer (or imported from Meet, Zoom or Teams), paired with the matching segment. When recording, each screen gets the clock time; for an opened video it is estimated from the file date and you confirm it. Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira. A two-gigabyte recording becomes a file of a few megabytes that answers all six questions, and the recording can be deleted.
 
-The detail that usually decides the matter inside a company: **none of this leaves your computer.** There is no server receiving the video — the whole process runs in your browser. You can verify it with DevTools open, on the Network tab, while it processes a large file: the sent column stays at zero. It is all written out in [Security](/en/seguranca), including the certifications the tool does **not** have, and why.
+The detail that usually decides the matter inside a company: **none of this leaves your computer.** There is no server receiving the video — the whole process runs in your browser. You can verify it with DevTools open, on the Network tab, while it processes a large file: no request carries the video, the images or the text out — the only traffic is the one-time download of the transcription model (about 206 MB). It is all written out in [Security](/en/seguranca), including the certifications the tool does **not** have, and why.
 
 It is free, requires no account, and you can [open it now](/en) with any recording you have lying around.
 

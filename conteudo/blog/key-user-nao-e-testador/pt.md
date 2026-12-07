@@ -70,9 +70,9 @@ O projeto interpreta isso como maturidade do ciclo: menos ruído, mais casos apr
 
 O Walkstamp resolve uma parte específica disso: **transformar o que o key user fala enquanto executa em registro, sem pedir que ele pare para documentar.**
 
-Ele grava a tela e executa o cenário narrando. A ferramenta separa os momentos em que a tela muda e monta um documento com a hora de relógio de cada passo, o ambiente e **a fala pareada com cada trecho**. O "esse valor não costuma vir assim" fica ali, ao lado da tela em que foi dito, com hora — em vez de evaporar no corredor.
+Ele grava a tela e executa o cenário narrando. Uma janelinha fica por cima do sistema: um clique em Marcar e a tela vira um passo. A ferramenta também separa os momentos em que a tela muda e monta um documento com a hora de relógio de cada passo, o ambiente e **a fala pareada com cada trecho**. O "esse valor não costuma vir assim" fica ali, ao lado da tela em que foi dito, com hora — em vez de evaporar no corredor.
 
-Sai em PDF, Word, HTML ou Markdown, com link pronto para anexar em Zephyr, Jira e TestRail.
+Sai em PDF ou Word — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira. No Zephyr, no TestRail ou numa planilha, você anexa o PDF — e pode colar no caso um [link](/link) que já abre a ferramenta com o caso preenchido.
 
 O que ele não faz: não avalia se a estranheza é defeito, não escreve o roteiro e não substitui a conversa de quinze minutos no fim da sessão. Ele garante que a observação exista em algum lugar quando essa conversa acontecer.
 

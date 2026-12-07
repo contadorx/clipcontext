@@ -65,6 +65,9 @@ for (const [larg, alt, nome] of [[1400, 900, 'tela larga'], [1000, 900, 'tela es
   /* A aba é fixa. Numa tela estreita ela desce para o canto, e o canto é onde
      moram botões de saída — se ela cobrisse um deles, a troca seria péssima. */
   const conflito = await pg.evaluate(() => {
+    /* O menu do "?" foi aberto pelas checagens de cima; um menu aberto cobrir
+       a página é o que um menu faz. O que se cobra aqui é o botão fixo. */
+    const m = document.getElementById('ajudaMenu'); if (m && !m.hidden) document.getElementById('ajudaBtn').click();
     const aba = document.getElementById('abaLado').getBoundingClientRect();
     const maus = [];
     for (const b of document.querySelectorAll('button, a.btn, select, input')) {

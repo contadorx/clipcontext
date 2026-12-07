@@ -70,9 +70,9 @@ The project reads this as cycle maturity: less noise, more cases approved, a nic
 
 Walkstamp solves one specific part of this: **turning what the key user says while executing into a record, without asking him to stop and document.**
 
-He records the screen and runs the scenario while narrating. The tool isolates the moments when the screen changes and builds a document with clock time per step, the environment, and **the speech paired with each segment**. The "this value doesn't usually come out like that" ends up right there, next to the screen where it was said, with a timestamp — instead of evaporating in the corridor.
+He records the screen and runs the scenario while narrating. A small window stays on top of the system: one click on Mark and the screen becomes a step. The tool also isolates the moments when the screen changes and builds a document with clock time per step, the environment, and **the speech paired with each segment**. The "this value doesn't usually come out like that" ends up right there, next to the screen where it was said, with a timestamp — instead of evaporating in the corridor.
 
-Output is PDF, Word, HTML or Markdown, with ready-made links for attaching in Zephyr, Jira and TestRail.
+Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira. In Zephyr, TestRail or a spreadsheet you attach the PDF — and you can paste into the case a [link](/en/link) that opens the tool with the case already filled in.
 
 What it does not do: it does not judge whether the oddness is a defect, does not write the script, and does not replace the fifteen-minute conversation at the end of the session. It makes sure the observation exists somewhere when that conversation happens.
 

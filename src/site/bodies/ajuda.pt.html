@@ -75,14 +75,14 @@
         <summary>A contagem 3, 2, 1</summary>
         <p>São três segundos entre você escolher a tela e a gravação começar. Sem eles, o primeiro
         quadro é quase sempre o próprio seletor de tela do navegador — a janela que você acabou de
-        fechar — e você só descobre isso na revisão. Dá para desligar nas opções.</p>
+        fechar — e você só descobre isso na revisão. Ela acontece sempre.</p>
       </details>
       <details open>
         <summary>Marcar um passo, e comentar a marcação</summary>
-        <p>“Marcar este passo” guarda a tela naquele instante, mesmo que ela não tenha mudado o
-        suficiente para o detector automático guardar sozinho. Logo abaixo do botão há uma caixa de
-        texto: o que você escrever ali vira a anotação <b>daquele</b> quadro. Ela sempre comenta a
-        última marcação, nunca a próxima — ninguém descreve um problema antes de vê-lo. O motivo de
+        <p><b>Marcar</b> guarda a tela naquele instante e ela vira um passo, mesmo que não tenha mudado
+        o bastante para o detector automático guardar sozinho. <b>+ Tela</b> junta mais uma tela ao
+        mesmo passo. Para apontar e explicar, use <b>Destacar</b>: a tela abre para você desenhar seta,
+        retângulo ou caneta e escrever o título do passo e o que foi feito. O motivo de
         existir é simples: na revisão, meia hora depois, sete quadros marcados sem nenhum dizer por
         quê não valem muito.</p>
       </details>
@@ -98,9 +98,10 @@
         <summary>A janelinha de controle</summary>
         <p>Durante a gravação a aba do {{marca}} fica atrás da tela que você está compartilhando —
         ou seja, fora do seu alcance. A janelinha é uma janela pequena que fica por cima de tudo, com
-        o relógio, os medidores de áudio, e os botões de marcar, pausar, calar o microfone e parar.
-        A caixa de comentário está lá também. Ela existe no Chrome e no Edge; onde não existe, tudo
-        continua funcionando pela aba.</p>
+        o relógio, os medidores de áudio e os botões <b>Marcar</b>, <b>+ Tela</b>, <b>Erro</b>,
+        <b>Destacar</b>, <b>Pausar</b> e <b>Parar</b>. Ela existe no Chrome e no Edge; onde não existe, tudo
+        continua funcionando pela aba. No Windows o Chrome já tira a janelinha das telas capturadas; no
+        Mac é preciso ligar uma opção do Chrome, e a ferramenta explica como.</p>
       </details>
       <details open>
         <summary>Por que a gravação não vira um arquivo de vídeo</summary>
@@ -111,7 +112,7 @@
       <details open>
         <summary>“Terminando de transcrever o que faltou”</summary>
         <p>Quando você para, sobra um resto de áudio que ainda não completou uma janela de
-        transcrição. É essa a barra que aparece. Enquanto ela corre, os passos 3 e 4 ficam fechados de
+        transcrição. É essa a barra que aparece. Enquanto ela corre, as etapas Conferir e Baixar ficam fechadas de
         propósito: a lista de quadros ainda está mudando, e editar uma lista que muda debaixo de você
         é como se perde um quadro. Se não quiser esperar, o botão vira <b>Não esperar</b>.</p>
       </details>
@@ -146,9 +147,8 @@
     <div class="faq">
       <details open>
         <summary>De onde vem a transcrição</summary>
-        <p>De um modelo de voz que roda dentro do seu navegador. Na primeira vez ele é baixado — de
-        77 MB (o menor, no processador) a 1,6 GB (o maior, com placa de vídeo), conforme a qualidade escolhida — e fica guardado no navegador para as
-        próximas. O áudio não sai da máquina em momento nenhum.</p>
+        <p>De um modelo de voz que roda dentro do seu navegador. Na primeira vez ele é baixado
+        (~206 MB) e fica guardado no navegador para as próximas. O áudio não sai da máquina em momento nenhum.</p>
       </details>
       <details open>
         <summary>Já tenho a transcrição da reunião. Dá para usar?</summary>
@@ -249,7 +249,7 @@
               <td>Campos de caso, sistema, chamado e resultado; impressão digital SHA-256 de cada
                   imagem; unidade “Passo”</td></tr>
           <tr><td>Ensinei alguém a fazer uma tarefa no sistema</td>
-              <td><b>Instrução de trabalho</b></td>
+              <td><b>Passo a passo</b></td>
               <td>Título, versão e autor; a anotação vira o título do passo; libera a saída SCORM
                   para o LMS</td></tr>
           <tr><td>Uma reunião, uma chamada, uma demonstração para o cliente</td>
@@ -257,23 +257,23 @@
               <td>Assunto, local, quem conduziu e participantes; a unidade vira “Momento”; a fala
                   pesa mais que a tela</td></tr>
           <tr><td>Assisti alguém usar o produto e quero os achados</td>
-              <td><b>Sessão de usabilidade</b></td>
+              <td><b>Teste de usabilidade</b></td>
               <td>Estudo, tarefa, moderador e <b>código</b> do participante — nunca o nome; a tela do
                   participante sai grande, porque ela é o dado</td></tr>
           <tr><td>Vou anexar isto numa conversa com um modelo de IA</td>
               <td><b>Contexto para IA</b></td>
               <td>Nenhuma identificação: o leitor é uma máquina. O prompt sai junto</td></tr>
           <tr><td>Auditoria, laudo, treinamento de fornecedor — nada disso</td>
-              <td><b>Outro</b></td>
-              <td>O genérico: sequência com a fala, sem cabeçalho de ofício nenhum</td></tr>
+              <td><b>Genérico (só as telas)</b></td>
+              <td>O ponto de partida: as telas em sequência, sem cabeçalho de ofício nenhum</td></tr>
         </table>
-        <p>Dá para trocar depois: volte ao passo 1, escolha outro cenário e gere de novo. As telas,
+        <p>Dá para trocar no fim: no painel Baixar, escolha outro Tipo do documento e gere de novo. As telas,
         as anotações e a transcrição continuam onde estavam.</p>
       </details>
       <details open>
         <summary>Formato: layout e papel</summary>
-        <p>O <b>layout</b> decide como as telas se distribuem — automático, uma por página com a fala
-        do trecho, ou grade compacta de seis por página. O <b>papel</b> é A4 ou Carta. Os dois ficam
+        <p>O <b>layout</b> decide quantas telas vão em cada página — 1 (com a fala do trecho), 2 ou 6
+        (grade compacta) —, e o PDF pode sair com peso completo ou leve. O <b>papel</b> é A4 ou Carta. Os dois ficam
         na seção <b>Formato</b>, antes dos botões que produzem o arquivo. Os dois também podem vir
         de um <b>modelo</b> salvo, junto com o cenário, o sistema e o ambiente — e trocar ali vale só para aquele
         documento.</p>
@@ -318,8 +318,8 @@
       </details>
       <details open>
         <summary>O verificador</summary>
-        <p>Há uma página que confere se um documento gerado bate com as impressões digitais que ele
-        próprio declara — <a href="{{verificar}}">verificar um documento</a>. Serve para quem recebe a
+        <p>Há uma página que confere se as imagens do <code>.zip</code> ou do <code>.json</code> batem com as
+        impressões digitais que eles próprios declaram — <a href="{{verificar}}">conferir uma evidência</a>. Serve para quem recebe a
         evidência e quer saber se ela foi mexida.</p>
       </details>
     </div>

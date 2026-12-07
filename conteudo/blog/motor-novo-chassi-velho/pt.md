@@ -83,7 +83,7 @@ O elo entre a economia e a operação é esse: **os 80% do orçamento compram um
 
 O Walkstamp existe para o passo que quase ninguém executa: **registrar a execução enquanto ela acontece.**
 
-A pessoa grava a tela e trabalha normalmente, narrando o que faz. A ferramenta separa os momentos em que a tela muda — inclusive o erro que apareceu e o contorno que foi usado — e monta um documento com a hora de relógio de cada passo, o ambiente e a fala pareada com cada trecho. Sai em PDF, Word, HTML ou Markdown, e serve tanto como evidência de teste quanto como instrução de trabalho nascida do que realmente foi feito.
+A pessoa grava a tela e trabalha normalmente, narrando o que faz. Uma janelinha fica por cima do sistema: um clique em Marcar e a tela vira um passo. A ferramenta também separa os momentos em que a tela muda — inclusive o erro que apareceu e o contorno que foi usado — e monta um documento com a hora de relógio de cada passo, o ambiente e a fala pareada com cada trecho. Sai em PDF ou Word — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira — e serve tanto como evidência de teste quanto como instrução de trabalho nascida do que realmente foi feito.
 
 Ele não desenha processo, não mede adoção sozinho e não garante conformidade com nada. Faz uma coisa só: transforma a execução em registro, sem exigir que alguém pare para documentar depois.
 

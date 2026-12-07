@@ -1,6 +1,6 @@
 SAP Solution Manager **goes out of support at the end of 2027**, and SAP itself recommends starting the move to SAP Cloud ALM now and completing it before 2028. It is written in [knowledge base article 3585220](https://userapps.support.sap.com/sap/support/knowledge/en/3585220).
 
-So anyone running tests inside Solution Manager today has roughly a year and a half to decide what to do.
+So anyone running tests inside Solution Manager today has roughly a year to decide what to do.
 
 The debate I see everywhere is "does Cloud ALM already replace Solution Manager?". Fair question, badly framed, because it treats both as the same category of thing. And there is a third question almost nobody is asking — the one that will hurt in 2028.
 
@@ -82,13 +82,13 @@ The good answer is almost always the same: a self-contained document, readable w
 - **Separate the two decisions.** "Which tool orchestrates testing" and "how evidence is produced" are different questions with independent answers. Mixing them is how this subject usually stalls.
 - **Choose the orchestrator by what you actually use.** If your use of the Test Suite is plans, manual execution and defects, Cloud ALM covers it comfortably. If you depend on CBTA and impact analysis, the plan has to name a replacement for each — and that is a project, not a configuration.
 - **Treat evidence as an artifact independent of the tool.** It has to be readable without the system that produced it, today and in five years.
-- **Decide the fate of the archive before 2027**, not in the last quarter. Done in a hurry, that decision tends to become "delete".
+- **Decide the fate of the archive in the first half of 2027**, not in the last quarter. Done in a hurry, that decision tends to become "delete".
 
 ## Where Walkstamp fits
 
 Walkstamp handles the part neither of them handles: **producing the proof while the test happens.**
 
-The tester records the screen and executes the scenario as usual, narrating along the way. The tool isolates the moments when the screen changed — including the error message that appeared mid-way — builds a document with clock time per step, the declared environment (DEV, QA, PRD or sandbox) and the spoken audio paired with each segment, and calculates a fingerprint of every image that anyone can check later on the [verification page](/en/verificar). Output is PDF, Word, HTML or Markdown, with ready-made links for attaching in Zephyr, Jira and TestRail, where results usually live.
+The tester records the screen and executes the scenario as usual, narrating along the way. A small window stays on top of the system: one click on Mark and the screen becomes a step. The tool also isolates the moments when the screen changed — including the error message that appeared mid-way — builds a document with clock time per step, the spoken audio paired with each segment and, in the Test evidence type, the environment you declare (DEV, QAS, PRD or SBX), and calculates a fingerprint (SHA-256) of every screen, which anyone can check later on the [verification page](/en/verificar) using the .zip of the images or the .json project. Output is PDF or Word — and also HTML, Markdown and PowerPoint, with a summary ready to paste into Jira. In Zephyr, TestRail or a spreadsheet you attach the PDF — and you can paste into the case a [link](/en/link) that opens the tool with the case already filled in.
 
 It does not replace Cloud ALM or Solution Manager, and does not try to: it does not plan tests, manage defects or automate anything. It produces the attachment — and the attachment is the one part the migration will not improve on its own.
 

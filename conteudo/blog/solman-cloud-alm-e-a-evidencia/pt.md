@@ -1,6 +1,6 @@
 O SAP Solution Manager **sai de suporte no fim de 2027**, e a própria SAP recomenda que a transição para o SAP Cloud ALM comece agora e esteja concluída antes de 2028. Está escrito na [nota de conhecimento 3585220](https://userapps.support.sap.com/sap/support/knowledge/en/3585220).
 
-Ou seja: quem tem teste rodando dentro do SolMan hoje tem cerca de um ano e meio para decidir o que fazer.
+Ou seja: quem tem teste rodando dentro do SolMan hoje tem cerca de um ano para decidir o que fazer.
 
 A discussão que eu vejo em todo lugar é "o Cloud ALM já substitui o SolMan?". É uma pergunta razoável e mal formulada, porque trata os dois como se fossem a mesma categoria de coisa. E existe uma terceira pergunta, que quase ninguém está fazendo, e que é a que vai doer em 2028.
 
@@ -82,13 +82,13 @@ A resposta boa quase sempre é a mesma: um documento autocontido, legível sem a
 - **Separe as duas decisões.** "Qual ferramenta orquestra o teste" e "como a evidência é produzida" são perguntas diferentes, com respostas independentes. Misturar as duas é como o assunto costuma travar.
 - **Escolha o orquestrador pelo que você realmente usa.** Se o seu uso do Test Suite é plano, execução manual e defeito, o Cloud ALM cobre com folga. Se você depende de CBTA e de análise de impacto, o plano precisa incluir com o que substituir cada um — e isso é projeto, não configuração.
 - **Trate a evidência como artefato independente da ferramenta.** Ela precisa ser legível sem o sistema que a gerou, hoje e daqui a cinco anos.
-- **Decida o destino do acervo antes de 2027**, e não no último trimestre. É o tipo de coisa que, feita com pressa, vira decisão de apagar.
+- **Decida o destino do acervo no primeiro semestre de 2027**, e não no último trimestre. É o tipo de coisa que, feita com pressa, vira decisão de apagar.
 
 ## Onde o Walkstamp entra
 
 O Walkstamp cuida da parte que nenhum dos dois cuida: **produzir a prova enquanto o teste acontece.**
 
-A pessoa grava a tela e executa o cenário normalmente, narrando o que faz. A ferramenta separa os momentos em que a tela muda — inclusive a mensagem de erro que apareceu no meio —, monta um documento com a hora de relógio de cada passo, o ambiente declarado (DEV, QAS, PRD ou sandbox) e a fala pareada com cada trecho, e calcula uma impressão digital de cada imagem, que qualquer pessoa confere depois na [página de verificação](/verificar). Sai em PDF, Word, HTML ou Markdown — e tem link pronto para anexar em Zephyr, Jira e TestRail, que é onde o resultado costuma morar.
+A pessoa grava a tela e executa o cenário normalmente, narrando o que faz. Uma janelinha fica por cima do sistema: um clique em Marcar e a tela vira um passo. A ferramenta também separa os momentos em que a tela muda — inclusive a mensagem de erro que apareceu no meio —, monta um documento com a hora de relógio de cada passo, a fala pareada com cada trecho e, no tipo Evidência de teste, o ambiente que você declarar (DEV, QAS, PRD ou SBX), e calcula uma impressão digital (SHA-256) de cada tela, que qualquer pessoa confere depois na [página de verificação](/verificar) a partir do .zip das imagens ou do projeto .json. Sai em PDF ou Word — e também em HTML, Markdown e PowerPoint, com um resumo pronto para colar no Jira. No Zephyr, no TestRail ou numa planilha, você anexa o PDF — e pode colar no caso um [link](/link) que já abre a ferramenta com o caso preenchido.
 
 Ele não substitui o Cloud ALM nem o SolMan, e não tenta: não planeja teste, não gerencia defeito, não faz automação. Ele produz o anexo — e o anexo é a única parte que a migração não vai melhorar sozinha.
 

@@ -2,7 +2,7 @@
   <div class="wrap doc">
     <h1 style="font-size:32px">Knowledge base</h1>
     <p class="updated">{{marca}} knowledge base, by topic. Each block opens with a click.<br>
-    If what you are looking for is not here, use the <b>Talk to us</b> button in the corner of the
+    If what you are looking for is not here, use the <b>Help and contact</b> button in the corner of the
     tool, which opens your e-mail program, or write straight to
     <a href="mailto:suporte@walkstamp.com">suporte@walkstamp.com</a> — a problem, an idea or a compliment all arrive in the same place.</p>
 
@@ -26,8 +26,8 @@
       <details open>
         <summary>What the tool does, in one sentence</summary>
         <p>It watches a screen recording, keeps only the moments where the screen really changed,
-        transcribes what was said, and puts the two together in a document — PDF, Word, HTML, Markdown,
-        slides, SCORM, CSV or JSON. What was a forty-minute video nobody watches becomes twelve screens
+        transcribes what was said, and puts the two together in a document — PDF and Word, and under other formats HTML, Markdown,
+        PowerPoint, Jira, a .zip with the images, test-case CSV, the .json project and the AI prompt (plus SCORM in the Step-by-step guide). What was a forty-minute video nobody watches becomes twelve screens
         with the text of what was being said on each one.</p>
       </details>
       <details open>
@@ -55,7 +55,7 @@
         <summary>Which browser works</summary>
         <p>Current Chrome and Edge, on a computer, is where everything works. Firefox and Safari open the
         tool and generate a document from a video, but they do not have screen capture with system audio
-        or the control window. On a phone you can read and review, but recording a computer screen is a
+        or the small window. On a phone you can read and review, but recording a computer screen is a
         computer's job.</p>
       </details>
     </div>
@@ -75,14 +75,14 @@
         <summary>The 3, 2, 1 countdown</summary>
         <p>Three seconds between you picking the screen and the recording starting. Without them, the
         first frame is almost always the browser's own screen picker — the window you closed a moment
-        ago — and you only find that out during review. It can be turned off in the options.</p>
+        ago — and you only find that out during review. It always happens: nobody turns it off on purpose.</p>
       </details>
       <details open>
-        <summary>Marking a step, and commenting on the mark</summary>
-        <p>“Mark this step” keeps the screen at that instant, even if it has not changed enough for the
-        automatic detector to keep it on its own. Right below the button there is a text box: what you
-        write there becomes the note for <b>that</b> frame. It always comments on the last mark, never
-        the next one — nobody describes a problem before seeing it. The reason it exists is simple: at
+        <summary>Marking a step, and saying why</summary>
+        <p><b>Mark</b> keeps the screen at that instant as a step, even if it barely changed; <b>+ Screen</b>
+        adds another screen to the same step. To say why, click <b>Highlight</b>: it opens the screen so you
+        can point with arrow, rectangle or pen and write the step title and what was done (<b>Larger text</b>
+        if you need room). The reason it exists is simple: at
         review time, half an hour later, seven marked frames with none of them saying why are not worth
         much.</p>
       </details>
@@ -95,11 +95,12 @@
         document.</p>
       </details>
       <details open>
-        <summary>The control window</summary>
+        <summary>The small window</summary>
         <p>While you record, the {{marca}} tab sits behind the screen you are sharing — that is, out of
-        your reach. The control window is a small window that stays on top of everything, with the clock,
-        the audio meters, and the buttons to mark, pause, mute the microphone and stop. The comment box
-        is there too. It exists in Chrome and Edge; where it does not, everything keeps working from the
+        your reach. The small window stays on top of everything, with the clock, the audio meters and the
+        buttons <b>Mark</b>, <b>+ Screen</b>, <b>Error</b>, <b>Highlight</b>, <b>Pause</b>, <b>Mute</b> and <b>Stop</b>. On Windows,
+        Chrome keeps it out of the captured screens; on a Mac one Chrome option has to be turned on once,
+        and the tool shows how. It exists in Chrome and Edge; where it does not, everything keeps working from the
         tab.</p>
       </details>
       <details open>
@@ -111,8 +112,8 @@
       <details open>
         <summary>“Finishing the transcription of what is left”</summary>
         <p>When you stop, a tail of audio is left over that has not yet filled a transcription window.
-        That is the bar you see. While it runs, steps 3 and 4 stay closed on purpose: the frame list is
-        still changing, and editing a list that shifts under you is how a frame gets lost. If you do not
+        That is the bar you see. While it runs you can already look over the screens in <b>Check</b>; <b>Download</b>
+        waits until the transcript is complete. If you do not
         want to wait, the button becomes <b>Do not wait</b>.</p>
       </details>
     </div>
@@ -145,16 +146,15 @@
     <div class="faq">
       <details open>
         <summary>Where the transcript comes from</summary>
-        <p>From a speech model that runs inside your browser. The first time it is downloaded — from
-        77 MB (the smallest, on the processor) to 1.6 GB (the largest, with a graphics card), depending on the quality you pick — and it stays in the browser for the
-        next times. The audio does not leave the machine at any point.</p>
+        <p>From a speech model that runs inside your browser. The first time, the speech model (Whisper,
+        about 206 MB) is downloaded once and stays in the browser for next time. The audio does not leave the machine at any point.</p>
       </details>
       <details open>
         <summary>I already have the transcript of the meeting. Can I use it?</summary>
-        <p>You can, and it is the fastest route: whoever has the <code>.vtt</code> or the
-        <code>.srt</code> of a Teams, Meet or Zoom meeting does not have to download any model. Drag the
-        file onto the transcript box, paste the text, or use the <b>Open an existing caption file</b>
-        button right below it. Loose text with no timestamps works too — only then the speech is not
+        <p>You can, and it is the fastest route: whoever has the transcript of a Teams, Meet or Zoom
+        meeting does not have to download any model. Pick <b>Use the transcript from Google Meet, Zoom or
+        Teams</b> and send the file: Meet's <code>.docx</code>, or the <code>.vtt</code>/<code>.srt</code> from Teams and Zoom — no
+        model download, no waiting. Loose text with no timestamps works too — only then the speech is not
         matched to each screen.</p>
       </details>
       <details open>
@@ -197,7 +197,7 @@
       </details>
       <details open>
         <summary>Highlight, crop, duplicate and compare</summary>
-        <p>Inside each frame's magnifier: rectangle, arrow and pen to point at what matters; crop to take
+        <p>When you open a screen (or click <b>Highlight</b> while recording): arrow, rectangle and pen to point at what matters; crop to take
         out the useless part of the screen; duplicate when the same screen proves two things (before and
         after an action); and compare, which overlays two frames with a blend control — it is the answer
         to “what changed between these two?”, which the eye does not find on its own when a button moved
@@ -223,8 +223,10 @@
         <summary>Each format is for something</summary>
         <p><b>PDF</b> is what almost everyone wants: it closes, prints and attaches. <b>Word</b> is for
         whoever will keep writing on top of it. <b>HTML</b> is a single file, images inside, that opens
-        in any browser. <b>Markdown</b> is to paste into a wiki. <b>Slides</b> to present. <b>SCORM</b>
-        to load into a training LMS. <b>CSV</b> and <b>JSON</b> are data: the CSV goes to a spreadsheet,
+        in any browser. <b>Markdown</b> is to paste into a wiki. <b>PowerPoint</b> to present. <b>Jira</b> to
+        paste the steps into a ticket. <b>SCORM</b> (in the Step-by-step guide) to load into a training LMS.
+        The <b>.zip</b> carries the images loose, and the <b>AI prompt</b> goes with the document to a model.
+        <b>CSV</b> and <b>JSON</b> are data: the test-case CSV goes to a spreadsheet,
         and the JSON is what brings the document back here later.</p>
       </details>
       <details open>
@@ -247,7 +249,7 @@
               <td>Case, system, ticket and result fields; SHA-256 fingerprint of every image;
                   the unit is “Step”</td></tr>
           <tr><td>I taught someone how to do a task in the system</td>
-              <td><b>Work instruction</b></td>
+              <td><b>Step-by-step guide</b></td>
               <td>Title, version and author; the note becomes the step title; unlocks the SCORM
                   output for the LMS</td></tr>
           <tr><td>A meeting, a call, a demo for the client</td>
@@ -255,23 +257,23 @@
               <td>Subject, place, who ran it and who attended; the unit becomes “Moment”; the speech
                   weighs more than the screen</td></tr>
           <tr><td>I watched someone use the product and want the findings</td>
-              <td><b>Usability session</b></td>
+              <td><b>Usability test</b></td>
               <td>Study, task, moderator and the participant <b>code</b> — never the name; the
                   participant's screen comes out large, because it is the data</td></tr>
           <tr><td>I am going to attach this to a conversation with an AI model</td>
               <td><b>Context for AI</b></td>
               <td>No identification at all: the reader is a machine. The prompt comes with it</td></tr>
           <tr><td>An audit, an expert report, supplier training — none of the above</td>
-              <td><b>Other</b></td>
-              <td>The generic one: a sequence with the speech, no official letterhead</td></tr>
+              <td><b>Generic (screens only)</b></td>
+              <td>Where every document starts: the screens in order, no letterhead</td></tr>
         </table>
-        <p>You can change it later: go back to step 1, pick another scenario and generate again. The
+        <p>You can change it at any time, even in Download: pick another type and generate again. The
         screens, the notes and the transcript stay where they were.</p>
       </details>
       <details open>
         <summary>Format: layout and paper size</summary>
-        <p>The <b>layout</b> decides how the screens are distributed — automatic, one per page with the
-        speech from that stretch, or a compact grid of six per page. The <b>paper size</b> is A4 or
+        <p>The <b>layout</b> decides how many screens go on each page — 1 (large), 2 or 6
+        (thumbnails) — and the PDF comes in full or light size. The <b>paper size</b> is A4 or
         Letter. Both sit in the <b>Format</b> section, before the buttons that produce the file. Both can
         also come from a saved <b>template</b>, along with the scenario, the system and the environment —
         and changing them there applies to that document only.</p>
@@ -285,7 +287,7 @@
       </details>
       <details open>
         <summary>Fingerprint and numbering</summary>
-        <p>The fingerprint (SHA-256) of each image is printed next to it, in the evidence scenario. It
+        <p>Every screen gets a SHA-256 fingerprint, kept in the <code>.zip</code> and the <code>.json</code>; in Test evidence you can also print it next to each image. It
         serves to prove later that the image was not swapped. Automatic numbering gives the case a
         sequential number.</p>
       </details>
@@ -380,7 +382,7 @@
         <summary>The speech model does not download</summary>
         <p>It comes from a public CDN address, and some corporate networks block it. Two routes: use a
         ready-made transcript (item 4), or ask IT to allow the domain. If you have downloaded it before
-        and want the space back, there is a <b>delete the downloaded speech model</b> button, next to the
+        and want the space back, there is a <b>delete the downloaded voice model</b> button, next to the
         speech model selector.</p>
       </details>
       <details open>
@@ -391,7 +393,7 @@
       </details>
       <details open>
         <summary>I found a bug, or I wanted something to exist</summary>
-        <p>The <b>Talk to us</b> button, in the corner of the tool, opens your e-mail program already
+        <p>The <b>Help and contact</b> button, in the corner of the tool, opens your e-mail program already
         addressed to suporte@walkstamp.com, with the problem, idea or compliment you wrote. A technical
         report from your browser can go with it — versions, available features, what the recording
         logged — and you <b>see all of it before sending</b>, because you are the one who sends it, from your

@@ -42,7 +42,7 @@
     it works. Nothing in it talks to any server.</p>
     <p>And that is not a promise in prose: the process that produces that file <b>fails the build</b> if any
     measurement address is left inside it. It is a lock in the pipeline, not an intention. You can verify it
-    by searching the downloaded file for &ldquo;supabase&rdquo; or &ldquo;insights&rdquo; — there are no
+    by searching the file we sent you for &ldquo;supabase&rdquo; or &ldquo;insights&rdquo; — there are no
     matches.</p>
     <p>In the offline version you lose automatic transcription (the speech model is downloaded on demand),
     text recognition from images, and the Google Drive button. Everything else works the same. It can also
@@ -53,7 +53,7 @@
     <p style="margin:0 0 16px">{{promessaAsub}}</p>
     {{matrizEgressao}}
     <p><b>None of these connections carries video, audio, images or transcripts.</b>
-    The PDF library comes from jsDelivr along with the page; it is the offline package that embeds it.</p>
+    The PDF library is served by our own address when you ask for a PDF; jsDelivr is only a fallback, and the offline package embeds it.</p>
     <p>There is one exception, and it is in the table rather than hidden: the <b>Send to Google Docs</b>
     button is the only function where the <b>generated document leaves the computer</b>. It exists because
     many teams review evidence in Drive, and it asks for explicit confirmation before sending — if you do
@@ -84,7 +84,7 @@
     <p><b>The screens of a recording in progress</b> are kept in the browser's private storage (OPFS),
     on your computer, so a tab crash does not erase the work — before this, a crash 110 minutes into a
     two-hour recording erased the two hours. They are deleted as soon as any document is generated, and
-    after seven days in any case; and the &ldquo;throw it away&rdquo; button, which step 1 offers
+    after seven days in any case; and the &ldquo;Throw it away&rdquo; button, which the Input step offers
     whenever there is a stored recording, erases whatever is already there, right then. None of it is sent anywhere — the F12
     test still shows zero bytes sent.</p>
     <p>Apart from that, what persists is the <b>transcription model</b>, cached by the browser itself so it is
@@ -127,7 +127,7 @@
     <h2>What remains your responsibility</h2>
     <ul>
       <li>The generated document contains whatever was on your screen. If you recorded production data, <b>the file that came out has production data</b> — and where it goes next is your decision.</li>
-      <li>Screen sharing captures everything on screen, including the window you left open behind. Prefer sharing a specific window when the content is sensitive.</li>
+      <li>Screen sharing captures everything on screen, including the window you left open behind. Before recording, close or minimise what should not appear: the whole screen (recommended) captures everything that is on it.</li>
       <li>Automatic transcription downloads a speech model from a public CDN the first time. If your policy forbids external CDNs, use the offline version and type the notes by hand.</li>
       <li>{{marca}} produces the visual evidence. The approval trail stays in your change management system.</li>
     </ul>
